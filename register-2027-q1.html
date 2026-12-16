@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台南市永青山岳協會｜116年1月至4月登山活動手冊暨線上報名看板</title>
+  <title>台南市永青山岳協會｜116年1-4月行程報名暨個資填寫系統</title>
   <style>
     :root {
-      --bg-page: #F2F5F2;
+      --bg-page: #F5F7F5;
       --bg-card: #FFFFFF;
-      --bg-soft: #F7FAF7;
-      --primary: #1B4332;
-      --primary-mid: #2D6A4F;
-      --primary-pale: #E6F0EA;
-      --accent: #D97706;
-      --accent-pale: #FEF3C7;
-      --text-main: #1E293B;
-      --text-muted: #52606D;
-      --border: #E2E8F0;
-      --danger: #DC2626;
-      --shadow-card: 0 6px 20px rgba(27, 67, 50, 0.06);
-      --radius-lg: 22px;
-      --radius-md: 14px;
+      --bg-subtle: #F9FBF9;
+      --primary: #14362A;
+      --primary-mid: #2C5E4C;
+      --primary-soft: #E8F0EC;
+      --accent: #C86D1F;
+      --accent-soft: #FDF3E7;
+      --text-main: #1C252C;
+      --text-sub: #5A6872;
+      --border: #E2E8E4;
+      --danger: #C53030;
+      --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
     }
 
     * {
@@ -30,28 +32,29 @@
 
     body {
       margin: 0;
-      padding: 0 0 105px 0;
+      padding: 0 0 104px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* 幹部模式頂部橫幅 */
     .cadre-banner {
       display: none;
-      background: linear-gradient(90deg, #92400E, #B45309);
+      background: linear-gradient(90deg, #7C2D12, #9A3412);
       color: #FFFFFF;
       padding: 12px 16px;
       font-weight: 700;
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .cadre-banner-inner {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -61,132 +64,141 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px 14px 24px;
     }
 
-    /* 數位手冊經典白卡 */
-    .handbook-card {
+    /* 質感白卡基礎樣式 */
+    .surface-card {
       background: var(--bg-card);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 20px 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(27, 67, 50, 0.08);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(20, 54, 42, 0.06);
     }
 
-    /* 精簡無齒輪手機單行自適應標頭卡 */
+    /* 1. 精緻手冊標頭卡 */
     .org-hero-card {
       text-align: center;
-      padding: 22px 14px 20px;
+      padding: 24px 14px 22px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
+      border-top: 4px solid var(--primary);
     }
     .cert-pill {
       display: inline-block;
       max-width: 100%;
-      background: var(--primary-pale);
-      color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-mid);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: clamp(11px, 3.1vw, 13px);
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: 0.2px;
     }
     h1#mainTitle {
       margin: 0 0 6px 0;
-      font-size: clamp(24px, 6.5vw, 30px);
+      font-size: clamp(24px, 6.6vw, 30px);
       font-weight: 900;
       color: var(--primary);
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
       line-height: 1.25;
       cursor: pointer;
       user-select: none;
     }
     .hero-subtitle {
       margin: 0;
-      font-size: clamp(14px, 4vw, 18px);
+      font-size: clamp(15px, 4.1vw, 18.5px);
       font-weight: 800;
-      color: var(--primary-mid);
+      color: var(--accent);
       line-height: 1.4;
-      word-break: keep-all;
+      letter-spacing: 0.4px;
     }
 
-    /* 分類膠囊與搜尋欄 */
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
+    /* 2. 篩選與搜尋區 */
+    .filter-card {
+      padding: 16px;
+    }
+    .pill-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .filter-pill {
-      min-height: 42px;
-      padding: 7px 15px;
+      min-height: 40px;
+      padding: 7px 8px;
       border-radius: 999px;
-      border: 1.5px solid #D5E0D8;
+      border: 1.5px solid var(--border);
       background: #FFFFFF;
-      color: var(--primary);
-      font-size: 15px;
+      color: var(--text-sub);
+      font-size: clamp(13px, 3.4vw, 14.5px);
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      text-align: center;
     }
     .filter-pill.active {
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(20, 54, 42, 0.2);
     }
     .search-input-wrap {
       position: relative;
     }
     .search-input-wrap input {
       width: 100%;
-      min-height: 48px;
-      padding: 10px 16px 10px 42px;
-      border-radius: 999px;
-      border: 1.5px solid #D5E0D8;
-      background: var(--bg-soft);
-      font-size: 16px;
+      min-height: 44px;
+      padding: 9px 14px 9px 38px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 15px;
       color: var(--text-main);
       font-family: inherit;
+      transition: all 0.15s ease;
     }
     .search-input-wrap input:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--primary-mid);
       background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.1);
     }
     .search-icon {
       position: absolute;
-      left: 15px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 17px;
-      color: var(--text-muted);
+      font-size: 15px;
+      color: var(--text-sub);
+      pointer-events: none;
     }
 
-    /* ==================== 雜誌手冊美學：總目錄卡片 ==================== */
+    /* 3. 行程卡片（雜誌目錄美學） */
     .toc-card {
       background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
-      border: 2px solid rgba(27, 67, 50, 0.06);
-      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 18px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border);
+      transition: all 0.2s ease;
     }
     .toc-card.selected-trip {
       border-color: var(--accent);
-      background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
-      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.14);
+      background: #FFFDFB;
+      box-shadow: 0 8px 22px rgba(200, 109, 31, 0.12);
     }
     .toc-card.closed-trip {
-      opacity: 0.72;
+      opacity: 0.68;
+      background: #FAFBFB;
     }
 
-    /* 1. 頂部日期與編號水浮印 */
     .toc-top-bar {
       display: flex;
       justify-content: space-between;
@@ -197,145 +209,129 @@
     .date-pill-dark {
       background: var(--primary);
       color: #FFFFFF;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: clamp(12px, 3.2vw, 13.5px);
       font-weight: 700;
-      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .trip-code-watermark {
-      font-size: 13px;
+    .trip-code-tag {
+      font-size: 12px;
       font-weight: 800;
-      color: #94A3B8;
-      background: #F1F5F9;
-      padding: 3px 10px;
-      border-radius: 999px;
+      color: var(--text-sub);
+      background: #F1F5F3;
+      padding: 3px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
-    /* 2. 主題標籤 ＋ 山名主角 ＋ 特色副標 */
-    .cat-pill-amber {
+    .title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cat-tag-subtle {
       display: inline-block;
-      background: var(--accent);
-      color: #FFFFFF;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(200, 109, 31, 0.25);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
       font-weight: 800;
-      margin-bottom: 8px;
     }
     .toc-title {
-      font-size: 25px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--primary);
-      margin: 0 0 6px 0;
-      line-height: 1.25;
-      letter-spacing: 0.3px;
+      margin: 0;
+      line-height: 1.3;
     }
     .toc-tagline {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin: 0 0 14px 0;
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin: 0 0 12px 0;
       line-height: 1.55;
     }
 
-    /* 3. 藝術美感動態狀態區（位於特色介紹下方、嚮導上方） */
-    .status-showcase {
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* 精緻低干擾動態狀態條（純淨底色＋4px質感左色條） */
+    .status-strip {
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-left: 4px solid #10B981;
+      background: #F6FBF8;
     }
-    .status-showcase-top {
+    .status-strip-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .status-badge-text {
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
+    .status-label-text {
+      font-size: 14.5px;
+      font-weight: 800;
     }
-    .status-fee-tag {
+    .fee-chip {
       font-size: 13px;
       font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid rgba(0, 0, 0, 0.08);
     }
-    .status-callout-sub {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.45;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(0, 0, 0, 0.12);
-    }
-
-    /* 六種狀態藝術配色（柔和漸層＋高對比文字＋細緻左邊條） */
-    .st-recruiting {
-      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-      color: #065F46;
-      border-left: 5px solid #10B981;
-    }
-    .st-sprint30 {
-      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
-      color: #9A3412;
-      border-left: 5px solid #F97316;
-    }
-    .st-hot {
-      background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
-      color: #991B1B;
-      border-left: 5px solid #EF4444;
-    }
-    .st-waitlist {
-      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-      color: #92400E;
-      border-left: 5px solid #F59E0B;
-    }
-    .st-full {
-      background: #F1F5F9;
-      color: #475569;
-      border-left: 5px solid #94A3B8;
-    }
-    .st-draft {
-      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
-      color: #1E40AF;
-      border-left: 5px solid #3B82F6;
+    .status-note-text {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.08);
+      font-size: 13.5px;
+      font-weight: 600;
     }
 
-    /* 4. 純淨僅顯示嚮導資訊列 */
+    .st-recruiting { background: #F4FAF7; color: #166534; border-left-color: #16A34A; }
+    .st-sprint30   { background: #FFF8F1; color: #9A3412; border-left-color: #EA580C; }
+    .st-hot        { background: #FEF5F5; color: #991B1B; border-left-color: #DC2626; }
+    .st-waitlist   { background: #FEFCE8; color: #854D0E; border-left-color: #CA8A04; }
+    .st-full       { background: #F4F5F6; color: #475569; border-left-color: #94A3B8; }
+    .st-draft      { background: #F4F8FE; color: #1E40AF; border-left-color: #3B82F6; }
+
+    /* 純淨嚮導資訊列 */
     .guide-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      background: var(--bg-soft);
-      padding: 9px 12px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 15px;
+      background: var(--bg-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
+      border: 1px solid #EDF2EE;
     }
     .phone-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       background: #FFFFFF;
-      color: var(--primary);
-      border: 1px solid #CBD5E1;
-      padding: 4px 12px;
+      color: var(--primary-mid);
+      border: 1px solid #D1DDD6;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       text-decoration: none;
     }
 
-    /* 5. 底部雙按鈕（強制單行不折行） */
+    /* 底部單行雙按鈕 */
     .toc-btn-row {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
@@ -343,7 +339,7 @@
     }
     .toc-btn-row .btn {
       white-space: nowrap;
-      padding: 10px 10px;
+      padding: 9px 10px;
       font-size: 15px;
     }
 
@@ -353,19 +349,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .nav-pill-btn {
-      min-height: 42px;
+      min-height: 40px;
       padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid #D5E0D8;
+      border: 1px solid #D1DDD6;
       background: #FFFFFF;
       color: var(--primary);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow-sm);
       white-space: nowrap;
     }
     .nav-pill-btn:disabled {
@@ -377,68 +373,68 @@
     .metrics-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .metric-box {
       background: var(--bg-card);
-      border-radius: 16px;
-      padding: 16px 12px;
+      border-radius: var(--radius-lg);
+      padding: 14px 10px;
       text-align: center;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(27, 67, 50, 0.06);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
     }
     .metric-label {
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 12.5px;
+      color: var(--text-sub);
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .metric-value {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--primary);
     }
 
-    /* 內頁基本資料表（純淨僅顯示嚮導資訊） */
+    /* 內頁基本資料表 */
     .info-table-row {
       display: grid;
-      grid-template-columns: 105px 1fr;
+      grid-template-columns: 98px 1fr;
       gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px dashed #E2E8F0;
+      border-bottom: 1px dashed var(--border);
       align-items: start;
     }
     .info-table-row:last-child {
       border-bottom: none;
     }
     .info-th {
-      color: var(--text-muted);
+      color: var(--text-sub);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
     }
     .info-td {
       color: var(--text-main);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15.5px;
     }
     .terrain-alert-box {
-      background: var(--bg-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--primary-mid);
+      border-radius: var(--radius-md);
       padding: 12px 14px;
-      margin-top: 14px;
-      font-size: 15px;
+      margin-top: 12px;
+      font-size: 14.5px;
       color: var(--text-main);
     }
 
     /* 通用按鈕與表單 */
     .btn {
-      min-height: 46px;
+      min-height: 44px;
       padding: 10px 16px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       border: none;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -446,37 +442,38 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      transition: transform 0.08s ease;
+      transition: all 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
-    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
     .btn-line { background: #06C755; color: #FFFFFF; }
-    .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 14px; }
 
     label {
       display: block;
       font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 14.5px;
+      margin-bottom: 5px;
       color: var(--text-main);
     }
     input[type="text"], input[type="tel"], input[type="date"], select, textarea {
       width: 100%;
       min-height: 46px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       font-size: 16px;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
+      border: 1.5px solid #CBD5CF;
+      border-radius: var(--radius-md);
       background: #FFFFFF;
       color: var(--text-main);
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.14);
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
     }
     .form-grid {
       display: grid;
@@ -489,9 +486,9 @@
 
     /* 風險同意框 */
     .risk-box {
-      background: #FEF2F2;
-      border: 1.5px solid #FCA5A5;
-      border-radius: 12px;
+      background: #FFF8F6;
+      border: 1.5px solid #F5C6CB;
+      border-radius: var(--radius-md);
       padding: 14px;
       margin-top: 16px;
     }
@@ -502,12 +499,12 @@
       cursor: pointer;
       margin: 0;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14.5px;
       color: #7F1D1D;
     }
     .risk-label input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       margin-top: 2px;
       flex-shrink: 0;
       accent-color: var(--primary);
@@ -519,10 +516,11 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #FFFFFF;
-      border-top: 2px solid var(--primary);
-      padding: 12px 16px;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -4px 16px rgba(20, 54, 42, 0.08);
       z-index: 900;
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
@@ -532,7 +530,7 @@
       pointer-events: none;
     }
     .sticky-inner {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -540,7 +538,7 @@
       gap: 12px;
     }
     .selected-counter {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--primary);
     }
@@ -558,7 +556,7 @@
     .cadre-editor-box {
       background: #FFFBEB;
       border: 1.5px solid #F59E0B;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 14px;
       margin-top: 12px;
     }
@@ -567,29 +565,29 @@
     .receipt-screen {
       display: none;
       background: #FFFFFF;
-      border: 2.5px solid var(--primary);
-      border-radius: 20px;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-xl);
       padding: 28px 20px;
       margin: 12px 0 24px 0;
-      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.14);
+      box-shadow: var(--shadow-md);
       text-align: center;
     }
     .check-circle {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 36px;
+      font-size: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 14px auto;
     }
     .receipt-card {
-      background: var(--bg-soft);
+      background: var(--bg-subtle);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius-lg);
       padding: 16px;
       text-align: left;
       font-size: 15px;
@@ -598,8 +596,8 @@
     }
     .line-group-item {
       background: #FFFFFF;
-      border: 1px solid #D1D5DB;
-      border-radius: 10px;
+      border: 1px solid #D1DDD6;
+      border-radius: var(--radius-md);
       padding: 12px;
       margin-top: 10px;
     }
@@ -609,14 +607,14 @@
       top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #111827;
+      background: #14362A;
       color: #FFFFFF;
-      padding: 12px 20px;
+      padding: 11px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       z-index: 2000;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       display: none;
       max-width: 90%;
       text-align: center;
@@ -643,7 +641,7 @@
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span>🛡️ 幹部狀態標示管理模式（可調整招募中 / 衝刺30人 / 火熱 / 候補 / LINE小群）</span>
+      <span>🛡️ 幹部狀態標示管理模式（調整招募中 / 衝刺30人 / 火熱 / 候補 / LINE小群）</span>
       <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友報名畫面</button>
     </div>
   </div>
@@ -653,8 +651,8 @@
     <!-- ==================== 全屏式「報名完成感謝收據頁」 ==================== -->
     <section class="receipt-screen" id="receiptScreen">
       <div class="check-circle">✓</div>
-      <h2 style="margin:0 0 8px 0;font-size:24px;font-weight:900;color:var(--primary);">報名資料已成功送出！</h2>
-      <p style="margin:0;color:var(--text-main);font-size:16px;">
+      <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);">報名資料已成功送出！</h2>
+      <p style="margin:0;color:var(--text-main);font-size:15.5px;">
         您的報名與投保資料已隱密存入協會後台試算表。<br>
         <strong>請點擊下方按鈕加入各行程「LINE 臨時小群」</strong>，以接收行前通知與車輛分組！
       </p>
@@ -667,17 +665,17 @@
     <!-- ==================== 主工作區 ==================== -->
     <div id="mainWorkspace">
 
-      <!-- 精簡無齒輪手機單行自適應標頭卡（連點主標題 5 下解鎖幹部模式） -->
-      <section class="handbook-card org-hero-card">
+      <!-- 1. 精簡無齒輪手機單行自適應標頭卡 -->
+      <section class="surface-card org-hero-card">
         <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
         <h1 id="mainTitle">台南市永青山岳協會</h1>
-        <div class="hero-subtitle">116年1月至4月登山活動手冊暨線上報名看板</div>
+        <div class="hero-subtitle">116年1-4月行程報名暨個資填寫系統</div>
       </section>
 
       <!-- ==================== 幹部專屬：狀態標示與設定同步控制台 ==================== -->
-      <section class="handbook-card cadre-only" id="cadreConsole">
-        <h2 style="margin:0 0 10px 0;font-size:19px;color:#92400E;">🎛️ 幹部行程狀態標示與造勢控制台</h2>
-        <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
+      <section class="surface-card cadre-only" id="cadreConsole">
+        <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態標示與造勢控制台</h2>
+        <p style="margin-top:0;color:var(--text-sub);font-size:14.5px;">
           在下方各行程卡片可直接調整<strong>狀態標籤</strong>（招募中、已成團衝刺 30 人降團費、火熱搶位中、滿團候補）、填寫<strong>即時進度短語</strong>與貼上 <strong>LINE 臨時小群連結</strong>。調整完畢後，請複製設定碼貼回 GitHub 更新全體山友畫面：
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
@@ -693,8 +691,8 @@
 
       <!-- ==================== 檢視 1：雜誌手冊風格總目錄檢視 ==================== -->
       <div id="tocView">
-        <section class="handbook-card">
-          <div class="pill-group" id="catFilters">
+        <section class="surface-card filter-card">
+          <div class="pill-grid-2col" id="catFilters">
             <button class="filter-pill active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部活動 (15)</button>
             <button class="filter-pill" data-cat="入門郊山／聯誼" onclick="setCatFilter('入門郊山／聯誼', this)">入門郊山／聯誼 (1)</button>
             <button class="filter-pill" data-cat="中級山／健腳縱走" onclick="setCatFilter('中級山／健腳縱走', this)">中級山／健腳縱走 (6)</button>
@@ -702,7 +700,7 @@
           </div>
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（例如：郡大山、湯盛驊、3月）" oninput="renderTocList()" />
+            <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（如：郡大山）" oninput="renderTocList()" />
           </div>
         </section>
 
@@ -722,9 +720,9 @@
       </div>
 
       <!-- ==================== 山友報名與投保基本資料表單 ==================== -->
-      <section class="handbook-card member-only" id="memberProfileSection">
-        <h2 style="margin:0 0 8px 0;font-size:20px;font-weight:900;color:var(--primary);">📝 線上報名與 200 萬意外險資料填寫</h2>
-        <p style="margin-top:0;font-size:14px;color:var(--text-muted);">
+      <section class="surface-card member-only" id="memberProfileSection">
+        <h2 style="margin:0 0 6px 0;font-size:19px;font-weight:900;color:var(--primary);">📝 線上報名與 200 萬意外險個資填寫</h2>
+        <p style="margin-top:0;font-size:14px;color:var(--text-sub);">
           🔒 <strong>隱密收單保護</strong>：您的個資僅供協會辦理保險與入園申請使用，不會公開在群組；手機瀏覽器會自動記憶您的資料，下次報名免重打。
         </p>
 
@@ -782,7 +780,7 @@
         </div>
 
         <div style="margin-top:18px;" id="finalSubmitWrapper">
-          <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:18px;min-height:56px;" onclick="submitRegistration()">
+          <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitRegistration()">
             ✅ 確認送出報名（隱密寫入協會統計表）
           </button>
         </div>
@@ -796,7 +794,7 @@
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="selected-counter">已勾選：<span id="selectedCount">0</span> 趟行程</div>
-      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 填資料 / 送出 ↓</button>
+      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 填個資 / 送出 ↓</button>
     </div>
   </div>
 
@@ -831,7 +829,7 @@
     let TRIPS_DATA = [
       {
         id: "R01",
-        dateFull: "116年1月3日 (星期日)｜單日行程",
+        dateFull: "116年1月3日 (日)｜單日行程",
         month: "1月",
         category: "百岳／高山縱走",
         tagLabel: "單日百岳",
@@ -855,7 +853,7 @@
       },
       {
         id: "R02",
-        dateFull: "116年1月17日 (星期日)｜單日行程",
+        dateFull: "116年1月17日 (日)｜單日行程",
         month: "1月",
         category: "中級山／健腳縱走",
         tagLabel: "南部小百岳",
@@ -879,7 +877,7 @@
       },
       {
         id: "R03",
-        dateFull: "116年1月24日 (星期日)｜單日行程",
+        dateFull: "116年1月24日 (日)｜單日行程",
         month: "1月",
         category: "中級山／健腳縱走",
         tagLabel: "排灣古道秘境",
@@ -903,7 +901,7 @@
       },
       {
         id: "R04",
-        dateFull: "116年2月14日 (星期日)｜單日行程",
+        dateFull: "116年2月14日 (日)｜單日行程",
         month: "2月",
         category: "中級山／健腳縱走",
         tagLabel: "經典稜線縱走",
@@ -927,7 +925,7 @@
       },
       {
         id: "R05",
-        dateFull: "116年2月21日 (星期日)｜單日行程",
+        dateFull: "116年2月21日 (日)｜單日行程",
         month: "2月",
         category: "中級山／健腳縱走",
         tagLabel: "南台灣健腳經典",
@@ -951,7 +949,7 @@
       },
       {
         id: "R06",
-        dateFull: "116年2月24日 (星期三)｜新春春酒團",
+        dateFull: "116年2月24日 (三)｜春酒團",
         month: "2月",
         category: "入門郊山／聯誼",
         tagLabel: "新春春酒聯誼",
@@ -975,7 +973,7 @@
       },
       {
         id: "R07",
-        dateFull: "116年3月7日 (星期日)｜單日百岳",
+        dateFull: "116年3月7日 (日)｜單日百岳",
         month: "3月",
         category: "百岳／高山縱走",
         tagLabel: "單日百岳挑戰",
@@ -999,7 +997,7 @@
       },
       {
         id: "R08",
-        dateFull: "116年3月14日 (六)–3月15日 (日)｜2天1夜",
+        dateFull: "116年3月14日(六)–15日(日)｜2日",
         month: "3月",
         category: "百岳／高山縱走",
         tagLabel: "五嶽百岳・免揹協作",
@@ -1023,7 +1021,7 @@
       },
       {
         id: "R09",
-        dateFull: "116年3月21日 (星期日)｜A/B雙線",
+        dateFull: "116年3月21日 (日)｜A/B雙線",
         month: "3月",
         category: "中級山／健腳縱走",
         tagLabel: "三座小百岳集章",
@@ -1047,7 +1045,7 @@
       },
       {
         id: "R10",
-        dateFull: "116年3月28日 (星期日)｜單日小車",
+        dateFull: "116年3月28日 (日)｜單日小車",
         month: "3月",
         category: "中級山／健腳縱走",
         tagLabel: "北台灣魔幻森林",
@@ -1071,7 +1069,7 @@
       },
       {
         id: "R11",
-        dateFull: "116年4月2日 (四)–4月6日 (一)｜5天全自理",
+        dateFull: "116年4月2日(四)–6日(一)｜5天",
         month: "4月",
         category: "百岳／高山縱走",
         tagLabel: "五座百岳・高山草原",
@@ -1095,7 +1093,7 @@
       },
       {
         id: "R12",
-        dateFull: "116年4月9日 (五)–4月11日 (日)｜3天免揹協作",
+        dateFull: "116年4月9日(五)–11日(日)｜3天",
         month: "4月",
         category: "百岳／高山縱走",
         tagLabel: "四座百岳・免揹協作",
@@ -1143,7 +1141,7 @@
       },
       {
         id: "R14",
-        dateFull: "116年4月24日 (六)–4月26日 (一)｜3天2夜",
+        dateFull: "116年4月24日(六)–26日(一)｜3天",
         month: "4月",
         category: "百岳／高山縱走",
         tagLabel: "雙小百岳＋翠峰山莊",
@@ -1167,7 +1165,7 @@
       },
       {
         id: "R15",
-        dateFull: "116年4月30日 (五)–5月4日 (二)｜5天全自理",
+        dateFull: "116年4月30日(五)–5月4日(二)｜5天",
         month: "4月",
         category: "百岳／高山縱走",
         tagLabel: "雪霸經典縱走",
@@ -1303,7 +1301,7 @@
     }
 
     /* =========================================================================
-       雜誌手冊美學：總目錄卡片渲染（日期→主題→山名特色→藝術狀態區→嚮導→單行雙按鈕）
+       總目錄卡片渲染（清新質感配色＋黃金視覺動線）
        ========================================================================= */
     function renderTocList() {
       const container = document.getElementById("tocListContainer");
@@ -1320,7 +1318,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="handbook-card" style="text-align:center;color:var(--text-muted);">找不到符合關鍵字的行程，請嘗試其他搜尋字詞。</div>`;
+        container.innerHTML = `<div class="surface-card" style="text-align:center;color:var(--text-sub);">找不到符合關鍵字的行程，請嘗試其他搜尋字詞。</div>`;
         return;
       }
 
@@ -1340,35 +1338,30 @@
 
         return `
           <article class="toc-card ${isSelected ? "selected-trip" : ""} ${isClosed ? "closed-trip" : ""}">
-            <!-- 1. 頂部日期膠囊與編號 -->
             <div class="toc-top-bar">
               <span class="date-pill-dark">${trip.dateFull}</span>
-              <span class="trip-code-watermark">${trip.id}</span>
+              <span class="trip-code-tag">${trip.id}</span>
             </div>
 
-            <!-- 2. 主題標籤 ＋ 山名主角 ＋ 特色副標 -->
-            <div>
-              <span class="cat-pill-amber">${trip.tagLabel}</span>
+            <div class="title-row">
+              <h2 class="toc-title">${trip.title}</h2>
+              <span class="cat-tag-subtle">${trip.tagLabel}</span>
             </div>
-            <h2 class="toc-title">${trip.title}</h2>
             <p class="toc-tagline">${escapeHTML(trip.tagline)}</p>
 
-            <!-- 3. 藝術美感動態狀態與招募亮點區 -->
-            <div class="status-showcase ${st.css}">
-              <div class="status-showcase-top">
-                <span class="status-badge-text">${st.label}</span>
-                <span class="status-fee-tag">💰 ${escapeHTML(trip.feeShort)}</span>
+            <div class="status-strip ${st.css}">
+              <div class="status-strip-header">
+                <span class="status-label-text">${st.label}</span>
+                <span class="fee-chip">💰 ${escapeHTML(trip.feeShort)}</span>
               </div>
-              ${trip.liveNote ? `<div class="status-callout-sub">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
+              ${trip.liveNote ? `<div class="status-note-text">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
             </div>
 
-            <!-- 4. 純淨僅顯示嚮導資訊 -->
             <div class="guide-bar">
               <span>🧭 嚮導：<strong>${escapeHTML(trip.guideName)}</strong></span>
               <a class="phone-pill" href="tel:${trip.guidePhone.replace(/-/g, "")}">📞 ${escapeHTML(trip.guidePhone)}</a>
             </div>
 
-            <!-- 5. 單行不折行雙按鈕 -->
             <div class="toc-btn-row member-only">
               <button class="btn btn-outline" onclick="openTripDetail('${trip.id}')">📖 行程詳情</button>
               <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
@@ -1376,7 +1369,6 @@
               </button>
             </div>
 
-            <!-- 幹部模式快速調整區 -->
             <div class="cadre-editor-box cadre-only">
               <div style="font-weight:800;color:#92400E;margin-bottom:8px;">🎛️ 幹部狀態設定（${trip.id} ${trip.title}）</div>
               <div class="form-grid">
@@ -1445,21 +1437,23 @@
       else if (isSelected) regBtnText = "✅ 已加入報名清單（點擊取消）";
 
       document.getElementById("detailContentContainer").innerHTML = `
-        <section class="handbook-card">
+        <section class="surface-card">
           <div class="toc-top-bar">
             <span class="date-pill-dark">${trip.dateFull}</span>
-            <span class="trip-code-watermark">${trip.id}</span>
+            <span class="trip-code-tag">${trip.id}</span>
           </div>
-          <div><span class="cat-pill-amber">${trip.tagLabel}</span></div>
-          <h2 style="font-size:26px;font-weight:900;color:var(--primary);margin:4px 0 8px 0;">${trip.title}</h2>
-          <p style="margin:0 0 14px 0;color:var(--text-muted);font-size:16px;">${escapeHTML(trip.tagline)}</p>
+          <div class="title-row">
+            <h2 style="font-size:25px;font-weight:900;color:var(--primary);margin:0;">${trip.title}</h2>
+            <span class="cat-tag-subtle">${trip.tagLabel}</span>
+          </div>
+          <p style="margin:0 0 14px 0;color:var(--text-sub);font-size:15.5px;">${escapeHTML(trip.tagline)}</p>
 
-          <div class="status-showcase ${st.css}" style="margin-bottom:0;">
-            <div class="status-showcase-top">
-              <span class="status-badge-text">${st.label}</span>
-              <span class="status-fee-tag">💰 ${escapeHTML(trip.feeShort)}</span>
+          <div class="status-strip ${st.css}" style="margin-bottom:0;">
+            <div class="status-strip-header">
+              <span class="status-label-text">${st.label}</span>
+              <span class="fee-chip">💰 ${escapeHTML(trip.feeShort)}</span>
             </div>
-            ${trip.liveNote ? `<div class="status-callout-sub">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
+            ${trip.liveNote ? `<div class="status-note-text">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
           </div>
         </section>
 
@@ -1482,8 +1476,8 @@
           </div>
         </div>
 
-        <section class="handbook-card">
-          <h3 style="margin:0 0 12px 0;font-size:19px;font-weight:900;color:var(--primary);">📋 一、行程基本資料與嚮導窗口</h3>
+        <section class="surface-card">
+          <h3 style="margin:0 0 10px 0;font-size:18.5px;font-weight:900;color:var(--primary);">📋 一、行程基本資料與嚮導窗口</h3>
           <div class="info-table-row">
             <div class="info-th">嚮導（主帶）</div>
             <div class="info-td">
@@ -1507,18 +1501,18 @@
           </div>
           <div class="info-table-row">
             <div class="info-th">報名方式</div>
-            <div class="info-td"><span style="background:var(--primary-pale);color:var(--primary);padding:3px 10px;border-radius:8px;font-size:14px;">本網頁線上隱密報名＋自動入 LINE 小群</span></div>
+            <div class="info-td"><span style="background:var(--primary-soft);color:var(--primary);padding:3px 10px;border-radius:6px;font-size:13.5px;">本系統線上隱密報名＋自動入 LINE 小群</span></div>
           </div>
 
           <div class="terrain-alert-box">
             <strong>⛰️ 路線特色介紹：</strong>${escapeHTML(trip.desc)}
           </div>
-          <div class="terrain-alert-box" style="border-left-color:var(--accent);background:#FFFBEB;">
+          <div class="terrain-alert-box" style="border-left-color:var(--accent);background:var(--accent-soft);">
             <strong>⚠️ 地形與裝備提醒：</strong>${escapeHTML(trip.terrainTip)}
           </div>
 
           <div class="member-only" style="margin-top:16px;">
-            <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" style="width:100%;min-height:52px;font-size:17px;" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
+            <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" style="width:100%;min-height:50px;font-size:16.5px;" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
               ${regBtnText}
             </button>
           </div>
@@ -1536,7 +1530,7 @@
         showToast(`已從報名清單移除「${trip.title}」`);
       } else {
         selectedTripIds.push(tripId);
-        showToast(`✅ 已加入「${trip.title}」（請至下方填寫資料送出）`);
+        showToast(`✅ 已加入「${trip.title}」（請至下方填個資送出）`);
       }
       saveSelectedTrips();
       updateSelectedCounter();
@@ -1619,18 +1613,18 @@
           const isWait = t.status === "waitlist";
           const lineBtn = t.lineGroupUrl
             ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(t.lineGroupUrl)}" target="_blank" rel="noopener">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
-            : `<div style="margin-top:6px;font-size:13px;color:var(--text-muted);">📌 該行程 LINE 臨時小群連結尚未開放，建群後將於大群通知。</div>`;
+            : `<div style="margin-top:6px;font-size:13px;color:var(--text-sub);">📌 該行程 LINE 臨時小群連結尚未開放，建群後將於大群通知。</div>`;
           return `
             <div class="line-group-item">
               <div><strong>[${t.id}] ${escapeHTML(t.dateFull.split("｜")[0])} ${escapeHTML(t.title)}</strong> ${isWait ? '<span style="color:#B45309;">（候補登記）</span>' : ''}</div>
-              <div style="font-size:14px;color:var(--text-muted);">費用：${escapeHTML(t.fee)}｜嚮導：${escapeHTML(t.guideName)}</div>
+              <div style="font-size:14px;color:var(--text-sub);">費用：${escapeHTML(t.fee)}｜嚮導：${escapeHTML(t.guideName)}</div>
               ${lineBtn}
             </div>
           `;
         }).join("");
 
         document.getElementById("receiptDetailBox").innerHTML = `
-          <div style="font-size:13px;color:var(--text-muted);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
+          <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
             報名送出時間：${timeStr} ${CONFIG.ENABLE_GOOGLE_FORM ? "（已同步寫入協會 Google 試算表）" : "（預覽模式：待填入 Google 表單網址即可同步入表）"}
           </div>
           <div><strong>👤 報名山友：</strong>${escapeHTML(name)}（${escapeHTML(phone)}）</div>
@@ -1706,8 +1700,8 @@
       const hotTrips = TRIPS_DATA.filter(t => ["sprint30", "hot", "waitlist"].includes(t.status));
       const list = hotTrips.length ? hotTrips : TRIPS_DATA.filter(t => t.status === "recruiting").slice(0, 4);
       const lines = [
-        "🏔️【台南市永青山岳協會｜116年1–4月精選行程熱烈報名中！】",
-        "數位手冊介紹＋線上隱密登記（個資自動記憶免重打），報名完成直接加入該團 LINE 臨時小群！",
+        "🏔️【台南市永青山岳協會｜116年1-4月精選行程熱烈報名中！】",
+        "線上隱密登記（個資自動記憶免重打），報名完成直接加入該團 LINE 臨時小群！",
         ""
       ];
       list.forEach(t => {
@@ -1716,7 +1710,7 @@
         lines.push(`  └ 嚮導：${t.guideName}（${t.guidePhone}）`);
         if (t.liveNote) lines.push(`  └ ${t.liveNote}`);
       });
-      lines.push("", "👉 線上報名看板網址：【請填入您的 GitHub Pages 網址】");
+      lines.push("", "👉 線上報名系統網址：【請填入您的 GitHub Pages 網址】");
       copyToClipboard(lines.join("\n"), "📢 已複製 LINE 群組招生造勢公告！");
     }
 
