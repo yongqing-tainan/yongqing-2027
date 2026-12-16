@@ -204,7 +204,7 @@
     }
     .btn-sm {
       min-height: 40px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       font-size: 15px;
     }
 
@@ -353,6 +353,7 @@
       color: var(--primary);
     }
 
+    /* 底部懸浮導航列（捲到底部主按鈕區時自動淡出隱藏，避免雙按鈕重複） */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -363,6 +364,12 @@
       padding: 12px 16px;
       box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
       z-index: 900;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .sticky-footer.hidden-by-scroll {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
     }
     .sticky-inner {
       max-width: 960px;
@@ -428,30 +435,62 @@
       font-size: 15px;
     }
 
-    /* 投票成功確認卡片 */
-    .success-box {
+    /* 獨立全屏式「投票完成感謝收據畫面」 */
+    .receipt-screen {
       display: none;
-      margin-top: 18px;
-      padding: 20px;
-      background: var(--primary-pale);
-      border: 2px solid var(--primary);
-      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px 20px;
+      margin: 12px 0 24px 0;
+      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.14);
       text-align: center;
+      animation: popIn 0.28s ease-out;
     }
-    .success-box h3 {
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);
+    }
+    .receipt-title {
       margin: 0 0 8px 0;
-      font-size: 20px;
+      font-size: 24px;
+      font-weight: 900;
       color: var(--primary);
     }
-    .success-summary {
-      background: #FFFFFF;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 15px;
-      text-align: left;
-      margin-top: 12px;
+    .receipt-subtitle {
+      margin: 0 0 18px 0;
+      font-size: 16px;
       color: var(--text-main);
+    }
+    .receipt-card {
+      background: #F8FAF9;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .receipt-time {
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .toast {
@@ -475,7 +514,7 @@
 </head>
 <body>
 
-  <!-- 隱藏表單與 iframe：用於在背景直接寫入您的 Google 表單與試算表 -->
+  <!-- 隱藏表單與 iframe：背景直接寫入您的 Google 表單與試算表 -->
   <iframe name="hidden_gform_target" id="hidden_gform_target" style="display:none;"></iframe>
   <form id="hiddenGoogleForm"
         action="https://docs.google.com/forms/d/e/1FAIpQLSdE_sxWftC213dAu5hcKqcWpPQ0dYF9cuCEKd-l8AUuiHQBAg/formResponse"
@@ -550,128 +589,138 @@
       <div id="aggregatedWishList" style="color:var(--text-muted);">尚未解析到山友許願資料，可從 Google 試算表複製貼入上方解析或載入測試樣本。</div>
     </section>
 
-    <!-- ==================== 山友前台：基本資料填寫 ==================== -->
-    <section class="card member-only">
-      <h2 class="section-title">👋 第一步：填寫山友資料</h2>
-      <label for="memberName">您的姓名或 LINE 暱稱 <span style="color:var(--danger);">*</span></label>
-      <input type="text" id="memberName" placeholder="請輸入姓名或 LINE 暱稱（方便協會統計）" oninput="saveMemberDraft()" />
-      <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-muted);">
-        💡 每人最多可勾選 <strong>4 趟</strong>最想參加的行程；填寫完成後按「確認送出投票」即直接存入協會統計表，無需再回群組貼代碼。
+    <!-- ==================== 獨立全屏式「投票完成感謝收據畫面」 ==================== -->
+    <section class="receipt-screen" id="receiptScreen">
+      <div class="check-circle">✓</div>
+      <h2 class="receipt-title">投票已成功送出！</h2>
+      <p class="receipt-subtitle">
+        您的資料已直接寫入台南市永青山岳協會統計表，<br>
+        <strong>無需回 LINE 群組貼文</strong>，現在即可關閉此網頁。
       </p>
+      <div class="receipt-card" id="receiptDetailBox"></div>
+      <button class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">
+        ✏️ 若需修改或重投，點此返回表單
+      </button>
     </section>
 
-    <!-- ==================== 篩選列（山友與幹部共用） ==================== -->
-    <section class="card">
-      <h2 class="section-title">🧭 第二步：瀏覽與篩選 2027 夏季草案（共 12 場代表路線）</h2>
-      <div class="filter-group">
-        <div class="filter-label">依月份篩選：</div>
-        <div class="chip-row" id="monthFilters">
-          <button class="chip active" data-month="ALL" onclick="setMonthFilter('ALL', this)">全部月份</button>
-          <button class="chip" data-month="5月" onclick="setMonthFilter('5月', this)">5月</button>
-          <button class="chip" data-month="6月" onclick="setMonthFilter('6月', this)">6月</button>
-          <button class="chip" data-month="7月" onclick="setMonthFilter('7月', this)">7月</button>
-          <button class="chip" data-month="8月" onclick="setMonthFilter('8月', this)">8月（全數揭曉）</button>
-        </div>
-      </div>
-      <div class="filter-group" style="margin-bottom:0;">
-        <div class="filter-label">依路線類型篩選：</div>
-        <div class="chip-row" id="catFilters">
-          <button class="chip active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部類型</button>
-          <button class="chip" data-cat="百岳旗艦" onclick="setCatFilter('百岳旗艦', this)">① 百岳旗艦</button>
-          <button class="chip" data-cat="中級山縱走" onclick="setCatFilter('中級山縱走', this)">② 中級山縱走</button>
-          <button class="chip" data-cat="中級山單日" onclick="setCatFilter('中級山單日', this)">③ 中級山單日</button>
-          <button class="chip" data-cat="小百岳集章" onclick="setCatFilter('小百岳集章', this)">④ 小百岳集章</button>
-          <button class="chip" data-cat="綜合主題" onclick="setCatFilter('綜合主題', this)">⑤ 綜合主題</button>
-        </div>
-      </div>
-    </section>
+    <!-- ==================== 山友投票表單主體區塊（送出成功後暫時收起，切換為收據頁） ==================== -->
+    <div id="memberVotingWorkspace">
 
-    <!-- ==================== 行程卡片列表 ==================== -->
-    <div id="tripListContainer"></div>
-
-    <!-- ==================== 山友前台：許願池加碼區 ==================== -->
-    <section class="card member-only">
-      <h2 class="section-title">🌠 第三步：山友許願池（選填，最多 2 願）</h2>
-      <p style="margin-top:0;font-size:15px;color:var(--text-muted);">
-        清單裡沒有您最想爬的山嗎？寫下您的願望，供幹部群規劃或改帶參考！
-      </p>
-      <div class="wish-grid">
-        <div class="wish-box">
-          <h4>許願 1</h4>
-          <label for="wish1Name">山岳或路線名稱</label>
-          <input type="text" id="wish1Name" placeholder="例：北大武山、奇萊東稜" oninput="saveMemberDraft()" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-            <div>
-              <label for="wish1Days">希望天數</label>
-              <select id="wish1Days" onchange="saveMemberDraft()">
-                <option value="1日">1日單攻/郊山</option>
-                <option value="2日" selected>2天1夜</option>
-                <option value="3日以上">3日以上縱走</option>
-              </select>
-            </div>
-            <div>
-              <label for="wish1Diff">難度偏好</label>
-              <select id="wish1Diff" onchange="saveMemberDraft()">
-                <option value="初階休閒">初階休閒</option>
-                <option value="中階健腳" selected>中階健腳</option>
-                <option value="高階百岳">高階百岳</option>
-              </select>
-            </div>
-          </div>
-          <label for="wish1Note" style="margin-top:8px;">備註（希望月份或交通）</label>
-          <input type="text" id="wish1Note" placeholder="例：希望10-11月開團" oninput="saveMemberDraft()" />
-        </div>
-
-        <div class="wish-box">
-          <h4>許願 2</h4>
-          <label for="wish2Name">山岳或路線名稱</label>
-          <input type="text" id="wish2Name" placeholder="選填，若無可留白" oninput="saveMemberDraft()" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-            <div>
-              <label for="wish2Days">希望天數</label>
-              <select id="wish2Days" onchange="saveMemberDraft()">
-                <option value="1日" selected>1日單攻/郊山</option>
-                <option value="2日">2天1夜</option>
-                <option value="3日以上">3日以上縱走</option>
-              </select>
-            </div>
-            <div>
-              <label for="wish2Diff">難度偏好</label>
-              <select id="wish2Diff" onchange="saveMemberDraft()">
-                <option value="初階休閒" selected>初階休閒</option>
-                <option value="中階健腳">中階健腳</option>
-                <option value="高階百岳">高階百岳</option>
-              </select>
-            </div>
-          </div>
-          <label for="wish2Note" style="margin-top:8px;">備註（希望月份或交通）</label>
-          <input type="text" id="wish2Note" placeholder="例：大巴A/B線" oninput="saveMemberDraft()" />
-        </div>
-      </div>
-
-      <div style="margin-top:18px;">
-        <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:18px;min-height:54px;" onclick="submitToGoogleSheet()">
-          ✅ 確認送出投票（直接存入協會統計表）
-        </button>
-      </div>
-
-      <!-- 投票成功確認框 -->
-      <div class="success-box" id="submitSuccessBox">
-        <h3>✅ 投票成功！感謝您的參與</h3>
-        <p style="margin:0;color:var(--text-main);font-size:16px;">
-          您的選擇已直接傳送至台南市永青山岳協會後台試算表，<strong>無需回 LINE 群組洗版</strong>，您現在可以直接關閉本網頁。
+      <!-- 山友前台：基本資料填寫 -->
+      <section class="card member-only">
+        <h2 class="section-title">👋 第一步：填寫山友資料</h2>
+        <label for="memberName">您的姓名或 LINE 暱稱 <span style="color:var(--danger);">*</span></label>
+        <input type="text" id="memberName" placeholder="請輸入姓名或 LINE 暱稱（方便協會統計）" oninput="saveMemberDraft()" />
+        <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-muted);">
+          💡 每人最多可勾選 <strong>4 趟</strong>最想參加的行程；全部選好後滑至最下方按「確認送出投票」即可。
         </p>
-        <div class="success-summary" id="submittedDetailSummary"></div>
-      </div>
-    </section>
+      </section>
+
+      <!-- 篩選列（山友與幹部共用） -->
+      <section class="card">
+        <h2 class="section-title">🧭 第二步：瀏覽與篩選 2027 夏季草案（共 12 場代表路線）</h2>
+        <div class="filter-group">
+          <div class="filter-label">依月份篩選：</div>
+          <div class="chip-row" id="monthFilters">
+            <button class="chip active" data-month="ALL" onclick="setMonthFilter('ALL', this)">全部月份</button>
+            <button class="chip" data-month="5月" onclick="setMonthFilter('5月', this)">5月</button>
+            <button class="chip" data-month="6月" onclick="setMonthFilter('6月', this)">6月</button>
+            <button class="chip" data-month="7月" onclick="setMonthFilter('7月', this)">7月</button>
+            <button class="chip" data-month="8月" onclick="setMonthFilter('8月', this)">8月（全數揭曉）</button>
+          </div>
+        </div>
+        <div class="filter-group" style="margin-bottom:0;">
+          <div class="filter-label">依路線類型篩選：</div>
+          <div class="chip-row" id="catFilters">
+            <button class="chip active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部類型</button>
+            <button class="chip" data-cat="百岳旗艦" onclick="setCatFilter('百岳旗艦', this)">① 百岳旗艦</button>
+            <button class="chip" data-cat="中級山縱走" onclick="setCatFilter('中級山縱走', this)">② 中級山縱走</button>
+            <button class="chip" data-cat="中級山單日" onclick="setCatFilter('中級山單日', this)">③ 中級山單日</button>
+            <button class="chip" data-cat="小百岳集章" onclick="setCatFilter('小百岳集章', this)">④ 小百岳集章</button>
+            <button class="chip" data-cat="綜合主題" onclick="setCatFilter('綜合主題', this)">⑤ 綜合主題</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 行程卡片列表 -->
+      <div id="tripListContainer"></div>
+
+      <!-- 山友前台：許願池與唯一最終送出大按鈕 -->
+      <section class="card member-only" id="wishAndSubmitSection">
+        <h2 class="section-title">🌠 第三步：山友許願池（選填，最多 2 願）</h2>
+        <p style="margin-top:0;font-size:15px;color:var(--text-muted);">
+          清單裡沒有您最想爬的山嗎？寫下您的願望，供幹部群規劃或改帶參考！
+        </p>
+        <div class="wish-grid">
+          <div class="wish-box">
+            <h4>許願 1</h4>
+            <label for="wish1Name">山岳或路線名稱</label>
+            <input type="text" id="wish1Name" placeholder="例：北大武山、奇萊東稜" oninput="saveMemberDraft()" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+              <div>
+                <label for="wish1Days">希望天數</label>
+                <select id="wish1Days" onchange="saveMemberDraft()">
+                  <option value="1日">1日單攻/郊山</option>
+                  <option value="2日" selected>2天1夜</option>
+                  <option value="3日以上">3日以上縱走</option>
+                </select>
+              </div>
+              <div>
+                <label for="wish1Diff">難度偏好</label>
+                <select id="wish1Diff" onchange="saveMemberDraft()">
+                  <option value="初階休閒">初階休閒</option>
+                  <option value="中階健腳" selected>中階健腳</option>
+                  <option value="高階百岳">高階百岳</option>
+                </select>
+              </div>
+            </div>
+            <label for="wish1Note" style="margin-top:8px;">備註（希望月份或交通）</label>
+            <input type="text" id="wish1Note" placeholder="例：希望10-11月開團" oninput="saveMemberDraft()" />
+          </div>
+
+          <div class="wish-box">
+            <h4>許願 2</h4>
+            <label for="wish2Name">山岳或路線名稱</label>
+            <input type="text" id="wish2Name" placeholder="選填，若無可留白" oninput="saveMemberDraft()" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+              <div>
+                <label for="wish2Days">希望天數</label>
+                <select id="wish2Days" onchange="saveMemberDraft()">
+                  <option value="1日" selected>1日單攻/郊山</option>
+                  <option value="2日">2天1夜</option>
+                  <option value="3日以上">3日以上縱走</option>
+                </select>
+              </div>
+              <div>
+                <label for="wish2Diff">難度偏好</label>
+                <select id="wish2Diff" onchange="saveMemberDraft()">
+                  <option value="初階休閒" selected>初階休閒</option>
+                  <option value="中階健腳">中階健腳</option>
+                  <option value="高階百岳">高階百岳</option>
+                </select>
+              </div>
+            </div>
+            <label for="wish2Note" style="margin-top:8px;">備註（希望月份或交通）</label>
+            <input type="text" id="wish2Note" placeholder="例：大巴A/B線" oninput="saveMemberDraft()" />
+          </div>
+        </div>
+
+        <div style="margin-top:20px;" id="finalSubmitWrapper">
+          <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:18px;min-height:56px;" onclick="submitToGoogleSheet()">
+            ✅ 確認送出投票（直接存入協會統計表）
+          </button>
+        </div>
+      </section>
+
+    </div>
 
   </div>
 
-  <!-- 底部懸浮票數進度條（山友模式） -->
+  <!-- 底部懸浮導航列（職責改為「顯示票數進度＋一鍵跳轉至下方許願/送出區」，滑到底部自動隱藏） -->
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="vote-counter">已心動勾選：<span id="selectedCount">0</span> / 4 票</div>
-      <button class="btn btn-accent btn-sm" id="footerSubmitBtn" onclick="submitToGoogleSheet()">確認送出投票</button>
+      <button class="btn btn-outline btn-sm" onclick="scrollToSubmitArea()">🌠 許願 / 送出 ↓</button>
     </div>
   </div>
 
@@ -683,12 +732,12 @@
        系統全域設定 (CONFIG)
        ========================================================================= */
     const CONFIG = {
-      MAX_VOTES: 4,               // 每人最多可投幾票（建議 3-5 票）
-      CADRE_PASSCODE: "2027",     // 幹部解鎖通行碼
-      HOT_THRESHOLD: 8,           // 熱門爆團門檻（>= 8票）
-      OK_THRESHOLD: 4,            // 穩定成團門檻（4-7票）
-      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v2",
-      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v2"
+      MAX_VOTES: 4,
+      CADRE_PASSCODE: "2027",
+      HOT_THRESHOLD: 8,
+      OK_THRESHOLD: 4,
+      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v3",
+      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v3"
     };
 
     /* =========================================================================
@@ -837,6 +886,7 @@
     let titleClickCount = 0;
     let titleClickTimer = null;
     let isSubmitting = false;
+    let isReceiptShowing = false;
 
     let memberState = {
       name: "",
@@ -854,7 +904,7 @@
     };
 
     /* =========================================================================
-       初始化
+       初始化與捲動智慧避讓偵測
        ========================================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       loadFromStorage();
@@ -864,7 +914,34 @@
       renderTrips();
       renderAggregatedWishes();
       updateVoteCounterUI();
+      setupFooterScrollObserver();
     });
+
+    // 當畫面滑到最底部最終送出大按鈕附近時，自動隱藏底部懸浮條，避免畫面上同時出現兩個底部操作列
+    function setupFooterScrollObserver() {
+      const target = document.getElementById("finalSubmitWrapper");
+      const footer = document.getElementById("stickyFooter");
+      if (!target || !footer || !("IntersectionObserver" in window)) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting || isReceiptShowing) {
+            footer.classList.add("hidden-by-scroll");
+          } else {
+            footer.classList.remove("hidden-by-scroll");
+          }
+        });
+      }, { threshold: 0.15 });
+
+      observer.observe(target);
+    }
+
+    function scrollToSubmitArea() {
+      const el = document.getElementById("wishAndSubmitSection");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
 
     function loadFromStorage() {
       try {
@@ -1060,15 +1137,17 @@
     }
 
     /* =========================================================================
-       山友直接送出至 Google 表單 / 試算表（無感背景提交）
+       山友直接送出至 Google 表單，並切換為獨立全屏式「投票完成感謝收據畫面」
        ========================================================================= */
     function submitToGoogleSheet() {
       if (isSubmitting) return;
       saveMemberDraft();
 
       if (!memberState.name) {
-        showToast("⚠️ 請先在上方填寫您的「姓名或 LINE 暱稱」！");
-        document.getElementById("memberName").focus();
+        showToast("⚠️ 請先在最上方填寫您的「姓名或 LINE 暱稱」！");
+        const nameInput = document.getElementById("memberName");
+        nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => nameInput.focus(), 400);
         return;
       }
       if (memberState.selectedIds.length === 0 && !memberState.wish1.name && !memberState.wish2.name) {
@@ -1088,7 +1167,6 @@
       const w1Str = formatWish(memberState.wish1);
       const w2Str = formatWish(memberState.wish2);
 
-      // 填入隱藏的 Google 表單欄位
       document.getElementById("gf_name").value = memberState.name;
       document.getElementById("gf_votes").value = voteStr;
       document.getElementById("gf_wish1").value = w1Str;
@@ -1096,37 +1174,49 @@
 
       isSubmitting = true;
       const mainBtn = document.getElementById("mainSubmitBtn");
-      const footerBtn = document.getElementById("footerSubmitBtn");
       mainBtn.disabled = true;
-      footerBtn.disabled = true;
-      mainBtn.textContent = "⏳ 資料傳送中，請稍候...";
+      mainBtn.textContent = "⏳ 資料傳送至協會統計表中...";
 
-      // 送出表單至隱藏 iframe
       document.getElementById("hiddenGoogleForm").submit();
 
       setTimeout(() => {
         isSubmitting = false;
         mainBtn.disabled = false;
-        footerBtn.disabled = false;
-        mainBtn.textContent = "✅ 重新送出（若剛才有修改選擇）";
+        mainBtn.textContent = "✅ 確認送出投票（直接存入協會統計表）";
 
         const tripTitles = sortedVotes.map(id => {
           const found = TRIPS_DATA.find(t => t.id === id);
-          return found ? `${id} ${found.title}` : id;
+          return found ? `• [${id}] ${found.title}` : `• ${id}`;
         });
 
-        document.getElementById("submittedDetailSummary").innerHTML = `
-          <div><strong>👤 登記姓名：</strong>${escapeHTML(memberState.name)}</div>
-          <div style="margin-top:6px;"><strong>❤️ 心動票選（${sortedVotes.length} 票）：</strong><br>${tripTitles.length ? tripTitles.map(escapeHTML).join("<br>") : "無"}</div>
-          <div style="margin-top:6px;"><strong>🌠 許願 1：</strong>${escapeHTML(w1Str)}</div>
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+
+        document.getElementById("receiptDetailBox").innerHTML = `
+          <div class="receipt-time">送出時間：${timeStr}</div>
+          <div><strong>👤 登記山友：</strong>${escapeHTML(memberState.name)}</div>
+          <div style="margin-top:8px;"><strong>❤️ 心動票選（共 ${sortedVotes.length} 票）：</strong><br>${tripTitles.length ? tripTitles.map(escapeHTML).join("<br>") : "無"}</div>
+          <div style="margin-top:8px;"><strong>🌠 許願 1：</strong>${escapeHTML(w1Str)}</div>
           <div style="margin-top:4px;"><strong>🌠 許願 2：</strong>${escapeHTML(w2Str)}</div>
         `;
 
-        const box = document.getElementById("submitSuccessBox");
-        box.style.display = "block";
-        box.scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast("✅ 投票成功！已存入協會 Google 試算表");
+        // 切換畫面：收起表單工作區，顯示獨立完成收據頁，並捲動到頁面最上方
+        isReceiptShowing = true;
+        document.getElementById("memberVotingWorkspace").style.display = "none";
+        document.getElementById("stickyFooter").classList.add("hidden-by-scroll");
+        document.getElementById("receiptScreen").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("🎉 投票已成功存入協會統計表！");
       }, 900);
+    }
+
+    function returnToEditForm() {
+      isReceiptShowing = false;
+      document.getElementById("receiptScreen").style.display = "none";
+      document.getElementById("memberVotingWorkspace").style.display = "block";
+      document.getElementById("stickyFooter").classList.remove("hidden-by-scroll");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("已返回投票表單，修改後請再次按送出");
     }
 
     /* =========================================================================
@@ -1158,6 +1248,8 @@
 
     function enterCadreMode() {
       document.body.classList.add("cadre-mode");
+      document.getElementById("receiptScreen").style.display = "none";
+      document.getElementById("memberVotingWorkspace").style.display = "block";
       renderTrips();
       renderAggregatedWishes();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1166,12 +1258,18 @@
 
     function exitCadreMode() {
       document.body.classList.remove("cadre-mode");
+      if (isReceiptShowing) {
+        document.getElementById("memberVotingWorkspace").style.display = "none";
+        document.getElementById("receiptScreen").style.display = "block";
+      } else {
+        document.getElementById("stickyFooter").classList.remove("hidden-by-scroll");
+      }
       renderTrips();
       showToast("已切換回山友前台模式");
     }
 
     /* =========================================================================
-       總幹事批次解析器（同時支援 Google 試算表貼上 & 【永青票選】字串）
+       總幹事批次解析器
        ========================================================================= */
     function parseBatchVotes() {
       const raw = document.getElementById("batchPasteInput").value;
@@ -1179,7 +1277,6 @@
       const records = {};
       let parsedLines = 0;
 
-      // 1. 優先嘗試解析【永青票選】格式
       const regex = /【永青票選】姓名：([^｜\n]+)｜票選：([^｜\n]+)｜許願1：([^｜\n]+)｜許願2：([^\n【]+)/g;
       let match;
       while ((match = regex.exec(raw)) !== null) {
@@ -1196,13 +1293,11 @@
         };
       }
 
-      // 2. 若未匹配到標籤格式，改以逐行解析 Google 試算表複製的 Tab 分隔資料
       if (parsedLines === 0 && raw.trim()) {
         const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         lines.forEach(line => {
           const cols = line.split("\t").map(c => c.trim());
           if (cols.length >= 2) {
-            // 若第一欄像時間戳記（含 2026/ 或 2027/ 或 上午/下午），姓名在第二欄
             let offset = 0;
             if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(cols[0])) offset = 1;
             const name = cols[offset];
