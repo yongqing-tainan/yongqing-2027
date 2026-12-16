@@ -550,7 +550,7 @@
 </head>
 <body>
 
-  <!-- 隱藏表單與 iframe：雙通道備援寫入 Google 試算表 -->
+  <!-- 單一標準隱藏表單與 iframe：確保每次送出只寫入一列，絕不重複 -->
   <iframe name="hidden_gform_target" id="hidden_gform_target" style="display:none;"></iframe>
   <form id="hiddenGoogleForm"
         action="https://docs.google.com/forms/d/e/1FAIpQLSdE_sxWftC213dAu5hcKqcWpPQ0dYF9cuCEKd-l8AUuiHQBAg/formResponse"
@@ -591,7 +591,7 @@
     <section class="card cadre-only" id="cadreConsole">
       <h2 class="section-title">📊 幹部認領與排程總控制台</h2>
       <div style="background:var(--accent-pale);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:15px;">
-        💡 <strong>批次確認流程</strong>：請先輸入您的幹部姓名，在下方各行程卡片點選「認領領隊 / 主嚮導」或填寫「建議改帶」（可反覆修改，暫不會寫入後台），全部決定好之後，按下<strong>「✅ 一次全部確認送出（寫入協會試算表）」</strong>即可整批寫入！
+        💡 <strong>批次確認流程</strong>：請先輸入您的幹部姓名，在下方各行程卡片點選「認領領隊 / 主嚮導」或填寫「建議改帶」（可反覆修改，暫不會寫入後台），全部決定好之後，按下<strong>「✅ 一次全部確認送出（寫入協會試算表）」</strong>即可整批單筆不重複寫入！
       </div>
 
       <h3 style="margin:0 0 8px 0;font-size:17px;color:var(--primary);">🧑‍✈️ 1. 幹部／嚮導身分設定（必填）</h3>
@@ -663,7 +663,7 @@
 
       <!-- 篩選列（山友與幹部共用） -->
       <section class="card">
-        <h2 class="section-title">🧭 瀏覽與篩選 2027 夏季草案（共 12 場代表路線）</h2>
+        <h2 class="section-title">🧭 第二步：瀏覽與篩選 2027 夏季草案（共 12 場代表路線）</h2>
         <div class="filter-group">
           <div class="filter-label">依月份篩選：</div>
           <div class="chip-row" id="monthFilters">
@@ -690,7 +690,7 @@
       <!-- 行程卡片列表 -->
       <div id="tripListContainer"></div>
 
-      <!-- 幹部列表最下方也放一顆「一次全部確認送出」按鈕，滑到底免往上找 -->
+      <!-- 幹部列表最下方總確認按鈕 -->
       <section class="card cadre-only" style="border:2px solid var(--accent);background:#FFFBEB;">
         <h3 style="margin:0 0 8px 0;color:#92400E;">📋 確認以上認領與改帶無誤？</h3>
         <p style="margin:0 0 12px 0;font-size:15px;color:var(--text-main);">
@@ -780,7 +780,7 @@
     </div>
   </div>
 
-  <!-- 幹部模式：底部懸浮總確認列（隨時可按「一次全部確認送出」） -->
+  <!-- 幹部模式：底部懸浮總確認列 -->
   <div class="sticky-cadre-footer" id="cadreStickyFooter">
     <div class="sticky-inner">
       <div class="vote-counter" style="color:#92400E;">待送出異動：<span id="pendingCadreCount">0</span> 項</div>
@@ -800,13 +800,8 @@
       CADRE_PASSCODE: "2027",
       HOT_THRESHOLD: 8,
       OK_THRESHOLD: 4,
-      GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSdE_sxWftC213dAu5hcKqcWpPQ0dYF9cuCEKd-l8AUuiHQBAg/formResponse",
-      ENTRY_NAME: "entry.1043225672",
-      ENTRY_VOTES: "entry.347226526",
-      ENTRY_WISH1: "entry.638977857",
-      ENTRY_WISH2: "entry.817504521",
-      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v5",
-      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v5"
+      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v6",
+      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v6"
     };
 
     /* =========================================================================
@@ -968,42 +963,20 @@
       cadreName: "",
       rawPaste: "",
       voterRecords: {},
-      // claims[tripId] = { leader: "", guide: "", reroute: { active: false, route: "", days: "", reason: "", proposer: "" }, dirty: false, lastSync: "" }
       claims: {},
-      // wishClaims[idx] = { leader: "", month: "", detail: "", dirty: false, lastSync: "" }
       wishClaims: {}
     };
 
     /* =========================================================================
-       雙通道可靠傳送函式（fetch no-cors + hidden iframe 同步送出）
+       單一標準傳送函式（僅走 hidden iframe form submit，絕不重複寫入）
        ========================================================================= */
     function sendOneRowToGoogleSheet(nameVal, votesVal, wish1Val, wish2Val) {
       return new Promise((resolve) => {
-        // 通道 1：fetch no-cors POST
-        try {
-          const formData = new URLSearchParams();
-          formData.append(CONFIG.ENTRY_NAME, nameVal);
-          formData.append(CONFIG.ENTRY_VOTES, votesVal);
-          formData.append(CONFIG.ENTRY_WISH1, wish1Val);
-          formData.append(CONFIG.ENTRY_WISH2, wish2Val);
-
-          fetch(CONFIG.GOOGLE_FORM_ACTION, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-            body: formData.toString()
-          }).catch(() => {});
-        } catch (e) {}
-
-        // 通道 2：hidden iframe form submit 備援
-        try {
-          document.getElementById("gf_name").value = nameVal;
-          document.getElementById("gf_votes").value = votesVal;
-          document.getElementById("gf_wish1").value = wish1Val;
-          document.getElementById("gf_wish2").value = wish2Val;
-          document.getElementById("hiddenGoogleForm").submit();
-        } catch (e) {}
-
+        document.getElementById("gf_name").value = nameVal;
+        document.getElementById("gf_votes").value = votesVal;
+        document.getElementById("gf_wish1").value = wish1Val;
+        document.getElementById("gf_wish2").value = wish2Val;
+        document.getElementById("hiddenGoogleForm").submit();
         setTimeout(resolve, 900);
       });
     }
@@ -1259,7 +1232,7 @@
     }
 
     /* =========================================================================
-       山友直接送出至 Google 表單
+       山友直接送出至 Google 表單（單筆不重複）
        ========================================================================= */
     async function submitToGoogleSheet() {
       if (isSubmitting) return;
@@ -1472,7 +1445,7 @@
     }
 
     /* =========================================================================
-       幹部操作（先暫存於畫面，最後按「一次全部確認送出」整批寫入 Google 試算表）
+       幹部操作（先暫存於畫面，最後按「一次全部確認送出」單筆不重複寫入 Google 試算表）
        ========================================================================= */
     function ensureCadreName() {
       const name = document.getElementById("cadreNameInput").value.trim();
@@ -1610,14 +1583,13 @@
     }
 
     /* =========================================================================
-       幹部一鍵「一次全部確認送出」整批寫入 Google 試算表
+       幹部一鍵「一次全部確認送出」整批寫入 Google 試算表（每項僅送出一次）
        ========================================================================= */
     async function submitAllCadreClaims() {
       if (isSubmitting) return;
       const cadreName = ensureCadreName();
       if (!cadreName) return;
 
-      // 收集所有有變動（或目前有效）的認領與改帶項目
       const payloadRows = [];
       const summaryLines = [];
 
@@ -1712,7 +1684,6 @@
       renderTrips();
       renderAggregatedWishes();
 
-      // 切換為全屏完成收據畫面
       document.getElementById("receiptTitleText").textContent = "幹部認領與改帶已全部寫入試算表！";
       document.getElementById("receiptSubtitleText").innerHTML = `
         共 <strong>${payloadRows.length}</strong> 筆確認紀錄已同步傳送至協會 Google 試算表，<br>
