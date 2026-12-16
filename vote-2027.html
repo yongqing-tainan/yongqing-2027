@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台南市永青山岳協會｜2027年 5-8月夏季行程票選、許願池與幹部認領</title>
+  <title>台南市永青山岳協會｜2027年 5-8月夏季行程票選與許願池</title>
   <style>
     :root {
       --bg-page: #F8FAF9;
@@ -39,7 +39,6 @@
       line-height: 1.6;
     }
 
-    /* 頂部幹部模式警告橫幅 */
     .cadre-banner {
       display: none;
       background: linear-gradient(90deg, #92400E, #B45309);
@@ -61,7 +60,6 @@
       flex-wrap: wrap;
     }
 
-    /* 主標題區塊 */
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #FFFFFF;
@@ -120,7 +118,6 @@
       padding: 16px;
     }
 
-    /* 卡片共用樣式 */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -140,7 +137,6 @@
       gap: 8px;
     }
 
-    /* 表單元件 */
     label {
       display: block;
       font-weight: 700;
@@ -168,7 +164,6 @@
       resize: vertical;
     }
 
-    /* 按鈕樣式 */
     .btn {
       min-height: 46px;
       padding: 10px 18px;
@@ -185,6 +180,10 @@
     }
     .btn:active {
       transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
     .btn-primary {
       background: var(--primary);
@@ -209,7 +208,6 @@
       font-size: 15px;
     }
 
-    /* 篩選列 */
     .filter-group {
       margin-bottom: 12px;
     }
@@ -241,7 +239,6 @@
       border-color: var(--primary);
     }
 
-    /* 行程卡片 */
     .trip-card {
       background: var(--bg-card);
       border: 2px solid var(--border);
@@ -289,7 +286,6 @@
     .badge-diff { background: var(--info-pale); color: var(--info); }
     .badge-bus { background: #F3E8FF; color: #6B21A8; }
 
-    /* 人氣燈號（幹部模式用） */
     .heat-hot { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
     .heat-ok { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
     .heat-cold { background: #F3F4F6; color: #4B5563; border: 1px solid #D1D5DB; }
@@ -336,7 +332,6 @@
       color: #6B7280;
     }
 
-    /* 許願池雙欄/單欄 */
     .wish-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -358,7 +353,6 @@
       color: var(--primary);
     }
 
-    /* 底部懸浮票數進度條 */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -388,7 +382,6 @@
       font-size: 21px;
     }
 
-    /* 幹部專屬操作區 */
     .cadre-only {
       display: none;
     }
@@ -435,27 +428,32 @@
       font-size: 15px;
     }
 
-    /* 回報結果預覽區 */
-    .result-box {
+    /* 投票成功確認卡片 */
+    .success-box {
       display: none;
-      margin-top: 16px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 20px;
       background: var(--primary-pale);
       border: 2px solid var(--primary);
-      border-radius: 12px;
+      border-radius: 14px;
+      text-align: center;
     }
-    .code-preview {
+    .success-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .success-summary {
       background: #FFFFFF;
       padding: 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      font-family: monospace;
       font-size: 15px;
-      word-break: break-all;
-      margin: 10px 0;
+      text-align: left;
+      margin-top: 12px;
+      color: var(--text-main);
     }
 
-    /* 提示訊息 Toast */
     .toast {
       position: fixed;
       top: 20px;
@@ -477,6 +475,19 @@
 </head>
 <body>
 
+  <!-- 隱藏表單與 iframe：用於在背景直接寫入您的 Google 表單與試算表 -->
+  <iframe name="hidden_gform_target" id="hidden_gform_target" style="display:none;"></iframe>
+  <form id="hiddenGoogleForm"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdE_sxWftC213dAu5hcKqcWpPQ0dYF9cuCEKd-l8AUuiHQBAg/formResponse"
+        method="POST"
+        target="hidden_gform_target"
+        style="display:none;">
+    <input type="hidden" name="entry.1043225672" id="gf_name" />
+    <input type="hidden" name="entry.347226526" id="gf_votes" />
+    <input type="hidden" name="entry.638977857" id="gf_wish1" />
+    <input type="hidden" name="entry.817504521" id="gf_wish2" />
+  </form>
+
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
@@ -492,7 +503,7 @@
         <div>
           <div class="org-badge">台南市永青山岳協會・2027年(116年)夏季排程</div>
           <h1 id="mainTitle" title="連點 5 下解鎖幹部模式">2027年 5–8月行程心動票選與許願池</h1>
-          <p class="subtitle">全台均衡錯峰版｜阿里山與日月潭錯開 5–7 週・每人限投 4 票＋最多 2 個許願</p>
+          <p class="subtitle">全台均衡錯峰版｜每人限投 4 票＋最多 2 個許願・按送出即完成登記</p>
         </div>
         <button class="gear-btn" onclick="promptCadreUnlock()" aria-label="幹部管理入口" title="幹部認領入口">⚙️</button>
       </div>
@@ -501,19 +512,17 @@
 
   <div class="container">
 
-    <!-- ==================== 幹部專屬：批次解析與匯出控制台 ==================== -->
+    <!-- ==================== 幹部專屬：統計與匯出控制台 ==================== -->
     <section class="card cadre-only" id="cadreConsole">
-      <h2 class="section-title">📊 總幹事統計中心（LINE 接龍批次解析器）</h2>
+      <h2 class="section-title">📊 總幹事統計與幹部認領中心</h2>
       <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
-        請將 LINE 群組內山友回傳的 <code>【永青票選】...</code> 訊息整批複製貼入下方（支援雜訊過濾與<strong>同姓名自動去重</strong>，以最新一筆為準）：
+        山友送出的票選已自動即時寫入您的 <strong>Google 試算表</strong>。若您想在本頁直接檢視熱度燈號，可將試算表中的「姓名、票選、許願1、許願2」四欄整批複製貼入下方解析（支援同姓名自動去重，以最新一筆為準）：
       </p>
-      <textarea id="batchPasteInput" placeholder="範例：
-【永青票選】姓名：王大明｜票選：T01,T08,T11｜許願1：北大武山(2日/中階/希望9月)｜許願2：無
-【永青票選】姓名：陳美玲｜票選：T02,T09,T11,T12｜許願1：眠月線(1日/初階)｜許願2：嘉明湖(3日/高階)"></textarea>
+      <textarea id="batchPasteInput" placeholder="支援貼上 Google 試算表複製的 Tab 分隔資料（姓名 [Tab] T01,T04 [Tab] 許願1 [Tab] 許願2）或【永青票選】格式字串"></textarea>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-        <button class="btn btn-primary" onclick="parseBatchVotes()">⚡ 立即解析並更新票數</button>
+        <button class="btn btn-primary" onclick="parseBatchVotes()">⚡ 解析貼上資料並更新燈號</button>
         <button class="btn btn-outline" onclick="loadDemoVotes()">載入測試樣本</button>
-        <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="resetAllCadreData()">🗑️ 重置統計與認領資料</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="resetAllCadreData()">🗑️ 重置本機統計與認領</button>
       </div>
 
       <div id="parseSummary" style="margin-top:12px;font-weight:700;color:var(--primary);"></div>
@@ -522,7 +531,7 @@
 
       <h3 style="margin:0 0 8px 0;font-size:17px;color:var(--primary);">🧑‍✈️ 幹部／嚮導身分設定（認領前請先填寫）</h3>
       <div style="max-width:360px;">
-        <input type="text" id="cadreNameInput" placeholder="請輸入您的幹部／嚮導姓名（例：林嚮導）" oninput="saveCadreName()" />
+        <input type="text" id="cadreNameInput" placeholder="請輸入您的幹部／嚮導姓名（例：莊志乾）" oninput="saveCadreName()" />
       </div>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
@@ -538,16 +547,16 @@
     <!-- ==================== 幹部專屬：山友許願池彙整認領區 ==================== -->
     <section class="card cadre-only" id="cadreWishPoolSection">
       <h2 class="section-title">🌠 山友許願池彙整（幹部可直接認領）</h2>
-      <div id="aggregatedWishList" style="color:var(--text-muted);">尚未解析到山友許願資料，請於上方貼入群組接龍或載入測試樣本。</div>
+      <div id="aggregatedWishList" style="color:var(--text-muted);">尚未解析到山友許願資料，可從 Google 試算表複製貼入上方解析或載入測試樣本。</div>
     </section>
 
     <!-- ==================== 山友前台：基本資料填寫 ==================== -->
     <section class="card member-only">
       <h2 class="section-title">👋 第一步：填寫山友資料</h2>
       <label for="memberName">您的姓名或 LINE 暱稱 <span style="color:var(--danger);">*</span></label>
-      <input type="text" id="memberName" placeholder="請輸入姓名或 LINE 暱稱（方便總幹事統計）" oninput="saveMemberDraft()" />
+      <input type="text" id="memberName" placeholder="請輸入姓名或 LINE 暱稱（方便協會統計）" oninput="saveMemberDraft()" />
       <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-muted);">
-        💡 系統會自動暫存您的勾選進度；每人最多可勾選 <strong>4 趟</strong>最想參加的行程。
+        💡 每人最多可勾選 <strong>4 趟</strong>最想參加的行程；填寫完成後按「確認送出投票」即直接存入協會統計表，無需再回群組貼代碼。
       </p>
     </section>
 
@@ -590,7 +599,7 @@
         <div class="wish-box">
           <h4>許願 1</h4>
           <label for="wish1Name">山岳或路線名稱</label>
-          <input type="text" id="wish1Name" placeholder="例：北大武山、水漾森林" oninput="saveMemberDraft()" />
+          <input type="text" id="wish1Name" placeholder="例：北大武山、奇萊東稜" oninput="saveMemberDraft()" />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
             <div>
               <label for="wish1Days">希望天數</label>
@@ -610,7 +619,7 @@
             </div>
           </div>
           <label for="wish1Note" style="margin-top:8px;">備註（希望月份或交通）</label>
-          <input type="text" id="wish1Note" placeholder="例：希望9月秋高氣爽時開團" oninput="saveMemberDraft()" />
+          <input type="text" id="wish1Note" placeholder="例：希望10-11月開團" oninput="saveMemberDraft()" />
         </div>
 
         <div class="wish-box">
@@ -641,16 +650,18 @@
       </div>
 
       <div style="margin-top:18px;">
-        <button class="btn btn-accent" style="width:100%;font-size:18px;min-height:52px;" onclick="generateMemberReport()">
-          ✅ 產生我的投票與許願回報代碼
+        <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:18px;min-height:54px;" onclick="submitToGoogleSheet()">
+          ✅ 確認送出投票（直接存入協會統計表）
         </button>
       </div>
 
-      <!-- 回報字串產出區 -->
-      <div class="result-box" id="reportResultBox">
-        <strong style="color:var(--primary);font-size:17px;">🎉 已產生專屬回報代碼！請點擊下方按鈕複製，並貼回「永青會員 LINE 群組」：</strong>
-        <div class="code-preview" id="reportCodeText"></div>
-        <button class="btn btn-primary" style="width:100%;" onclick="copyReportCode()">📋 一鍵複製回報代碼（貼回 LINE 群組）</button>
+      <!-- 投票成功確認框 -->
+      <div class="success-box" id="submitSuccessBox">
+        <h3>✅ 投票成功！感謝您的參與</h3>
+        <p style="margin:0;color:var(--text-main);font-size:16px;">
+          您的選擇已直接傳送至台南市永青山岳協會後台試算表，<strong>無需回 LINE 群組洗版</strong>，您現在可以直接關閉本網頁。
+        </p>
+        <div class="success-summary" id="submittedDetailSummary"></div>
       </div>
     </section>
 
@@ -660,7 +671,7 @@
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="vote-counter">已心動勾選：<span id="selectedCount">0</span> / 4 票</div>
-      <button class="btn btn-accent btn-sm" onclick="generateMemberReport()">送出並複製代碼</button>
+      <button class="btn btn-accent btn-sm" id="footerSubmitBtn" onclick="submitToGoogleSheet()">確認送出投票</button>
     </div>
   </div>
 
@@ -669,19 +680,19 @@
 
   <script>
     /* =========================================================================
-       系統全域設定 (CONFIG) - 總幹事可直接調整投票上限與通行碼
+       系統全域設定 (CONFIG)
        ========================================================================= */
     const CONFIG = {
       MAX_VOTES: 4,               // 每人最多可投幾票（建議 3-5 票）
       CADRE_PASSCODE: "2027",     // 幹部解鎖通行碼
       HOT_THRESHOLD: 8,           // 熱門爆團門檻（>= 8票）
       OK_THRESHOLD: 4,            // 穩定成團門檻（4-7票）
-      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v1",
-      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v1"
+      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v2",
+      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v2"
     };
 
     /* =========================================================================
-       2027年 5-8月行程資料庫（依據《2027年5-8月五大類行事曆資訊圖表.PDF》精準萃取）
+       2027年 5-8月行程資料庫
        ========================================================================= */
     const TRIPS_DATA = [
       {
@@ -825,8 +836,8 @@
     let currentCatFilter = "ALL";
     let titleClickCount = 0;
     let titleClickTimer = null;
+    let isSubmitting = false;
 
-    // 山友暫存狀態
     let memberState = {
       name: "",
       selectedIds: [],
@@ -834,17 +845,16 @@
       wish2: { name: "", days: "1日", diff: "初階休閒", note: "" }
     };
 
-    // 幹部統計與認領狀態
     let cadreState = {
       cadreName: "",
       rawPaste: "",
-      voterRecords: {}, // { "王大明": { votes: ["T01",...], wishes: [...] } }
-      claims: {},       // { "T01": { leader: "張三", guide: "李四", reroute: { active: false, route: "", days: "", reason: "", proposer: "" } } }
-      wishClaims: {}    // { "0": { leader: "林嚮導", month: "9月" } }
+      voterRecords: {},
+      claims: {},
+      wishClaims: {}
     };
 
     /* =========================================================================
-       初始化與本地儲存讀取
+       初始化
        ========================================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       loadFromStorage();
@@ -906,7 +916,7 @@
     }
 
     /* =========================================================================
-       篩選器邏輯
+       篩選器
        ========================================================================= */
     function setMonthFilter(month, btn) {
       currentMonthFilter = month;
@@ -922,9 +932,6 @@
       renderTrips();
     }
 
-    /* =========================================================================
-       計算各行程得票數
-       ========================================================================= */
     function getVoteCounts() {
       const counts = {};
       TRIPS_DATA.forEach(t => counts[t.id] = 0);
@@ -937,7 +944,7 @@
     }
 
     /* =========================================================================
-       渲染行程卡片（同時支援山友投票與幹部認領 UI）
+       渲染行程卡片
        ========================================================================= */
     function renderTrips() {
       const container = document.getElementById("tripListContainer");
@@ -960,7 +967,6 @@
         const isLocked = !isSelected && isMaxReached;
         const votes = voteCounts[trip.id] || 0;
 
-        // 人氣燈號判斷
         let heatBadge = `<span class="badge heat-cold">❄️ 冷門待觀察 (${votes} 票)</span>`;
         if (votes >= CONFIG.HOT_THRESHOLD) {
           heatBadge = `<span class="badge heat-hot">🔥 熱門爆團 (${votes} 票)</span>`;
@@ -968,11 +974,10 @@
           heatBadge = `<span class="badge heat-ok">✨ 穩定成團 (${votes} 票)</span>`;
         }
 
-        // 幹部認領狀態
         const claim = cadreState.claims[trip.id] || { leader: "", guide: "", reroute: { active: false } };
         let statusHtml = "";
         if (claim.leader || claim.guide) {
-          statusHtml += `<div>✅ <strong>已認領帶隊</strong>：領隊「${claim.leader || "待補"}」｜主嚮導「${claim.guide || "待補"}」</div>`;
+          statusHtml += `<div>✅ <strong>已認領帶隊</strong>：領隊「${escapeHTML(claim.leader || "待補")}」｜主嚮導「${escapeHTML(claim.guide || "待補")}」</div>`;
         } else {
           statusHtml += `<div style="color:var(--text-muted);">⏳ 尚無人認領領隊／主嚮導</div>`;
         }
@@ -995,14 +1000,12 @@
             <h3 class="trip-title">${trip.title}</h3>
             <p class="trip-desc">${trip.desc}</p>
 
-            <!-- 山友模式投票按鈕 -->
             <div class="vote-action-bar member-only">
               <button class="vote-btn" onclick="toggleVote('${trip.id}')">
                 ${isSelected ? "❤️ 已心動勾選（點擊取消）" : (isLocked ? "🔒 已達 4 票上限" : "🤍 我想參加（心動投票）")}
               </button>
             </div>
 
-            <!-- 幹部模式認領與改帶面板 -->
             <div class="cadre-panel cadre-only">
               <div class="claim-status-box">${statusHtml}</div>
               <div class="cadre-actions">
@@ -1011,7 +1014,6 @@
                 <button class="btn btn-sm btn-outline" onclick="toggleRerouteForm('${trip.id}')">🔄 建議改帶其他路線</button>
               </div>
 
-              <!-- 強制替代方案改帶表單 -->
               <div class="reroute-form" id="reroute-form-${trip.id}">
                 <div style="font-weight:700;color:#92400E;margin-bottom:8px;">⚠️ 建議改帶護欄：必須填寫完整替代路線與天數才可儲存</div>
                 <label>建議改帶路線名稱 *</label>
@@ -1037,9 +1039,6 @@
       }).join("");
     }
 
-    /* =========================================================================
-       山友投票切換與防呆
-       ========================================================================= */
     function toggleVote(tripId) {
       const idx = memberState.selectedIds.indexOf(tripId);
       if (idx > -1) {
@@ -1061,10 +1060,12 @@
     }
 
     /* =========================================================================
-       山友產生回報字串與一鍵複製
+       山友直接送出至 Google 表單 / 試算表（無感背景提交）
        ========================================================================= */
-    function generateMemberReport() {
+    function submitToGoogleSheet() {
+      if (isSubmitting) return;
       saveMemberDraft();
+
       if (!memberState.name) {
         showToast("⚠️ 請先在上方填寫您的「姓名或 LINE 暱稱」！");
         document.getElementById("memberName").focus();
@@ -1084,18 +1085,48 @@
         return `${w.name}(${w.days}/${w.diff}${notePart})`;
       };
 
-      const code = `【永青票選】姓名：${memberState.name}｜票選：${voteStr}｜許願1：${formatWish(memberState.wish1)}｜許願2：${formatWish(memberState.wish2)}`;
+      const w1Str = formatWish(memberState.wish1);
+      const w2Str = formatWish(memberState.wish2);
 
-      document.getElementById("reportCodeText").textContent = code;
-      const box = document.getElementById("reportResultBox");
-      box.style.display = "block";
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("✅ 已產生回報代碼，請點擊按鈕複製貼回 LINE！");
-    }
+      // 填入隱藏的 Google 表單欄位
+      document.getElementById("gf_name").value = memberState.name;
+      document.getElementById("gf_votes").value = voteStr;
+      document.getElementById("gf_wish1").value = w1Str;
+      document.getElementById("gf_wish2").value = w2Str;
 
-    function copyReportCode() {
-      const text = document.getElementById("reportCodeText").textContent;
-      copyToClipboard(text, "📋 已複製回報代碼！請直接切換至 LINE 群組貼上送出");
+      isSubmitting = true;
+      const mainBtn = document.getElementById("mainSubmitBtn");
+      const footerBtn = document.getElementById("footerSubmitBtn");
+      mainBtn.disabled = true;
+      footerBtn.disabled = true;
+      mainBtn.textContent = "⏳ 資料傳送中，請稍候...";
+
+      // 送出表單至隱藏 iframe
+      document.getElementById("hiddenGoogleForm").submit();
+
+      setTimeout(() => {
+        isSubmitting = false;
+        mainBtn.disabled = false;
+        footerBtn.disabled = false;
+        mainBtn.textContent = "✅ 重新送出（若剛才有修改選擇）";
+
+        const tripTitles = sortedVotes.map(id => {
+          const found = TRIPS_DATA.find(t => t.id === id);
+          return found ? `${id} ${found.title}` : id;
+        });
+
+        document.getElementById("submittedDetailSummary").innerHTML = `
+          <div><strong>👤 登記姓名：</strong>${escapeHTML(memberState.name)}</div>
+          <div style="margin-top:6px;"><strong>❤️ 心動票選（${sortedVotes.length} 票）：</strong><br>${tripTitles.length ? tripTitles.map(escapeHTML).join("<br>") : "無"}</div>
+          <div style="margin-top:6px;"><strong>🌠 許願 1：</strong>${escapeHTML(w1Str)}</div>
+          <div style="margin-top:4px;"><strong>🌠 許願 2：</strong>${escapeHTML(w2Str)}</div>
+        `;
+
+        const box = document.getElementById("submitSuccessBox");
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("✅ 投票成功！已存入協會 Google 試算表");
+      }, 900);
     }
 
     /* =========================================================================
@@ -1140,35 +1171,55 @@
     }
 
     /* =========================================================================
-       總幹事 LINE 群組批次解析器（含同名去重、最新一筆覆蓋）
+       總幹事批次解析器（同時支援 Google 試算表貼上 & 【永青票選】字串）
        ========================================================================= */
     function parseBatchVotes() {
       const raw = document.getElementById("batchPasteInput").value;
       cadreState.rawPaste = raw;
+      const records = {};
+      let parsedLines = 0;
 
-      // 匹配所有【永青票選】區塊
+      // 1. 優先嘗試解析【永青票選】格式
       const regex = /【永青票選】姓名：([^｜\n]+)｜票選：([^｜\n]+)｜許願1：([^｜\n]+)｜許願2：([^\n【]+)/g;
       let match;
-      let parsedLines = 0;
-      const records = {};
-
       while ((match = regex.exec(raw)) !== null) {
         parsedLines++;
         const name = match[1].trim();
         const votesRaw = match[2].trim();
         const w1 = match[3].trim();
         const w2 = match[4].trim();
-
-        const votes = votesRaw === "無"
-          ? []
-          : votesRaw.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
-
-        // 同名自動覆蓋（以越後面貼入的最新訊息為準）
+        const votes = votesRaw === "無" ? [] : votesRaw.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
         records[name] = {
           name,
           votes: [...new Set(votes)].slice(0, CONFIG.MAX_VOTES),
           wishes: [w1, w2].filter(w => w && w !== "無")
         };
+      }
+
+      // 2. 若未匹配到標籤格式，改以逐行解析 Google 試算表複製的 Tab 分隔資料
+      if (parsedLines === 0 && raw.trim()) {
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        lines.forEach(line => {
+          const cols = line.split("\t").map(c => c.trim());
+          if (cols.length >= 2) {
+            // 若第一欄像時間戳記（含 2026/ 或 2027/ 或 上午/下午），姓名在第二欄
+            let offset = 0;
+            if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(cols[0])) offset = 1;
+            const name = cols[offset];
+            const votesRaw = cols[offset + 1] || "";
+            if (!name || name === "姓名" || name.includes("LINE")) return;
+
+            parsedLines++;
+            const w1 = cols[offset + 2] || "無";
+            const w2 = cols[offset + 3] || "無";
+            const votes = votesRaw === "無" ? [] : votesRaw.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
+            records[name] = {
+              name,
+              votes: [...new Set(votes)].slice(0, CONFIG.MAX_VOTES),
+              wishes: [w1, w2].filter(w => w && w !== "無")
+            };
+          }
+        });
       }
 
       cadreState.voterRecords = records;
@@ -1178,7 +1229,7 @@
 
       const uniqueCount = Object.keys(records).length;
       document.getElementById("parseSummary").textContent =
-        `✅ 解析完成：共讀取 ${parsedLines} 則回報，去重後有效山友共 ${uniqueCount} 位。`;
+        `✅ 解析完成：共讀取 ${parsedLines} 筆有效紀錄，依姓名去重後共 ${uniqueCount} 位山友。`;
       showToast(`已成功統計 ${uniqueCount} 位山友票選！`);
     }
 
@@ -1186,15 +1237,14 @@
       const sample = [
         "【永青票選】姓名：王大明｜票選：T04,T09,T10,T11｜許願1：北大武山(2日/高階百岳/希望9月)｜許願2：無",
         "【永青票選】姓名：陳美玲｜票選：T01,T06,T08,T11｜許願1：眠月線(1日/初階休閒)｜許願2：嘉明湖(3日/高階百岳)",
-        "【永青票選】姓名：林志豪｜票選：T09,T10,T11,T12｜許願1：北大武山(2日/中階健腳)｜許願2：無",
-        "【永青票選】姓名：王大明｜票選：T05,T09,T10,T11｜許願1：北大武山(2日/高階百岳/改投T05)｜許願2：無"
+        "【永青票選】姓名：林志豪｜票選：T09,T10,T11,T12｜許願1：北大武山(2日/中階健腳)｜許願2：無"
       ].join("\n");
       document.getElementById("batchPasteInput").value = sample;
       parseBatchVotes();
     }
 
     function resetAllCadreData() {
-      if (!confirm("⚠️ 確定要清空所有已解析的票選統計與幹部認領紀錄嗎？此動作無法復原。")) return;
+      if (!confirm("⚠️ 確定要清空本機暫存的解析統計與幹部認領紀錄嗎？（不會影響您 Google 試算表裡的原始資料）")) return;
       cadreState.rawPaste = "";
       cadreState.voterRecords = {};
       cadreState.claims = {};
@@ -1204,11 +1254,11 @@
       saveCadreStorage();
       renderTrips();
       renderAggregatedWishes();
-      showToast("已重置所有統計與認領資料");
+      showToast("已重置本機統計與認領資料");
     }
 
     /* =========================================================================
-       幹部三態操作：認領領隊/嚮導、強制替代方案改帶、認領許願池
+       幹部三態認領與改帶
        ========================================================================= */
     function ensureCadreName() {
       const name = document.getElementById("cadreNameInput").value.trim();
@@ -1229,7 +1279,6 @@
       if (!cadreState.claims[tripId]) {
         cadreState.claims[tripId] = { leader: "", guide: "", reroute: { active: false } };
       }
-      // 若已為本人則切換取消，否則指派為本人
       if (cadreState.claims[tripId][role] === cadreName) {
         cadreState.claims[tripId][role] = "";
         showToast(`已取消認領 [${tripId}] 的${role === "leader" ? "領隊" : "主嚮導"}`);
@@ -1242,8 +1291,7 @@
     }
 
     function toggleRerouteForm(tripId) {
-      const el = document.getElementById(`reroute-form-${tripId}`);
-      el.classList.toggle("open");
+      document.getElementById(`reroute-form-${tripId}`).classList.toggle("open");
     }
 
     function saveReroute(tripId) {
@@ -1283,9 +1331,6 @@
       }
     }
 
-    /* =========================================================================
-       許願池彙整與認領
-       ========================================================================= */
     function renderAggregatedWishes() {
       const container = document.getElementById("aggregatedWishList");
       const allWishes = [];
@@ -1296,7 +1341,7 @@
       });
 
       if (allWishes.length === 0) {
-        container.innerHTML = `<div style="color:var(--text-muted);">尚未解析到山友許願資料，請於上方貼入群組接龍或載入測試樣本。</div>`;
+        container.innerHTML = `<div style="color:var(--text-muted);">尚未解析到山友許願資料，可從 Google 試算表複製貼入上方解析或載入測試樣本。</div>`;
         return;
       }
 
@@ -1334,7 +1379,7 @@
     }
 
     /* =========================================================================
-       總幹事匯出套件（LINE 清單 / UTF-8 BOM CSV / 手冊對接 JSON）
+       匯出工具
        ========================================================================= */
     function copyLineConfirmList() {
       const counts = getVoteCounts();
@@ -1361,7 +1406,6 @@
         ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
       });
 
-      // 加入 UTF-8 BOM (\uFEFF) 確保 Excel 開啟中文不亂碼
       const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
       downloadFile(csvContent, "永青山岳協會_2027夏季票選與認領總表.csv", "text/csv;charset=utf-8;");
       showToast("📑 已匯出 CSV 總表（支援 Excel 直接開啟）");
@@ -1389,9 +1433,6 @@
       showToast("📘 已匯出數位手冊對接 JSON");
     }
 
-    /* =========================================================================
-       通用工具函式
-       ========================================================================= */
     function downloadFile(content, filename, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
