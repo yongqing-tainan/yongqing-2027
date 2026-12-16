@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台南市永青山岳協會｜1–4月正式活動報名與動態狀態看板</title>
+  <title>台南市永青山岳協會｜116年1月至4月登山活動手冊暨線上報名看板</title>
   <style>
     :root {
-      --bg-page: #F8FAF9;
+      --bg-page: #F2F5F2;
       --bg-card: #FFFFFF;
+      --bg-soft: #F7FAF7;
       --primary: #1B4332;
-      --primary-light: #2D6A4F;
-      --primary-pale: #D8F3DC;
+      --primary-mid: #2D6A4F;
+      --primary-pale: #E6F0EA;
       --accent: #D97706;
       --accent-pale: #FEF3C7;
-      --text-main: #1F2937;
-      --text-muted: #4B5563;
-      --border: #D1D5DB;
+      --text-main: #1E293B;
+      --text-muted: #52606D;
+      --border: #E2E8F0;
       --danger: #DC2626;
-      --danger-pale: #FEE2E2;
-      --info: #1D4ED8;
-      --info-pale: #DBEAFE;
-      --shadow: 0 2px 10px rgba(27, 67, 50, 0.08);
-      --radius: 14px;
+      --shadow-card: 0 4px 16px rgba(27, 67, 50, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     * {
@@ -31,12 +30,12 @@
 
     body {
       margin: 0;
-      padding: 0 0 110px 0;
+      padding: 0 0 105px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* 幹部模式頂部橫幅 */
@@ -52,7 +51,7 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.22);
     }
     .cadre-banner-inner {
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -61,82 +60,329 @@
       flex-wrap: wrap;
     }
 
-    /* 頁首 */
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #FFFFFF;
-      padding: 24px 16px 28px;
-    }
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .org-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    h1#mainTitle {
-      margin: 0 0 8px 0;
-      font-size: 24px;
-      line-height: 1.35;
-      cursor: pointer;
-      user-select: none;
-    }
-    .subtitle {
-      margin: 0;
-      font-size: 15px;
-      color: #E5E7EB;
-    }
-    .gear-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #FFFFFF;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      font-size: 20px;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .container {
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .card {
+    /* 數位手冊經典白卡 */
+    .handbook-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(27, 67, 50, 0.08);
     }
 
-    .section-title {
-      font-size: 19px;
-      font-weight: 800;
+    /* 精簡乾淨的協會主視覺標頭卡（手機單行自適應、無多餘聯絡框） */
+    .org-hero-card {
+      text-align: center;
+      padding: 22px 14px 20px;
+    }
+    .cert-pill {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--primary-pale);
       color: var(--primary);
-      margin: 0 0 12px 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: clamp(11px, 3.1vw, 13px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    h1#mainTitle {
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 6.5vw, 30px);
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      line-height: 1.25;
+      cursor: pointer;
+      user-select: none;
+    }
+    .hero-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 4.2vw, 19px);
+      font-weight: 800;
+      color: var(--primary-mid);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    /* 分類膠囊與搜尋欄 */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filter-pill {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #D5E0D8;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .search-input-wrap {
+      position: relative;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px 10px 42px;
+      border-radius: 999px;
+      border: 1.5px solid #D5E0D8;
+      background: var(--bg-soft);
+      font-size: 16px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .search-input-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+
+    /* 超大醒目「動態報名狀態」橫幅 */
+    .status-banner-lg {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
     }
+    .st-recruiting { background: #DCFCE7; color: #14532D; border: 2px solid #22C55E; }
+    .st-sprint30   { background: linear-gradient(90deg, #FFEDD5, #FED7AA); color: #9A3412; border: 2px solid #F97316; }
+    .st-hot        { background: linear-gradient(90deg, #FEE2E2, #FECACA); color: #991B1B; border: 2px solid #EF4444; }
+    .st-waitlist   { background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B; }
+    .st-full       { background: #E5E7EB; color: #374151; border: 2px solid #9CA3AF; }
+    .st-draft      { background: #DBEAFE; color: #1E40AF; border: 2px solid #3B82F6; }
+
+    .live-callout {
+      background: #FFFBEB;
+      border-left: 4px solid var(--accent);
+      color: #92400E;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* 總目錄行程卡片 */
+    .toc-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .toc-card.selected-trip {
+      border-color: var(--accent);
+      background: #FFFDF7;
+    }
+    .toc-card.closed-trip {
+      opacity: 0.72;
+    }
+    .toc-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .date-pill-dark {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cat-pill-amber {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .toc-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 4px 0 6px 0;
+    }
+    .toc-tagline {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 12px 0;
+    }
+    .guide-chip-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--primary-pale);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .toc-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+    }
+
+    /* 獨立行程內頁導覽列 */
+    .detail-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-pill-btn {
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #D5E0D8;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .nav-pill-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 內頁四格數據儀表板 */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric-box {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(27, 67, 50, 0.06);
+    }
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* 內頁基本資料表（純淨僅顯示嚮導資訊） */
+    .info-table-row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #E2E8F0;
+      align-items: start;
+    }
+    .info-table-row:last-child {
+      border-bottom: none;
+    }
+    .info-th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .info-td {
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .terrain-alert-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    /* 通用按鈕與表單 */
+    .btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-line { background: #06C755; color: #FFFFFF; }
+    .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; }
 
     label {
       display: block;
@@ -149,8 +395,8 @@
       min-height: 46px;
       padding: 10px 14px;
       font-size: 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
       background: #FFFFFF;
       color: var(--text-main);
       font-family: inherit;
@@ -158,209 +404,15 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.14);
     }
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 680px) {
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .btn {
-      min-height: 46px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: none;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-      text-decoration: none;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #FFFFFF; }
-    .btn-accent { background: var(--accent); color: #FFFFFF; }
-    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid var(--primary); }
-    .btn-line { background: #06C755; color: #FFFFFF; }
-    .btn-sm { min-height: 40px; padding: 6px 14px; font-size: 15px; }
-
-    /* 篩選列 */
-    .filter-group { margin-bottom: 12px; }
-    .filter-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      min-height: 40px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
-      color: var(--text-main);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-    }
-
-    /* 行程卡片 */
-    .trip-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .trip-card.selected {
-      border-color: var(--accent);
-      background-color: #FFFBEB;
-    }
-    .trip-card.closed-card {
-      opacity: 0.72;
-      background-color: #F9FAFB;
-    }
-    .trip-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .trip-date {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 16px;
-    }
-
-    /* 六種狀態燈號徽章 */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .st-recruiting { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-    .st-sprint30   { background: #FFEDD5; color: #C2410C; border: 1px solid #FDBA74; }
-    .st-hot        { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
-    .st-waitlist   { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
-    .st-full       { background: #E5E7EB; color: #374151; border: 1px solid #9CA3AF; }
-    .st-draft      { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
-
-    .live-note-bar {
-      background: #FEF3C7;
-      border-left: 4px solid var(--accent);
-      color: #92400E;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .badge-diff { background: var(--info-pale); color: var(--info); }
-    .badge-fee  { background: var(--primary-pale); color: var(--primary); }
-    .badge-bus  { background: #F3E8FF; color: #6B21A8; }
-    .badge-time { background: #F3F4F6; color: #374151; }
-
-    .trip-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin: 0 0 6px 0;
-      color: #111827;
-    }
-    .leader-line {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    /* 折疊簡介區 */
-    details.trip-details {
-      background: #F9FAFB;
-      border: 1px solid #E5E7EB;
-      border-radius: 8px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 15px;
-    }
-    details.trip-details summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--primary);
-      list-style: none;
-    }
-    details.trip-details summary::-webkit-details-marker { display: none; }
-    details.trip-details p {
-      margin: 8px 0 0 0;
-      color: var(--text-main);
-    }
-
-    .select-trip-btn {
-      width: 100%;
-      min-height: 46px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 800;
-      border: 2px solid var(--primary);
-      background: #FFFFFF;
-      color: var(--primary);
-      cursor: pointer;
-    }
-    .trip-card.selected .select-trip-btn {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .trip-card.closed-card .select-trip-btn {
-      background: #E5E7EB;
-      border-color: #9CA3AF;
-      color: #6B7280;
-      cursor: not-allowed;
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
     }
 
     /* 風險同意框 */
@@ -368,7 +420,7 @@
       background: #FEF2F2;
       border: 1.5px solid #FCA5A5;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 14px;
       margin-top: 16px;
     }
     .risk-label {
@@ -389,7 +441,7 @@
       accent-color: var(--primary);
     }
 
-    /* 底部懸浮導航列 */
+    /* 底部懸浮導航條 */
     .sticky-footer {
       position: fixed;
       bottom: 0;
@@ -408,7 +460,7 @@
       pointer-events: none;
     }
     .sticky-inner {
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -425,7 +477,7 @@
       font-size: 20px;
     }
 
-    /* 幹部狀態管理面板 */
+    /* 幹部狀態編輯面板 */
     .cadre-only { display: none; }
     body.cadre-mode .cadre-only { display: block; }
     body.cadre-mode .cadre-banner { display: block; }
@@ -434,7 +486,7 @@
     .cadre-editor-box {
       background: #FFFBEB;
       border: 1.5px solid #F59E0B;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       margin-top: 12px;
     }
@@ -444,16 +496,11 @@
       display: none;
       background: #FFFFFF;
       border: 2.5px solid var(--primary);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 28px 20px;
       margin: 12px 0 24px 0;
       box-shadow: 0 8px 24px rgba(27, 67, 50, 0.14);
       text-align: center;
-      animation: popIn 0.28s ease-out;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .check-circle {
       width: 68px;
@@ -468,9 +515,9 @@
       margin: 0 auto 14px auto;
     }
     .receipt-card {
-      background: #F8FAF9;
+      background: var(--bg-soft);
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       text-align: left;
       font-size: 15px;
@@ -506,7 +553,7 @@
 </head>
 <body>
 
-  <!-- 單一標準隱藏表單通道（嚴禁混用 fetch，徹底杜絕重複寫入兩列） -->
+  <!-- 單一標準隱藏表單通道 -->
   <iframe name="hidden_reg_target" id="hidden_reg_target" style="display:none;"></iframe>
   <form id="hiddenRegForm"
         action="YOUR_GOOGLE_FORM_ACTION_URL"
@@ -524,45 +571,14 @@
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span>🛡️ 幹部狀態標示管理模式（可設定招募中 / 衝刺30人 / 火熱 / 候補 / LINE小群）</span>
+      <span>🛡️ 幹部狀態標示管理模式（可調整招募中 / 衝刺30人 / 火熱 / 候補 / LINE小群）</span>
       <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友報名畫面</button>
     </div>
   </div>
 
-  <!-- 頁首 -->
-  <header>
-    <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <div class="org-badge">台南市永青山岳協會・南市府社字第 558 號立案</div>
-          <h1 id="mainTitle" title="連點 5 下解鎖幹部狀態設定">1–4月正式活動報名與動態狀態看板</h1>
-          <p class="subtitle">隱密單向收單・個資自動記憶・含 200 萬意外險・報名完成直通 LINE 小群</p>
-        </div>
-        <button class="gear-btn" onclick="promptCadreUnlock()" aria-label="幹部管理入口" title="幹部狀態設定入口">⚙️</button>
-      </div>
-    </div>
-  </header>
-
   <div class="container">
 
-    <!-- ==================== 幹部專屬：狀態標示與設定同步控制台 ==================== -->
-    <section class="card cadre-only" id="cadreConsole">
-      <h2 class="section-title">🎛️ 幹部行程狀態標示與造勢控制台</h2>
-      <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
-        在下方每張行程卡片中，可直接調整<strong>報名狀態燈號</strong>（例如：成團衝刺 30 人降團費、火熱搶位中、滿團候補）、填寫<strong>即時進度短語</strong>與貼上<strong>LINE 臨時小群連結</strong>。調整完畢後，請點擊下方按鈕複製設定碼貼回 GitHub 更新全體山友畫面：
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button class="btn btn-accent" onclick="copyTripsDataCode()">📋 一鍵複製最新 TRIPS_DATA 設定碼</button>
-        <button class="btn btn-primary" onclick="copyLinePromoText()">📢 複製 LINE 群組招生造勢公告</button>
-        <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
-      </div>
-      <div id="codeExportBox" style="display:none;margin-top:12px;">
-        <label>已複製到剪貼簿（也可手動全選下方程式碼覆蓋 HTML 內的 TRIPS_DATA）：</label>
-        <textarea id="codeExportText" readonly></textarea>
-      </div>
-    </section>
-
-    <!-- ==================== 獨立全屏式「報名完成感謝收據頁」 ==================== -->
+    <!-- ==================== 全屏式「報名完成感謝收據頁」 ==================== -->
     <section class="receipt-screen" id="receiptScreen">
       <div class="check-circle">✓</div>
       <h2 style="margin:0 0 8px 0;font-size:24px;font-weight:900;color:var(--primary);">報名資料已成功送出！</h2>
@@ -576,47 +592,74 @@
       </button>
     </section>
 
-    <!-- ==================== 山友報名主工作區 ==================== -->
-    <div id="memberRegWorkspace">
+    <!-- ==================== 主工作區 ==================== -->
+    <div id="mainWorkspace">
 
-      <!-- 篩選列 -->
-      <section class="card">
-        <h2 class="section-title">🧭 第一步：瀏覽與勾選想參加的行程</h2>
-        <div class="filter-group">
-          <div class="filter-label">依月份篩選：</div>
-          <div class="chip-row" id="monthFilters">
-            <button class="chip active" data-month="ALL" onclick="setMonthFilter('ALL', this)">全部月份 (13場)</button>
-            <button class="chip" data-month="1月" onclick="setMonthFilter('1月', this)">1月</button>
-            <button class="chip" data-month="2月" onclick="setMonthFilter('2月', this)">2月</button>
-            <button class="chip" data-month="3月" onclick="setMonthFilter('3月', this)">3月</button>
-            <button class="chip" data-month="4月" onclick="setMonthFilter('4月', this)">4月</button>
-          </div>
+      <!-- 精簡版協會官方標頭卡（無齒輪遮擋、無多餘聯絡框、連點主標題5下解鎖幹部模式） -->
+      <section class="handbook-card org-hero-card">
+        <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
+        <h1 id="mainTitle">台南市永青山岳協會</h1>
+        <div class="hero-subtitle">116年1月至4月登山活動手冊暨線上報名看板</div>
+      </section>
+
+      <!-- ==================== 幹部專屬：狀態標示與設定同步控制台 ==================== -->
+      <section class="handbook-card cadre-only" id="cadreConsole">
+        <h2 style="margin:0 0 10px 0;font-size:19px;color:#92400E;">🎛️ 幹部行程狀態標示與造勢控制台</h2>
+        <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
+          在下方各行程卡片可直接調整<strong>超大狀態橫幅</strong>（招募中、已成團衝刺 30 人降團費、火熱搶位中、滿團候補）、填寫<strong>即時進度短語</strong>與貼上 <strong>LINE 臨時小群連結</strong>。調整完畢後，請複製設定碼貼回 GitHub 更新全體山友畫面：
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-accent" onclick="copyTripsDataCode()">📋 一鍵複製最新 TRIPS_DATA 設定碼</button>
+          <button class="btn btn-primary" onclick="copyLinePromoText()">📢 複製 LINE 群組招生造勢公告</button>
+          <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
         </div>
-        <div class="filter-group" style="margin-bottom:0;">
-          <div class="filter-label">依路線難度分級篩選：</div>
-          <div class="chip-row" id="diffFilters">
-            <button class="chip active" data-diff="ALL" onclick="setDiffFilter('ALL', this)">全部難度</button>
-            <button class="chip" data-diff="輕鬆級" onclick="setDiffFilter('輕鬆級', this)">輕鬆級（郊山/賞花）</button>
-            <button class="chip" data-diff="健行級" onclick="setDiffFilter('健行級', this)">健行級（中級山/小百岳）</button>
-            <button class="chip" data-diff="挑戰級" onclick="setDiffFilter('挑戰級', this)">挑戰級（百岳/多日縱走）</button>
-          </div>
+        <div id="codeExportBox" style="display:none;margin-top:12px;">
+          <label>已複製到剪貼簿（覆蓋 HTML 內的 let TRIPS_DATA = ... 即可）：</label>
+          <textarea id="codeExportText" style="min-height:110px;" readonly></textarea>
         </div>
       </section>
 
-      <!-- 行程卡片列表 -->
-      <div id="tripListContainer"></div>
+      <!-- ==================== 檢視 1：總目錄檢視 ==================== -->
+      <div id="tocView">
+        <section class="handbook-card">
+          <div class="pill-group" id="catFilters">
+            <button class="filter-pill active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部活動 (15)</button>
+            <button class="filter-pill" data-cat="入門郊山／聯誼" onclick="setCatFilter('入門郊山／聯誼', this)">入門郊山／聯誼 (1)</button>
+            <button class="filter-pill" data-cat="中級山／健腳縱走" onclick="setCatFilter('中級山／健腳縱走', this)">中級山／健腳縱走 (6)</button>
+            <button class="filter-pill" data-cat="百岳／高山縱走" onclick="setCatFilter('百岳／高山縱走', this)">百岳／高山縱走 (8)</button>
+          </div>
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（例如：郡大山、湯盛驊、3月）" oninput="renderTocList()" />
+          </div>
+        </section>
 
-      <!-- 山友基本資料填寫區（含 localStorage 自動記憶） -->
-      <section class="card member-only" id="memberProfileSection">
-        <h2 class="section-title">👤 第二步：填寫報名與投保基本資料</h2>
+        <div id="tocListContainer"></div>
+      </div>
+
+      <!-- ==================== 檢視 2：獨立行程內頁檢視 ==================== -->
+      <div id="detailView" style="display:none;">
+        <div class="detail-nav-bar">
+          <button class="nav-pill-btn" onclick="showTocView()">← 返回總目錄</button>
+          <div style="display:flex;gap:8px;">
+            <button class="nav-pill-btn" id="prevTripBtn" onclick="navigateTrip(-1)">‹ 上一行程</button>
+            <button class="nav-pill-btn" id="nextTripBtn" onclick="navigateTrip(1)">下一行程 ›</button>
+          </div>
+        </div>
+        <div id="detailContentContainer"></div>
+      </div>
+
+      <!-- ==================== 山友報名與投保基本資料表單 ==================== -->
+      <section class="handbook-card member-only" id="memberProfileSection">
+        <h2 style="margin:0 0 8px 0;font-size:20px;font-weight:900;color:var(--primary);">📝 線上報名與 200 萬意外險資料填寫</h2>
         <p style="margin-top:0;font-size:14px;color:var(--text-muted);">
-          🔒 <strong>隱密收單保護</strong>：您的個資僅供協會辦理 200 萬意外險與入園申請使用，不會公開在群組；手機瀏覽器會自動記憶您的資料，下次報名免重打。
+          🔒 <strong>隱密收單保護</strong>：您的個資僅供協會辦理保險與入園申請使用，不會公開在群組；手機瀏覽器會自動記憶您的資料，下次報名免重打。
         </p>
 
         <div class="form-grid">
           <div>
-            <label for="regName">姓名（本名，投保用） <span style="color:var(--danger);">*</span></label>
-            <input type="text" id="regName" placeholder="請輸入身分證本名" oninput="saveProfileDraft()" />
+            <label for="regName">姓名（身分證本名，投保用） <span style="color:var(--danger);">*</span></label>
+            <input type="text" id="regName" placeholder="請輸入本名" oninput="saveProfileDraft()" />
           </div>
           <div>
             <label for="regPhone">行動電話 <span style="color:var(--danger);">*</span></label>
@@ -649,7 +692,7 @@
           </div>
           <div>
             <label for="regEmerName">緊急聯絡人姓名 <span style="color:var(--danger);">*</span></label>
-            <input type="text" id="regEmerName" placeholder="請輸入家人或緊急聯絡人姓名" oninput="saveProfileDraft()" />
+            <input type="text" id="regEmerName" placeholder="請輸入家人或緊急聯絡人" oninput="saveProfileDraft()" />
           </div>
           <div>
             <label for="regEmerPhone">緊急聯絡人電話 <span style="color:var(--danger);">*</span></label>
@@ -657,12 +700,11 @@
           </div>
         </div>
 
-        <!-- 風險告知與退費規範強制勾選框 -->
         <div class="risk-box">
           <label class="risk-label" for="riskAgreeCheck">
             <input type="checkbox" id="riskAgreeCheck" />
             <span>
-              我已詳閱行程簡介與難度分級，確認自身體能健康狀況適合參與，並自備頭燈、雨具、保暖層等安全裝備；同時知悉並同意永青山岳協會規範：<strong>「若因故未能參加，須於活動出發前的星期一晚上九時前通知本會方可退費；出發前 10 日內（含當日）臨時取消者，需負擔全額活動費用。」</strong>
+              我已詳閱行程簡介與地形提醒，確認自身體能健康狀況適合參與，並自備頭燈、雨具、保暖層等安全裝備；同時知悉並同意永青山岳協會規範：<strong>「若因故未能參加，須於活動出發前的星期一晚上九時前通知本會方可退費；出發前 10 日內（含當日）臨時取消者，需負擔全額活動費用。」</strong>
             </span>
           </label>
         </div>
@@ -678,11 +720,11 @@
 
   </div>
 
-  <!-- 底部懸浮導航列（山友模式） -->
+  <!-- 底部懸浮導航列 -->
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="selected-counter">已勾選：<span id="selectedCount">0</span> 趟行程</div>
-      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">👤 填資料 / 送出 ↓</button>
+      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 填資料 / 送出 ↓</button>
     </div>
   </div>
 
@@ -690,288 +732,380 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    /* =========================================================================
-       系統全域設定 (CONFIG) - 請將 Google 表單提交網址與欄位代碼填入此處
-       ========================================================================= */
     const CONFIG = {
       CADRE_PASSCODE: "2027",
-      // 1. 若已建立報名專用 Google 表單，請將 true 改為 true 並填入下方 formResponse 網址與 entry 代碼
       ENABLE_GOOGLE_FORM: false,
       GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
-      ENTRY_NAME: "entry.111111111",         // 題目1：姓名
-      ENTRY_PHONE: "entry.222222222",        // 題目2：行動電話
-      ENTRY_ID_BIRTH: "entry.333333333",     // 題目3：身分證字號與生日
-      ENTRY_PICKUP_MEAL: "entry.444444444",  // 題目4：上車地點與餐食
-      ENTRY_EMERGENCY: "entry.555555555",    // 題目5：緊急聯絡人與電話
-      ENTRY_TRIPS: "entry.666666666",        // 題目6：報名行程清單與狀態
-      STORAGE_PROFILE_KEY: "yq_reg_profile_v1",
-      STORAGE_SELECTED_KEY: "yq_reg_selected_v1",
-      STORAGE_CADRE_STATUS_KEY: "yq_reg_cadre_status_v1"
+      ENTRY_NAME: "entry.111111111",
+      ENTRY_PHONE: "entry.222222222",
+      ENTRY_ID_BIRTH: "entry.333333333",
+      ENTRY_PICKUP_MEAL: "entry.444444444",
+      ENTRY_EMERGENCY: "entry.555555555",
+      ENTRY_TRIPS: "entry.666666666",
+      STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v1",
+      STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v1",
+      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v1"
     };
 
-    /* =========================================================================
-       狀態標籤字典（對應幹部標示燈號）
-       ========================================================================= */
     const STATUS_MAP = {
-      recruiting: { label: "🟢 招募中", css: "st-recruiting", lockSelect: false },
-      sprint30:   { label: "🔥 已成團・衝刺30人降團費", css: "st-sprint30", lockSelect: false },
-      hot:        { label: "🚀 火熱搶位中", css: "st-hot", lockSelect: false },
-      waitlist:   { label: "🟡 正取已滿・開放候補", css: "st-waitlist", lockSelect: false },
-      full:       { label: "⛔ 已額滿截止", css: "st-full", lockSelect: true },
+      recruiting: { label: "🟢 招募中・熱烈報名", css: "st-recruiting", lockSelect: false },
+      sprint30:   { label: "🔥 已成團！衝刺30人降團費", css: "st-sprint30", lockSelect: false },
+      hot:        { label: "🚀 火熱搶位中・席次有限", css: "st-hot", lockSelect: false },
+      waitlist:   { label: "🟡 正取已滿・開放候補登記", css: "st-waitlist", lockSelect: false },
+      full:       { label: "⛔ 已額滿截止報名", css: "st-full", lockSelect: true },
       draft:      { label: "⏳ 籌備中暫不開放", css: "st-draft", lockSelect: true }
     };
 
-    /* =========================================================================
-       1–4月定案行事曆資料庫（依據永青登山公布欄行事曆精準萃取）
-       ========================================================================= */
     let TRIPS_DATA = [
       {
         id: "R01",
+        dateFull: "116年1月3日 (星期日)｜單日行程",
         month: "1月",
-        date: "1月3日 (日)",
-        title: "郡大山（台灣百岳 #54）",
-        days: "1日",
-        difficulty: "挑戰級",
-        departTime: "03:00 發車",
-        dropoff: "（待公告）",
-        fee: "小車 2,200 元",
-        leader: "嚮導：湯盛驊",
+        category: "百岳／高山縱走",
+        tagLabel: "單日百岳",
+        title: "郡大山",
+        tagline: "台灣百岳排行 #54 號，登頂往返僅需 4–5 小時、落差不到 400 公尺的親民百岳",
+        distance: "約 7.2 公里（往返）",
+        elevationGain: "約 +395m / -395m",
+        maxAltitude: "3,265 公尺",
+        duration: "約 4–5 小時",
+        guideName: "湯盛驊",
+        guidePhone: "0919-635-826",
+        fee: "小車 2,200 元（均含 200 萬元活動意外險）",
+        departTime: "03:00（依各上車點順序發車）",
+        dropoff: "郡大林道 32K 登山口（小車接駁）",
         status: "recruiting",
         liveNote: "9人座小車出團，名額有限欲報從速！",
         lineGroupUrl: "",
-        desc: "郡大山標高 3,265m，單程 3.6 公里，位於南投縣信義鄉，山頂有顆編號 1694 號的二等三角點基石及一顆山字型三角點基石，位列台灣百岳排行 #54 號。登頂往返僅需 4–5 小時，加上不到 400m 的落差。"
+        desc: "郡大山標高 3,265m，單程 3.6 公里，位於南投縣信義鄉，山頂有顆編號 1694 號的二等三角點基石及一顆山字型三角點基石，位列台灣百岳排行 #54 號。登頂遠眺玉山群峰與阿里山山脈，雲海翻騰氣勢磅礴。",
+        terrainTip: "原路往返（箭竹林與陡坡路徑）。路徑雖短但部分路段需鑽行比人高的箭竹林，且有數段陡上坡，建議戴手套並留意腳下樹根與濕滑地面。"
       },
       {
         id: "R02",
+        dateFull: "116年1月17日 (星期日)｜單日行程",
         month: "1月",
-        date: "1月17日 (日)",
+        category: "中級山／健腳縱走",
+        tagLabel: "南部小百岳",
         title: "力里山",
-        days: "1日",
-        difficulty: "健行級",
-        departTime: "06:00 發車",
-        dropoff: "力里部落",
-        fee: "大巴 550 元",
-        leader: "領隊：黃淑珠、許昆山｜嚮導：郭靜儒、許淑芳",
+        tagline: "南台灣屏東春日鄉經典中級山，穿梭大漢林道濃密闊葉林的森呼吸之旅",
+        distance: "約 6.5 公里（往返）",
+        elevationGain: "約 +520m / -520m",
+        maxAltitude: "1,170 公尺",
+        duration: "約 3.5–4 小時",
+        guideName: "郭靜儒、許淑芳",
+        guidePhone: "0938-090-600",
+        fee: "大巴 550 元（均含 200 萬元活動意外險）",
+        departTime: "06:00（依各上車點順序發車）",
+        dropoff: "力里部落／大漢林道登山口",
         status: "sprint30",
         liveNote: "已達20人成團！衝刺30人車上再退差額！",
         lineGroupUrl: "",
-        desc: "力里山位於屏東縣春日鄉力里部落，海拔 1,170 公尺，三等三角點，前往力里山的三角點除了從力里國小森林登山口起登之外，也可以開車至浸水營古道起點（大漢林道）再開始攀登。"
+        desc: "力里山位於屏東縣春日鄉力里部落，海拔 1,170 公尺，擁有一顆三等三角點。除了從力里國小森林登山口起登外，也可沿浸水營古道前段（大漢林道）切入，沿途林相原始涼爽，適合冬季暖身健行。",
+        terrainTip: "林道接原始山徑，部分拉繩陡上路段建議配戴防滑手套，下山時注意落葉覆蓋處防滑。"
       },
       {
         id: "R03",
+        dateFull: "116年1月24日 (星期日)｜單日行程",
         month: "1月",
-        date: "1月24日 (日)",
-        title: "田良井",
-        days: "1日",
-        difficulty: "健行級",
-        departTime: "05:00 發車",
-        dropoff: "三地門",
-        fee: "大巴 550 元",
-        leader: "領隊：沈良世、黃培馨｜嚮導：許淑芳、湯盛驊",
+        category: "中級山／健腳縱走",
+        tagLabel: "排灣古道秘境",
+        title: "田良井山",
+        tagline: "走讀屏東三地門排灣族舊達來石板屋遺址與吊橋群的生態人文秘境",
+        distance: "約 9.5 公里（往返）",
+        elevationGain: "約 +780m / -780m",
+        maxAltitude: "1,367 公尺",
+        duration: "約 5–6 小時",
+        guideName: "許淑芳、湯盛驊",
+        guidePhone: "0915-981-077",
+        fee: "大巴 550 元（均含 200 萬元活動意外險）",
+        departTime: "05:00（依各上車點順序發車）",
+        dropoff: "三地門台24線舊達來部落入口",
         status: "recruiting",
         liveNote: "",
         lineGroupUrl: "",
-        desc: "田良井山位於台灣屏東縣三地門鄉，海拔 1,367 公尺，屬於排灣族的山域。登山起點位於台 24 線的舊達來部落，沿途經過達來吊橋、靜觀坡、舊達來部落遺址等地，途中可見豐富的生態景觀和歷史遺跡，舊達來部落保存了多棟石板屋遺跡。"
+        desc: "田良井山位於屏東縣三地門鄉，海拔 1,367 公尺，屬於排灣族聖山領域。從台 24 線舊達來部落起登，沿途經過達來吊橋、靜觀坡與保存完整的百年石板屋聚落遺址，自然生態與原民人文底蘊極為豐富。",
+        terrainTip: "中級山中長程路線，前段經部落石板階梯，後段為原始森林山徑，請攜帶充足飲水與行動糧。"
       },
       {
         id: "R04",
+        dateFull: "116年2月14日 (星期日)｜單日行程",
         month: "2月",
-        date: "2月14日 (日)",
+        category: "中級山／健腳縱走",
+        tagLabel: "經典稜線縱走",
         title: "烏山大縱走",
-        days: "1日",
-        difficulty: "健行級",
-        departTime: "06:00 發車",
-        dropoff: "南化",
-        fee: "大巴 500 元",
-        leader: "領隊：郭靜儒、沈良世｜嚮導：黃淑珠、莊志乾",
+        tagline: "串聯高雄與台南界稜、飽覽刣牛湖梅園與龍麟奇岩的南台灣名稜縱走",
+        distance: "約 12.0 公里（A進B出）",
+        elevationGain: "約 +850m / -820m",
+        maxAltitude: "730 公尺",
+        duration: "約 5.5–6.5 小時",
+        guideName: "黃淑珠、莊志乾",
+        guidePhone: "0919-115-009",
+        fee: "大巴 500 元（均含 200 萬元活動意外險）",
+        departTime: "06:00（依各上車點順序發車）",
+        dropoff: "南化登山口（天后宮上車）",
         status: "recruiting",
         liveNote: "",
         lineGroupUrl: "",
-        desc: "烏山登山步道是一條南台灣著名的中海拔縱走路線，位於高雄和臺南之間，大多沿著稜線而行。但沿途風景十分壯麗，包含了南臺灣諸多名勝，從登山口開始往南走會經過風空子山、噍吧哖抗日英雄紀念碑、烏山、刣牛湖山梅園、金光山、石松子山、王爺崙山、龍麟奇岩和長青嶺等地，天后宮上車。"
+        desc: "烏山登山步道是南台灣最具代表性的稜線縱走路線，沿途行經風空子山、噍吧哖抗日英雄紀念碑、烏山、刣牛湖山梅園、金光山、石松子山、王爺崙山、龍麟奇岩與長青嶺，360 度俯瞰嘉南平原與南化水庫。",
+        terrainTip: "全線沿稜起伏波浪較多，龍麟奇岩段需手腳並用攀爬巨石，請穿抓地力佳之登山鞋並戴手套。"
       },
       {
         id: "R05",
+        dateFull: "116年2月21日 (星期日)｜單日行程",
         month: "2月",
-        date: "2月21日 (日)",
+        category: "中級山／健腳縱走",
+        tagLabel: "南台灣健腳經典",
         title: "棚集、久保山（棚久久縱走）",
-        days: "1日",
-        difficulty: "健行級",
-        departTime: "05:00 發車",
-        dropoff: "來義",
-        fee: "大巴 550 元",
-        leader: "領隊：許昆山、莊志乾｜嚮導：黃培馨、湯盛驊",
+        tagline: "屏東來義丹林至白鷺社經典大縱走，單日挑戰近 20 公里與 1,350 公尺爬升",
+        distance: "約 19.5 公里（A進B出）",
+        elevationGain: "約 +1,350m / -1,350m",
+        maxAltitude: "1,490 公尺",
+        duration: "約 7.5–8.5 小時",
+        guideName: "黃培馨、湯盛驊",
+        guidePhone: "0939-938-955",
+        fee: "大巴 550 元（均含 200 萬元活動意外險）",
+        departTime: "05:00（依各上車點順序發車）",
+        dropoff: "屏東來義丹林村登山口",
         status: "hot",
-        liveNote: "大巴席位火熱報名中！",
+        liveNote: "大巴席位火熱報名中！適合練腳力山友！",
         lineGroupUrl: "",
-        desc: "棚集山與久保山指從屏東縣來義鄉的丹林村走到白鷺社的久保山，沿途經過下棚集山、棚集山、久集山、久保山，這是南台灣一條很有名的路線，全程來回近 20k，上下落差約 1,350m。"
+        desc: "棚久久縱走從屏東縣來義鄉丹林村一路連走下棚集山、棚集山、久集山至白鷺社的久保山，是南台灣山界極具指標性的中級山耐力路線，林蔭茂密、山勢連綿。",
+        terrainTip: "長距離高落差耐力路線，請務必攜帶頭燈（含備用電池）、雙杖與 2,000cc 以上飲水，配合嚮導設定之關門時間。"
       },
       {
         id: "R06",
+        dateFull: "116年2月24日 (星期三)｜新春春酒團",
         month: "2月",
-        date: "2月24日 (三)",
+        category: "入門郊山／聯誼",
+        tagLabel: "新春春酒聯誼",
         title: "白馬亭【春酒】",
-        days: "1日",
-        difficulty: "輕鬆級",
-        departTime: "06:00 發車",
-        dropoff: "大埔",
-        fee: "大巴 800 元（含春酒費用）",
-        leader: "領隊：沈良世",
+        tagline: "漫步嘉義大埔曾文水庫制高點白馬亭，中午歡聚喝春酒聯絡情誼",
+        distance: "約 3.2 公里（往返）",
+        elevationGain: "約 +210m / -210m",
+        maxAltitude: "750 公尺",
+        duration: "約 1–1.5 小時",
+        guideName: "沈良世",
+        guidePhone: "0919-115-009",
+        fee: "大巴 800 元（含春酒餐費與 200 萬意外險）",
+        departTime: "06:00（依各上車點順序發車）",
+        dropoff: "嘉義大埔台3線 307K 登山口",
         status: "sprint30",
         liveNote: "新春團拜春酒盛會，歡迎眷屬同樂衝刺30人！",
         lineGroupUrl: "",
-        desc: "白馬亭位於嘉義縣大埔鄉曾文水庫東側大坑山山頂，海拔約 750 公尺是嘉義縣前往台南市的路線，從台 3 線 307 公里處往山上，全程步行約 1 小時，中午喝春酒。"
+        desc: "白馬亭位於嘉義縣大埔鄉曾文水庫東側大坑山山頂，海拔約 750 公尺，視野開闊可俯瞰整片曾文水庫湖光山色。全程輕鬆步行約 1 小時，下山後中午舉行協會新春春酒聚餐。",
+        terrainTip: "輕鬆級休閒賞景步道，適合全家大小及資深山友共襄盛舉。"
       },
       {
         id: "R07",
+        dateFull: "116年3月7日 (星期日)｜單日百岳",
         month: "3月",
-        date: "3月7日 (日)",
+        category: "百岳／高山縱走",
+        tagLabel: "單日百岳挑戰",
         title: "玉山前峰",
-        days: "1日",
-        difficulty: "挑戰級",
-        departTime: "04:30 發車",
-        dropoff: "塔塔加",
-        fee: "大巴 750 元",
-        leader: "領隊：許淑芳、黃培馨｜嚮導：郭靜儒、湯盛驊",
+        tagline: "攀越玉山經典石瀑與箭竹海，登頂眺望玉山主峰雄姿與鹿林山景",
+        distance: "約 7.0 公里（往返）",
+        elevationGain: "約 +630m / -630m",
+        maxAltitude: "3,239 公尺",
+        duration: "約 5–6 小時",
+        guideName: "郭靜儒、湯盛驊",
+        guidePhone: "0915-981-077",
+        fee: "大巴 750 元（均含 200 萬元活動意外險）",
+        departTime: "04:30（依各上車點順序發車）",
+        dropoff: "塔塔加鞍部登山口",
         status: "recruiting",
-        liveNote: "須提前申請入園證，欲報者請盡早填寫投保資料！",
+        liveNote: "須提前申請玉山國家公園入園證，欲報者請盡早填寫投保資料！",
         lineGroupUrl: "",
-        desc: "海拔約 3,239 公尺，登山口位於玉山步道 2.7 公里處，坡度陡峭，腹地不大，滿生箭竹，南面山坡有完整白木林景觀，由此可眺望阿里山山脈及鹿林山一帶。"
+        desc: "玉山前峰海拔 3,239 公尺，登山口位於玉山步道 2.7 公里處。最後 0.8 公里為著名的巨石瀑陡上路段，登頂後南面山坡有完整的白木林景觀，可近距離仰望玉山主峰與北峰氣象站。",
+        terrainTip: "最後 800 公尺石瀑區需手腳並用攀爬，務必準備防滑手套、保暖防風外套與頭燈。"
       },
       {
         id: "R08",
+        dateFull: "116年3月14日 (六)–3月15日 (日)｜2天1夜",
         month: "3月",
-        date: "3月14日 (六)–3月15日 (日)",
+        category: "百岳／高山縱走",
+        tagLabel: "五嶽百岳・免揹協作",
         title: "北大武山",
-        days: "2日",
-        difficulty: "挑戰級",
-        departTime: "（小群通知）",
-        dropoff: "（小群通知）",
-        fee: "均攤（免揹公糧、睡袋）",
-        leader: "嚮導：莊志乾",
+        tagline: "南台灣唯一超過三千公尺的排灣族聖山，享檜谷山莊雲海夕陽與免揹協作服務",
+        distance: "約 18.0 公里（兩日往返）",
+        elevationGain: "約 +1,540m / -1,540m",
+        maxAltitude: "3,092 公尺",
+        duration: "首日 4 小時／次日 8–9 小時",
+        guideName: "莊志乾",
+        guidePhone: "0939-938-955",
+        fee: "均攤（免揹公糧、睡袋｜含 200 萬高山險）",
+        departTime: "（於該團 LINE 小群通知）",
+        dropoff: "屏東泰武新登山口",
         status: "recruiting",
-        liveNote: "提前報名須申請山屋或營地（免揹公糧、睡袋）",
+        liveNote: "提前報名須申請檜谷山屋或營地（已安排免揹公糧、睡袋）",
         lineGroupUrl: "",
-        desc: "提前報名須申請檜谷山屋或營地（已安排協作免揹公糧、睡袋），敬請盡早登記以利抽籤作業。"
+        desc: "北大武山為台灣五嶽之一，海拔 3,092 公尺，擁有全台面積最大的原始鐵杉純林與壯闊的檜谷雲海。本團安排協作免揹公糧與睡袋，讓隊員輕裝專注享受高山稜線風光。",
+        terrainTip: "次日登頂路程較長（往返約 10K），過高砂義勇軍紀念碑後有數段岩稜拉繩，請備妥頭燈、保暖層與兩截式雨衣。"
       },
       {
         id: "R09",
+        dateFull: "116年3月21日 (星期日)｜A/B雙線",
         month: "3月",
-        date: "3月21日 (日)",
+        category: "中級山／健腳縱走",
+        tagLabel: "三座小百岳集章",
         title: "雲嘉 13 連峰（A/B雙線）",
-        days: "1日",
-        difficulty: "健行級",
-        departTime: "05:00 發車",
-        dropoff: "華山",
-        fee: "大巴 600 元",
-        leader: "領隊：湯盛驊、沈良世｜嚮導：郭靜儒、黃培馨",
+        tagline: "穿梭雲林古坑華山與嘉義梅山茶園竹林，A線挑戰13連峰、B線悠遊獨立山小百岳",
+        distance: "A線約 13.5 公里／B線約 6 公里",
+        elevationGain: "A線約 +920m／B線約 +400m",
+        maxAltitude: "1,305 公尺",
+        duration: "約 4–6.5 小時",
+        guideName: "郭靜儒、黃培馨",
+        guidePhone: "0919-115-009",
+        fee: "大巴 600 元（均含 200 萬元活動意外險）",
+        departTime: "05:00（依各上車點順序發車）",
+        dropoff: "雲林古坑華山登山口",
         status: "recruiting",
-        liveNote: "雙線並行：A線挑戰13連峰、B線輕鬆獨立山來回！",
+        liveNote: "雙線並行！健腳與休閒山友皆可報名！",
         lineGroupUrl: "",
-        desc: "A線「雲嘉連峰」為雲嘉地區著名的縱走路線，橫跨雲林縣古坑鄉華山村、嘉義縣梅山鄉太平村、竹崎鄉緞繻村，其中大尖山、梨子腳山、獨立山三座均為台灣小百岳。B線獨立山來回。"
+        desc: "雲嘉連峰橫跨雲林華山與嘉義梅山太平、竹崎緞繻村，沿途茶園梯田與孟宗竹林交錯，一次順收大尖山、梨子腳山、獨立山三座台灣小百岳；B 線安排獨立山古道來回。",
+        terrainTip: "茶園階梯與竹林山徑交替，晴天日照較強請注意防曬與補水。"
       },
       {
         id: "R10",
+        dateFull: "116年3月28日 (星期日)｜單日小車",
         month: "3月",
-        date: "3月28日 (日)",
+        category: "中級山／健腳縱走",
+        tagLabel: "北台灣魔幻森林",
         title: "南插天山",
-        days: "1日",
-        difficulty: "挑戰級",
-        departTime: "03:00 發車",
-        dropoff: "（小群通知）",
-        fee: "小車 1,500 元",
-        leader: "嚮導：聶足銀",
+        tagline: "探訪桃園復興插天山保留區魔幻苔原森林與千年巨木「南插之星」",
+        distance: "約 11.5 公里（往返）",
+        elevationGain: "約 +1,150m / -1,150m",
+        maxAltitude: "1,907 公尺",
+        duration: "約 7–8 小時",
+        guideName: "聶足銀",
+        guidePhone: "0980-336-200",
+        fee: "小車 1,500 元（均含 200 萬元活動意外險）",
+        departTime: "03:00（依各上車點順序發車）",
+        dropoff: "桃園復興小烏來登山口",
         status: "recruiting",
-        liveNote: "9人座小車限額團，探訪神木群與南插之星！",
+        liveNote: "9人座小車限額團，須提前申請自然保留區進入許可！",
         lineGroupUrl: "",
-        desc: "南插天山是位於台灣桃園市復興區的知名中級山，海拔 1,907 公尺，與北插天山齊名。它坐落在插天山自然保留區內，以神秘的魔幻森林原始景觀、高聳的「南插之星」神木，以及秋季限定的金黃台灣山毛櫸（台灣水青岡）聞名。"
+        desc: "南插天山位於桃園市復興區，海拔 1,907 公尺，坐落於插天山自然保留區內，以雲霧繚繞的魔幻原始森林、高聳神木「南插之星」以及珍稀台灣水青岡（山毛櫸）聞名。",
+        terrainTip: "須過溪與長陡上樹根泥土路，建議穿雨鞋或高筒防水登山鞋，並攜帶頭燈與防滑手套。"
       },
       {
         id: "R11",
+        dateFull: "116年4月2日 (四)–4月6日 (一)｜5天全自理",
         month: "4月",
-        date: "4月2日 (四)–4月6日 (一)",
-        title: "能高安東軍縱走（5天五座百岳）",
-        days: "5日",
-        difficulty: "挑戰級",
-        departTime: "（全自理小群通知）",
-        dropoff: "（全自理）",
-        fee: "均攤（5天全自理）",
-        leader: "嚮導：湯盛驊",
+        category: "百岳／高山縱走",
+        tagLabel: "五座百岳・高山草原",
+        title: "能高安東軍縱走",
+        tagline: "清明連假 5 天穿越中央山脈最美高山草原與萬里池、屯鹿池，一次收下五座百岳",
+        distance: "約 46.0 公里（5天縱走）",
+        elevationGain: "約 +3,100m / -3,350m",
+        maxAltitude: "3,349 公尺",
+        duration: "5 天 4 夜",
+        guideName: "湯盛驊",
+        guidePhone: "0919-635-826",
+        fee: "均攤（5天全自理｜含 200 萬高山險）",
+        departTime: "（於該團 LINE 小群通知）",
+        dropoff: "屯原進、奧萬大出",
         status: "recruiting",
         liveNote: "清明連假5天全自理百岳旗艦縱走！",
         lineGroupUrl: "",
-        desc: "4 月 2 日至 4 月 6 日【全自理】5 天途經五座百岳：能高主山、能高山南峰、光頭山、白石山、安東軍山，五座百岳。"
+        desc: "4 月 2 日至 4 月 6 日【全自理】5 天縱走，途經能高主山、能高山南峰、光頭山、白石山、安東軍山共五座百岳，沿途高山箭竹草坡如茵、高山湖泊星羅棋布，有機會近距離巧遇台灣水鹿群。",
+        terrainTip: "五天重裝全自理長程縱走，須具備多日百岳重裝經驗、完整禦寒露營裝備與雨衣褲。"
       },
       {
         id: "R12",
+        dateFull: "116年4月9日 (五)–4月11日 (日)｜3天免揹協作",
         month: "4月",
-        date: "4月9日 (五)–4月11日 (日)",
-        title: "武陵四秀（3天四座百岳）",
-        days: "3日",
-        difficulty: "挑戰級",
-        departTime: "（小群通知）",
-        dropoff: "武陵農場",
-        fee: "均攤（免揹公糧、睡袋）",
-        leader: "嚮導：聶足銀",
+        category: "百岳／高山縱走",
+        tagLabel: "四座百岳・免揹協作",
+        title: "武陵四秀",
+        tagline: "一次完登品田山、池有山、桃山與喀拉業山四座百岳，免揹公糧睡袋輕鬆圓夢",
+        distance: "約 23.0 公里（3天縱走）",
+        elevationGain: "約 +2,150m / -2,150m",
+        maxAltitude: "3,524 公尺",
+        duration: "3 天 2 夜",
+        guideName: "聶足銀",
+        guidePhone: "0980-336-200",
+        fee: "均攤（免揹公糧、睡袋｜含 200 萬高山險）",
+        departTime: "（於該團 LINE 小群通知）",
+        dropoff: "武陵農場登山口",
         status: "recruiting",
-        liveNote: "免揹公糧、睡袋！一次收下品田、池有、桃山、喀拉業！",
+        liveNote: "免揹公糧、睡袋！名額依山屋抽籤核定！",
         lineGroupUrl: "",
-        desc: "源於品田山、池有山、桃山和喀拉業山等四座百岳位於武陵農場四周，所以有武陵四秀的雅稱，免揹公糧、睡袋。"
+        desc: "品田山、池有山、桃山與喀拉業山環繞武陵農場北側，合稱「武陵四秀」。沿途飽覽聖稜線壯麗壁壘、品田斷崖與池有名樹，本團安排免揹公糧與睡袋減輕負擔。",
+        terrainTip: "品田山前V型斷崖需拉繩攀岩，請準備防滑手套並聽從嚮導確保指揮。"
       },
       {
         id: "R13",
+        dateFull: "116年4月18日 (日)｜單日大巴",
         month: "4月",
-        date: "4月18日 (日)",
+        category: "中級山／健腳縱走",
+        tagLabel: "嘉義綠色長城",
         title: "凍子頂山縱走崁頭山",
-        days: "1日",
-        difficulty: "健行級",
-        departTime: "05:00 發車",
-        dropoff: "大埔",
-        fee: "大巴 550 元",
-        leader: "領隊：沈良世、湯盛驊｜嚮導：郭靜儒、黃培馨",
+        tagline: "從嘉義大埔由北往南縱走綠色長城，一路連走至台南東山仙公廟",
+        distance: "約 11.0 公里（A進B出）",
+        elevationGain: "約 +680m / -890m",
+        maxAltitude: "1,180 公尺",
+        duration: "約 5–6 小時",
+        guideName: "郭靜儒、黃培馨",
+        guidePhone: "0919-635-826",
+        fee: "大巴 550 元（均含 200 萬元活動意外險）",
+        departTime: "05:00（依各上車點順序發車）",
+        dropoff: "嘉義大埔登山口（崁頭山仙公廟上車）",
         status: "recruiting",
         liveNote: "",
         lineGroupUrl: "",
-        desc: "凍子頂山（又稱凍仔頂山）位於台灣嘉義縣中埔鄉與大埔鄉交界處，從大埔登入由北往南縱走凍山，再到崁頭山下仙公廟停車場上車，歡迎有志完成綠色長城壯舉。"
+        desc: "凍子頂山（又稱凍仔頂山）位於嘉義縣中埔鄉與大埔鄉交界處，路線由大埔起登沿稜線向南縱走，接續台南東山小百岳崁頭山，下至孚佑宮仙公廟停車場上車，沿途林蔭蒼鬱、視野遼闊。",
+        terrainTip: "部分稜線為瘦稜與竹林路徑，請留意防滑與防蚊蟲。"
       },
       {
         id: "R14",
+        dateFull: "116年4月24日 (六)–4月26日 (一)｜3天2夜",
         month: "4月",
-        date: "4月24日 (六)–4月26日 (一)",
+        category: "百岳／高山縱走",
+        tagLabel: "雙小百岳＋翠峰山莊",
         title: "宜蘭小百岳＆太平山見晴古道三日遊",
-        days: "3日",
-        difficulty: "輕鬆級",
-        departTime: "（小群通知）",
-        dropoff: "太平山",
-        fee: "均攤（宿翠峰山莊）",
-        leader: "嚮導：聶足銀",
+        tagline: "入住一位難求的太平山翠峰山莊！順登鵲子山、三星山雙小百岳並搭蹦蹦車賞日出",
+        distance: "每日約 4–6 公里（分日健行）",
+        elevationGain: "每日約 +300m~+500m",
+        maxAltitude: "2,352 公尺",
+        duration: "3 天 2 夜",
+        guideName: "聶足銀",
+        guidePhone: "0980-336-200",
+        fee: "均攤（宿翠峰山莊｜含 200 萬元活動意外險）",
+        departTime: "（於該團 LINE 小群通知）",
+        dropoff: "宜蘭礁溪／太平山國家森林遊樂區",
         status: "hot",
         liveNote: "入住搶手翠峰山莊！賞日出、雲海與蹦蹦車！",
         lineGroupUrl: "",
-        desc: "第 1 天跑馬古道、鵲子山【小百岳】，來回約 5 小時，礁溪溫泉泡腳；第 2 天太平山見晴古道、三星山【小百岳】翠峰湖步道 4K，住宿翠峰山莊；第三天望洋山看日出、山毛櫸步道、蹦蹦車、檜木步道、鳩之澤煮玉米、蛋。"
+        desc: "第 1 天走訪礁溪跑馬古道與小百岳「鵲子山」，下山礁溪溫泉泡腳；第 2 天漫步全球最美小徑「見晴懷古步道」、登頂小百岳「三星山」與翠峰湖環山步道，夜宿翠峰山莊；第 3 天望洋山迎日出、台灣山毛櫸步道、搭乘蹦蹦車並至鳩之澤溫泉煮玉米、溫泉蛋。",
+        terrainTip: "山區清晨氣溫低，賞日出請備妥羽絨外套與毛帽，步道木棧道偶有露水濕滑請慢行。"
       },
       {
         id: "R15",
+        dateFull: "116年4月30日 (五)–5月4日 (二)｜5天全自理",
         month: "4月",
-        date: "4月30日 (五)–5月4日 (二)",
-        title: "雪山西稜（5天全自理）",
-        days: "5日",
-        difficulty: "挑戰級",
-        departTime: "（全自理小群通知）",
-        dropoff: "（全自理）",
-        fee: "均攤（5天全自理）",
-        leader: "嚮導：湯盛驊",
+        category: "百岳／高山縱走",
+        tagLabel: "雪霸經典縱走",
+        title: "雪山西稜",
+        tagline: "橫越火石山、頭鷹山、大雪山與中雪山，挑戰雪霸國家公園最經典原始長程縱走",
+        distance: "約 42.0 公里（5天縱走）",
+        elevationGain: "約 +3,200m / -3,400m",
+        maxAltitude: "3,886 公尺",
+        duration: "5 天 4 夜",
+        guideName: "湯盛驊",
+        guidePhone: "0919-635-826",
+        fee: "均攤（5天全自理｜含 200 萬高山險）",
+        departTime: "（於該團 LINE 小群通知）",
+        dropoff: "武陵農場進、大雪山230林道出",
         status: "recruiting",
-        liveNote: "4/30-5/4 五天全自理長程縱走，須提早報名申請入園！",
+        liveNote: "4/30–5/4 五天全自理長程縱走，須提早報名申請入園！",
         lineGroupUrl: "",
-        desc: "4 月 30 日至 5 月 4 日 5 天縱走全自理，提早報名以利辦理雪霸國家公園入園申請。"
+        desc: "4 月 30 日至 5 月 4 日 5 天縱走全自理，從雪山主峰西稜一路延伸至大雪山林道，沿途高山冷杉林、碎石坡與原始箭竹海交織，是百岳進階山友必收的夢幻路線。",
+        terrainTip: "五天重裝全自理路線，地形原始且部分林道需高繞，須提前報名辦理入園證並備齊重裝露營裝備。"
       }
     ];
 
-    /* =========================================================================
-       狀態與本機暫存管理
-       ========================================================================= */
-    let currentMonthFilter = "ALL";
-    let currentDiffFilter = "ALL";
+    let currentCatFilter = "ALL";
+    let currentDetailIndex = 0;
     let selectedTripIds = [];
     let titleClickCount = 0;
     let titleClickTimer = null;
@@ -981,7 +1115,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadCadreStatusOverrides();
       loadProfileDraft();
-      renderTrips();
+      renderTocList();
       updateSelectedCounter();
       setupFooterScrollObserver();
     });
@@ -1026,7 +1160,6 @@
         const sRaw = localStorage.getItem(CONFIG.STORAGE_SELECTED_KEY);
         if (sRaw) {
           const arr = JSON.parse(sRaw);
-          // 過濾掉已被幹部設為截止的行程
           selectedTripIds = arr.filter(id => {
             const t = TRIPS_DATA.find(item => item.id === id);
             return t && !STATUS_MAP[t.status]?.lockSelect;
@@ -1053,21 +1186,11 @@
       localStorage.setItem(CONFIG.STORAGE_SELECTED_KEY, JSON.stringify(selectedTripIds));
     }
 
-    /* =========================================================================
-       篩選器與捲動智慧避讓
-       ========================================================================= */
-    function setMonthFilter(month, btn) {
-      currentMonthFilter = month;
-      document.querySelectorAll("#monthFilters .chip").forEach(c => c.classList.remove("active"));
+    function setCatFilter(cat, btn) {
+      currentCatFilter = cat;
+      document.querySelectorAll("#catFilters .filter-pill").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
-      renderTrips();
-    }
-
-    function setDiffFilter(diff, btn) {
-      currentDiffFilter = diff;
-      document.querySelectorAll("#diffFilters .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderTrips();
+      renderTocList();
     }
 
     function setupFooterScrollObserver() {
@@ -1092,19 +1215,22 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    /* =========================================================================
-       渲染行程卡片（含狀態燈號與幹部即時調整面板）
-       ========================================================================= */
-    function renderTrips() {
-      const container = document.getElementById("tripListContainer");
+    function renderTocList() {
+      const container = document.getElementById("tocListContainer");
+      const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+
       const filtered = TRIPS_DATA.filter(t => {
-        const mOk = currentMonthFilter === "ALL" || t.month === currentMonthFilter;
-        const dOk = currentDiffFilter === "ALL" || t.difficulty === currentDiffFilter;
-        return mOk && dOk;
+        const catOk = currentCatFilter === "ALL" || t.category === currentCatFilter;
+        const kwOk = !kw ||
+          t.title.toLowerCase().includes(kw) ||
+          t.guideName.toLowerCase().includes(kw) ||
+          t.dateFull.toLowerCase().includes(kw) ||
+          t.tagline.toLowerCase().includes(kw);
+        return catOk && kwOk;
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">目前篩選條件無對應行程，請切換其他月份或難度。</div>`;
+        container.innerHTML = `<div class="handbook-card" style="text-align:center;color:var(--text-muted);">找不到符合關鍵字的行程，請嘗試其他搜尋字詞。</div>`;
         return;
       }
 
@@ -1113,75 +1239,188 @@
         const isClosed = st.lockSelect;
         const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
-        let btnText = "🤍 點此勾選報名此行程";
+        let regBtnText = "🤍 點此勾選報名";
         if (isClosed) {
-          btnText = st.label;
+          regBtnText = "⛔ 已截止報名";
         } else if (trip.status === "waitlist") {
-          btnText = isSelected ? "🟡 已勾選「候補登記」（點擊取消）" : "🟡 正取已滿・點此登記候補";
+          regBtnText = isSelected ? "🟡 已選候補（取消）" : "🟡 登記候補";
         } else if (isSelected) {
-          btnText = "✅ 已加入報名清單（點擊取消）";
+          regBtnText = "✅ 已加入報名（取消）";
         }
 
         return `
-          <article class="trip-card ${isSelected ? "selected" : ""} ${isClosed ? "closed-card" : ""}">
-            <div class="trip-top-row">
-              <span class="trip-date">[${trip.id}] ${trip.date}</span>
-              <span class="status-pill ${st.css}">${st.label}</span>
+          <article class="toc-card ${isSelected ? "selected-trip" : ""} ${isClosed ? "closed-trip" : ""}">
+            <div class="status-banner-lg ${st.css}">
+              <span>${st.label}</span>
+              <span style="font-size:13px;opacity:0.85;">[${trip.id}]</span>
             </div>
 
-            ${trip.liveNote ? `<div class="live-note-bar">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
+            ${trip.liveNote ? `<div class="live-callout">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
 
-            <h3 class="trip-title">${trip.title}</h3>
-
-            <div class="badge-row">
-              <span class="badge badge-diff">${trip.difficulty}</span>
-              <span class="badge badge-fee">💰 ${trip.fee}</span>
-              <span class="badge badge-time">⏰ ${trip.departTime}</span>
-              ${trip.dropoff && trip.dropoff !== "（待公告）" ? `<span class="badge badge-bus">📍 下車點：${trip.dropoff}</span>` : ""}
+            <div class="toc-meta-row">
+              <span class="date-pill-dark">${trip.dateFull}</span>
+              <span class="cat-pill-amber">${trip.tagLabel}</span>
             </div>
 
-            <div class="leader-line">🧭 ${trip.leader}</div>
+            <h2 class="toc-title">${trip.title}</h2>
+            <p class="toc-tagline">${escapeHTML(trip.tagline)}</p>
 
-            <details class="trip-details">
-              <summary>📖 展開查看路線簡介與特色說明 ▾</summary>
-              <p>${escapeHTML(trip.desc)}</p>
-            </details>
+            <div class="guide-chip-row">
+              <span>🧭 嚮導（主帶）：<strong>${escapeHTML(trip.guideName)}</strong></span>
+              <a class="phone-pill" href="tel:${trip.guidePhone.replace(/-/g, "")}">📞 ${escapeHTML(trip.guidePhone)}</a>
+            </div>
 
-            <!-- 山友報名勾選按鈕 -->
-            <div class="member-only">
-              <button class="select-trip-btn" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
-                ${btnText}
+            <div class="toc-btn-row member-only">
+              <button class="btn btn-outline" onclick="openTripDetail('${trip.id}')">📖 行程詳情</button>
+              <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
+                ${regBtnText}
               </button>
             </div>
 
-            <!-- 幹部專屬：狀態標籤與 LINE 小群設定器 -->
             <div class="cadre-editor-box cadre-only">
-              <div style="font-weight:800;color:#92400E;margin-bottom:8px;">🎛️ 幹部狀態設定（${trip.id}）</div>
+              <div style="font-weight:800;color:#92400E;margin-bottom:8px;">🎛️ 幹部狀態設定（${trip.id} ${trip.title}）</div>
               <div class="form-grid">
                 <div>
                   <label>報名狀態標籤</label>
                   <select onchange="updateTripField('${trip.id}', 'status', this.value)">
-                    <option value="recruiting" ${trip.status === "recruiting" ? "selected" : ""}>🟢 招募中</option>
-                    <option value="sprint30" ${trip.status === "sprint30" ? "selected" : ""}>🔥 已成團・衝刺30人降團費</option>
-                    <option value="hot" ${trip.status === "hot" ? "selected" : ""}>🚀 火熱搶位中</option>
-                    <option value="waitlist" ${trip.status === "waitlist" ? "selected" : ""}>🟡 正取已滿・開放候補</option>
-                    <option value="full" ${trip.status === "full" ? "selected" : ""}>⛔ 已額滿截止</option>
+                    <option value="recruiting" ${trip.status === "recruiting" ? "selected" : ""}>🟢 招募中・熱烈報名</option>
+                    <option value="sprint30" ${trip.status === "sprint30" ? "selected" : ""}>🔥 已成團！衝刺30人降團費</option>
+                    <option value="hot" ${trip.status === "hot" ? "selected" : ""}>🚀 火熱搶位中・席次有限</option>
+                    <option value="waitlist" ${trip.status === "waitlist" ? "selected" : ""}>🟡 正取已滿・開放候補登記</option>
+                    <option value="full" ${trip.status === "full" ? "selected" : ""}>⛔ 已額滿截止報名</option>
                     <option value="draft" ${trip.status === "draft" ? "selected" : ""}>⏳ 籌備中暫不開放</option>
                   </select>
                 </div>
                 <div>
-                  <label>即時熱度／進度短語（顯示於卡片醒目處）</label>
+                  <label>即時進度短語</label>
                   <input type="text" value="${escapeHTML(trip.liveNote)}" placeholder="例：目前24人，再6人車上退差額！" oninput="updateTripField('${trip.id}', 'liveNote', this.value)" />
                 </div>
               </div>
               <div style="margin-top:8px;">
-                <label>LINE 臨時小群邀請連結（報名完成收據頁顯示）</label>
-                <input type="text" value="${escapeHTML(trip.lineGroupUrl)}" placeholder="貼上 https://line.me/ti/g/... 邀請網址" oninput="updateTripField('${trip.id}', 'lineGroupUrl', this.value)" />
+                <label>LINE 臨時小群邀請連結</label>
+                <input type="text" value="${escapeHTML(trip.lineGroupUrl)}" placeholder="貼上 https://line.me/ti/g/... 網址" oninput="updateTripField('${trip.id}', 'lineGroupUrl', this.value)" />
               </div>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    function openTripDetail(tripId) {
+      const idx = TRIPS_DATA.findIndex(t => t.id === tripId);
+      if (idx === -1) return;
+      currentDetailIndex = idx;
+      document.getElementById("tocView").style.display = "none";
+      document.getElementById("detailView").style.display = "block";
+      renderDetailPage();
+      window.scrollTo({ top: 100, behavior: "smooth" });
+    }
+
+    function showTocView() {
+      document.getElementById("detailView").style.display = "none";
+      document.getElementById("tocView").style.display = "block";
+      renderTocList();
+    }
+
+    function navigateTrip(step) {
+      const nextIdx = currentDetailIndex + step;
+      if (nextIdx < 0 || nextIdx >= TRIPS_DATA.length) return;
+      currentDetailIndex = nextIdx;
+      renderDetailPage();
+      window.scrollTo({ top: 100, behavior: "smooth" });
+    }
+
+    function renderDetailPage() {
+      const trip = TRIPS_DATA[currentDetailIndex];
+      const st = STATUS_MAP[trip.status] || STATUS_MAP.recruiting;
+      const isClosed = st.lockSelect;
+      const isSelected = !isClosed && selectedTripIds.includes(trip.id);
+
+      document.getElementById("prevTripBtn").disabled = currentDetailIndex === 0;
+      document.getElementById("nextTripBtn").disabled = currentDetailIndex === TRIPS_DATA.length - 1;
+
+      let regBtnText = "🤍 點此勾選報名此行程";
+      if (isClosed) regBtnText = st.label;
+      else if (trip.status === "waitlist") regBtnText = isSelected ? "🟡 已勾選候補（點擊取消）" : "🟡 正取已滿・登記候補";
+      else if (isSelected) regBtnText = "✅ 已加入報名清單（點擊取消）";
+
+      document.getElementById("detailContentContainer").innerHTML = `
+        <section class="handbook-card">
+          <div class="status-banner-lg ${st.css}">
+            <span>${st.label}</span>
+            <span style="font-size:13px;">[${trip.id}]</span>
+          </div>
+          ${trip.liveNote ? `<div class="live-callout">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
+
+          <div class="toc-meta-row">
+            <span class="date-pill-dark">${trip.dateFull}</span>
+            <span class="cat-pill-amber">${trip.tagLabel}</span>
+          </div>
+          <h2 style="font-size:26px;font-weight:900;color:var(--primary);margin:6px 0 8px 0;">${trip.title}</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:16px;">${escapeHTML(trip.tagline)}</p>
+        </section>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">預估總距離</div>
+            <div class="metric-value">${escapeHTML(trip.distance)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">總爬升／下降</div>
+            <div class="metric-value">${escapeHTML(trip.elevationGain)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">最高海拔</div>
+            <div class="metric-value">${escapeHTML(trip.maxAltitude)}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">預估步程時間</div>
+            <div class="metric-value">${escapeHTML(trip.duration)}</div>
+          </div>
+        </div>
+
+        <section class="handbook-card">
+          <h3 style="margin:0 0 12px 0;font-size:19px;font-weight:900;color:var(--primary);">📋 一、行程基本資料與嚮導窗口</h3>
+          <div class="info-table-row">
+            <div class="info-th">嚮導（主帶）</div>
+            <div class="info-td">
+              ${escapeHTML(trip.guideName)}
+              <div style="margin-top:4px;">
+                <a class="phone-pill" href="tel:${trip.guidePhone.replace(/-/g, "")}">📞 ${escapeHTML(trip.guidePhone)}</a>
+              </div>
+            </div>
+          </div>
+          <div class="info-table-row">
+            <div class="info-th">代辦費用</div>
+            <div class="info-td">${escapeHTML(trip.fee)}</div>
+          </div>
+          <div class="info-table-row">
+            <div class="info-th">發車／報到</div>
+            <div class="info-td">${escapeHTML(trip.departTime)}</div>
+          </div>
+          <div class="info-table-row">
+            <div class="info-th">下車地點</div>
+            <div class="info-td">${escapeHTML(trip.dropoff)}</div>
+          </div>
+          <div class="info-table-row">
+            <div class="info-th">報名方式</div>
+            <div class="info-td"><span style="background:var(--primary-pale);color:var(--primary);padding:3px 10px;border-radius:8px;font-size:14px;">本網頁線上隱密報名＋自動入 LINE 小群</span></div>
+          </div>
+
+          <div class="terrain-alert-box">
+            <strong>⛰️ 路線特色介紹：</strong>${escapeHTML(trip.desc)}
+          </div>
+          <div class="terrain-alert-box" style="border-left-color:var(--accent);background:#FFFBEB;">
+            <strong>⚠️ 地形與裝備提醒：</strong>${escapeHTML(trip.terrainTip)}
+          </div>
+
+          <div class="member-only" style="margin-top:16px;">
+            <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" style="width:100%;min-height:52px;font-size:17px;" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
+              ${regBtnText}
+            </button>
+          </div>
+        </section>
+      `;
     }
 
     function toggleSelectTrip(tripId) {
@@ -1191,28 +1430,31 @@
       const idx = selectedTripIds.indexOf(tripId);
       if (idx > -1) {
         selectedTripIds.splice(idx, 1);
+        showToast(`已從報名清單移除「${trip.title}」`);
       } else {
         selectedTripIds.push(tripId);
+        showToast(`✅ 已加入「${trip.title}」（請至下方填寫資料送出）`);
       }
       saveSelectedTrips();
-      renderTrips();
       updateSelectedCounter();
+      if (document.getElementById("detailView").style.display === "block") {
+        renderDetailPage();
+      } else {
+        renderTocList();
+      }
     }
 
     function updateSelectedCounter() {
       document.getElementById("selectedCount").textContent = selectedTripIds.length;
     }
 
-    /* =========================================================================
-       山友送出報名（單通道背景直寫 Google 試算表＋全屏收據串接 LINE 小群）
-       ========================================================================= */
     function submitRegistration() {
       if (isSubmitting) return;
       saveProfileDraft();
 
       if (selectedTripIds.length === 0) {
         showToast("⚠️ 請至少勾選 1 趟想參加的行程！");
-        window.scrollTo({ top: 180, behavior: "smooth" });
+        window.scrollTo({ top: 150, behavior: "smooth" });
         return;
       }
 
@@ -1244,7 +1486,7 @@
       const chosenTrips = TRIPS_DATA.filter(t => selectedTripIds.includes(t.id));
       const tripSummaryForSheet = chosenTrips.map(t => {
         const tag = t.status === "waitlist" ? "[候補]" : "[正取登記]";
-        return `${t.id} ${t.date} ${t.title}${tag}`;
+        return `${t.id} ${t.dateFull.split("｜")[0]} ${t.title}${tag}`;
       }).join("；");
 
       isSubmitting = true;
@@ -1252,7 +1494,6 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "⏳ 正在傳送報名資料至協會後台...";
 
-      // 單一標準隱藏表單通道（嚴禁混用 fetch 造成重複寫入）
       if (CONFIG.ENABLE_GOOGLE_FORM && CONFIG.GOOGLE_FORM_ACTION.startsWith("http")) {
         document.getElementById("gf_name").value = name;
         document.getElementById("gf_phone").value = phone;
@@ -1275,11 +1516,11 @@
           const isWait = t.status === "waitlist";
           const lineBtn = t.lineGroupUrl
             ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(t.lineGroupUrl)}" target="_blank" rel="noopener">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
-            : `<div style="margin-top:6px;font-size:13px;color:var(--text-muted);">📌 該行程 LINE 臨時小群連結尚未開放，總幹事建群後將於大群通知。</div>`;
+            : `<div style="margin-top:6px;font-size:13px;color:var(--text-muted);">📌 該行程 LINE 臨時小群連結尚未開放，建群後將於大群通知。</div>`;
           return `
             <div class="line-group-item">
-              <div><strong>[${t.id}] ${t.date} ${escapeHTML(t.title)}</strong> ${isWait ? '<span style="color:#B45309;">（候補登記）</span>' : ''}</div>
-              <div style="font-size:14px;color:var(--text-muted);">費用：${escapeHTML(t.fee)}｜${escapeHTML(t.leader)}</div>
+              <div><strong>[${t.id}] ${escapeHTML(t.dateFull.split("｜")[0])} ${escapeHTML(t.title)}</strong> ${isWait ? '<span style="color:#B45309;">（候補登記）</span>' : ''}</div>
+              <div style="font-size:14px;color:var(--text-muted);">費用：${escapeHTML(t.fee)}｜嚮導：${escapeHTML(t.guideName)}</div>
               ${lineBtn}
             </div>
           `;
@@ -1287,7 +1528,7 @@
 
         document.getElementById("receiptDetailBox").innerHTML = `
           <div style="font-size:13px;color:var(--text-muted);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
-            報名送出時間：${timeStr} ${CONFIG.ENABLE_GOOGLE_FORM ? "（已同步寫入協會 Google 試算表）" : "（本機預覽模式：尚未綁定 Google 表單網址）"}
+            報名送出時間：${timeStr} ${CONFIG.ENABLE_GOOGLE_FORM ? "（已同步寫入協會 Google 試算表）" : "（預覽模式：待填入 Google 表單網址即可同步入表）"}
           </div>
           <div><strong>👤 報名山友：</strong>${escapeHTML(name)}（${escapeHTML(phone)}）</div>
           <div><strong>🚌 上車地點：</strong>${escapeHTML(pickup)}｜<strong>餐食：</strong>${escapeHTML(meal)}</div>
@@ -1295,7 +1536,7 @@
         `;
 
         isReceiptShowing = true;
-        document.getElementById("memberRegWorkspace").style.display = "none";
+        document.getElementById("mainWorkspace").style.display = "none";
         document.getElementById("stickyFooter").classList.add("hidden-by-scroll");
         document.getElementById("receiptScreen").style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1306,14 +1547,12 @@
     function returnToEditForm() {
       isReceiptShowing = false;
       document.getElementById("receiptScreen").style.display = "none";
-      document.getElementById("memberRegWorkspace").style.display = "block";
+      document.getElementById("mainWorkspace").style.display = "block";
       document.getElementById("stickyFooter").classList.remove("hidden-by-scroll");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* =========================================================================
-       幹部狀態設定器與設定碼匯出
-       ========================================================================= */
+    /* 連點主標題 5 下解鎖幹部模式 */
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
@@ -1325,32 +1564,19 @@
       }
     });
 
-    function promptCadreUnlock() {
-      if (document.body.classList.contains("cadre-mode")) {
-        showToast("目前已在幹部狀態管理模式中");
-        return;
-      }
-      const pwd = prompt("請輸入永青幹部通行碼（預設 2027）：");
-      if (pwd === CONFIG.CADRE_PASSCODE) {
-        enterCadreMode();
-      } else if (pwd !== null) {
-        showToast("❌ 通行碼錯誤，請重新確認");
-      }
-    }
-
     function enterCadreMode() {
       document.body.classList.add("cadre-mode");
       isReceiptShowing = false;
       document.getElementById("receiptScreen").style.display = "none";
-      document.getElementById("memberRegWorkspace").style.display = "block";
-      renderTrips();
+      document.getElementById("mainWorkspace").style.display = "block";
+      showTocView();
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast("🛡️ 已解鎖幹部狀態標示管理模式");
     }
 
     function exitCadreMode() {
       document.body.classList.remove("cadre-mode");
-      renderTrips();
+      renderTocList();
       showToast("已切換回山友報名畫面");
     }
 
@@ -1359,9 +1585,8 @@
       if (!trip) return;
       trip[field] = value;
       saveCadreStatusOverrides();
-      // 若切換的是狀態燈號，即時重繪卡片頂部徽章
       if (field === "status") {
-        renderTrips();
+        renderTocList();
       }
     }
 
@@ -1371,20 +1596,21 @@
       const ta = document.getElementById("codeExportText");
       box.style.display = "block";
       ta.value = codeStr;
-      copyToClipboard(codeStr, "📋 已複製最新 TRIPS_DATA 設定碼！請貼回 GitHub 覆蓋即可同步全體山友");
+      copyToClipboard(codeStr, "📋 已複製最新 TRIPS_DATA 設定碼！");
     }
 
     function copyLinePromoText() {
       const hotTrips = TRIPS_DATA.filter(t => ["sprint30", "hot", "waitlist"].includes(t.status));
       const list = hotTrips.length ? hotTrips : TRIPS_DATA.filter(t => t.status === "recruiting").slice(0, 4);
       const lines = [
-        "🏔️【台南市永青山岳協會｜1–4月精選行程熱烈報名中！】",
-        "隱密線上登記、個資自動記憶免重打，報名完成直接加入該團 LINE 臨時小群！",
+        "🏔️【台南市永青山岳協會｜116年1–4月精選行程熱烈報名中！】",
+        "數位手冊介紹＋線上隱密登記（個資自動記憶免重打），報名完成直接加入該團 LINE 臨時小群！",
         ""
       ];
       list.forEach(t => {
         const st = STATUS_MAP[t.status]?.label || "";
-        lines.push(`• ${t.date} ${t.title}【${st}】`);
+        lines.push(`• ${t.dateFull.split("｜")[0]} ${t.title}【${st}】`);
+        lines.push(`  └ 嚮導：${t.guideName}（${t.guidePhone}）`);
         if (t.liveNote) lines.push(`  └ ${t.liveNote}`);
       });
       lines.push("", "👉 線上報名看板網址：【請填入您的 GitHub Pages 網址】");
