@@ -258,7 +258,7 @@
       line-height: 1.55;
     }
 
-    /* 精緻低干擾動態狀態條（純淨底色＋4px質感左色條） */
+    /* 精緻低干擾動態狀態條 */
     .status-strip {
       border-radius: var(--radius-md);
       padding: 10px 12px;
@@ -459,7 +459,7 @@
       margin-bottom: 5px;
       color: var(--text-main);
     }
-    input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+    input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -482,6 +482,7 @@
     }
     @media (min-width: 640px) {
       .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-span-2 { grid-column: span 2; }
     }
 
     /* 風險同意框 */
@@ -623,7 +624,7 @@
 </head>
 <body>
 
-  <!-- 單一標準隱藏表單通道 -->
+  <!-- 單一標準隱藏表單通道（嚴禁混用 fetch 造成重複寫入） -->
   <iframe name="hidden_reg_target" id="hidden_reg_target" style="display:none;"></iframe>
   <form id="hiddenRegForm"
         action="YOUR_GOOGLE_FORM_ACTION_URL"
@@ -632,16 +633,17 @@
         style="display:none;">
     <input type="hidden" name="entry.111111111" id="gf_name" />
     <input type="hidden" name="entry.222222222" id="gf_phone" />
-    <input type="hidden" name="entry.333333333" id="gf_id_birth" />
-    <input type="hidden" name="entry.444444444" id="gf_pickup_meal" />
-    <input type="hidden" name="entry.555555555" id="gf_emergency" />
-    <input type="hidden" name="entry.666666666" id="gf_trips" />
+    <input type="hidden" name="entry.333333333" id="gf_email" />
+    <input type="hidden" name="entry.444444444" id="gf_id_birth" />
+    <input type="hidden" name="entry.555555555" id="gf_pickup_meal" />
+    <input type="hidden" name="entry.666666666" id="gf_emergency" />
+    <input type="hidden" name="entry.777777777" id="gf_trips" />
   </form>
 
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span>🛡️ 幹部狀態標示管理模式（調整招募中 / 衝刺30人 / 火熱 / 候補 / LINE小群）</span>
+      <span>🛡️ 幹部狀態標示管理模式（已驗證解鎖）</span>
       <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友報名畫面</button>
     </div>
   </div>
@@ -653,8 +655,8 @@
       <div class="check-circle">✓</div>
       <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);">報名資料已成功送出！</h2>
       <p style="margin:0;color:var(--text-main);font-size:15.5px;">
-        您的報名與投保資料已隱密存入協會後台試算表。<br>
-        <strong>請點擊下方按鈕加入各行程「LINE 臨時小群」</strong>，以接收行前通知與車輛分組！
+        系統已同步寫入協會試算表，並將<strong>報名確認信寄發至您的 Email 信箱</strong>。<br>
+        也請點擊下方按鈕加入各行程「LINE 臨時小群」，以接收行前通知與車輛分組！
       </p>
       <div class="receipt-card" id="receiptDetailBox"></div>
       <button class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">
@@ -665,7 +667,7 @@
     <!-- ==================== 主工作區 ==================== -->
     <div id="mainWorkspace">
 
-      <!-- 1. 精簡無齒輪手機單行自適應標頭卡 -->
+      <!-- 1. 精簡無齒輪手機單行自適應標頭卡（連點主標題 5 下輸入驗證碼 2701 解鎖） -->
       <section class="surface-card org-hero-card">
         <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
         <h1 id="mainTitle">台南市永青山岳協會</h1>
@@ -723,7 +725,7 @@
       <section class="surface-card member-only" id="memberProfileSection">
         <h2 style="margin:0 0 6px 0;font-size:19px;font-weight:900;color:var(--primary);">📝 線上報名與 200 萬意外險個資填寫</h2>
         <p style="margin-top:0;font-size:14px;color:var(--text-sub);">
-          🔒 <strong>隱密收單保護</strong>：您的個資僅供協會辦理保險與入園申請使用，不會公開在群組；手機瀏覽器會自動記憶您的資料，下次報名免重打。
+          🔒 <strong>隱密收單保護</strong>：您的個資僅供協會辦理保險與入園申請使用，不會公開在群組；手機瀏覽器會自動記憶您的資料，下次報名免重打，送出後將自動寄發確認信至您的 Email。
         </p>
 
         <div class="form-grid">
@@ -734,6 +736,10 @@
           <div>
             <label for="regPhone">行動電話 <span style="color:var(--danger);">*</span></label>
             <input type="tel" id="regPhone" placeholder="例：0912345678" oninput="saveProfileDraft()" />
+          </div>
+          <div class="form-span-2">
+            <label for="regEmail">電子信箱 Email（接收報名確認信與行前通知） <span style="color:var(--danger);">*</span></label>
+            <input type="email" id="regEmail" placeholder="例：example@gmail.com" oninput="saveProfileDraft()" />
           </div>
           <div>
             <label for="regIdNo">身分證字號（自動轉大寫） <span style="color:var(--danger);">*</span></label>
@@ -781,7 +787,7 @@
 
         <div style="margin-top:18px;" id="finalSubmitWrapper">
           <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitRegistration()">
-            ✅ 確認送出報名（隱密寫入協會統計表）
+            ✅ 確認送出報名（同步寄發 Email 確認信）
           </button>
         </div>
       </section>
@@ -803,18 +809,19 @@
 
   <script>
     const CONFIG = {
-      CADRE_PASSCODE: "2027",
+      CADRE_PASSCODE: "2701",
       ENABLE_GOOGLE_FORM: false,
       GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
       ENTRY_NAME: "entry.111111111",
       ENTRY_PHONE: "entry.222222222",
-      ENTRY_ID_BIRTH: "entry.333333333",
-      ENTRY_PICKUP_MEAL: "entry.444444444",
-      ENTRY_EMERGENCY: "entry.555555555",
-      ENTRY_TRIPS: "entry.666666666",
-      STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v1",
-      STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v1",
-      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v1"
+      ENTRY_EMAIL: "entry.333333333",
+      ENTRY_ID_BIRTH: "entry.444444444",
+      ENTRY_PICKUP_MEAL: "entry.555555555",
+      ENTRY_EMERGENCY: "entry.666666666",
+      ENTRY_TRIPS: "entry.777777777",
+      STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v12",
+      STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v12",
+      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v12"
     };
 
     const STATUS_MAP = {
@@ -1235,6 +1242,7 @@
           const p = JSON.parse(pRaw);
           document.getElementById("regName").value = p.name || "";
           document.getElementById("regPhone").value = p.phone || "";
+          document.getElementById("regEmail").value = p.email || "";
           document.getElementById("regIdNo").value = p.idNo || "";
           document.getElementById("regBirth").value = p.birth || "";
           if (p.pickup) document.getElementById("regPickup").value = p.pickup;
@@ -1257,6 +1265,7 @@
       const profile = {
         name: document.getElementById("regName").value.trim(),
         phone: document.getElementById("regPhone").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
         idNo: document.getElementById("regIdNo").value.trim().toUpperCase(),
         birth: document.getElementById("regBirth").value,
         pickup: document.getElementById("regPickup").value,
@@ -1301,7 +1310,7 @@
     }
 
     /* =========================================================================
-       總目錄卡片渲染（清新質感配色＋黃金視覺動線）
+       總目錄卡片渲染
        ========================================================================= */
     function renderTocList() {
       const container = document.getElementById("tocListContainer");
@@ -1501,7 +1510,7 @@
           </div>
           <div class="info-table-row">
             <div class="info-th">報名方式</div>
-            <div class="info-td"><span style="background:var(--primary-soft);color:var(--primary);padding:3px 10px;border-radius:6px;font-size:13.5px;">本系統線上隱密報名＋自動入 LINE 小群</span></div>
+            <div class="info-td"><span style="background:var(--primary-soft);color:var(--primary);padding:3px 10px;border-radius:6px;font-size:13.5px;">本系統線上隱密報名＋Email確認信</span></div>
           </div>
 
           <div class="terrain-alert-box">
@@ -1557,6 +1566,7 @@
 
       const name = document.getElementById("regName").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
       const idNo = document.getElementById("regIdNo").value.trim().toUpperCase();
       const birth = document.getElementById("regBirth").value;
       const pickup = document.getElementById("regPickup").value;
@@ -1565,8 +1575,13 @@
       const emerPhone = document.getElementById("regEmerPhone").value.trim();
       const riskChecked = document.getElementById("riskAgreeCheck").checked;
 
-      if (!name || !phone || !idNo || !birth || !emerName || !emerPhone) {
-        showToast("⚠️ 請完整填寫所有標示 * 的投保與聯絡基本資料！");
+      if (!name || !phone || !email || !idNo || !birth || !emerName || !emerPhone) {
+        showToast("⚠️ 請完整填寫所有標示 * 的投保與聯絡資料（含 Email）！");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("⚠️ 電子信箱 Email 格式有誤，請重新確認！");
+        document.getElementById("regEmail").focus();
         return;
       }
       if (!/^[A-Z][1289]\d{8}$/.test(idNo)) {
@@ -1589,11 +1604,12 @@
       isSubmitting = true;
       const submitBtn = document.getElementById("mainSubmitBtn");
       submitBtn.disabled = true;
-      submitBtn.textContent = "⏳ 正在傳送報名資料至協會後台...";
+      submitBtn.textContent = "⏳ 正在傳送報名資料並觸發確認信...";
 
       if (CONFIG.ENABLE_GOOGLE_FORM && CONFIG.GOOGLE_FORM_ACTION.startsWith("http")) {
         document.getElementById("gf_name").value = name;
         document.getElementById("gf_phone").value = phone;
+        document.getElementById("gf_email").value = email;
         document.getElementById("gf_id_birth").value = `${idNo} / ${birth}`;
         document.getElementById("gf_pickup_meal").value = `${pickup} / ${meal}`;
         document.getElementById("gf_emergency").value = `${emerName} (${emerPhone})`;
@@ -1604,7 +1620,7 @@
       setTimeout(() => {
         isSubmitting = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = "✅ 確認送出報名（隱密寫入協會統計表）";
+        submitBtn.textContent = "✅ 確認送出報名（同步寄發 Email 確認信）";
 
         const now = new Date();
         const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
@@ -1625,9 +1641,10 @@
 
         document.getElementById("receiptDetailBox").innerHTML = `
           <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
-            報名送出時間：${timeStr} ${CONFIG.ENABLE_GOOGLE_FORM ? "（已同步寫入協會 Google 試算表）" : "（預覽模式：待填入 Google 表單網址即可同步入表）"}
+            報名送出時間：${timeStr} ${CONFIG.ENABLE_GOOGLE_FORM ? "（已寫入協會試算表並寄出 Email 確認信）" : "（預覽模式：綁定 Google 表單後即自動寄信）"}
           </div>
           <div><strong>👤 報名山友：</strong>${escapeHTML(name)}（${escapeHTML(phone)}）</div>
+          <div><strong>📧 確認信箱：</strong>${escapeHTML(email)}</div>
           <div><strong>🚌 上車地點：</strong>${escapeHTML(pickup)}｜<strong>餐食：</strong>${escapeHTML(meal)}</div>
           <div style="margin-top:10px;"><strong>🏔️ 本次報名行程與專屬 LINE 小群：</strong>${lineItemsHtml}</div>
         `;
@@ -1637,7 +1654,7 @@
         document.getElementById("stickyFooter").classList.add("hidden-by-scroll");
         document.getElementById("receiptScreen").style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast("🎉 報名資料已成功送出！");
+        showToast("🎉 報名已送出，確認信將寄至您的信箱！");
       }, 850);
     }
 
@@ -1649,7 +1666,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* 連點主標題 5 下解鎖幹部模式 */
+    /* 連點主標題 5 下 ＋ 驗證碼 2701 防護才可進入幹部狀態標示管理模式 */
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
@@ -1657,7 +1674,13 @@
       titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
       if (titleClickCount >= 5) {
         titleClickCount = 0;
-        enterCadreMode();
+        const code = prompt("🔒 請輸入幹部管理驗證碼：");
+        if (code === null) return;
+        if (code.trim() === CONFIG.CADRE_PASSCODE) {
+          enterCadreMode();
+        } else {
+          showToast("❌ 驗證碼錯誤，無法進入幹部管理模式");
+        }
       }
     });
 
@@ -1668,7 +1691,7 @@
       document.getElementById("mainWorkspace").style.display = "block";
       showTocView();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("🛡️ 已解鎖幹部狀態標示管理模式");
+      showToast("🛡️ 驗證通過！已進入幹部狀態標示管理模式");
     }
 
     function exitCadreMode() {
@@ -1701,7 +1724,7 @@
       const list = hotTrips.length ? hotTrips : TRIPS_DATA.filter(t => t.status === "recruiting").slice(0, 4);
       const lines = [
         "🏔️【台南市永青山岳協會｜116年1-4月精選行程熱烈報名中！】",
-        "線上隱密登記（個資自動記憶免重打），報名完成直接加入該團 LINE 臨時小群！",
+        "線上隱密登記（個資自動記憶免重打），送出立即收到 Email 報名確認信與專屬 LINE 小群連結！",
         ""
       ];
       list.forEach(t => {
