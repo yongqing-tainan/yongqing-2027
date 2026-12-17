@@ -1225,7 +1225,7 @@
           TRIPS_DATA.forEach(t => {
             const r = remoteMap[t.id];
             if (r) {
-              const rawSt = String(r.status || "").trim().toLowerCase();
+              const rawSt = String(r.status || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
               if (rawSt && STATUS_MAP[rawSt]) {
                 t.status = rawSt;
                 changed = true;
@@ -1390,7 +1390,7 @@
       }
 
       container.innerHTML = filtered.map(trip => {
-        const stKey = String(trip.status || "recruiting").trim().toLowerCase();
+        const stKey = String(trip.status || "recruiting").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
         const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
         const isClosed = st.lockSelect;
         const isSelected = !isClosed && selectedTripIds.includes(trip.id);
@@ -1494,7 +1494,7 @@
 
     function renderDetailPage() {
       const trip = TRIPS_DATA[currentDetailIndex];
-      const stKey = String(trip.status || "recruiting").trim().toLowerCase();
+      const stKey = String(trip.status || "recruiting").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
         const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
       const isClosed = st.lockSelect;
       const isSelected = !isClosed && selectedTripIds.includes(trip.id);
@@ -1760,9 +1760,36 @@
     function updateTripField(tripId, field, value) {
       const trip = TRIPS_DATA.find(t => t.id === tripId);
       if (!trip) return;
-      trip[field] = value;
+      const cleanValue = field === "status"
+        ? String(value || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase()
+        : String(value || "").trim();
+      trip[field] = cleanValue;
       saveCadreStatusOverrides();
       if (field === "status") renderTocList();
+
+      if (CONFIG.STATUS_API_URL && CONFIG.STATUS_API_URL.startsWith("http")) {
+        fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            passcode: CONFIG.CADRE_PASSCODE,
+            id: tripId,
+            field: field,
+            value: cleanValue
+          })
+        })
+        .then(res => res.json())
+        .then(res => {
+          if (res && res.ok) {
+            showToast(`☁️ 已同步寫回試算表（${tripId}）`);
+          } else {
+            showToast("⚠️ 試算表寫回失敗：" + (res?.error || "驗證未通過"));
+          }
+        })
+        .catch(() => {
+          showToast("⚠️ 無法連線至試算表 API，請確認 Apps Script 已重新部署");
+        });
+      }
     }
 
     function copyTripsDataCode() {
