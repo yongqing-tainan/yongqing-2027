@@ -1218,22 +1218,31 @@
 
     function syncRemoteStatus() {
       if (!CONFIG.STATUS_API_URL || !CONFIG.STATUS_API_URL.startsWith("http")) return;
-      fetch(CONFIG.STATUS_API_URL + "?t=" + Date.now())
+      fetch(CONFIG.STATUS_API_URL + "?t=" + Date.now(), { cache: "no-store" })
         .then(res => res.json())
         .then(remoteMap => {
+          let changed = false;
           TRIPS_DATA.forEach(t => {
-            if (remoteMap[t.id]) {
-              if (remoteMap[t.id].status && STATUS_MAP[remoteMap[t.id].status]) {
-                t.status = remoteMap[t.id].status;
+            const r = remoteMap[t.id];
+            if (r) {
+              const rawSt = String(r.status || "").trim().toLowerCase();
+              if (rawSt && STATUS_MAP[rawSt]) {
+                t.status = rawSt;
+                changed = true;
               }
-              if (remoteMap[t.id].liveNote !== undefined) {
-                t.liveNote = remoteMap[t.id].liveNote;
+              if (r.liveNote !== undefined) {
+                t.liveNote = String(r.liveNote || "");
+                changed = true;
               }
-              if (remoteMap[t.id].lineGroupUrl !== undefined) {
-                t.lineGroupUrl = remoteMap[t.id].lineGroupUrl;
+              if (r.lineGroupUrl !== undefined) {
+                t.lineGroupUrl = String(r.lineGroupUrl || "");
+                changed = true;
               }
             }
           });
+          if (changed) {
+            localStorage.removeItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
+          }
           selectedTripIds = selectedTripIds.filter(id => {
             const t = TRIPS_DATA.find(item => item.id === id);
             return t && !STATUS_MAP[t.status]?.lockSelect;
@@ -1381,7 +1390,8 @@
       }
 
       container.innerHTML = filtered.map(trip => {
-        const st = STATUS_MAP[trip.status] || STATUS_MAP.recruiting;
+        const stKey = String(trip.status || "recruiting").trim().toLowerCase();
+        const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
         const isClosed = st.lockSelect;
         const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
@@ -1484,7 +1494,8 @@
 
     function renderDetailPage() {
       const trip = TRIPS_DATA[currentDetailIndex];
-      const st = STATUS_MAP[trip.status] || STATUS_MAP.recruiting;
+      const stKey = String(trip.status || "recruiting").trim().toLowerCase();
+        const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
       const isClosed = st.lockSelect;
       const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
