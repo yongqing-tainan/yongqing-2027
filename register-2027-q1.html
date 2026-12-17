@@ -290,6 +290,8 @@
     .st-hot        { background: #FEF5F5; color: #991B1B; border-left-color: #DC2626; }
     .st-waitlist   { background: #FEFCE8; color: #854D0E; border-left-color: #CA8A04; }
     .st-full       { background: #F4F5F6; color: #475569; border-left-color: #94A3B8; }
+    .st-closed     { background: #F4F5F6; color: #475569; border-left-color: #64748B; }
+    .st-cancelled  { background: #FEF2F2; color: #991B1B; border-left-color: #991B1B; }
     .st-draft      { background: #F4F8FE; color: #1E40AF; border-left-color: #3B82F6; }
 
     /* 純淨嚮導列 */
@@ -679,7 +681,7 @@
       <section class="surface-card cadre-only" id="cadreConsole">
         <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態標示與造勢控制台</h2>
         <p style="margin-top:0;color:var(--text-sub);font-size:14.5px;">
-          在下方各行程卡片可直接調整<strong>狀態標籤</strong>、填寫<strong>即時進度短語</strong>與貼上 <strong>LINE 臨時小群連結</strong>。調整完畢後，請複製設定碼貼回 GitHub 更新全體山友畫面：
+          若已綁定「Google 試算表雲端控管表（方法 B）」，請直接至試算表修改即可讓全體山友同步生效。您也可在此處預覽狀態標籤或複製設定碼與招生公告：
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button class="btn btn-accent" onclick="copyTripsDataCode()">📋 一鍵複製最新 TRIPS_DATA 設定碼</button>
@@ -807,6 +809,7 @@
   <script>
     const CONFIG = {
       CADRE_PASSCODE: "2701",
+      STATUS_API_URL: "", // 貼上 Google Apps Script 部署後的 /exec 網址，即可雲端即時同步狀態
       L2_1_PROFILE_URL: "https://docs.google.com/forms/d/e/YOUR_L2_1_MEMBER_PROFILE_FORM/viewform",
       ENABLE_GOOGLE_FORM: false,
       GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
@@ -828,6 +831,8 @@
       hot:        { label: "🚀 火熱搶位中・席次有限", css: "st-hot", lockSelect: false },
       waitlist:   { label: "🟡 正取已滿・開放候補登記", css: "st-waitlist", lockSelect: false },
       full:       { label: "⛔ 已額滿截止報名", css: "st-full", lockSelect: true },
+      closed:     { label: "🛑 截止報名", css: "st-closed", lockSelect: true },
+      cancelled:  { label: "✖️ 本團停辦", css: "st-cancelled", lockSelect: true },
       draft:      { label: "⏳ 籌備中暫不開放", css: "st-draft", lockSelect: true }
     };
 
@@ -1208,7 +1213,41 @@
       renderTocList();
       updateSelectedCounter();
       setupFooterScrollObserver();
+      syncRemoteStatus();
     });
+
+    function syncRemoteStatus() {
+      if (!CONFIG.STATUS_API_URL || !CONFIG.STATUS_API_URL.startsWith("http")) return;
+      fetch(CONFIG.STATUS_API_URL)
+        .then(res => res.json())
+        .then(remoteMap => {
+          TRIPS_DATA.forEach(t => {
+            if (remoteMap[t.id]) {
+              if (remoteMap[t.id].status && STATUS_MAP[remoteMap[t.id].status]) {
+                t.status = remoteMap[t.id].status;
+              }
+              if (remoteMap[t.id].liveNote !== undefined) {
+                t.liveNote = remoteMap[t.id].liveNote;
+              }
+              if (remoteMap[t.id].lineGroupUrl !== undefined) {
+                t.lineGroupUrl = remoteMap[t.id].lineGroupUrl;
+              }
+            }
+          });
+          selectedTripIds = selectedTripIds.filter(id => {
+            const t = TRIPS_DATA.find(item => item.id === id);
+            return t && !STATUS_MAP[t.status]?.lockSelect;
+          });
+          saveSelectedTrips();
+          updateSelectedCounter();
+          if (document.getElementById("detailView").style.display === "block") {
+            renderDetailPage();
+          } else {
+            renderTocList();
+          }
+        })
+        .catch(() => {});
+    }
 
     function loadCadreStatusOverrides() {
       try {
@@ -1316,6 +1355,12 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function getClosedBtnText(status) {
+      if (status === "cancelled") return "✖️ 已停辦";
+      if (status === "draft") return "⏳ 籌備中";
+      return "⛔ 已截止";
+    }
+
     function renderTocList() {
       const container = document.getElementById("tocListContainer");
       const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1342,7 +1387,7 @@
 
         let regBtnText = "🤍 勾選報名";
         if (isClosed) {
-          regBtnText = "⛔ 已截止";
+          regBtnText = getClosedBtnText(trip.status);
         } else if (trip.status === "waitlist") {
           regBtnText = isSelected ? "🟡 已選候補" : "🟡 登記候補";
         } else if (isSelected) {
@@ -1393,6 +1438,8 @@
                     <option value="hot" ${trip.status === "hot" ? "selected" : ""}>🚀 火熱搶位中・席次有限</option>
                     <option value="waitlist" ${trip.status === "waitlist" ? "selected" : ""}>🟡 正取已滿・開放候補登記</option>
                     <option value="full" ${trip.status === "full" ? "selected" : ""}>⛔ 已額滿截止報名</option>
+                    <option value="closed" ${trip.status === "closed" ? "selected" : ""}>🛑 截止報名</option>
+                    <option value="cancelled" ${trip.status === "cancelled" ? "selected" : ""}>✖️ 本團停辦</option>
                     <option value="draft" ${trip.status === "draft" ? "selected" : ""}>⏳ 籌備中暫不開放</option>
                   </select>
                 </div>
