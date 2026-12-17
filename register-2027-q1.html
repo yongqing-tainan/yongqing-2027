@@ -1770,6 +1770,7 @@
       if (CONFIG.STATUS_API_URL && CONFIG.STATUS_API_URL.startsWith("http")) {
         fetch(CONFIG.STATUS_API_URL, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             passcode: CONFIG.CADRE_PASSCODE,
@@ -1778,16 +1779,11 @@
             value: cleanValue
           })
         })
-        .then(res => res.json())
-        .then(res => {
-          if (res && res.ok) {
-            showToast(`☁️ 已同步寫回試算表（${tripId}）`);
-          } else {
-            showToast("⚠️ 試算表寫回失敗：" + (res?.error || "驗證未通過"));
-          }
+        .then(() => {
+          showToast(`☁️ 已送出更新至試算表（${tripId}）`);
         })
         .catch(() => {
-          showToast("⚠️ 無法連線至試算表 API，請確認 Apps Script 已重新部署");
+          showToast("⚠️ 無法連線至試算表 API，請確認網路與部署狀態");
         });
       }
     }
