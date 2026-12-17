@@ -119,9 +119,7 @@
     }
 
     /* 2. 篩選與搜尋區 */
-    .filter-card {
-      padding: 16px;
-    }
+    .filter-card { padding: 16px; }
     .pill-grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -148,9 +146,7 @@
       border-color: var(--primary);
       box-shadow: 0 3px 10px rgba(20, 54, 42, 0.2);
     }
-    .search-input-wrap {
-      position: relative;
-    }
+    .search-input-wrap { position: relative; }
     .search-input-wrap input {
       width: 100%;
       min-height: 44px;
@@ -161,7 +157,6 @@
       font-size: 15px;
       color: var(--text-main);
       font-family: inherit;
-      transition: all 0.15s ease;
     }
     .search-input-wrap input:focus {
       outline: none;
@@ -179,7 +174,7 @@
       pointer-events: none;
     }
 
-    /* 3. 行程卡片（雜誌目錄美學） */
+    /* 3. 行程卡片 */
     .toc-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
@@ -258,7 +253,7 @@
       line-height: 1.55;
     }
 
-    /* 精緻低干擾動態狀態條 */
+    /* 動態狀態條 */
     .status-strip {
       border-radius: var(--radius-md);
       padding: 10px 12px;
@@ -273,10 +268,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .status-label-text {
-      font-size: 14.5px;
-      font-weight: 800;
-    }
+    .status-label-text { font-size: 14.5px; font-weight: 800; }
     .fee-chip {
       font-size: 13px;
       font-weight: 800;
@@ -293,7 +285,6 @@
       font-size: 13.5px;
       font-weight: 600;
     }
-
     .st-recruiting { background: #F4FAF7; color: #166534; border-left-color: #16A34A; }
     .st-sprint30   { background: #FFF8F1; color: #9A3412; border-left-color: #EA580C; }
     .st-hot        { background: #FEF5F5; color: #991B1B; border-left-color: #DC2626; }
@@ -301,7 +292,7 @@
     .st-full       { background: #F4F5F6; color: #475569; border-left-color: #94A3B8; }
     .st-draft      { background: #F4F8FE; color: #1E40AF; border-left-color: #3B82F6; }
 
-    /* 純淨嚮導資訊列 */
+    /* 純淨嚮導列 */
     .guide-bar {
       display: flex;
       align-items: center;
@@ -331,7 +322,7 @@
       text-decoration: none;
     }
 
-    /* 底部單行雙按鈕 */
+    /* 單行雙按鈕 */
     .toc-btn-row {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
@@ -343,7 +334,7 @@
       font-size: 15px;
     }
 
-    /* 獨立行程內頁導覽列 */
+    /* 獨立內頁導覽 */
     .detail-nav-bar {
       display: flex;
       justify-content: space-between;
@@ -364,12 +355,8 @@
       box-shadow: var(--shadow-sm);
       white-space: nowrap;
     }
-    .nav-pill-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .nav-pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* 內頁四格數據儀表板 */
     .metrics-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -384,19 +371,9 @@
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
     }
-    .metric-label {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .metric-value {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--primary);
-    }
+    .metric-label { font-size: 12.5px; color: var(--text-sub); font-weight: 700; margin-bottom: 3px; }
+    .metric-value { font-size: 18px; font-weight: 900; color: var(--primary); }
 
-    /* 內頁基本資料表 */
     .info-table-row {
       display: grid;
       grid-template-columns: 98px 1fr;
@@ -405,19 +382,9 @@
       border-bottom: 1px dashed var(--border);
       align-items: start;
     }
-    .info-table-row:last-child {
-      border-bottom: none;
-    }
-    .info-th {
-      color: var(--text-sub);
-      font-weight: 700;
-      font-size: 14.5px;
-    }
-    .info-td {
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 15.5px;
-    }
+    .info-table-row:last-child { border-bottom: none; }
+    .info-th { color: var(--text-sub); font-weight: 700; font-size: 14.5px; }
+    .info-td { color: var(--text-main); font-weight: 800; font-size: 15.5px; }
     .terrain-alert-box {
       background: var(--bg-subtle);
       border-left: 4px solid var(--primary-mid);
@@ -452,6 +419,30 @@
     .btn-line { background: #06C755; color: #FFFFFF; }
     .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 14px; }
 
+    /* L2-1 分流提示框 */
+    .profile-gate-box {
+      background: var(--primary-soft);
+      border: 1.5px solid #B7CCC1;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .profile-gate-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0 0 8px 0;
+    }
+    .gate-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 540px) {
+      .gate-btn-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     label {
       display: block;
       font-weight: 700;
@@ -459,7 +450,7 @@
       margin-bottom: 5px;
       color: var(--text-main);
     }
-    input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
+    input[type="text"], input[type="tel"], input[type="email"], select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -470,6 +461,7 @@
       color: var(--text-main);
       font-family: inherit;
     }
+    textarea { min-height: 90px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary-mid);
@@ -485,13 +477,30 @@
       .form-span-2 { grid-column: span 2; }
     }
 
-    /* 風險同意框 */
+    /* 簡填打勾區 */
+    .quick-check-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid #CBD5CF;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
     .risk-box {
       background: #FFF8F6;
       border: 1.5px solid #F5C6CB;
       border-radius: var(--radius-md);
       padding: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text-main);
     }
     .risk-label {
       display: flex;
@@ -503,7 +512,7 @@
       font-size: 14.5px;
       color: #7F1D1D;
     }
-    .risk-label input[type="checkbox"] {
+    .check-label input[type="checkbox"], .risk-label input[type="checkbox"] {
       width: 21px;
       height: 21px;
       margin-top: 2px;
@@ -538,22 +547,14 @@
       align-items: center;
       gap: 12px;
     }
-    .selected-counter {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .selected-counter span {
-      color: var(--accent);
-      font-size: 20px;
-    }
+    .selected-counter { font-size: 15.5px; font-weight: 800; color: var(--primary); }
+    .selected-counter span { color: var(--accent); font-size: 20px; }
 
-    /* 幹部狀態編輯面板 */
+    /* 幹部模式 */
     .cadre-only { display: none; }
     body.cadre-mode .cadre-only { display: block; }
     body.cadre-mode .cadre-banner { display: block; }
     body.cadre-mode .member-only { display: none; }
-
     .cadre-editor-box {
       background: #FFFBEB;
       border: 1.5px solid #F59E0B;
@@ -674,11 +675,11 @@
         <div class="hero-subtitle">116年1-4月行程報名暨個資填寫系統</div>
       </section>
 
-      <!-- ==================== 幹部專屬：狀態標示與設定同步控制台 ==================== -->
+      <!-- ==================== 幹部專屬控制台 ==================== -->
       <section class="surface-card cadre-only" id="cadreConsole">
         <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態標示與造勢控制台</h2>
         <p style="margin-top:0;color:var(--text-sub);font-size:14.5px;">
-          在下方各行程卡片可直接調整<strong>狀態標籤</strong>（招募中、已成團衝刺 30 人降團費、火熱搶位中、滿團候補）、填寫<strong>即時進度短語</strong>與貼上 <strong>LINE 臨時小群連結</strong>。調整完畢後，請複製設定碼貼回 GitHub 更新全體山友畫面：
+          在下方各行程卡片可直接調整<strong>狀態標籤</strong>、填寫<strong>即時進度短語</strong>與貼上 <strong>LINE 臨時小群連結</strong>。調整完畢後，請複製設定碼貼回 GitHub 更新全體山友畫面：
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button class="btn btn-accent" onclick="copyTripsDataCode()">📋 一鍵複製最新 TRIPS_DATA 設定碼</button>
@@ -721,74 +722,70 @@
         <div id="detailContentContainer"></div>
       </div>
 
-      <!-- ==================== 山友報名與投保基本資料表單 ==================== -->
+      <!-- ==================== L2-1 分流與快速報名區 ==================== -->
       <section class="surface-card member-only" id="memberProfileSection">
-        <h2 style="margin:0 0 6px 0;font-size:19px;font-weight:900;color:var(--primary);">📝 線上報名與 200 萬意外險個資填寫</h2>
-        <p style="margin-top:0;font-size:14px;color:var(--text-sub);">
-          🔒 <strong>隱密收單保護</strong>：您的個資僅供協會辦理保險與入園申請使用，不會公開在群組；手機瀏覽器會自動記憶您的資料，下次報名免重打，送出後將自動寄發確認信至您的 Email。
-        </p>
+        <h2 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">📝 確認報名與送出</h2>
 
-        <div class="form-grid">
-          <div>
-            <label for="regName">姓名（身分證本名，投保用） <span style="color:var(--danger);">*</span></label>
-            <input type="text" id="regName" placeholder="請輸入本名" oninput="saveProfileDraft()" />
+        <!-- 第一步：提示是否已填過個人基本資料 -->
+        <div class="profile-gate-box">
+          <div class="profile-gate-title">🔍 送出前請確認：您是否填寫過協會【個人基本資料】？</div>
+          <div style="font-size:14px;color:var(--text-main);">
+            • 若您是<strong>首次參加或個資／緊急聯絡人有異動</strong>，請先前往「L2-1 會員基本資料填寫」完成建檔再回來送出。<br>
+            • 若您<strong>已填過且資料無異動</strong>，只需勾選下方確認項目並填寫備註即可快速送出！
           </div>
-          <div>
-            <label for="regPhone">行動電話 <span style="color:var(--danger);">*</span></label>
-            <input type="tel" id="regPhone" placeholder="例：0912345678" oninput="saveProfileDraft()" />
-          </div>
-          <div class="form-span-2">
-            <label for="regEmail">電子信箱 Email（接收報名確認信與行前通知） <span style="color:var(--danger);">*</span></label>
-            <input type="email" id="regEmail" placeholder="例：example@gmail.com" oninput="saveProfileDraft()" />
-          </div>
-          <div>
-            <label for="regIdNo">身分證字號（自動轉大寫） <span style="color:var(--danger);">*</span></label>
-            <input type="text" id="regIdNo" maxlength="10" placeholder="例：R123456789" oninput="this.value=this.value.toUpperCase().trim();saveProfileDraft();" />
-          </div>
-          <div>
-            <label for="regBirth">出生年月日（投保用） <span style="color:var(--danger);">*</span></label>
-            <input type="date" id="regBirth" onchange="saveProfileDraft()" />
-          </div>
-          <div>
-            <label for="regPickup">活動上車地點 <span style="color:var(--danger);">*</span></label>
-            <select id="regPickup" onchange="saveProfileDraft()">
-              <option value="1.仁德區公所">1. 仁德區公所</option>
-              <option value="2.永康區麥當勞前（永大路二段916號）" selected>2. 永康區麥當勞前（永大路二段916號）</option>
-              <option value="3.永康交流道">3. 永康交流道</option>
-              <option value="4.麻豆（舊和欣客運對面）">4. 麻豆（舊和欣客運對面）</option>
-              <option value="其他（於小群內另行通知）">其他（於小群內另行通知）</option>
-            </select>
-          </div>
-          <div>
-            <label for="regMeal">餐食習慣</label>
-            <select id="regMeal" onchange="saveProfileDraft()">
-              <option value="葷食" selected>葷食</option>
-              <option value="素食（全素/蛋奶素）">素食（全素/蛋奶素）</option>
-            </select>
-          </div>
-          <div>
-            <label for="regEmerName">緊急聯絡人姓名 <span style="color:var(--danger);">*</span></label>
-            <input type="text" id="regEmerName" placeholder="請輸入家人或緊急聯絡人" oninput="saveProfileDraft()" />
-          </div>
-          <div>
-            <label for="regEmerPhone">緊急聯絡人電話 <span style="color:var(--danger);">*</span></label>
-            <input type="tel" id="regEmerPhone" placeholder="例：0987654321" oninput="saveProfileDraft()" />
+          <div class="gate-btn-grid">
+            <button type="button" class="btn btn-outline" id="btnNeedProfile" onclick="goToL2Profile()">
+              ❌ 尚未填過（轉 L2-1 建檔）
+            </button>
+            <button type="button" class="btn btn-primary" id="btnHasProfile" onclick="showQuickSubmitArea()">
+              ✅ 已填過（快速簡填送出）
+            </button>
           </div>
         </div>
 
-        <div class="risk-box">
-          <label class="risk-label" for="riskAgreeCheck">
-            <input type="checkbox" id="riskAgreeCheck" />
-            <span>
-              我已詳閱行程簡介與地形提醒，確認自身體能健康狀況適合參與，並自備頭燈、雨具、保暖層等安全裝備；同時知悉並同意永青山岳協會規範：<strong>「若因故未能參加，須於活動出發前的星期一晚上九時前通知本會方可退費；出發前 10 日內（含當日）臨時取消者，需負擔全額活動費用。」</strong>
-            </span>
-          </label>
-        </div>
+        <!-- 第二步：已填過個資 → 僅簡填確認勾選＋一個備註欄位（搭配隱形記憶之身分核對） -->
+        <div id="quickSubmitArea" style="display:none;">
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div>
+              <label for="regName">姓名（本名，供核對建檔資料） <span style="color:var(--danger);">*</span></label>
+              <input type="text" id="regName" placeholder="請輸入本名" oninput="saveProfileDraft()" />
+            </div>
+            <div>
+              <label for="regPhone">行動電話 <span style="color:var(--danger);">*</span></label>
+              <input type="tel" id="regPhone" placeholder="例：0912345678" oninput="saveProfileDraft()" />
+            </div>
+            <div class="form-span-2">
+              <label for="regEmail">電子信箱 Email（接收報名確認信） <span style="color:var(--danger);">*</span></label>
+              <input type="email" id="regEmail" placeholder="例：example@gmail.com" oninput="saveProfileDraft()" />
+            </div>
+          </div>
 
-        <div style="margin-top:18px;" id="finalSubmitWrapper">
-          <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitRegistration()">
-            ✅ 確認送出報名（同步寄發 Email 確認信）
-          </button>
+          <div class="quick-check-box">
+            <label class="check-label" for="profileConfirmedCheck">
+              <input type="checkbox" id="profileConfirmedCheck" />
+              <span>本人確認已完成【L2-1 會員基本資料建檔】（含身分證、生日、緊急聯絡人），且目前資料無須異動。</span>
+            </label>
+          </div>
+
+          <div>
+            <label for="regNote">備註欄位（選填：如上車點異動、素食需求、匯款後五碼等）</label>
+            <textarea id="regNote" placeholder="例：永康交流道上車／全素／匯款後五碼 12345（無特殊需求可留白）" oninput="saveProfileDraft()"></textarea>
+          </div>
+
+          <div class="risk-box">
+            <label class="risk-label" for="riskAgreeCheck">
+              <input type="checkbox" id="riskAgreeCheck" />
+              <span>
+                我已詳閱行程簡介與地形提醒，確認自身體能健康狀況適合參與，並自備頭燈、雨具、保暖層等安全裝備；同時知悉並同意永青山岳協會規範：<strong>「若因故未能參加，須於活動出發前的星期一晚上九時前通知本會方可退費；出發前 10 日內（含當日）臨時取消者，需負擔全額活動費用。」</strong>
+              </span>
+            </label>
+          </div>
+
+          <div style="margin-top:18px;" id="finalSubmitWrapper">
+            <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitRegistration()">
+              ✅ 確認送出報名（同步寄發 Email 確認信）
+            </button>
+          </div>
         </div>
       </section>
 
@@ -800,7 +797,7 @@
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="selected-counter">已勾選：<span id="selectedCount">0</span> 趟行程</div>
-      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 填個資 / 送出 ↓</button>
+      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 確認 / 送出 ↓</button>
     </div>
   </div>
 
@@ -810,6 +807,7 @@
   <script>
     const CONFIG = {
       CADRE_PASSCODE: "2701",
+      L2_1_PROFILE_URL: "https://docs.google.com/forms/d/e/YOUR_L2_1_MEMBER_PROFILE_FORM/viewform",
       ENABLE_GOOGLE_FORM: false,
       GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
       ENTRY_NAME: "entry.111111111",
@@ -1243,12 +1241,7 @@
           document.getElementById("regName").value = p.name || "";
           document.getElementById("regPhone").value = p.phone || "";
           document.getElementById("regEmail").value = p.email || "";
-          document.getElementById("regIdNo").value = p.idNo || "";
-          document.getElementById("regBirth").value = p.birth || "";
-          if (p.pickup) document.getElementById("regPickup").value = p.pickup;
-          if (p.meal) document.getElementById("regMeal").value = p.meal;
-          document.getElementById("regEmerName").value = p.emerName || "";
-          document.getElementById("regEmerPhone").value = p.emerPhone || "";
+          document.getElementById("regNote").value = p.note || "";
         }
         const sRaw = localStorage.getItem(CONFIG.STORAGE_SELECTED_KEY);
         if (sRaw) {
@@ -1266,18 +1259,32 @@
         name: document.getElementById("regName").value.trim(),
         phone: document.getElementById("regPhone").value.trim(),
         email: document.getElementById("regEmail").value.trim(),
-        idNo: document.getElementById("regIdNo").value.trim().toUpperCase(),
-        birth: document.getElementById("regBirth").value,
-        pickup: document.getElementById("regPickup").value,
-        meal: document.getElementById("regMeal").value,
-        emerName: document.getElementById("regEmerName").value.trim(),
-        emerPhone: document.getElementById("regEmerPhone").value.trim()
+        note: document.getElementById("regNote").value.trim()
       };
       localStorage.setItem(CONFIG.STORAGE_PROFILE_KEY, JSON.stringify(profile));
     }
 
     function saveSelectedTrips() {
       localStorage.setItem(CONFIG.STORAGE_SELECTED_KEY, JSON.stringify(selectedTripIds));
+    }
+
+    function goToL2Profile() {
+      saveSelectedTrips();
+      const targetUrl = CONFIG.L2_1_PROFILE_URL;
+      if (!targetUrl || targetUrl.includes("YOUR_L2_1_MEMBER_PROFILE_FORM")) {
+        showToast("ℹ️ 尚未綁定 L2-1 會員基本資料表單網址，請幹部於 CONFIG 區填入！");
+        return;
+      }
+      window.open(targetUrl, "_blank", "noopener");
+      showToast("↗ 已開啟【L2-1 會員基本資料表單】，填寫完成後請回來點「✅ 已填過」送出！");
+    }
+
+    function showQuickSubmitArea() {
+      const area = document.getElementById("quickSubmitArea");
+      area.style.display = "block";
+      document.getElementById("btnHasProfile").classList.add("btn-accent");
+      document.getElementById("btnHasProfile").classList.remove("btn-primary");
+      area.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function setCatFilter(cat, btn) {
@@ -1288,7 +1295,7 @@
     }
 
     function setupFooterScrollObserver() {
-      const target = document.getElementById("finalSubmitWrapper");
+      const target = document.getElementById("memberProfileSection");
       const footer = document.getElementById("stickyFooter");
       if (!target || !footer || !("IntersectionObserver" in window)) return;
 
@@ -1300,7 +1307,7 @@
             footer.classList.remove("hidden-by-scroll");
           }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.1 });
       observer.observe(target);
     }
 
@@ -1309,9 +1316,6 @@
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    /* =========================================================================
-       總目錄卡片渲染
-       ========================================================================= */
     function renderTocList() {
       const container = document.getElementById("tocListContainer");
       const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -1539,7 +1543,7 @@
         showToast(`已從報名清單移除「${trip.title}」`);
       } else {
         selectedTripIds.push(tripId);
-        showToast(`✅ 已加入「${trip.title}」（請至下方填個資送出）`);
+        showToast(`✅ 已加入「${trip.title}」（請滑至下方確認送出）`);
       }
       saveSelectedTrips();
       updateSelectedCounter();
@@ -1567,16 +1571,12 @@
       const name = document.getElementById("regName").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
       const email = document.getElementById("regEmail").value.trim();
-      const idNo = document.getElementById("regIdNo").value.trim().toUpperCase();
-      const birth = document.getElementById("regBirth").value;
-      const pickup = document.getElementById("regPickup").value;
-      const meal = document.getElementById("regMeal").value;
-      const emerName = document.getElementById("regEmerName").value.trim();
-      const emerPhone = document.getElementById("regEmerPhone").value.trim();
+      const note = document.getElementById("regNote").value.trim();
+      const profileConfirmed = document.getElementById("profileConfirmedCheck").checked;
       const riskChecked = document.getElementById("riskAgreeCheck").checked;
 
-      if (!name || !phone || !email || !idNo || !birth || !emerName || !emerPhone) {
-        showToast("⚠️ 請完整填寫所有標示 * 的投保與聯絡資料（含 Email）！");
+      if (!name || !phone || !email) {
+        showToast("⚠️ 請填寫姓名、行動電話與 Email 以便核對並寄發確認信！");
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -1584,9 +1584,9 @@
         document.getElementById("regEmail").focus();
         return;
       }
-      if (!/^[A-Z][1289]\d{8}$/.test(idNo)) {
-        showToast("⚠️ 身分證字號格式有誤，請檢查是否為 1 碼英文＋9 碼數字！");
-        document.getElementById("regIdNo").focus();
+      if (!profileConfirmed) {
+        showToast("⚠️ 請勾選確認已完成【L2-1 會員基本資料建檔】！");
+        document.getElementById("profileConfirmedCheck").focus();
         return;
       }
       if (!riskChecked) {
@@ -1610,9 +1610,9 @@
         document.getElementById("gf_name").value = name;
         document.getElementById("gf_phone").value = phone;
         document.getElementById("gf_email").value = email;
-        document.getElementById("gf_id_birth").value = `${idNo} / ${birth}`;
-        document.getElementById("gf_pickup_meal").value = `${pickup} / ${meal}`;
-        document.getElementById("gf_emergency").value = `${emerName} (${emerPhone})`;
+        document.getElementById("gf_id_birth").value = "已於L2-1建檔";
+        document.getElementById("gf_pickup_meal").value = note || "無備註";
+        document.getElementById("gf_emergency").value = "同L2-1建檔資料";
         document.getElementById("gf_trips").value = tripSummaryForSheet;
         document.getElementById("hiddenRegForm").submit();
       }
@@ -1645,7 +1645,7 @@
           </div>
           <div><strong>👤 報名山友：</strong>${escapeHTML(name)}（${escapeHTML(phone)}）</div>
           <div><strong>📧 確認信箱：</strong>${escapeHTML(email)}</div>
-          <div><strong>🚌 上車地點：</strong>${escapeHTML(pickup)}｜<strong>餐食：</strong>${escapeHTML(meal)}</div>
+          <div><strong>📝 備註事項：</strong>${escapeHTML(note || "無")}</div>
           <div style="margin-top:10px;"><strong>🏔️ 本次報名行程與專屬 LINE 小群：</strong>${lineItemsHtml}</div>
         `;
 
@@ -1666,7 +1666,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* 連點主標題 5 下 ＋ 驗證碼 2701 防護才可進入幹部狀態標示管理模式 */
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
@@ -1705,9 +1704,7 @@
       if (!trip) return;
       trip[field] = value;
       saveCadreStatusOverrides();
-      if (field === "status") {
-        renderTocList();
-      }
+      if (field === "status") renderTocList();
     }
 
     function copyTripsDataCode() {
@@ -1724,7 +1721,7 @@
       const list = hotTrips.length ? hotTrips : TRIPS_DATA.filter(t => t.status === "recruiting").slice(0, 4);
       const lines = [
         "🏔️【台南市永青山岳協會｜116年1-4月精選行程熱烈報名中！】",
-        "線上隱密登記（個資自動記憶免重打），送出立即收到 Email 報名確認信與專屬 LINE 小群連結！",
+        "線上隱密登記（個資已建檔者勾選確認即可快速送出），立即收到 Email 報名確認信與專屬 LINE 小群連結！",
         ""
       ];
       list.forEach(t => {
