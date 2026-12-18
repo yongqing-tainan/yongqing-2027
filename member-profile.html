@@ -25,10 +25,7 @@
       --radius-md: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -41,13 +38,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 24px; }
 
-    /* 質感白卡基礎樣式 */
     .surface-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
@@ -57,7 +49,6 @@
       border: 1px solid rgba(20, 54, 42, 0.06);
     }
 
-    /* 1. 精緻手冊標頭卡 */
     .org-hero-card {
       text-align: center;
       padding: 24px 14px 22px;
@@ -95,16 +86,44 @@
       letter-spacing: 0.4px;
     }
 
-    /* 提示說明條 */
-    .notice-box {
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (min-width: 540px) {
+      .entry-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .entry-card-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .entry-card-btn:hover { border-color: var(--primary-mid); background: var(--primary-soft); }
+    .entry-card-btn.accent-btn { border-color: rgba(200, 109, 31, 0.35); background: var(--accent-soft); }
+    .entry-card-btn.accent-btn:hover { border-color: var(--accent); }
+    .entry-icon { font-size: 28px; margin-bottom: 6px; }
+    .entry-title { font-size: 17px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+    .entry-desc { font-size: 13.5px; color: var(--text-sub); }
+
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       background: var(--primary-soft);
       border-left: 4px solid var(--primary-mid);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 10px 14px;
       margin-bottom: 14px;
       font-size: 14.5px;
       color: var(--primary);
-      line-height: 1.6;
+      font-weight: 700;
     }
 
     .section-title {
@@ -119,37 +138,17 @@
       padding-bottom: 8px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 600px) {
       .form-grid { grid-template-columns: 1fr 1fr; }
       .form-span-2 { grid-column: span 2; }
     }
 
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 14.5px;
-      margin-bottom: 5px;
-      color: var(--text-main);
-    }
+    label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; color: var(--text-main); }
     .req { color: var(--danger); margin-left: 2px; }
-    .hint {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      margin-top: 4px;
-      display: block;
-    }
+    .hint { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; display: block; }
 
-    input[type="text"],
-    input[type="tel"],
-    input[type="email"],
-    input[type="date"],
-    select,
-    textarea {
+    input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -159,8 +158,8 @@
       background: #FFFFFF;
       color: var(--text-main);
       font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    input[readonly] { background: #EDF2EF; color: var(--text-sub); cursor: not-allowed; }
     textarea { min-height: 92px; resize: vertical; }
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -168,7 +167,6 @@
       box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
     }
 
-    /* 隱私同意區塊 */
     .privacy-box {
       background: #FFF8F1;
       border: 1.5px solid #F3D0B1;
@@ -188,14 +186,9 @@
       line-height: 1.55;
     }
     .check-label input[type="checkbox"] {
-      width: 21px;
-      height: 21px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--primary);
+      width: 21px; height: 21px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary);
     }
 
-    /* 通用按鈕 */
     .btn {
       min-height: 48px;
       padding: 10px 18px;
@@ -216,19 +209,11 @@
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
-    .btn-sm { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+    .btn-sm { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    @media (min-width: 540px) {
-      .btn-row { grid-template-columns: 1fr 2fr; }
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+    @media (min-width: 540px) { .btn-row { grid-template-columns: 1fr 2fr; } }
 
-    /* 完成收據畫面 */
     .receipt-screen {
       display: none;
       background: #FFFFFF;
@@ -240,15 +225,9 @@
       text-align: center;
     }
     .check-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--primary); color: #FFFFFF; font-size: 32px;
+      display: flex; align-items: center; justify-content: center;
       margin: 0 auto 14px auto;
     }
     .receipt-card {
@@ -264,20 +243,12 @@
 
     .toast {
       position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #14362A;
-      color: #FFFFFF;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14.5px;
-      z-index: 2000;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      display: none;
-      max-width: 90%;
-      text-align: center;
+      top: 20px; left: 50%; transform: translateX(-50%);
+      background: #14362A; color: #FFFFFF;
+      padding: 11px 20px; border-radius: 999px;
+      font-weight: 700; font-size: 14.5px;
+      z-index: 2000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      display: none; max-width: 90%; text-align: center;
     }
   </style>
 </head>
@@ -292,26 +263,75 @@
       <div class="hero-subtitle">L2-1 會員基本資料新增與維護系統</div>
     </section>
 
-    <!-- 2. 完成畫面 -->
+    <!-- 2. 入口選擇區（新增 vs 維護） -->
+    <section class="surface-card" id="entryScreen">
+      <h2 class="section-title">🔐 請選擇您要執行的項目</h2>
+      <p style="margin:0 0 8px 0;font-size:14.5px;color:var(--text-sub);">
+        為防止誤改他人資料，修改既有個資需先驗證身分；首次建檔請直接選擇「新增山友資料」。
+      </p>
+      <div class="entry-grid">
+        <button type="button" class="entry-card-btn" onclick="openCreateMode()">
+          <div class="entry-icon">➕</div>
+          <div class="entry-title">新增山友資料</div>
+          <div class="entry-desc">首次參加或尚未建檔，直接進入空白表單填寫</div>
+        </button>
+        <button type="button" class="entry-card-btn accent-btn" onclick="openLoginScreen()">
+          <div class="entry-icon">✏️</div>
+          <div class="entry-title">維護（已有資料）</div>
+          <div class="entry-desc">輸入身分證與密碼，自動帶出先前資料供修改</div>
+        </button>
+      </div>
+      <div style="margin-top:16px;text-align:center;">
+        <a class="btn btn-outline btn-sm" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+      </div>
+    </section>
+
+    <!-- 3. 維護登入驗證畫面 -->
+    <section class="surface-card" id="loginScreen" style="display:none;">
+      <div class="mode-bar">
+        <span>🔐 維護模式：身分驗證</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回選擇</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="loginIdNo">身分證號碼<span class="req">*</span></label>
+          <input type="text" id="loginIdNo" placeholder="例：A123456789" maxlength="10" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')" />
+        </div>
+        <div>
+          <label for="loginPwd">驗證密碼（共 8 碼）<span class="req">*</span></label>
+          <input type="password" id="loginPwd" placeholder="身分證後4碼 + 手機後4碼" maxlength="8" />
+          <span class="hint">例：身分證後4碼 6789 + 手機後4碼 5678 → 67895678</span>
+        </div>
+      </div>
+      <div class="btn-row" style="grid-template-columns:1fr;">
+        <button type="button" class="btn btn-accent" id="loginBtn" onclick="verifyAndLoadProfile()">
+          🔓 驗證並帶出我的基本資料
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 完成畫面 -->
     <section class="receipt-screen" id="receiptScreen">
       <div class="check-circle">✓</div>
-      <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);">個人基本資料已成功送出！</h2>
+      <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);" id="receiptTitle">個人基本資料已成功送出！</h2>
       <p style="margin:0;color:var(--text-main);font-size:15.5px;">
-        系統已將您的建檔／維護資料安全寫入協會獨立資料庫。<br>
+        系統已將您的資料安全寫入協會獨立資料庫。<br>
         未來報名行程時，只需勾選「已填過（快速簡填送出）」即可快速完成報名！
       </p>
       <div class="receipt-card" id="receiptDetailBox"></div>
       <div style="display:grid;gap:10px;">
-        <a class="btn btn-accent" href="register-2027-q1.html">🏔️ 返回行程報名系統（快速報名）</a>
-        <button class="btn btn-outline" onclick="returnToEditForm()">✏️ 繼續修改或新增下一筆資料</button>
+        <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回入口網站</a>
+        <a class="btn btn-primary" href="https://yongqing-tainan.github.io/yongqing-2027/register-2027-q1.html">🏔️ 前往行程報名系統</a>
+        <button class="btn btn-outline" onclick="backToEntry()">✏️ 繼續新增／維護其他資料</button>
       </div>
     </section>
 
-    <!-- 3. 主表單工作區 -->
-    <div id="formWorkspace">
+    <!-- 5. 主表單工作區 -->
+    <div id="formWorkspace" style="display:none;">
 
-      <div class="notice-box">
-        🔒 <strong>獨立資料庫隱私保護：</strong>本頁資料專供協會辦理入山入園申請、200 萬高山險／意外險投保及緊急聯絡使用，與一般行程報名表分開獨立存放。<strong>若資料有異動，重新填寫並送出即自動以最新資料為準（系統會依身分證號碼進行更新維護）。</strong>
+      <div class="mode-bar">
+        <span id="formModeLabel">➕ 新增山友資料模式</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回選擇</button>
       </div>
 
       <section class="surface-card">
@@ -325,7 +345,7 @@
           <div>
             <label for="mIdNo">2. 身分證號碼<span class="req">*</span></label>
             <input type="text" id="mIdNo" placeholder="例：A123456789" maxlength="10" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')" />
-            <span class="hint">系統以身分證號碼識別新增或更新維護</span>
+            <span class="hint" id="idHint">系統以身分證號碼建立唯一資料</span>
           </div>
           <div>
             <label for="mBirth">3. 出生年月日<span class="req">*</span></label>
@@ -387,9 +407,9 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-outline" onclick="clearForm()">🗑️ 清空重填</button>
+          <button type="button" class="btn btn-outline" onclick="backToEntry()">取消返回</button>
           <button type="button" class="btn btn-accent" id="submitBtn" onclick="submitMemberProfile()">
-            💾 儲存／更新個人基本資料
+            💾 儲存個人基本資料
           </button>
         </div>
       </section>
@@ -402,22 +422,91 @@
   <script>
     const PROFILE_CONFIG = {
       PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
-      STORAGE_KEY: "yq_member_profile_cache_v1"
+      PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/"
     };
 
+    let currentMode = "create"; // "create" | "update"
+    let verifiedPassword = "";
     let isSubmitting = false;
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadLocalCache();
-    });
+    function showOnly(sectionId) {
+      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen"].forEach(id => {
+        document.getElementById(id).style.display = (id === sectionId) ? "block" : "none";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    function loadLocalCache() {
+    function backToEntry() {
+      verifiedPassword = "";
+      showOnly("entryScreen");
+    }
+
+    function resetFormFields() {
+      ["mName","mIdNo","mBirth","mAddress","mPhone","mEmergencyName","mEmergencyPhone","mEmail","mPickup","mOther"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("mDiet").value = "葷";
+      document.getElementById("privacyAgree").checked = false;
+    }
+
+    function openCreateMode() {
+      currentMode = "create";
+      verifiedPassword = "";
+      resetFormFields();
+      document.getElementById("mIdNo").readOnly = false;
+      document.getElementById("idHint").textContent = "系統以身分證號碼建立唯一資料（已建檔者請改用維護模式）";
+      document.getElementById("formModeLabel").textContent = "➕ 新增山友資料模式（空白建檔）";
+      document.getElementById("submitBtn").textContent = "💾 送出新增基本資料";
+      showOnly("formWorkspace");
+    }
+
+    function openLoginScreen() {
+      document.getElementById("loginIdNo").value = "";
+      document.getElementById("loginPwd").value = "";
+      showOnly("loginScreen");
+    }
+
+    function isValidTaiwanID(id) {
+      return /^[A-Z][1289]\d{8}$/.test(id) || /^[A-Z][A-D]\d{8}$/.test(id);
+    }
+
+    async function verifyAndLoadProfile() {
+      const idNo = document.getElementById("loginIdNo").value.trim().toUpperCase();
+      const pwd = document.getElementById("loginPwd").value.trim().toUpperCase();
+      if (!isValidTaiwanID(idNo)) {
+        showToast("⚠️ 身分證／居留證號碼格式不正確！");
+        document.getElementById("loginIdNo").focus();
+        return;
+      }
+      if (pwd.length !== 8) {
+        showToast("⚠️ 密碼應為 8 碼（身分證後4碼 + 手機後4碼）！");
+        document.getElementById("loginPwd").focus();
+        return;
+      }
+
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 驗證身分並載入資料中...";
+
       try {
-        const raw = localStorage.getItem(PROFILE_CONFIG.STORAGE_KEY);
-        if (!raw) return;
-        const d = JSON.parse(raw);
+        const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "loginProfile", idNo: idNo, password: pwd })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "驗證失敗"));
+          return;
+        }
+
+        const d = result.profile || {};
+        currentMode = "update";
+        verifiedPassword = pwd;
+
         document.getElementById("mName").value = d.name || "";
-        document.getElementById("mIdNo").value = d.idNo || "";
+        document.getElementById("mIdNo").value = d.idNo || idNo;
+        document.getElementById("mIdNo").readOnly = true;
         document.getElementById("mBirth").value = d.birth || "";
         document.getElementById("mAddress").value = d.address || "";
         document.getElementById("mPhone").value = d.phone || "";
@@ -425,35 +514,29 @@
         document.getElementById("mEmergencyPhone").value = d.emergencyPhone || "";
         document.getElementById("mEmail").value = d.email || "";
         document.getElementById("mPickup").value = d.pickup || "";
-        if (d.diet) document.getElementById("mDiet").value = d.diet;
+        document.getElementById("mDiet").value = d.diet || "葷";
         document.getElementById("mOther").value = d.other || "";
-      } catch (e) {}
+        document.getElementById("privacyAgree").checked = false;
+
+        document.getElementById("idHint").textContent = "維護模式下已鎖定身分證號碼，防止誤改";
+        document.getElementById("formModeLabel").textContent = "✏️ 維護模式（已帶出原建檔資料）";
+        document.getElementById("submitBtn").textContent = "💾 儲存更新基本資料";
+        showOnly("formWorkspace");
+        showToast("✅ 驗證成功，已帶出您之前的資料！");
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試（或確認後端已部署新版本）");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔓 驗證並帶出我的基本資料";
+      }
     }
 
-    function saveLocalCache(data) {
-      localStorage.setItem(PROFILE_CONFIG.STORAGE_KEY, JSON.stringify(data));
-    }
-
-    function clearForm() {
-      if (!confirm("確定要清空目前欄位內容嗎？")) return;
-      ["mName","mIdNo","mBirth","mAddress","mPhone","mEmergencyName","mEmergencyPhone","mEmail","mPickup","mOther"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      document.getElementById("mDiet").value = "葷";
-      document.getElementById("privacyAgree").checked = false;
-      localStorage.removeItem(PROFILE_CONFIG.STORAGE_KEY);
-      showToast("已清空欄位");
-    }
-
-    function isValidTaiwanID(id) {
-      return /^[A-Z][1289]\d{8}$/.test(id) || /^[A-Z][A-D]\d{8}$/.test(id);
-    }
-
-    function submitMemberProfile() {
+    async function submitMemberProfile() {
       if (isSubmitting) return;
 
       const data = {
-        action: "upsertProfile",
+        action: currentMode === "update" ? "updateProfile" : "createProfile",
+        password: currentMode === "update" ? verifiedPassword : "",
         name: document.getElementById("mName").value.trim(),
         idNo: document.getElementById("mIdNo").value.trim().toUpperCase(),
         birth: document.getElementById("mBirth").value.trim(),
@@ -492,24 +575,32 @@
         return;
       }
 
-      saveLocalCache(data);
       isSubmitting = true;
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.textContent = "⏳ 正在安全寫入獨立資料庫...";
 
-      const finish = (synced) => {
-        isSubmitting = false;
-        btn.disabled = false;
-        btn.textContent = "💾 儲存／更新個人基本資料";
+      try {
+        const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "送出失敗"));
+          return;
+        }
 
         const maskedId = data.idNo.slice(0, 3) + "****" + data.idNo.slice(-3);
         const now = new Date();
         const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
 
+        document.getElementById("receiptTitle").textContent =
+          currentMode === "update" ? "個人基本資料已更新！" : "新會員資料建檔完成！";
         document.getElementById("receiptDetailBox").innerHTML = `
           <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
-            儲存時間：${timeStr} ${synced ? "（已送出同步至協會 L2-1 獨立個資試算表）" : "（目前尚未綁定 API 網址，資料已暫存於本機瀏覽器）"}
+            儲存時間：${timeStr}（已同步至協會 L2-1 獨立個資試算表）
           </div>
           <div><strong>1. 姓名：</strong>${escapeHTML(data.name)}</div>
           <div><strong>2. 身分證號碼：</strong>${escapeHTML(maskedId)}（已隱碼保護）</div>
@@ -522,31 +613,16 @@
           <div><strong>10. 葷素食：</strong>${escapeHTML(data.diet)}</div>
           <div><strong>11. 其他備註：</strong>${escapeHTML(data.other || "無")}</div>
         `;
-
-        document.getElementById("formWorkspace").style.display = "none";
-        document.getElementById("receiptScreen").style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast("✅ 個人基本資料已完成建檔／更新！");
-      };
-
-      if (PROFILE_CONFIG.PROFILE_API_URL && PROFILE_CONFIG.PROFILE_API_URL.startsWith("http")) {
-        fetch(PROFILE_CONFIG.PROFILE_API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(data)
-        })
-        .then(() => finish(true))
-        .catch(() => finish(false));
-      } else {
-        setTimeout(() => finish(false), 500);
+        verifiedPassword = "";
+        showOnly("receiptScreen");
+        showToast("✅ 已完成儲存！");
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試！");
+      } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = currentMode === "update" ? "💾 儲存更新基本資料" : "💾 送出新增基本資料";
       }
-    }
-
-    function returnToEditForm() {
-      document.getElementById("receiptScreen").style.display = "none";
-      document.getElementById("formWorkspace").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showToast(msg) {
@@ -554,7 +630,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
+      el._timer = setTimeout(() => { el.style.display = "none"; }, 3200);
     }
 
     function escapeHTML(str) {
