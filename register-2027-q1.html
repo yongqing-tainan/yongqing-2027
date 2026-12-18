@@ -1664,18 +1664,14 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "⏳ 正在傳送報名資料並觸發確認信...";
 
-      if (CONFIG.ENABLE_GOOGLE_FORM && CONFIG.GOOGLE_FORM_ACTION.startsWith("http")) {
-        document.getElementById("gf_name").value = name;
-        document.getElementById("gf_phone").value = phone;
-        document.getElementById("gf_email").value = email;
-        document.getElementById("gf_id_birth").value = "已於L2-1建檔";
-        document.getElementById("gf_pickup_meal").value = note || "無備註";
-        document.getElementById("gf_emergency").value = "同L2-1建檔資料";
-        document.getElementById("gf_trips").value = tripSummaryForSheet;
-        document.getElementById("hiddenRegForm").submit();
-      }
+      const lineLinksText = chosenTrips.map(t => {
+        if (t.lineGroupUrl) {
+          return `• [${t.id}] ${t.title}：${t.lineGroupUrl}`;
+        }
+        return `• [${t.id}] ${t.title}：（LINE 臨時小群建群後將於大群通知）`;
+      }).join("\n");
 
-      setTimeout(() => {
+      const finishReceipt = (apiSentOk) => {
         isSubmitting = false;
         submitBtn.disabled = false;
         submitBtn.textContent = "✅ 確認送出報名（同步寄發 Email 確認信）";
@@ -1699,7 +1695,7 @@
 
         document.getElementById("receiptDetailBox").innerHTML = `
           <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
-            報名送出時間：${timeStr} ${CONFIG.ENABLE_GOOGLE_FORM ? "（已寫入協會試算表並寄出 Email 確認信）" : "（預覽模式：綁定 Google 表單後即自動寄信）"}
+            報名送出時間：${timeStr} ${apiSentOk ? "（已送出寫入協會試算表並觸發 Email 確認信）" : "（已進入離線預覽模式，請確認網路連線）"}
           </div>
           <div><strong>👤 報名山友：</strong>${escapeHTML(name)}（${escapeHTML(phone)}）</div>
           <div><strong>📧 確認信箱：</strong>${escapeHTML(email)}</div>
@@ -1713,7 +1709,29 @@
         document.getElementById("receiptScreen").style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
         showToast("🎉 報名已送出，確認信將寄至您的信箱！");
-      }, 850);
+      };
+
+      if (CONFIG.STATUS_API_URL && CONFIG.STATUS_API_URL.startsWith("http")) {
+        fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "register",
+            name: name,
+            phone: phone,
+            email: email,
+            profileConfirmed: profileConfirmed,
+            note: note,
+            tripsSummary: tripSummaryForSheet,
+            lineLinksText: lineLinksText
+          })
+        })
+        .then(() => finishReceipt(true))
+        .catch(() => finishReceipt(false));
+      } else {
+        setTimeout(() => finishReceipt(false), 600);
+      }
     }
 
     function returnToEditForm() {
