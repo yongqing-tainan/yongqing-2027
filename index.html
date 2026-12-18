@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台南市永青山岳協會｜官方數位入口網站</title>
+  <style>
+    :root {
+      --bg-page: #F5F7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F9FBF9;
+      --primary: #14362A;
+      --primary-mid: #2C5E4C;
+      --primary-soft: #E8F0EC;
+      --accent: #C86D1F;
+      --accent-soft: #FDF3E7;
+      --text-main: #1C252C;
+      --text-sub: #5A6872;
+      --border: #E2E8E4;
+      --danger: #C53030;
+      --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0 0 60px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    /* 質感白卡基礎樣式 */
+    .surface-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(20, 54, 42, 0.06);
+    }
+
+    /* 1. 精緻手冊標頭卡（手機單行自適應） */
+    .org-hero-card {
+      text-align: center;
+      padding: 26px 14px 22px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
+      border-top: 5px solid var(--primary);
+    }
+    .cert-pill {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--primary-soft);
+      color: var(--primary-mid);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
+      font-weight: 700;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+    h1#mainTitle {
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 6.6vw, 31px);
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 1px;
+      line-height: 1.25;
+    }
+    .hero-subtitle {
+      margin: 0;
+      font-size: clamp(14.5px, 4vw, 18px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.4;
+      letter-spacing: 0.4px;
+    }
+
+    /* 快速導覽膠囊列 */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--primary);
+      border: 1px solid #D1DDD6;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    /* 4. 四大數位服務快捷入口 */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .portal-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .portal-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      color: var(--text-main);
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .portal-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-mid);
+      box-shadow: 0 6px 16px rgba(20, 54, 42, 0.1);
+    }
+    .portal-btn.accent-border { border-left-color: var(--accent); }
+    .portal-btn-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .portal-btn-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+    .portal-btn-go {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* 1. 基本介紹 */
+    .intro-text {
+      margin: 0 0 12px 0;
+      font-size: 15.5px;
+      color: var(--text-main);
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--primary-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 17px; font-weight: 900; color: var(--primary); }
+    .stat-label { font-size: 12px; color: var(--primary-mid); font-weight: 700; }
+
+    /* 2. 即時活動與訊息公告 */
+    .news-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent);
+      margin-bottom: 10px;
+    }
+    .news-item:last-child { margin-bottom: 0; }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .news-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .news-tag.green { background: var(--primary-soft); color: var(--primary-mid); }
+    .news-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
+    .news-desc { font-size: 14px; color: var(--text-sub); margin-top: 3px; }
+
+    /* 3. 活動回顧（年份篩選 + 縮圖） */
+    .year-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .year-tab {
+      min-height: 36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .year-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .review-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .review-title { font-size: 16.5px; font-weight: 900; color: var(--primary); }
+    .review-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--text-sub);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .review-desc { font-size: 14px; color: var(--text-sub); margin: 0 0 10px 0; }
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .thumb-box {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #E2E8E4;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .thumb-box:hover img { transform: scale(1.05); }
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--primary-mid);
+      font-weight: 700;
+      padding: 6px;
+      text-align: center;
+      background: var(--primary-soft);
+    }
+
+    /* 5. 登山活動安全宣導（漫畫與圖卡） */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .safety-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .safety-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid #D1DDD6;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .safety-card:hover { transform: translateY(-2px); }
+    .safety-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .safety-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .safety-body { padding: 12px; }
+    .safety-title { font-size: 15.5px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+    .safety-desc { font-size: 13.5px; color: var(--text-sub); margin: 0; }
+
+    /* 放大檢視燈箱 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 24, 19, 0.88);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      background: #FFFFFF;
+    }
+    .lightbox-caption {
+      color: #FFFFFF;
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
+      padding: 10px 14px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- 頂部手冊風格標頭卡 -->
+    <header class="surface-card org-hero-card">
+      <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
+      <h1 id="mainTitle">台南市永青山岳協會</h1>
+      <div class="hero-subtitle">官方數位服務入口網站</div>
+      <nav class="quick-nav">
+        <a href="#services">🚀 數位服務</a>
+        <a href="#about">🏛️ 基本介紹</a>
+        <a href="#news">📢 最新公告</a>
+        <a href="#reviews">📸 活動回顧</a>
+        <a href="#safety">🛡️ 安全宣導</a>
+      </nav>
+    </header>
+
+    <!-- 4. 四大核心數位服務入口 -->
+    <section class="surface-card" id="services">
+      <h2 class="section-title">🚀 數位服務快速入口</h2>
+      <div class="portal-grid">
+        <a class="portal-btn" href="https://yongqing-tainan.github.io/yongqing-2027/trip-guidebook.html" target="_blank" rel="noopener">
+          <div>
+            <div class="portal-btn-title">📘 登山活動數位手冊</div>
+            <div class="portal-btn-desc">116年1–4月各路線難度、步程數據、歷史人文特色與裝備提醒。</div>
+          </div>
+          <div class="portal-btn-go">開啟手冊 →</div>
+        </a>
+
+        <a class="portal-btn accent-border" href="https://yongqing-tainan.github.io/yongqing-2027/register-2027-q1.html" target="_blank" rel="noopener">
+          <div>
+            <div class="portal-btn-title">📝 報名與狀態看板</div>
+            <div class="portal-btn-desc">即時查看招募／成團／候補狀態，線上快速報名並自動寄發確認信。</div>
+          </div>
+          <div class="portal-btn-go">前往報名 →</div>
+        </a>
+
+        <a class="portal-btn" href="https://yongqing-tainan.github.io/yongqing-2027/member-profile.html" target="_blank" rel="noopener">
+          <div>
+            <div class="portal-btn-title">👤 會員基本資料新增及維護</div>
+            <div class="portal-btn-desc">獨立個資資料庫，供入山入園與 200 萬意外／高山險投保建檔更新。</div>
+          </div>
+          <div class="portal-btn-go">建檔／維護 →</div>
+        </a>
+
+        <a class="portal-btn accent-border" href="https://yongqing-tainan.github.io/yongqing-2027/vote-2027.html?v=3" target="_blank" rel="noopener">
+          <div>
+            <div class="portal-btn-title">🗳️ 行程票選與許願池</div>
+            <div class="portal-btn-desc">2027年5–8月夏季行程心動票選與山友許願，共同決定下一季路線。</div>
+          </div>
+          <div class="portal-btn-go">參與票選 →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 1. 基本介紹 -->
+    <section class="surface-card" id="about">
+      <h2 class="section-title">🏛️ 一、協會基本介紹</h2>
+      <p class="intro-text">
+        <strong>台南市永青山岳協會</strong>成立於中華民國 88 年 1 月 3 日（南市府社字第 558 號立案證書），是一群熱愛山林、重視安全與團隊互助的山友所組成的在地非營利登山社團。
+      </p>
+      <p class="intro-text" style="margin-bottom:0;">
+        協會行程涵蓋<strong>入門郊山／聯誼、台灣小百岳集章、中級山健腳縱走</strong>至<strong>百岳與多日高山縱走</strong>，每團皆由具備經驗之嚮導帶隊，並落實行前評估與活動意外／高山保險制度，陪伴山友安全走進台灣山林。
+      </p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-num">1999年</div>
+          <div class="stat-label">創會成立</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">第558號</div>
+          <div class="stat-label">立案證書</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">200萬</div>
+          <div class="stat-label">意外/高山險</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 即時活動與訊息公告 -->
+    <section class="surface-card" id="news">
+      <h2 class="section-title">📢 二、即時活動與訊息公告</h2>
+      <div id="newsContainer"></div>
+    </section>
+
+    <!-- 3. 活動回顧（依年份分類 + Google 雲端縮圖） -->
+    <section class="surface-card" id="reviews">
+      <h2 class="section-title">📸 三、活動回顧（歷年精選）</h2>
+      <div class="year-tabs" id="yearTabs"></div>
+      <div id="reviewsContainer"></div>
+    </section>
+
+    <!-- 5. 登山活動安全宣導（圖片、漫畫呈現） -->
+    <section class="surface-card" id="safety">
+      <h2 class="section-title">🛡️ 四、登山活動安全宣導</h2>
+      <p style="margin:0 0 12px 0;font-size:14.5px;color:var(--text-sub);">
+        點擊任一宣導圖卡或漫畫即可放大檢視（圖片儲存於協會 Google 儲存空間）。
+      </p>
+      <div class="safety-grid" id="safetyContainer"></div>
+    </section>
+
+    <footer>
+      © 台南市永青山岳協會｜南市府社字第558號立案證書<br>
+      數位服務整合入口・手機與電腦皆適用
+    </footer>
+  </div>
+
+  <!-- 圖片放大燈箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="關閉">✕</button>
+    <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       資料設定區（幹部未來只需更新下方陣列即可維護公告、活動回顧與安全宣導）
+       💡 協會 Google Drive 圖片轉直連縮圖格式：
+          將分享連結 .../d/檔案ID/view... 填入下方 gdriveThumb("檔案ID") 即可自動顯示
+       ========================================================================= */
+    function gdriveThumb(fileId) {
+      if (!fileId) return "";
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+    }
+
+    // 2. 即時活動與訊息公告
+    const NEWS_DATA = [
+      {
+        date: "2026/12/18",
+        tag: "報名開放",
+        tagClass: "",
+        title: "116年1–4月行程全面開放線上報名",
+        desc: "共 15 場精選活動（含郡大山、北大武山、能高安東軍、武陵四秀等），歡迎前往「報名與狀態看板」查看最新席次。"
+      },
+      {
+        date: "2026/12/15",
+        tag: "系統上線",
+        tagClass: "green",
+        title: "L2-1 會員基本資料維護系統正式啟用",
+        desc: "首次參加或聯絡資訊有異動之山友，請先完成獨立建檔，未來報名即可一鍵簡填送出。"
+      },
+      {
+        date: "2026/12/12",
+        tag: "會務公告",
+        tagClass: "green",
+        title: "2027年5–8月夏季行程票選與許願池開放中",
+        desc: "每人限投 4 票＋最多 2 項許願，歡迎大家踴躍參與規劃下一季路線。"
+      }
+    ];
+
+    // 3. 活動回顧（依年份分類；將 Drive 檔案 ID 填入 thumbIds 即可顯示縮圖）
+    const REVIEWS_DATA = [
+      {
+        year: "2026",
+        date: "2026/12/06",
+        title: "雙流三花（帽子山・婆豬古山）",
+        desc: "冬季暖陽健行，隊員依時於 12:30 前順利通過帽子山步道／婆豬古山叉路口，全程安全完登。",
+        thumbIds: ["", "", ""],
+        albumUrl: ""
+      },
+      {
+        year: "2026",
+        date: "2026/11/03–06",
+        title: "新康橫斷多日縱走",
+        desc: "四天重裝挑戰中央山脈南二段支稜，飽覽壯闊雲海與嘉明湖晨曦。",
+        thumbIds: ["", "", ""],
+        albumUrl: ""
+      },
+      {
+        year: "2026",
+        date: "2026/10/04–06",
+        title: "武陵四秀三日行",
+        desc: "完登品田山、池有山、桃山與喀拉業山，聖稜線展望極佳。",
+        thumbIds: ["", "", ""],
+        albumUrl: ""
+      },
+      {
+        year: "2025",
+        date: "2025/05/10–12",
+        title: "大霸尖山（九九山莊）",
+        desc: "雪霸國家公園世紀奇峰朝聖之旅，隊員相互扶持順利達陣。",
+        thumbIds: ["", "", ""],
+        albumUrl: ""
+      }
+    ];
+
+    // 5. 登山活動安全宣導（漫畫與圖卡；填入 Google Drive 檔案 ID 即可顯示）
+    const SAFETY_DATA = [
+      {
+        title: "《爬山安全手則：迷路篇》漫畫",
+        desc: "牢記 STOP 口訣（停下、思考、觀察、計畫）與「原地待援，切勿下切溪谷」核心原則。",
+        fileId: "",
+        placeholder: "📖 迷路篇漫畫
+（填入協會雲端檔案 ID 後顯示）"
+      },
+      {
+        title: "行前裝備與撤退時間提醒圖卡",
+        desc: "單日與多日行程必備頭燈、兩截式雨衣、保暖層與飲水，嚴格配合嚮導關門時間。",
+        fileId: "",
+        placeholder: "🎒 裝備提醒圖卡
+（填入協會雲端檔案 ID 後顯示）"
+      }
+    ];
+
+    let activeYear = "ALL";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderNews();
+      renderYearTabs();
+      renderReviews();
+      renderSafety();
+    });
+
+    function renderNews() {
+      const box = document.getElementById("newsContainer");
+      box.innerHTML = NEWS_DATA.map(n => `
+        <div class="news-item">
+          <div class="news-meta">
+            <span class="news-tag ${n.tagClass}">${escapeHTML(n.tag)}</span>
+            <span>${escapeHTML(n.date)}</span>
+          </div>
+          <div class="news-title">${escapeHTML(n.title)}</div>
+          <div class="news-desc">${escapeHTML(n.desc)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderYearTabs() {
+      const years = ["ALL", ...new Set(REVIEWS_DATA.map(r => r.year))].sort((a, b) => {
+        if (a === "ALL") return -1;
+        if (b === "ALL") return 1;
+        return Number(b) - Number(a);
+      });
+      const box = document.getElementById("yearTabs");
+      box.innerHTML = years.map(y => `
+        <button class="year-tab ${y === activeYear ? "active" : ""}" onclick="setYear('${y}')">
+          ${y === "ALL" ? "全部年份" : y + " 年"}
+        </button>
+      `).join("");
+    }
+
+    function setYear(year) {
+      activeYear = year;
+      renderYearTabs();
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const box = document.getElementById("reviewsContainer");
+      const list = activeYear === "ALL" ? REVIEWS_DATA : REVIEWS_DATA.filter(r => r.year === activeYear);
+      if (list.length === 0) {
+        box.innerHTML = `<div style="color:var(--text-sub);text-align:center;padding:16px;">該年份暫無回顧紀錄。</div>`;
+        return;
+      }
+      box.innerHTML = list.map(r => {
+        const thumbs = (r.thumbIds || []).map((fid, i) => {
+          const url = gdriveThumb(fid);
+          if (url) {
+            return `<div class="thumb-box" onclick="openLightbox('${url}', '${escapeHTML(r.title)}（照片 ${i + 1}）')"><img src="${url}" alt="${escapeHTML(r.title)}" loading="lazy" /></div>`;
+          }
+          return `<div class="thumb-box"><div class="thumb-placeholder">📷 照片 ${i + 1}<br><span style="font-weight:500;font-size:11px;">協會雲端待連結</span></div></div>`;
+        }).join("");
+        const albumLink = r.albumUrl
+          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟協會 Google 相簿 →</a></div>`
+          : "";
+        return `
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-title">${escapeHTML(r.title)}</div>
+              <span class="review-date">${escapeHTML(r.date)}</span>
+            </div>
+            <p class="review-desc">${escapeHTML(r.desc)}</p>
+            <div class="thumb-grid">${thumbs}</div>
+            ${albumLink}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSafety() {
+      const box = document.getElementById("safetyContainer");
+      box.innerHTML = SAFETY_DATA.map(s => {
+        const url = gdriveThumb(s.fileId);
+        const media = url
+          ? `<img src="${url}" alt="${escapeHTML(s.title)}" loading="lazy" />`
+          : `<div class="thumb-placeholder" style="white-space:pre-line;font-size:13.5px;background:var(--accent-soft);color:#9A3412;">${escapeHTML(s.placeholder)}</div>`;
+        const clickAttr = url ? `onclick="openLightbox('${url}', '${escapeHTML(s.title)}')"` : "";
+        return `
+          <div class="safety-card" ${clickAttr}>
+            <div class="safety-img-wrap">${media}</div>
+            <div class="safety-body">
+              <div class="safety-title">${escapeHTML(s.title)}</div>
+              <p class="safety-desc">${escapeHTML(s.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openLightbox(url, caption) {
+      document.getElementById("lightboxImg").src = url;
+      document.getElementById("lightboxCaption").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
