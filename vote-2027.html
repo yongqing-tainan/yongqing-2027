@@ -6,22 +6,23 @@
   <title>台南市永青山岳協會｜2027年 5-8月夏季行程票選與許願池</title>
   <style>
     :root {
-      --bg-page: #F8FAF9;
+      --bg-page: #F5F7F5;
       --bg-card: #FFFFFF;
-      --primary: #1B4332;
-      --primary-light: #2D6A4F;
-      --primary-pale: #D8F3DC;
-      --accent: #D97706;
-      --accent-pale: #FEF3C7;
-      --text-main: #1F2937;
-      --text-muted: #4B5563;
-      --border: #D1D5DB;
-      --danger: #DC2626;
-      --danger-pale: #FEE2E2;
-      --info: #1D4ED8;
-      --info-pale: #DBEAFE;
-      --shadow: 0 2px 8px rgba(27, 67, 50, 0.08);
-      --radius: 14px;
+      --bg-subtle: #F9FBF9;
+      --primary: #14362A;
+      --primary-mid: #2C5E4C;
+      --primary-soft: #E8F0EC;
+      --accent: #C86D1F;
+      --accent-soft: #FDF3E7;
+      --text-main: #1C252C;
+      --text-sub: #5A6872;
+      --border: #E2E8E4;
+      --danger: #C53030;
+      --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
     }
 
     * {
@@ -31,27 +32,29 @@
 
     body {
       margin: 0;
-      padding: 0 0 115px 0;
+      padding: 0 0 112px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       font-size: 16px;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* 幹部模式頂部橫幅 */
     .cadre-banner {
       display: none;
-      background: linear-gradient(90deg, #92400E, #B45309);
+      background: linear-gradient(90deg, #7C2D12, #9A3412);
       color: #FFFFFF;
       padding: 12px 16px;
       font-weight: 700;
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .cadre-banner-inner {
-      max-width: 960px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -60,76 +63,69 @@
       flex-wrap: wrap;
     }
 
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #FFFFFF;
-      padding: 24px 16px 28px;
-      position: relative;
-    }
-    .header-inner {
-      max-width: 960px;
+    .container {
+      max-width: 720px;
       margin: 0 auto;
+      padding: 14px 14px 24px;
     }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+
+    /* 質感白卡基礎樣式 */
+    .surface-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(20, 54, 42, 0.06);
     }
-    .org-badge {
+
+    /* 1. 精緻手冊標頭卡（無齒輪手機單行自適應，連點主標題5下解鎖幹部模式） */
+    .org-hero-card {
+      text-align: center;
+      padding: 24px 14px 22px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
+      border-top: 4px solid var(--primary);
+    }
+    .cert-pill {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 12px;
+      max-width: 100%;
+      background: var(--primary-soft);
+      color: var(--primary-mid);
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
+      font-weight: 700;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
     }
     h1#mainTitle {
-      margin: 0 0 8px 0;
-      font-size: 24px;
-      line-height: 1.35;
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 6.6vw, 30px);
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 1px;
+      line-height: 1.25;
       cursor: pointer;
       user-select: none;
     }
-    .subtitle {
+    .hero-subtitle {
       margin: 0;
-      font-size: 15px;
-      color: #E5E7EB;
+      font-size: clamp(15px, 4.1vw, 18.5px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.4;
+      letter-spacing: 0.4px;
     }
-    .gear-btn {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #FFFFFF;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      font-size: 20px;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+    .hero-note {
+      margin: 6px 0 0 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
     }
 
     .section-title {
-      font-size: 19px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       color: var(--primary);
       margin: 0 0 12px 0;
       display: flex;
@@ -140,133 +136,93 @@
     label {
       display: block;
       font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 14.5px;
+      margin-bottom: 5px;
       color: var(--text-main);
     }
     input[type="text"], select, textarea {
       width: 100%;
       min-height: 46px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       font-size: 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid #CBD5CF;
+      border-radius: var(--radius-md);
       background: #FFFFFF;
       color: var(--text-main);
       font-family: inherit;
     }
     input[type="text"]:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
     }
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
+    textarea { min-height: 92px; resize: vertical; }
 
-    .btn {
-      min-height: 46px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: none;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-    .btn-accent {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
-    .btn-danger {
-      background: var(--danger);
-      color: #FFFFFF;
-    }
-    .btn-sm {
-      min-height: 40px;
-      padding: 6px 14px;
-      font-size: 15px;
-    }
-
-    .filter-group {
-      margin-bottom: 12px;
-    }
+    /* 膠囊篩選器 */
     .filter-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text-sub);
       margin-bottom: 6px;
     }
     .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 12px;
     }
     .chip {
-      min-height: 40px;
-      padding: 6px 14px;
+      min-height: 38px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
-      color: var(--text-main);
-      font-size: 15px;
-      font-weight: 600;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.16s ease;
     }
     .chip.active {
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(20, 54, 42, 0.2);
     }
 
+    /* 行程卡片 */
     .trip-card {
       background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: var(--radius-xl);
+      padding: 18px 18px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border);
+      transition: all 0.18s ease;
     }
     .trip-card.selected {
       border-color: var(--accent);
-      background-color: #FFFBEB;
+      background: #FFFDFB;
+      box-shadow: 0 8px 22px rgba(200, 109, 31, 0.12);
     }
-    .trip-card.locked {
-      opacity: 0.58;
-    }
-    .trip-header {
+    .trip-card.locked { opacity: 0.62; }
+
+    .trip-top-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
-    .trip-date {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 16px;
+    .date-pill-dark {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
     }
     .badge-row {
       display: flex;
@@ -276,50 +232,45 @@
     }
     .badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
     }
-    .badge-cat { background: var(--primary-pale); color: var(--primary); }
-    .badge-days { background: #E5E7EB; color: #1F2937; }
-    .badge-diff { background: var(--info-pale); color: var(--info); }
-    .badge-bus { background: #F3E8FF; color: #6B21A8; }
+    .badge-cat  { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(200,109,31,0.22); }
+    .badge-days { background: var(--primary-soft); color: var(--primary); }
+    .badge-diff { background: #EEF2FF; color: #3730A3; }
+    .badge-bus  { background: #F3F4F6; color: #374151; }
 
-    .heat-hot { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
-    .heat-ok { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
-    .heat-cold { background: #F3F4F6; color: #4B5563; border: 1px solid #D1D5DB; }
+    .heat-hot  { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .heat-ok   { background: #FFF8F1; color: #9A3412; border: 1px solid #FED7AA; }
+    .heat-cold { background: #F4F5F6; color: #475569; border: 1px solid #CBD5E1; }
 
     .trip-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 8px 0;
-      color: #111827;
+      font-size: 19px;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      color: var(--primary);
+      line-height: 1.35;
     }
     .trip-desc {
-      font-size: 15px;
-      color: var(--text-muted);
+      font-size: 14.5px;
+      color: var(--text-sub);
       margin: 0 0 12px 0;
+      line-height: 1.55;
     }
 
-    .vote-action-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px dashed var(--border);
-      padding-top: 12px;
-      gap: 10px;
-    }
     .vote-btn {
       width: 100%;
       min-height: 46px;
-      border-radius: 10px;
-      font-size: 16px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
       font-weight: 800;
-      border: 2px solid var(--primary);
+      border: 1.5px solid var(--primary);
       background: #FFFFFF;
       color: var(--primary);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .trip-card.selected .vote-btn {
       background: var(--accent);
@@ -328,41 +279,63 @@
     }
     .trip-card.locked .vote-btn {
       cursor: not-allowed;
-      border-color: #9CA3AF;
+      border-color: #CBD5CF;
       color: #6B7280;
     }
 
+    /* 許願區 */
     .wish-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
-    @media (min-width: 720px) {
-      .wish-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (min-width: 600px) {
+      .wish-grid { grid-template-columns: 1fr 1fr; }
     }
     .wish-box {
-      background: #F9FAFB;
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-lg);
       padding: 14px;
     }
     .wish-box h4 {
       margin: 0 0 10px 0;
       color: var(--primary);
+      font-size: 16px;
     }
 
-    /* 底部懸浮列（山友與幹部各自專屬） */
+    /* 按鈕 */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent  { background: var(--accent); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
+    .btn-danger  { background: var(--danger); color: #FFFFFF; }
+    .btn-sm      { min-height: 38px; padding: 6px 12px; font-size: 14px; }
+
+    /* 底部懸浮列 */
     .sticky-footer {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #FFFFFF;
-      border-top: 2px solid var(--primary);
-      padding: 12px 16px;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+      bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -4px 16px rgba(20, 54, 42, 0.08);
       z-index: 900;
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
@@ -374,56 +347,36 @@
     .sticky-cadre-footer {
       display: none;
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: #FFFBEB;
-      border-top: 2.5px solid var(--accent);
-      padding: 12px 16px;
+      border-top: 2px solid var(--accent);
+      padding: 10px 16px;
       box-shadow: 0 -4px 14px rgba(180, 83, 9, 0.16);
       z-index: 950;
     }
-    body.cadre-mode .sticky-cadre-footer {
-      display: block;
-    }
-
+    body.cadre-mode .sticky-cadre-footer { display: block; }
     .sticky-inner {
-      max-width: 960px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .vote-counter {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .vote-counter span {
-      color: var(--accent);
-      font-size: 20px;
-    }
+    .vote-counter { font-size: 15.5px; font-weight: 800; color: var(--primary); }
+    .vote-counter span { color: var(--accent); font-size: 20px; }
 
-    .cadre-only {
-      display: none;
-    }
-    body.cadre-mode .cadre-only {
-      display: block;
-    }
-    body.cadre-mode .cadre-banner {
-      display: block;
-    }
-    body.cadre-mode .member-only {
-      display: none;
-    }
-
+    /* 幹部模式控制 */
+    .cadre-only { display: none; }
+    body.cadre-mode .cadre-only { display: block; }
+    body.cadre-mode .cadre-banner { display: block; }
+    body.cadre-mode .member-only { display: none; }
     .cadre-panel {
       background: #FFFBEB;
       border: 1.5px solid #F59E0B;
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 12px;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
     }
     .cadre-actions {
       display: flex;
@@ -439,16 +392,13 @@
       border: 1px solid #FCD34D;
       border-radius: 8px;
     }
-    .reroute-form.open {
-      display: block;
-    }
+    .reroute-form.open { display: block; }
     .claim-status-box {
-      margin-top: 10px;
       padding: 10px 12px;
       background: #FFFFFF;
       border-left: 4px solid var(--primary);
       border-radius: 6px;
-      font-size: 15px;
+      font-size: 14.5px;
     }
     .pending-tag {
       display: inline-block;
@@ -458,7 +408,7 @@
       background: #FEF3C7;
       color: #B45309;
       border: 1px solid #F59E0B;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
     .sync-tag {
@@ -466,67 +416,43 @@
       margin-top: 6px;
       padding: 2px 10px;
       border-radius: 999px;
-      background: var(--primary-pale);
+      background: var(--primary-soft);
       color: var(--primary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
+    /* 完成收據頁 */
     .receipt-screen {
       display: none;
       background: #FFFFFF;
-      border: 2.5px solid var(--primary);
-      border-radius: 18px;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-xl);
       padding: 28px 20px;
       margin: 12px 0 24px 0;
-      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.14);
+      box-shadow: var(--shadow-md);
       text-align: center;
-      animation: popIn 0.28s ease-out;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .check-circle {
-      width: 68px;
-      height: 68px;
+      width: 64px; height: 64px;
       border-radius: 50%;
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 36px;
+      font-size: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 14px auto;
-      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);
-    }
-    .receipt-title {
-      margin: 0 0 8px 0;
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--primary);
-    }
-    .receipt-subtitle {
-      margin: 0 0 18px 0;
-      font-size: 16px;
-      color: var(--text-main);
     }
     .receipt-card {
-      background: #F8FAF9;
+      background: var(--bg-subtle);
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-lg);
       padding: 16px;
       text-align: left;
       font-size: 15px;
       line-height: 1.7;
-      margin-bottom: 20px;
-    }
-    .receipt-time {
-      font-size: 13px;
-      color: var(--text-muted);
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      margin: 16px 0 20px 0;
     }
 
     .toast {
@@ -534,14 +460,14 @@
       top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #111827;
+      background: #14362A;
       color: #FFFFFF;
-      padding: 12px 20px;
+      padding: 11px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       z-index: 2000;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       display: none;
       max-width: 90%;
       text-align: center;
@@ -550,95 +476,29 @@
 </head>
 <body>
 
-  <!-- 單一標準隱藏表單與 iframe：確保每次送出只寫入一列，絕不重複 -->
-  <iframe name="hidden_gform_target" id="hidden_gform_target" style="display:none;"></iframe>
-  <form id="hiddenGoogleForm"
-        action="https://docs.google.com/forms/d/e/1FAIpQLSdE_sxWftC213dAu5hcKqcWpPQ0dYF9cuCEKd-l8AUuiHQBAg/formResponse"
-        method="POST"
-        target="hidden_gform_target"
-        style="display:none;">
-    <input type="hidden" name="entry.1043225672" id="gf_name" />
-    <input type="hidden" name="entry.347226526" id="gf_votes" />
-    <input type="hidden" name="entry.638977857" id="gf_wish1" />
-    <input type="hidden" name="entry.817504521" id="gf_wish2" />
-  </form>
-
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span>🛡️ 幹部／嚮導認領模式（先勾選認領/改帶，最後按「一次全部確認送出」）</span>
+      <span>🛡️ 幹部／嚮導認領模式（已驗證解鎖）</span>
       <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友票選模式</button>
     </div>
   </div>
 
-  <!-- 頁首 -->
-  <header>
-    <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <div class="org-badge">台南市永青山岳協會・2027年(116年)夏季排程</div>
-          <h1 id="mainTitle" title="連點 5 下解鎖幹部模式">2027年 5–8月行程心動票選與許願池</h1>
-          <p class="subtitle">全台均衡錯峰版｜每人限投 4 票＋最多 2 個許願・按送出即完成登記</p>
-        </div>
-        <button class="gear-btn" onclick="promptCadreUnlock()" aria-label="幹部管理入口" title="幹部認領入口">⚙️</button>
-      </div>
-    </div>
-  </header>
-
   <div class="container">
 
-    <!-- ==================== 幹部專屬：控制台與「一次全部確認送出」總按鈕 ==================== -->
-    <section class="card cadre-only" id="cadreConsole">
-      <h2 class="section-title">📊 幹部認領與排程總控制台</h2>
-      <div style="background:var(--accent-pale);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:15px;">
-        💡 <strong>批次確認流程</strong>：請先輸入您的幹部姓名，在下方各行程卡片點選「認領領隊 / 主嚮導」或填寫「建議改帶」（可反覆修改，暫不會寫入後台），全部決定好之後，按下<strong>「✅ 一次全部確認送出（寫入協會試算表）」</strong>即可整批單筆不重複寫入！
-      </div>
-
-      <h3 style="margin:0 0 8px 0;font-size:17px;color:var(--primary);">🧑‍✈️ 1. 幹部／嚮導身分設定（必填）</h3>
-      <div style="max-width:360px;margin-bottom:16px;">
-        <input type="text" id="cadreNameInput" placeholder="請輸入您的幹部／嚮導姓名（例：莊志乾）" oninput="saveCadreName()" />
-      </div>
-
-      <button class="btn btn-accent" id="cadreBatchSubmitTopBtn" style="width:100%;font-size:18px;min-height:54px;" onclick="submitAllCadreClaims()">
-        ✅ 一次全部確認送出（寫入協會 Google 試算表）
-      </button>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
-
-      <h3 style="margin:0 0 8px 0;font-size:17px;color:var(--primary);">📥 2. 從 Google 試算表貼入票選資料以檢視燈號（選用）</h3>
-      <p style="margin-top:0;color:var(--text-muted);font-size:15px;">
-        若想在本頁卡片上看到各行程票數燈號與山友許願，可將試算表資料整批複製貼入下方解析：
-      </p>
-      <textarea id="batchPasteInput" placeholder="支援貼上 Google 試算表複製的資料或【永青票選】格式字串"></textarea>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-        <button class="btn btn-primary" onclick="parseBatchVotes()">⚡ 解析貼上資料並更新燈號</button>
-        <button class="btn btn-outline" onclick="loadDemoVotes()">載入測試樣本</button>
-        <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="resetAllCadreData()">🗑️ 重置本機暫存</button>
-      </div>
-
-      <div id="parseSummary" style="margin-top:12px;font-weight:700;color:var(--primary);"></div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-
-      <h3 style="margin:0 0 10px 0;font-size:17px;color:var(--primary);">📤 3. 總幹事定案匯出工具</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button class="btn btn-outline" onclick="copyLineConfirmList()">📋 複製 LINE 幹部確認清單</button>
-        <button class="btn btn-outline" onclick="exportCSV()">📑 匯出 Excel CSV 總表</button>
-        <button class="btn btn-outline" onclick="exportJSONForHandbook()">📘 匯出數位手冊對接 JSON</button>
-      </div>
+    <!-- 1. 精緻手冊標頭卡（連點主標題 5 下輸入通行碼 2027 解鎖幹部模式） -->
+    <section class="surface-card org-hero-card">
+      <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
+      <h1 id="mainTitle">台南市永青山岳協會</h1>
+      <div class="hero-subtitle">2027年 5–8月行程心動票選與許願池</div>
+      <p class="hero-note">全台均衡錯峰版｜每人限投 4 票＋最多 2 個許願・按送出即完成登記</p>
     </section>
 
-    <!-- ==================== 幹部專屬：山友許願池彙整認領區 ==================== -->
-    <section class="card cadre-only" id="cadreWishPoolSection">
-      <h2 class="section-title">🌠 山友許願池彙整（勾選認領後一併按總確認送出）</h2>
-      <div id="aggregatedWishList" style="color:var(--text-muted);">尚未解析到山友許願資料，可從 Google 試算表複製貼入上方解析或載入測試樣本。</div>
-    </section>
-
-    <!-- ==================== 獨立全屏式「完成感謝收據畫面」（山友與幹部共用） ==================== -->
+    <!-- 2. 完成感謝收據畫面 -->
     <section class="receipt-screen" id="receiptScreen">
       <div class="check-circle">✓</div>
-      <h2 class="receipt-title" id="receiptTitleText">投票已成功送出！</h2>
-      <p class="receipt-subtitle" id="receiptSubtitleText">
+      <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);" id="receiptTitleText">投票已成功送出！</h2>
+      <p style="margin:0;color:var(--text-main);font-size:15.5px;" id="receiptSubtitleText">
         您的資料已直接寫入台南市永青山岳協會統計表，<br>
         <strong>無需回 LINE 群組貼文</strong>，現在即可關閉此網頁。
       </p>
@@ -648,65 +508,82 @@
       </button>
     </section>
 
-    <!-- ==================== 主工作區（行程卡片與表單） ==================== -->
+    <!-- 3. 幹部專屬控制台 -->
+    <section class="surface-card cadre-only" id="cadreConsole">
+      <h2 class="section-title">📊 幹部認領與排程總控制台</h2>
+      <div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14.5px;">
+        💡 <strong>操作流程</strong>：輸入幹部姓名後，在下方各行程點選「認領領隊 / 主嚮導」或填寫「建議改帶」，最後按下<strong>「✅ 一次全部確認送出」</strong>即可寫入 Google 試算表 `Claims` 分頁。
+      </div>
+
+      <label for="cadreNameInput">🧑‍✈️ 幹部／嚮導姓名（必填）</label>
+      <input type="text" id="cadreNameInput" placeholder="請輸入您的幹部／嚮導姓名（例：莊志乾）" oninput="saveCadreName()" style="margin-bottom:12px;" />
+
+      <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+        <button class="btn btn-accent" id="cadreBatchSubmitTopBtn" onclick="submitAllCadreClaims()">
+          ✅ 一次全部確認送出（寫入協會 Google 試算表）
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="syncFromCloud()">
+          🔄 重新從 Google 試算表同步最新票數與許願
+        </button>
+      </div>
+
+      <div id="parseSummary" style="margin-top:12px;font-weight:700;font-size:14.5px;color:var(--primary);"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+        <button class="btn btn-outline btn-sm" onclick="copyLineConfirmList()">📋 複製 LINE 確認清單</button>
+        <button class="btn btn-outline btn-sm" onclick="exportCSV()">📑 匯出 CSV 總表</button>
+        <button class="btn btn-outline btn-sm" onclick="exportJSONForHandbook()">📘 匯出數位手冊 JSON</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="resetAllCadreData()">重置本機暫存</button>
+      </div>
+    </section>
+
+    <!-- 4. 幹部專屬：山友許願池彙整認領區 -->
+    <section class="surface-card cadre-only" id="cadreWishPoolSection">
+      <h2 class="section-title">🌠 山友許願池彙整</h2>
+      <div id="aggregatedWishList" style="color:var(--text-sub);font-size:14.5px;">尚無許願資料，可點擊上方「重新從 Google 試算表同步」取得最新資料。</div>
+    </section>
+
+    <!-- 5. 主工作區 -->
     <div id="memberVotingWorkspace">
 
       <!-- 山友前台：基本資料填寫 -->
-      <section class="card member-only">
+      <section class="surface-card member-only">
         <h2 class="section-title">👋 第一步：填寫山友資料</h2>
         <label for="memberName">您的姓名或 LINE 暱稱 <span style="color:var(--danger);">*</span></label>
         <input type="text" id="memberName" placeholder="請輸入姓名或 LINE 暱稱（方便協會統計）" oninput="saveMemberDraft()" />
-        <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-muted);">
+        <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-sub);">
           💡 每人最多可勾選 <strong>4 趟</strong>最想參加的行程；全部選好後滑至最下方按「確認送出投票」即可。
         </p>
       </section>
 
-      <!-- 篩選列（山友與幹部共用） -->
-      <section class="card">
-        <h2 class="section-title">🧭 第二步：瀏覽與篩選 2027 夏季草案（共 12 場代表路線）</h2>
-        <div class="filter-group">
-          <div class="filter-label">依月份篩選：</div>
-          <div class="chip-row" id="monthFilters">
-            <button class="chip active" data-month="ALL" onclick="setMonthFilter('ALL', this)">全部月份</button>
-            <button class="chip" data-month="5月" onclick="setMonthFilter('5月', this)">5月</button>
-            <button class="chip" data-month="6月" onclick="setMonthFilter('6月', this)">6月</button>
-            <button class="chip" data-month="7月" onclick="setMonthFilter('7月', this)">7月</button>
-            <button class="chip" data-month="8月" onclick="setMonthFilter('8月', this)">8月（全數揭曉）</button>
-          </div>
+      <!-- 篩選列 -->
+      <section class="surface-card">
+        <h2 class="section-title">🧭 第二步：瀏覽與篩選 2027 夏季草案（共 12 場）</h2>
+        <div class="filter-label">依月份篩選：</div>
+        <div class="chip-row" id="monthFilters">
+          <button class="chip active" data-month="ALL" onclick="setMonthFilter('ALL', this)">全部月份</button>
+          <button class="chip" data-month="5月" onclick="setMonthFilter('5月', this)">5月</button>
+          <button class="chip" data-month="6月" onclick="setMonthFilter('6月', this)">6月</button>
+          <button class="chip" data-month="7月" onclick="setMonthFilter('7月', this)">7月</button>
+          <button class="chip" data-month="8月" onclick="setMonthFilter('8月', this)">8月</button>
         </div>
-        <div class="filter-group" style="margin-bottom:0;">
-          <div class="filter-label">依路線類型篩選：</div>
-          <div class="chip-row" id="catFilters">
-            <button class="chip active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部類型</button>
-            <button class="chip" data-cat="百岳旗艦" onclick="setCatFilter('百岳旗艦', this)">① 百岳旗艦</button>
-            <button class="chip" data-cat="中級山縱走" onclick="setCatFilter('中級山縱走', this)">② 中級山縱走</button>
-            <button class="chip" data-cat="中級山單日" onclick="setCatFilter('中級山單日', this)">③ 中級山單日</button>
-            <button class="chip" data-cat="小百岳集章" onclick="setCatFilter('小百岳集章', this)">④ 小百岳集章</button>
-            <button class="chip" data-cat="綜合主題" onclick="setCatFilter('綜合主題', this)">⑤ 綜合主題</button>
-          </div>
+        <div class="filter-label">依路線類型篩選：</div>
+        <div class="chip-row" id="catFilters" style="margin-bottom:0;">
+          <button class="chip active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部類型</button>
+          <button class="chip" data-cat="百岳旗艦" onclick="setCatFilter('百岳旗艦', this)">① 百岳旗艦</button>
+          <button class="chip" data-cat="中級山縱走" onclick="setCatFilter('中級山縱走', this)">② 中級山縱走</button>
+          <button class="chip" data-cat="中級山單日" onclick="setCatFilter('中級山單日', this)">③ 中級山單日</button>
+          <button class="chip" data-cat="小百岳集章" onclick="setCatFilter('小百岳集章', this)">④ 小百岳集章</button>
+          <button class="chip" data-cat="綜合主題" onclick="setCatFilter('綜合主題', this)">⑤ 綜合主題</button>
         </div>
       </section>
 
       <!-- 行程卡片列表 -->
       <div id="tripListContainer"></div>
 
-      <!-- 幹部列表最下方總確認按鈕 -->
-      <section class="card cadre-only" style="border:2px solid var(--accent);background:#FFFBEB;">
-        <h3 style="margin:0 0 8px 0;color:#92400E;">📋 確認以上認領與改帶無誤？</h3>
-        <p style="margin:0 0 12px 0;font-size:15px;color:var(--text-main);">
-          點擊下方按鈕，將您本次設定的所有「領隊 / 主嚮導認領」與「改帶提案」一次整批寫入協會 Google 試算表：
-        </p>
-        <button class="btn btn-accent" id="cadreBatchSubmitBottomBtn" style="width:100%;font-size:18px;min-height:56px;" onclick="submitAllCadreClaims()">
-          ✅ 一次全部確認送出（寫入協會 Google 試算表）
-        </button>
-      </section>
-
       <!-- 山友前台：許願池與唯一最終送出大按鈕 -->
-      <section class="card member-only" id="wishAndSubmitSection">
+      <section class="surface-card member-only" id="wishAndSubmitSection">
         <h2 class="section-title">🌠 第三步：山友許願池（選填，最多 2 願）</h2>
-        <p style="margin-top:0;font-size:15px;color:var(--text-muted);">
-          清單裡沒有您最想爬的山嗎？寫下您的願望，供幹部群規劃或改帶參考！
-        </p>
         <div class="wish-grid">
           <div class="wish-box">
             <h4>許願 1</h4>
@@ -761,18 +638,17 @@
           </div>
         </div>
 
-        <div style="margin-top:20px;" id="finalSubmitWrapper">
-          <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:18px;min-height:56px;" onclick="submitToGoogleSheet()">
+        <div style="margin-top:18px;" id="finalSubmitWrapper">
+          <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitToGoogleSheet()">
             ✅ 確認送出投票（直接存入協會統計表）
           </button>
         </div>
       </section>
 
     </div>
-
   </div>
 
-  <!-- 山友模式：底部懸浮導航列 -->
+  <!-- 山友底部懸浮導航列 -->
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="vote-counter">已心動勾選：<span id="selectedCount">0</span> / 4 票</div>
@@ -780,7 +656,7 @@
     </div>
   </div>
 
-  <!-- 幹部模式：底部懸浮總確認列 -->
+  <!-- 幹部底部懸浮總確認列 -->
   <div class="sticky-cadre-footer" id="cadreStickyFooter">
     <div class="sticky-inner">
       <div class="vote-counter" style="color:#92400E;">待送出異動：<span id="pendingCadreCount">0</span> 項</div>
@@ -788,163 +664,35 @@
     </div>
   </div>
 
-  <!-- 輕量提示氣泡 -->
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    /* =========================================================================
-       系統全域設定 (CONFIG)
-       ========================================================================= */
+    // 請將上方「步驟二」部署完成的 Google Apps Script 網址貼進下方引號內
     const CONFIG = {
+      VOTE_API_URL: "https://script.google.com/macros/s/AKfycbznr_y4Ux1-vCMsy4EkDOw3VmRNYxEEeCGliajsZm6Se5DTV3fwneA9aMJ3W4f-3PPneA/exec",
       MAX_VOTES: 4,
       CADRE_PASSCODE: "2027",
       HOT_THRESHOLD: 8,
       OK_THRESHOLD: 4,
-      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v6",
-      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v6"
+      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v7",
+      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v7"
     };
 
-    /* =========================================================================
-       2027年 5-8月行程資料庫
-       ========================================================================= */
     const TRIPS_DATA = [
-      {
-        id: "T01",
-        month: "5月",
-        date: "2027/05/09 (日)",
-        title: "【南投魚池】日月潭線：澀水親水步道（錯峰首發）",
-        days: "1日",
-        category: "綜合主題",
-        difficulty: "初階休閒（暫定）",
-        bus: "43人座大巴（暫定）",
-        desc: "避暑親水森林浴，與6/27日月潭雙岳完美錯開7週不扎堆；12:30前撤離溪谷防午後雷雨。"
-      },
-      {
-        id: "T02",
-        month: "5月",
-        date: "2027/05/15 (六)",
-        title: "【嘉義阿里山】阿里山線：水漾森林秘境健行",
-        days: "1日",
-        category: "中級山單日",
-        difficulty: "中階健腳（暫定）",
-        bus: "9人座小巴×2（暫定）",
-        desc: "阿里山線首發，與5/30特富野、7/4阿豐嚴格錯開逾5週；清晨出發避開午後雲霧。"
-      },
-      {
-        id: "T03",
-        month: "5月",
-        date: "2027/05/30 (日)",
-        title: "【嘉義阿里山】阿里山線：特富野古道柳杉林避暑",
-        days: "1日",
-        category: "綜合主題",
-        difficulty: "初階休閒（暫定）",
-        bus: "43人座大巴（暫定）",
-        desc: "高海拔舊鐵道濃蔭避暑，12:30前完成精華段輕鬆下山。"
-      },
-      {
-        id: "T04",
-        month: "5月",
-        date: "2027/05 連假旗艦",
-        title: "【台中/宜蘭】南湖群峰（5天7百岳旗艦縱走）",
-        days: "5日",
-        category: "百岳旗艦",
-        difficulty: "高階百岳（暫定）",
-        bus: "9人座小巴接駁（暫定）",
-        desc: "帝王之山7座百岳大進補！綁定同級備案（南橫三星/嘉明湖/武陵四秀），確保出團零流團。"
-      },
-      {
-        id: "T05",
-        month: "6月",
-        date: "2027/06 旗艦團",
-        title: "【高雄/南投】玉山後四峰（3天4百岳旗艦團）",
-        days: "3日",
-        category: "百岳旗艦",
-        difficulty: "高階百岳（暫定）",
-        bus: "9人座小巴接駁（暫定）",
-        desc: "圓峰山屋3天4座百岳進階挑戰；未中籤無痛轉同級百岳或霞喀羅神木備案團。"
-      },
-      {
-        id: "T06",
-        month: "6月",
-        date: "2027/06/27 (日)",
-        title: "【南投魚池】日月潭雙岳小百岳集章（貓囒山＋後尖山）",
-        days: "1日",
-        category: "小百岳集章",
-        difficulty: "初階休閒（暫定）",
-        bus: "43人座大巴（暫定）",
-        desc: "一趟順收日月潭雙小百岳！與5/9澀水間隔7週，茶園步道展望極佳。"
-      },
-      {
-        id: "T07",
-        month: "7月",
-        date: "2027/07/04 (日)",
-        title: "【嘉義/雲林】阿豐縱走（阿里山接豐山秘境）",
-        days: "1日",
-        category: "中級山單日",
-        difficulty: "中階健腳（暫定）",
-        bus: "9人座小巴×2",
-        desc: "阿里山線夏季壓軸，雙小巴精準打擊深山秘境，12:30前撤出稜線溪谷。"
-      },
-      {
-        id: "T08",
-        month: "8月",
-        date: "2027/08/01 (日)",
-        title: "【雲林古坑】草嶺竹林秘境O型：嘉南雲峰＋石壁山(#055)＋好望角",
-        days: "1日",
-        category: "小百岳集章",
-        difficulty: "初階休閒（A/B雙線）",
-        bus: "9人座小巴×2",
-        desc: "海拔1,700m孟宗竹林海約4.5~5小時，12:30前下山。A線嘉南雲峰+石壁山+好望角；B線木馬古道+萬年峽谷。"
-      },
-      {
-        id: "T09",
-        month: "8月",
-        date: "2027/08/07 (六)–08/08 (日)",
-        title: "【宜蘭大同】松蘿湖（十七歲少女之湖）免背公糧帳篷秘境團",
-        days: "2日",
-        category: "中級山縱走",
-        difficulty: "中階健腳",
-        bus: "9人座小巴×2（玉蘭茶園進出）",
-        desc: "父親節高山湖泊秘境！協作免背公糧帳篷，夜宿1,300m湖畔賞晨霧倒影，下山順遊玉蘭茶園與礁溪溫泉。"
-      },
-      {
-        id: "T10",
-        month: "8月",
-        date: "2027/08/15 (日)",
-        title: "【苗栗南庄】加哈縱走：加里山(#034小百岳之王)＋哈堪尼山O型",
-        days: "1日",
-        category: "中級山單日",
-        difficulty: "中階健腳（A/B雙線）",
-        bus: "9人座小巴×2（台南05:00發車）",
-        desc: "鹿場原地進出O型不走回頭路！海拔2,000m柳杉紅檜林避暑。A線完整加哈O型（設11:30哈堪尼關門點）；B線單攻加里山。"
-      },
-      {
-        id: "T11",
-        month: "8月",
-        date: "2027/08/21 (六)–08/22 (日)",
-        title: "【台東/花蓮】花東雙金針花海（太麻里山#097＋六十石山）＆萬人山(#095)＋瓦拉米吊橋",
-        days: "2日",
-        category: "綜合主題",
-        difficulty: "初階休閒",
-        bus: "9人座小巴×2（宿池上或富里）",
-        desc: "沿台9線順向不折返！一次包辦兩大金針花海、兩座小百岳（太麻里山、萬人山）、南安瀑布與瓦拉米山風一/二號吊橋。"
-      },
-      {
-        id: "T12",
-        month: "8月",
-        date: "2027/08/29 (日)",
-        title: "【台中和平】大雪山・鳶嘴稍來山縱走（9月谷關八雄暖身戰）",
-        days: "1日",
-        category: "中級山縱走",
-        difficulty: "中階健腳（岩稜攀爬）",
-        bus: "9人座小巴×2（27K進、35K出）",
-        desc: "夏季收官之戰！07:30起登、12:30前完成岩稜抵達稍來山避開午後雲霧，兩台小巴雙向接駁。"
-      }
+      { id: "T01", month: "5月", date: "2027/05/09 (日)", title: "【南投魚池】日月潭線：澀水親水步道（錯峰首發）", days: "1日", category: "綜合主題", difficulty: "初階休閒（暫定）", bus: "43人座大巴（暫定）", desc: "避暑親水森林浴，與6/27日月潭雙岳完美錯開7週不扎堆；12:30前撤離溪谷防午後雷雨。" },
+      { id: "T02", month: "5月", date: "2027/05/15 (六)", title: "【嘉義阿里山】阿里山線：水漾森林秘境健行", days: "1日", category: "中級山單日", difficulty: "中階健腳（暫定）", bus: "9人座小巴×2（暫定）", desc: "阿里山線首發，與5/30特富野、7/4阿豐嚴格錯開逾5週；清晨出發避開午後雲霧。" },
+      { id: "T03", month: "5月", date: "2027/05/30 (日)", title: "【嘉義阿里山】阿里山線：特富野古道柳杉林避暑", days: "1日", category: "綜合主題", difficulty: "初階休閒（暫定）", bus: "43人座大巴（暫定）", desc: "高海拔舊鐵道濃蔭避暑，12:30前完成精華段輕鬆下山。" },
+      { id: "T04", month: "5月", date: "2027/05 連假旗艦", title: "【台中/宜蘭】南湖群峰（5天7百岳旗艦縱走）", days: "5日", category: "百岳旗艦", difficulty: "高階百岳（暫定）", bus: "9人座小巴接駁（暫定）", desc: "帝王之山7座百岳大進補！綁定同級備案（南橫三星/嘉明湖/武陵四秀），確保出團零流團。" },
+      { id: "T05", month: "6月", date: "2027/06 旗艦團", title: "【高雄/南投】玉山後四峰（3天4百岳旗艦團）", days: "3日", category: "百岳旗艦", difficulty: "高階百岳（暫定）", bus: "9人座小巴接駁（暫定）", desc: "圓峰山屋3天4座百岳進階挑戰；未中籤無痛轉同級百岳或霞喀羅神木備案團。" },
+      { id: "T06", month: "6月", date: "2027/06/27 (日)", title: "【南投魚池】日月潭雙岳小百岳集章（貓囒山＋後尖山）", days: "1日", category: "小百岳集章", difficulty: "初階休閒（暫定）", bus: "43人座大巴（暫定）", desc: "一趟順收日月潭雙小百岳！與5/9澀水間隔7週，茶園步道展望極佳。" },
+      { id: "T07", month: "7月", date: "2027/07/04 (日)", title: "【嘉義/雲林】阿豐縱走（阿里山接豐山秘境）", days: "1日", category: "中級山單日", difficulty: "中階健腳（暫定）", bus: "9人座小巴×2", desc: "阿里山線夏季壓軸，雙小巴精準打擊深山秘境，12:30前撤出稜線溪谷。" },
+      { id: "T08", month: "8月", date: "2027/08/01 (日)", title: "【雲林古坑】草嶺竹林秘境O型：嘉南雲峰＋石壁山(#055)＋好望角", days: "1日", category: "小百岳集章", difficulty: "初階休閒（A/B雙線）", bus: "9人座小巴×2", desc: "海拔1,700m孟宗竹林海約4.5~5小時，12:30前下山。A線嘉南雲峰+石壁山+好望角；B線木馬古道+萬年峽谷。" },
+      { id: "T09", month: "8月", date: "2027/08/07 (六)–08/08 (日)", title: "【宜蘭大同】松蘿湖（十七歲少女之湖）免背公糧帳篷秘境團", days: "2日", category: "中級山縱走", difficulty: "中階健腳", bus: "9人座小巴×2（玉蘭茶園進出）", desc: "父親節高山湖泊秘境！協作免背公糧帳篷，夜宿1,300m湖畔賞晨霧倒影，下山順遊玉蘭茶園與礁溪溫泉。" },
+      { id: "T10", month: "8月", date: "2027/08/15 (日)", title: "【苗栗南庄】加哈縱走：加里山(#034小百岳之王)＋哈堪尼山O型", days: "1日", category: "中級山單日", difficulty: "中階健腳（A/B雙線）", bus: "9人座小巴×2（台南05:00發車）", desc: "鹿場原地進出O型不走回頭路！海拔2,000m柳杉紅檜林避暑。A線完整加哈O型（設11:30哈堪尼關門點）；B線單攻加里山。" },
+      { id: "T11", month: "8月", date: "2027/08/21 (六)–08/22 (日)", title: "【台東/花蓮】花東雙金針花海（太麻里山#097＋六十石山）＆萬人山(#095)＋瓦拉米吊橋", days: "2日", category: "綜合主題", difficulty: "初階休閒", bus: "9人座小巴×2（宿池上或富里）", desc: "沿台9線順向不折返！一次包辦兩大金針花海、兩座小百岳（太麻里山、萬人山）、南安瀑布與瓦拉米山風一/二號吊橋。" },
+      { id: "T12", month: "8月", date: "2027/08/29 (日)", title: "【台中和平】大雪山・鳶嘴稍來山縱走（9月谷關八雄暖身戰）", days: "1日", category: "中級山縱走", difficulty: "中階健腳（岩稜攀爬）", bus: "9人座小巴×2（27K進、35K出）", desc: "夏季收官之戰！07:30起登、12:30前完成岩稜抵達稍來山避開午後雲霧，兩台小巴雙向接駁。" }
     ];
 
-    /* =========================================================================
-       狀態管理
-       ========================================================================= */
     let currentMonthFilter = "ALL";
     let currentCatFilter = "ALL";
     let titleClickCount = 0;
@@ -961,46 +709,51 @@
 
     let cadreState = {
       cadreName: "",
-      rawPaste: "",
       voterRecords: {},
       claims: {},
       wishClaims: {}
     };
 
-    /* =========================================================================
-       單一標準傳送函式（僅走 hidden iframe form submit，絕不重複寫入）
-       ========================================================================= */
-    function sendOneRowToGoogleSheet(nameVal, votesVal, wish1Val, wish2Val) {
-      return new Promise((resolve) => {
-        document.getElementById("gf_name").value = nameVal;
-        document.getElementById("gf_votes").value = votesVal;
-        document.getElementById("gf_wish1").value = wish1Val;
-        document.getElementById("gf_wish2").value = wish2Val;
-        document.getElementById("hiddenGoogleForm").submit();
-        setTimeout(resolve, 900);
-      });
-    }
-
-    /* =========================================================================
-       初始化與捲動智慧避讓
-       ========================================================================= */
     window.addEventListener("DOMContentLoaded", () => {
       loadFromStorage();
       syncMemberFormUI();
       document.getElementById("cadreNameInput").value = cadreState.cadreName || "";
-      document.getElementById("batchPasteInput").value = cadreState.rawPaste || "";
       renderTrips();
       renderAggregatedWishes();
       updateVoteCounterUI();
       updateCadrePendingBadge();
       setupFooterScrollObserver();
+      syncFromCloud(true);
     });
+
+    function syncFromCloud(silent) {
+      if (!CONFIG.VOTE_API_URL || !CONFIG.VOTE_API_URL.startsWith("http")) {
+        if (!silent) showToast("ℹ️ 尚未填入 VOTE_API_URL，請幹部於 CONFIG 區設定！");
+        return;
+      }
+      fetch(CONFIG.VOTE_API_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.ok) {
+            cadreState.voterRecords = data.voterRecords || {};
+            saveCadreStorage();
+            renderTrips();
+            renderAggregatedWishes();
+            const count = Object.keys(cadreState.voterRecords).length;
+            const summary = document.getElementById("parseSummary");
+            if (summary) summary.textContent = `☁️ 已從試算表同步：目前共 ${count} 位山友完成票選（已去重）。`;
+            if (!silent) showToast(`☁️ 同步成功！共 ${count} 位山友紀錄`);
+          }
+        })
+        .catch(() => {
+          if (!silent) showToast("⚠️ 無法連線至試算表 API，請確認 Apps Script 已部署");
+        });
+    }
 
     function setupFooterScrollObserver() {
       const target = document.getElementById("finalSubmitWrapper");
       const footer = document.getElementById("stickyFooter");
       if (!target || !footer || !("IntersectionObserver" in window)) return;
-
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting || isReceiptShowing) {
@@ -1010,7 +763,6 @@
           }
         });
       }, { threshold: 0.15 });
-
       observer.observe(target);
     }
 
@@ -1025,9 +777,7 @@
         if (mRaw) memberState = { ...memberState, ...JSON.parse(mRaw) };
         const cRaw = localStorage.getItem(CONFIG.STORAGE_CADRE_KEY);
         if (cRaw) cadreState = { ...cadreState, ...JSON.parse(cRaw) };
-      } catch (e) {
-        console.warn("讀取暫存失敗", e);
-      }
+      } catch (e) {}
     }
 
     function saveMemberDraft() {
@@ -1071,19 +821,12 @@
 
     function updateCadrePendingBadge() {
       let count = 0;
-      Object.values(cadreState.claims || {}).forEach(c => {
-        if (c && c.dirty) count++;
-      });
-      Object.values(cadreState.wishClaims || {}).forEach(wc => {
-        if (wc && wc.dirty) count++;
-      });
+      Object.values(cadreState.claims || {}).forEach(c => { if (c && c.dirty) count++; });
+      Object.values(cadreState.wishClaims || {}).forEach(wc => { if (wc && wc.dirty) count++; });
       const el = document.getElementById("pendingCadreCount");
       if (el) el.textContent = count;
     }
 
-    /* =========================================================================
-       篩選器
-       ========================================================================= */
     function setMonthFilter(month, btn) {
       currentMonthFilter = month;
       document.querySelectorAll("#monthFilters .chip").forEach(c => c.classList.remove("active"));
@@ -1109,9 +852,6 @@
       return counts;
     }
 
-    /* =========================================================================
-       渲染行程卡片
-       ========================================================================= */
     function renderTrips() {
       const container = document.getElementById("tripListContainer");
       const voteCounts = getVoteCounts();
@@ -1124,7 +864,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">目前篩選條件無對應行程，請切換其他月份或類型。</div>`;
+        container.innerHTML = `<div class="surface-card" style="text-align:center;color:var(--text-sub);">目前篩選條件無對應行程，請切換其他月份或類型。</div>`;
         return;
       }
 
@@ -1134,33 +874,26 @@
         const votes = voteCounts[trip.id] || 0;
 
         let heatBadge = `<span class="badge heat-cold">❄️ 冷門待觀察 (${votes} 票)</span>`;
-        if (votes >= CONFIG.HOT_THRESHOLD) {
-          heatBadge = `<span class="badge heat-hot">🔥 熱門爆團 (${votes} 票)</span>`;
-        } else if (votes >= CONFIG.OK_THRESHOLD) {
-          heatBadge = `<span class="badge heat-ok">✨ 穩定成團 (${votes} 票)</span>`;
-        }
+        if (votes >= CONFIG.HOT_THRESHOLD) heatBadge = `<span class="badge heat-hot">🔥 熱門爆團 (${votes} 票)</span>`;
+        else if (votes >= CONFIG.OK_THRESHOLD) heatBadge = `<span class="badge heat-ok">✨ 穩定成團 (${votes} 票)</span>`;
 
         const claim = cadreState.claims[trip.id] || { leader: "", guide: "", reroute: { active: false }, dirty: false, lastSync: "" };
         let statusHtml = "";
         if (claim.leader || claim.guide) {
           statusHtml += `<div>✅ <strong>帶隊配置</strong>：領隊「${escapeHTML(claim.leader || "待補")}」｜主嚮導「${escapeHTML(claim.guide || "待補")}」</div>`;
         } else {
-          statusHtml += `<div style="color:var(--text-muted);">⏳ 尚無人認領領隊／主嚮導</div>`;
+          statusHtml += `<div style="color:var(--text-sub);">⏳ 尚無人認領領隊／主嚮導</div>`;
         }
         if (claim.reroute && claim.reroute.active) {
-          statusHtml += `<div style="color:#B45309;margin-top:4px;">🔄 <strong>建議改帶方案</strong>（${escapeHTML(claim.reroute.proposer)} 提議）：改帶「<strong>${escapeHTML(claim.reroute.route)}</strong>」（${escapeHTML(claim.reroute.days)}）— 理由：${escapeHTML(claim.reroute.reason)}</div>`;
+          statusHtml += `<div style="color:#B45309;margin-top:4px;">🔄 <strong>建議改帶</strong>（${escapeHTML(claim.reroute.proposer)}）：改帶「<strong>${escapeHTML(claim.reroute.route)}</strong>」（${escapeHTML(claim.reroute.days)}）— ${escapeHTML(claim.reroute.reason)}</div>`;
         }
-
-        if (claim.dirty) {
-          statusHtml += `<div><span class="pending-tag">⏳ 已暫存修改（尚未送出，請按「一次全部確認送出」）</span></div>`;
-        } else if (claim.lastSync) {
-          statusHtml += `<div><span class="sync-tag">☁️ ${escapeHTML(claim.lastSync)}</span></div>`;
-        }
+        if (claim.dirty) statusHtml += `<div><span class="pending-tag">⏳ 待送出異動</span></div>`;
+        else if (claim.lastSync) statusHtml += `<div><span class="sync-tag">☁️ ${escapeHTML(claim.lastSync)}</span></div>`;
 
         return `
           <article class="trip-card ${isSelected ? "selected" : ""} ${isLocked ? "locked" : ""}">
-            <div class="trip-header">
-              <span class="trip-date">[${trip.id}] ${trip.date}</span>
+            <div class="trip-top-bar">
+              <span class="date-pill-dark">[${trip.id}] ${trip.date}</span>
               <div class="cadre-only">${heatBadge}</div>
             </div>
             <div class="badge-row">
@@ -1172,7 +905,7 @@
             <h3 class="trip-title">${trip.title}</h3>
             <p class="trip-desc">${trip.desc}</p>
 
-            <div class="vote-action-bar member-only">
+            <div class="member-only">
               <button class="vote-btn" onclick="toggleVote('${trip.id}')">
                 ${isSelected ? "❤️ 已心動勾選（點擊取消）" : (isLocked ? "🔒 已達 4 票上限" : "🤍 我想參加（心動投票）")}
               </button>
@@ -1183,11 +916,9 @@
               <div class="cadre-actions">
                 <button class="btn btn-sm btn-primary" onclick="claimRole('${trip.id}', 'leader')">🙋‍♂️ 認領領隊</button>
                 <button class="btn btn-sm btn-accent" onclick="claimRole('${trip.id}', 'guide')">🧭 認領主嚮導</button>
-                <button class="btn btn-sm btn-outline" onclick="toggleRerouteForm('${trip.id}')">🔄 建議改帶其他路線</button>
+                <button class="btn btn-sm btn-outline" onclick="toggleRerouteForm('${trip.id}')">🔄 建議改帶</button>
               </div>
-
               <div class="reroute-form" id="reroute-form-${trip.id}">
-                <div style="font-weight:700;color:#92400E;margin-bottom:8px;">⚠️ 建議改帶護欄：必須填寫完整替代路線與天數才可暫存</div>
                 <label>建議改帶路線名稱 *</label>
                 <input type="text" id="rr-route-${trip.id}" value="${escapeHTML(claim.reroute?.route || "")}" placeholder="例：霞喀羅古道養老段" />
                 <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px;">
@@ -1197,7 +928,7 @@
                   </div>
                   <div>
                     <label>改帶理由 *</label>
-                    <input type="text" id="rr-reason-${trip.id}" value="${escapeHTML(claim.reroute?.reason || "")}" placeholder="例：考量8月午後雷雨風險，改走林蔭古道" />
+                    <input type="text" id="rr-reason-${trip.id}" value="${escapeHTML(claim.reroute?.reason || "")}" placeholder="例：考量午後雷雨風險" />
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;margin-top:10px;">
@@ -1231,18 +962,13 @@
       document.getElementById("selectedCount").textContent = memberState.selectedIds.length;
     }
 
-    /* =========================================================================
-       山友直接送出至 Google 表單（單筆不重複）
-       ========================================================================= */
-    async function submitToGoogleSheet() {
+    function submitToGoogleSheet() {
       if (isSubmitting) return;
       saveMemberDraft();
 
       if (!memberState.name) {
         showToast("⚠️ 請先在最上方填寫您的「姓名或 LINE 暱稱」！");
-        const nameInput = document.getElementById("memberName");
-        nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => nameInput.focus(), 400);
+        document.getElementById("memberName").focus();
         return;
       }
       if (memberState.selectedIds.length === 0 && !memberState.wish1.name && !memberState.wish2.name) {
@@ -1252,13 +978,7 @@
 
       const sortedVotes = [...memberState.selectedIds].sort();
       const voteStr = sortedVotes.length > 0 ? sortedVotes.join(",") : "無";
-
-      const formatWish = (w) => {
-        if (!w || !w.name) return "無";
-        const notePart = w.note ? `/${w.note}` : "";
-        return `${w.name}(${w.days}/${w.diff}${notePart})`;
-      };
-
+      const formatWish = (w) => (!w || !w.name) ? "無" : `${w.name}(${w.days}/${w.diff}${w.note ? "/" + w.note : ""})`;
       const w1Str = formatWish(memberState.wish1);
       const w2Str = formatWish(memberState.wish2);
 
@@ -1267,36 +987,54 @@
       mainBtn.disabled = true;
       mainBtn.textContent = "⏳ 資料傳送至協會統計表中...";
 
-      await sendOneRowToGoogleSheet(memberState.name, voteStr, w1Str, w2Str);
+      const finish = (synced) => {
+        isSubmitting = false;
+        mainBtn.disabled = false;
+        mainBtn.textContent = "✅ 確認送出投票（直接存入協會統計表）";
 
-      isSubmitting = false;
-      mainBtn.disabled = false;
-      mainBtn.textContent = "✅ 確認送出投票（直接存入協會統計表）";
+        const tripTitles = sortedVotes.map(id => {
+          const found = TRIPS_DATA.find(t => t.id === id);
+          return found ? `• [${id}] ${found.title}` : `• ${id}`;
+        });
 
-      const tripTitles = sortedVotes.map(id => {
-        const found = TRIPS_DATA.find(t => t.id === id);
-        return found ? `• [${id}] ${found.title}` : `• ${id}`;
-      });
+        document.getElementById("receiptTitleText").textContent = "投票已成功送出！";
+        document.getElementById("receiptSubtitleText").innerHTML = synced
+          ? `您的資料已送出寫入協會 Google 試算表，<br><strong>無需回 LINE 群組貼文</strong>，現在即可關閉此網頁。`
+          : `目前尚未綁定 VOTE_API_URL，資料已暫存於本機瀏覽器。`;
+        document.getElementById("receiptDetailBox").innerHTML = `
+          <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">送出時間：${getNowTimeStr()}</div>
+          <div><strong>👤 登記山友：</strong>${escapeHTML(memberState.name)}</div>
+          <div style="margin-top:8px;"><strong>❤️ 心動票選（共 ${sortedVotes.length} 票）：</strong><br>${tripTitles.length ? tripTitles.map(escapeHTML).join("<br>") : "無"}</div>
+          <div style="margin-top:8px;"><strong>🌠 許願 1：</strong>${escapeHTML(w1Str)}</div>
+          <div style="margin-top:4px;"><strong>🌠 許願 2：</strong>${escapeHTML(w2Str)}</div>
+        `;
 
-      document.getElementById("receiptTitleText").textContent = "投票已成功送出！";
-      document.getElementById("receiptSubtitleText").innerHTML = `
-        您的資料已直接寫入台南市永青山岳協會統計表，<br>
-        <strong>無需回 LINE 群組貼文</strong>，現在即可關閉此網頁。
-      `;
-      document.getElementById("receiptDetailBox").innerHTML = `
-        <div class="receipt-time">送出時間：${getNowTimeStr()}</div>
-        <div><strong>👤 登記山友：</strong>${escapeHTML(memberState.name)}</div>
-        <div style="margin-top:8px;"><strong>❤️ 心動票選（共 ${sortedVotes.length} 票）：</strong><br>${tripTitles.length ? tripTitles.map(escapeHTML).join("<br>") : "無"}</div>
-        <div style="margin-top:8px;"><strong>🌠 許願 1：</strong>${escapeHTML(w1Str)}</div>
-        <div style="margin-top:4px;"><strong>🌠 許願 2：</strong>${escapeHTML(w2Str)}</div>
-      `;
+        isReceiptShowing = true;
+        document.getElementById("memberVotingWorkspace").style.display = "none";
+        document.getElementById("stickyFooter").classList.add("hidden-by-scroll");
+        document.getElementById("receiptScreen").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("🎉 投票已成功送出！");
+      };
 
-      isReceiptShowing = true;
-      document.getElementById("memberVotingWorkspace").style.display = "none";
-      document.getElementById("stickyFooter").classList.add("hidden-by-scroll");
-      document.getElementById("receiptScreen").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("🎉 投票已成功存入協會統計表！");
+      if (CONFIG.VOTE_API_URL && CONFIG.VOTE_API_URL.startsWith("http")) {
+        fetch(CONFIG.VOTE_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "vote",
+            name: memberState.name,
+            votes: voteStr,
+            wish1: w1Str,
+            wish2: w2Str
+          })
+        })
+        .then(() => finish(true))
+        .catch(() => finish(false));
+      } else {
+        setTimeout(() => finish(false), 500);
+      }
     }
 
     function returnToEditForm() {
@@ -1307,12 +1045,8 @@
         document.getElementById("stickyFooter").classList.remove("hidden-by-scroll");
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("已返回編輯畫面");
     }
 
-    /* =========================================================================
-       幹部模式解鎖與切換
-       ========================================================================= */
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
@@ -1320,22 +1054,11 @@
       titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
       if (titleClickCount >= 5) {
         titleClickCount = 0;
-        enterCadreMode();
+        const pwd = prompt("🔒 請輸入永青幹部通行碼（2027）：");
+        if (pwd === CONFIG.CADRE_PASSCODE) enterCadreMode();
+        else if (pwd !== null) showToast("❌ 通行碼錯誤");
       }
     });
-
-    function promptCadreUnlock() {
-      if (document.body.classList.contains("cadre-mode")) {
-        showToast("目前已在幹部認領模式中");
-        return;
-      }
-      const pwd = prompt("請輸入永青幹部通行碼（預設 2027）：");
-      if (pwd === CONFIG.CADRE_PASSCODE) {
-        enterCadreMode();
-      } else if (pwd !== null) {
-        showToast("❌ 通行碼錯誤，請重新確認");
-      }
-    }
 
     function enterCadreMode() {
       document.body.classList.add("cadre-mode");
@@ -1346,114 +1069,20 @@
       renderAggregatedWishes();
       updateCadrePendingBadge();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("🛡️ 已解鎖幹部認領模式");
+      showToast("🛡️ 已進入幹部認領模式");
     }
 
     function exitCadreMode() {
       document.body.classList.remove("cadre-mode");
-      isReceiptShowing = false;
-      document.getElementById("receiptScreen").style.display = "none";
-      document.getElementById("memberVotingWorkspace").style.display = "block";
-      document.getElementById("stickyFooter").classList.remove("hidden-by-scroll");
       renderTrips();
-      showToast("已切換回山友前台模式");
+      showToast("已切換回山友票選模式");
     }
 
-    /* =========================================================================
-       總幹事批次解析器
-       ========================================================================= */
-    function parseBatchVotes() {
-      const raw = document.getElementById("batchPasteInput").value;
-      cadreState.rawPaste = raw;
-      const records = {};
-      let parsedLines = 0;
-
-      const regex = /【永青票選】姓名：([^｜\n]+)｜票選：([^｜\n]+)｜許願1：([^｜\n]+)｜許願2：([^\n【]+)/g;
-      let match;
-      while ((match = regex.exec(raw)) !== null) {
-        const name = match[1].trim();
-        if (name.startsWith("【幹部認領】")) continue;
-        parsedLines++;
-        const votesRaw = match[2].trim();
-        const w1 = match[3].trim();
-        const w2 = match[4].trim();
-        const votes = votesRaw === "無" ? [] : votesRaw.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
-        records[name] = {
-          name,
-          votes: [...new Set(votes)].slice(0, CONFIG.MAX_VOTES),
-          wishes: [w1, w2].filter(w => w && w !== "無")
-        };
-      }
-
-      if (parsedLines === 0 && raw.trim()) {
-        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        lines.forEach(line => {
-          const cols = line.split("\t").map(c => c.trim());
-          if (cols.length >= 2) {
-            let offset = 0;
-            if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(cols[0])) offset = 1;
-            const name = cols[offset];
-            const votesRaw = cols[offset + 1] || "";
-            if (!name || name === "姓名" || name.includes("LINE") || name.startsWith("【幹部認領】")) return;
-
-            parsedLines++;
-            const w1 = cols[offset + 2] || "無";
-            const w2 = cols[offset + 3] || "無";
-            const votes = votesRaw === "無" ? [] : votesRaw.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
-            records[name] = {
-              name,
-              votes: [...new Set(votes)].slice(0, CONFIG.MAX_VOTES),
-              wishes: [w1, w2].filter(w => w && w !== "無")
-            };
-          }
-        });
-      }
-
-      cadreState.voterRecords = records;
-      saveCadreStorage();
-      renderTrips();
-      renderAggregatedWishes();
-
-      const uniqueCount = Object.keys(records).length;
-      document.getElementById("parseSummary").textContent =
-        `✅ 解析完成：共讀取 ${parsedLines} 筆有效山友紀錄，依姓名去重後共 ${uniqueCount} 位山友。`;
-      showToast(`已成功統計 ${uniqueCount} 位山友票選！`);
-    }
-
-    function loadDemoVotes() {
-      const sample = [
-        "【永青票選】姓名：王大明｜票選：T04,T09,T10,T11｜許願1：北大武山(2日/高階百岳/希望9月)｜許願2：無",
-        "【永青票選】姓名：陳美玲｜票選：T01,T06,T08,T11｜許願1：眠月線(1日/初階休閒)｜許願2：嘉明湖(3日/高階百岳)",
-        "【永青票選】姓名：林志豪｜票選：T09,T10,T11,T12｜許願1：北大武山(2日/中階健腳)｜許願2：無"
-      ].join("\n");
-      document.getElementById("batchPasteInput").value = sample;
-      parseBatchVotes();
-    }
-
-    function resetAllCadreData() {
-      if (!confirm("⚠️ 確定要清空本機暫存的解析統計與幹部認領紀錄嗎？（不會刪除 Google 試算表裡已寫入的紀錄）")) return;
-      cadreState.rawPaste = "";
-      cadreState.voterRecords = {};
-      cadreState.claims = {};
-      cadreState.wishClaims = {};
-      document.getElementById("batchPasteInput").value = "";
-      document.getElementById("parseSummary").textContent = "";
-      saveCadreStorage();
-      renderTrips();
-      renderAggregatedWishes();
-      showToast("已重置本機暫存資料");
-    }
-
-    /* =========================================================================
-       幹部操作（先暫存於畫面，最後按「一次全部確認送出」單筆不重複寫入 Google 試算表）
-       ========================================================================= */
     function ensureCadreName() {
       const name = document.getElementById("cadreNameInput").value.trim();
       if (!name) {
-        showToast("⚠️ 請先在上方「1. 幹部／嚮導身分設定」輸入您的姓名！");
-        const el = document.getElementById("cadreNameInput");
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => el.focus(), 350);
+        showToast("⚠️ 請先輸入幹部姓名！");
+        document.getElementById("cadreNameInput").focus();
         return null;
       }
       cadreState.cadreName = name;
@@ -1464,20 +1093,8 @@
     function claimRole(tripId, role) {
       const cadreName = ensureCadreName();
       if (!cadreName) return;
-
-      const roleLabel = role === "leader" ? "領隊" : "主嚮導";
-      if (!cadreState.claims[tripId]) {
-        cadreState.claims[tripId] = { leader: "", guide: "", reroute: { active: false }, dirty: false, lastSync: "" };
-      }
-
-      if (cadreState.claims[tripId][role] === cadreName) {
-        cadreState.claims[tripId][role] = "";
-        showToast(`已取消 [${tripId}] ${roleLabel}（請記得按「一次全部確認送出」）`);
-      } else {
-        cadreState.claims[tripId][role] = cadreName;
-        showToast(`已暫存認領 [${tripId}] ${roleLabel}（全部選好後按「一次全部確認送出」）`);
-      }
-
+      if (!cadreState.claims[tripId]) cadreState.claims[tripId] = { leader: "", guide: "", reroute: { active: false }, dirty: false, lastSync: "" };
+      cadreState.claims[tripId][role] = (cadreState.claims[tripId][role] === cadreName) ? "" : cadreName;
       cadreState.claims[tripId].dirty = true;
       saveCadreStorage();
       renderTrips();
@@ -1490,42 +1107,29 @@
     function saveReroute(tripId) {
       const cadreName = ensureCadreName();
       if (!cadreName) return;
-
       const route = document.getElementById(`rr-route-${tripId}`).value.trim();
       const days = document.getElementById(`rr-days-${tripId}`).value.trim();
       const reason = document.getElementById(`rr-reason-${tripId}`).value.trim();
-
       if (!route || !days || !reason) {
-        showToast("⚠️ 護欄攔截：請完整填寫「建議改帶路線、天數、改帶理由」三欄位！");
+        showToast("⚠️ 請完整填寫改帶路線、天數與理由！");
         return;
       }
-
-      if (!cadreState.claims[tripId]) {
-        cadreState.claims[tripId] = { leader: "", guide: "", reroute: {}, dirty: false, lastSync: "" };
-      }
-      cadreState.claims[tripId].reroute = {
-        active: true,
-        route,
-        days,
-        reason,
-        proposer: cadreName
-      };
+      if (!cadreState.claims[tripId]) cadreState.claims[tripId] = { leader: "", guide: "", reroute: {}, dirty: false, lastSync: "" };
+      cadreState.claims[tripId].reroute = { active: true, route, days, reason, proposer: cadreName };
       cadreState.claims[tripId].dirty = true;
       saveCadreStorage();
       renderTrips();
-      showToast(`📌 已暫存 [${tripId}] 改帶提案（全部選好後按「一次全部確認送出」）`);
+      showToast(`📌 已暫存 [${tripId}] 改帶提案`);
     }
 
     function clearReroute(tripId) {
       const cadreName = ensureCadreName();
       if (!cadreName) return;
-
       if (cadreState.claims[tripId]) {
         cadreState.claims[tripId].reroute = { active: false, route: "", days: "", reason: "", proposer: "" };
         cadreState.claims[tripId].dirty = true;
         saveCadreStorage();
         renderTrips();
-        showToast(`已取消 [${tripId}] 改帶提案`);
       }
     }
 
@@ -1533,27 +1137,23 @@
       const container = document.getElementById("aggregatedWishList");
       const allWishes = [];
       Object.values(cadreState.voterRecords || {}).forEach(rec => {
-        (rec.wishes || []).forEach(w => {
-          allWishes.push({ voter: rec.name, detail: w });
-        });
+        (rec.wishes || []).forEach(w => allWishes.push({ voter: rec.name, detail: w }));
       });
-
       if (allWishes.length === 0) {
-        container.innerHTML = `<div style="color:var(--text-muted);">尚未解析到山友許願資料，可從 Google 試算表複製貼入上方解析或載入測試樣本。</div>`;
+        container.innerHTML = `<div style="color:var(--text-sub);font-size:14.5px;">尚無許願資料。</div>`;
         return;
       }
-
       container.innerHTML = allWishes.map((item, idx) => {
         const wClaim = cadreState.wishClaims[idx];
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:#F9FAFB;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--bg-subtle);">
             <div>
               <strong>#${idx + 1} ${escapeHTML(item.detail)}</strong>
-              <span style="font-size:14px;color:var(--text-muted);">（許願山友：${escapeHTML(item.voter)}）</span>
-              ${wClaim ? `<div style="color:var(--primary);font-weight:700;font-size:14px;">✅ 已暫存認領：由「${escapeHTML(wClaim.leader)}」納入 ${escapeHTML(wClaim.month)} ${wClaim.dirty ? "（待按總確認送出）" : "（已同步）"}</div>` : ""}
+              <span style="font-size:13.5px;color:var(--text-sub);">（${escapeHTML(item.voter)}）</span>
+              ${wClaim ? `<div style="color:var(--primary);font-weight:700;font-size:13.5px;">✅ ${escapeHTML(wClaim.leader)} 認領納入 ${escapeHTML(wClaim.month)}</div>` : ""}
             </div>
             <button class="btn btn-sm ${wClaim ? "btn-outline" : "btn-accent"}" onclick="claimWish(${idx}, '${escapeHTML(item.detail).replace(/'/g, "\\'")}')">
-              ${wClaim ? "取消認領" : "🙋‍♂️ 我來認領帶隊"}
+              ${wClaim ? "取消認領" : "🙋‍♂️ 我來認領"}
             </button>
           </div>
         `;
@@ -1563,255 +1163,147 @@
     function claimWish(idx, wishDetail) {
       const cadreName = ensureCadreName();
       if (!cadreName) return;
-
       if (cadreState.wishClaims[idx]) {
         delete cadreState.wishClaims[idx];
-        showToast("已取消該筆許願認領");
       } else {
         const targetMonth = prompt("請輸入預計排入哪個月份（例：2027年9月）：", "2027年9月");
         if (!targetMonth) return;
-        cadreState.wishClaims[idx] = {
-          leader: cadreName,
-          month: targetMonth.trim(),
-          detail: wishDetail,
-          dirty: true
-        };
-        showToast(`📌 已暫存認領該許願路線（全部選好後按「一次全部確認送出」）`);
+        cadreState.wishClaims[idx] = { leader: cadreName, month: targetMonth.trim(), detail: wishDetail, dirty: true };
       }
       saveCadreStorage();
       renderAggregatedWishes();
     }
 
-    /* =========================================================================
-       幹部一鍵「一次全部確認送出」整批寫入 Google 試算表（每項僅送出一次）
-       ========================================================================= */
-    async function submitAllCadreClaims() {
+    function submitAllCadreClaims() {
       if (isSubmitting) return;
       const cadreName = ensureCadreName();
       if (!cadreName) return;
 
-      const payloadRows = [];
+      const rows = [];
       const summaryLines = [];
-
       TRIPS_DATA.forEach(t => {
         const c = cadreState.claims[t.id];
         if (!c || !c.dirty) return;
-
         const roles = [];
         if (c.leader) roles.push(`領隊:${c.leader}`);
         if (c.guide) roles.push(`主嚮導:${c.guide}`);
-
         if (c.reroute && c.reroute.active) {
-          payloadRows.push({
-            tripId: t.id,
-            name: `【幹部認領】${cadreName}`,
-            votes: `${t.id}-改帶`,
-            wish1: `改帶：${c.reroute.route}(${c.reroute.days})`,
-            wish2: `理由：${c.reroute.reason}`
-          });
-          summaryLines.push(`• [${t.id}] 🔄 建議改帶「${c.reroute.route}」(${c.reroute.days}) — 理由：${c.reroute.reason}`);
+          rows.push({ type: "建議改帶", target: t.id, detail: `${c.reroute.route}(${c.reroute.days})`, note: c.reroute.reason });
+          summaryLines.push(`• [${t.id}] 改帶「${c.reroute.route}」(${c.reroute.days})`);
         }
-
         if (roles.length > 0) {
-          payloadRows.push({
-            tripId: t.id,
-            name: `【幹部認領】${cadreName}`,
-            votes: `${t.id}-${roles.join("+")}`,
-            wish1: t.title,
-            wish2: "幹部帶隊認領"
-          });
-          summaryLines.push(`• [${t.id}] ${t.title} → ${roles.join("、")}`);
-        } else if (!c.reroute || !c.reroute.active) {
-          payloadRows.push({
-            tripId: t.id,
-            name: `【幹部認領】${cadreName}`,
-            votes: `${t.id}-取消認領`,
-            wish1: t.title,
-            wish2: "幹部取消帶隊/改帶"
-          });
-          summaryLines.push(`• [${t.id}] ${t.title} → 已取消認領`);
+          rows.push({ type: "帶隊認領", target: t.id, detail: roles.join("、"), note: t.title });
+          summaryLines.push(`• [${t.id}] ${roles.join("、")}`);
         }
       });
-
-      Object.entries(cadreState.wishClaims || {}).forEach(([idx, wc]) => {
+      Object.values(cadreState.wishClaims || {}).forEach(wc => {
         if (!wc || !wc.dirty) return;
-        payloadRows.push({
-          wishIdx: idx,
-          name: `【幹部認領】${cadreName}`,
-          votes: "許願認領",
-          wish1: `原許願：${wc.detail}`,
-          wish2: `預計排入：${wc.month}`
-        });
-        summaryLines.push(`• [許願認領] ${wc.detail} → 預計排入 ${wc.month}`);
+        rows.push({ type: "許願認領", target: wc.detail, detail: `排入${wc.month}`, note: "" });
+        summaryLines.push(`• [許願認領] ${wc.detail} → ${wc.month}`);
       });
 
-      if (payloadRows.length === 0) {
-        showToast("⚠️ 目前沒有尚未送出的新認領或改帶異動！請先點選行程認領或改帶。");
+      if (rows.length === 0) {
+        showToast("⚠️ 目前沒有尚未送出的異動！");
         return;
       }
 
       isSubmitting = true;
-      const btns = [
-        document.getElementById("cadreBatchSubmitTopBtn"),
-        document.getElementById("cadreBatchSubmitBottomBtn"),
-        document.getElementById("cadreStickySubmitBtn")
-      ];
-      btns.forEach(b => { if (b) b.disabled = true; });
+      const done = (synced) => {
+        isSubmitting = false;
+        const syncTime = getShortTimeStr();
+        TRIPS_DATA.forEach(t => {
+          if (cadreState.claims[t.id]?.dirty) {
+            cadreState.claims[t.id].dirty = false;
+            cadreState.claims[t.id].lastSync = synced ? `已於 ${syncTime} 寫入試算表` : `本機暫存 (${syncTime})`;
+          }
+        });
+        Object.values(cadreState.wishClaims || {}).forEach(wc => { if (wc?.dirty) wc.dirty = false; });
+        saveCadreStorage();
+        renderTrips();
+        renderAggregatedWishes();
+        showToast(synced ? `🎉 已寫入 ${rows.length} 筆紀錄至試算表！` : "⚠️ 尚未設定 VOTE_API_URL");
+      };
 
-      for (let i = 0; i < payloadRows.length; i++) {
-        const row = payloadRows[i];
-        showToast(`⏳ 正在寫入第 ${i + 1} / ${payloadRows.length} 筆至 Google 試算表...`);
-        await sendOneRowToGoogleSheet(row.name, row.votes, row.wish1, row.wish2);
+      if (CONFIG.VOTE_API_URL && CONFIG.VOTE_API_URL.startsWith("http")) {
+        fetch(CONFIG.VOTE_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "claim", passcode: CONFIG.CADRE_PASSCODE, cadreName, rows })
+        })
+        .then(() => done(true))
+        .catch(() => done(false));
+      } else {
+        done(false);
       }
+    }
 
-      const syncTime = getShortTimeStr();
-      TRIPS_DATA.forEach(t => {
-        if (cadreState.claims[t.id] && cadreState.claims[t.id].dirty) {
-          cadreState.claims[t.id].dirty = false;
-          cadreState.claims[t.id].lastSync = `已於 ${syncTime} 確認寫入 Google 試算表`;
-        }
-      });
-      Object.values(cadreState.wishClaims || {}).forEach(wc => {
-        if (wc && wc.dirty) {
-          wc.dirty = false;
-          wc.lastSync = syncTime;
-        }
-      });
-
-      isSubmitting = false;
-      btns.forEach(b => { if (b) b.disabled = false; });
+    function resetAllCadreData() {
+      if (!confirm("確定清空本機暫存資料嗎？")) return;
+      cadreState.claims = {};
+      cadreState.wishClaims = {};
       saveCadreStorage();
       renderTrips();
       renderAggregatedWishes();
-
-      document.getElementById("receiptTitleText").textContent = "幹部認領與改帶已全部寫入試算表！";
-      document.getElementById("receiptSubtitleText").innerHTML = `
-        共 <strong>${payloadRows.length}</strong> 筆確認紀錄已同步傳送至協會 Google 試算表，<br>
-        <strong>無需回 LINE 群組洗版</strong>。
-      `;
-      document.getElementById("receiptDetailBox").innerHTML = `
-        <div class="receipt-time">送出時間：${getNowTimeStr()}</div>
-        <div><strong>🧑‍✈️ 確認幹部：</strong>${escapeHTML(cadreName)}</div>
-        <div style="margin-top:8px;"><strong>📋 本次寫入明細：</strong><br>${summaryLines.map(escapeHTML).join("<br>")}</div>
-      `;
-
-      isReceiptShowing = true;
-      document.getElementById("memberVotingWorkspace").style.display = "none";
-      document.getElementById("receiptScreen").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast(`🎉 已全部寫入 ${payloadRows.length} 筆紀錄至 Google 試算表！`);
     }
 
-    /* =========================================================================
-       匯出工具
-       ========================================================================= */
     function copyLineConfirmList() {
       const counts = getVoteCounts();
       const lines = ["【台南市永青山岳協會｜2027年5-8月票選與幹部認領定案表】", ""];
       TRIPS_DATA.forEach(t => {
         const c = cadreState.claims[t.id] || {};
-        const rerouteTxt = c.reroute?.active ? ` ｜ 🔄改帶建議：${c.reroute.route}(${c.reroute.days}) [${c.reroute.proposer}]` : "";
         lines.push(`${t.id} ${t.date} ${t.title}（${counts[t.id] || 0}票）`);
-        lines.push(`   └ 領隊：${c.leader || "待認領"}｜主嚮導：${c.guide || "待認領"}${rerouteTxt}`);
+        lines.push(`   └ 領隊：${c.leader || "待認領"}｜主嚮導：${c.guide || "待認領"}`);
       });
-      copyToClipboard(lines.join("\n"), "📋 已複製 LINE 幹部確認清單！");
+      copyToClipboard(lines.join("\n"), "📋 已複製 LINE 確認清單！");
     }
 
     function exportCSV() {
       const counts = getVoteCounts();
-      const headers = ["編號", "月份", "日期", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "主嚮導", "改帶路線", "改帶天數", "改帶理由", "提案幹部"];
+      const headers = ["編號", "月份", "日期", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "主嚮導"];
       const rows = TRIPS_DATA.map(t => {
         const c = cadreState.claims[t.id] || {};
-        const rr = c.reroute?.active ? c.reroute : {};
-        return [
-          t.id, t.month, t.date, t.title, t.days, t.category, t.difficulty,
-          counts[t.id] || 0, c.leader || "", c.guide || "",
-          rr.route || "", rr.days || "", rr.reason || "", rr.proposer || ""
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+        return [t.id, t.month, t.date, t.title, t.days, t.category, t.difficulty, counts[t.id] || 0, c.leader || "", c.guide || ""]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
       });
-
-      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-      downloadFile(csvContent, "永青山岳協會_2027夏季票選與認領總表.csv", "text/csv;charset=utf-8;");
-      showToast("📑 已匯出 CSV 總表（支援 Excel 直接開啟）");
+      downloadFile("\uFEFF" + [headers.join(","), ...rows].join("\n"), "永青山岳協會_2027夏季票選與認領總表.csv", "text/csv;charset=utf-8;");
     }
 
     function exportJSONForHandbook() {
       const counts = getVoteCounts();
-      const handbookData = TRIPS_DATA.map(t => {
-        const c = cadreState.claims[t.id] || {};
-        const isRerouted = c.reroute?.active;
-        return {
-          編號: t.id,
-          日期: t.date,
-          路線: isRerouted ? c.reroute.route : t.title,
-          天數: isRerouted ? c.reroute.days : t.days,
-          分類: t.category,
-          預估難度: t.difficulty,
-          領隊: c.leader || "",
-          嚮導: c.guide || "",
-          票選熱度: counts[t.id] || 0,
-          備註: isRerouted ? `原定「${t.title}」，由${c.reroute.proposer}改帶（理由：${c.reroute.reason}）` : t.desc
-        };
-      });
-      downloadFile(JSON.stringify(handbookData, null, 2), "yongqing_2027_q2_handbook.json", "application/json");
-      showToast("📘 已匯出數位手冊對接 JSON");
+      const data = TRIPS_DATA.map(t => ({ 編號: t.id, 日期: t.date, 路線: t.title, 票選熱度: counts[t.id] || 0 }));
+      downloadFile(JSON.stringify(data, null, 2), "yongqing_2027_q2_handbook.json", "application/json");
     }
 
-    /* =========================================================================
-       通用工具函式
-       ========================================================================= */
     function getNowTimeStr() {
       const now = new Date();
-      return `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+      return `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
     }
-
     function getShortTimeStr() {
       const now = new Date();
-      return `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+      return `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
     }
-
     function downloadFile(content, filename, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
-
     function copyToClipboard(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg));
       }
     }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast(successMsg);
-    }
-
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
-      el.textContent = msg;
-      el.style.display = "block";
+      el.textContent = msg; el.style.display = "block";
       clearTimeout(el._timer);
       el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
-
     function escapeHTML(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
   </script>
 </body>
