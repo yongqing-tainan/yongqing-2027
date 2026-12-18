@@ -320,29 +320,29 @@
         <div class="form-grid">
           <div>
             <label for="mName">1. 姓名（本名）<span class="req">*</span></label>
-            <input type="text" id="mName" placeholder="例：莊志乾" />
+            <input type="text" id="mName" placeholder="請輸入本名（例：王大明）" />
           </div>
           <div>
             <label for="mIdNo">2. 身分證號碼<span class="req">*</span></label>
-            <input type="text" id="mIdNo" placeholder="例：S121515093" maxlength="10" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')" />
+            <input type="text" id="mIdNo" placeholder="例：A123456789" maxlength="10" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')" />
             <span class="hint">系統以身分證號碼識別新增或更新維護</span>
           </div>
           <div>
             <label for="mBirth">3. 出生年月日<span class="req">*</span></label>
-            <input type="text" id="mBirth" placeholder="例：1971/12/14" />
+            <input type="text" id="mBirth" placeholder="例：1980/01/01" />
             <span class="hint">西元格式：YYYY/MM/DD（供投保使用）</span>
           </div>
           <div>
             <label for="mPhone">5. 電話（手機）<span class="req">*</span></label>
-            <input type="tel" id="mPhone" placeholder="例：0939938955" />
+            <input type="tel" id="mPhone" placeholder="例：0912345678" />
           </div>
           <div class="form-span-2">
             <label for="mAddress">4. 通訊地址<span class="req">*</span></label>
-            <input type="text" id="mAddress" placeholder="例：台南市永康區中山南路471巷81弄27號" />
+            <input type="text" id="mAddress" placeholder="例：台南市中西區中正路 1 號" />
           </div>
           <div class="form-span-2">
             <label for="mEmail">8. 電子信箱 Email<span class="req">*</span></label>
-            <input type="email" id="mEmail" placeholder="例：chyan75@gmail.com" />
+            <input type="email" id="mEmail" placeholder="例：example@gmail.com" />
           </div>
           <div class="form-span-2">
             <label for="mPickup">9. 慣用搭車地點<span class="req">*</span></label>
@@ -358,11 +358,11 @@
         <div class="form-grid">
           <div>
             <label for="mEmergencyName">6. 緊急聯絡人<span class="req">*</span></label>
-            <input type="text" id="mEmergencyName" placeholder="例：莊麗枝" />
+            <input type="text" id="mEmergencyName" placeholder="請輸入緊急聯絡人姓名（例：陳小華）" />
           </div>
           <div>
             <label for="mEmergencyPhone">7. 緊急聯絡人電話<span class="req">*</span></label>
-            <input type="tel" id="mEmergencyPhone" placeholder="例：077118776" />
+            <input type="tel" id="mEmergencyPhone" placeholder="例：0987654321" />
           </div>
           <div class="form-span-2">
             <label for="mDiet">10. 葷素食習慣<span class="req">*</span></label>
@@ -375,7 +375,7 @@
           </div>
           <div class="form-span-2">
             <label for="mOther">11. 其他備註（選填）</label>
-            <textarea id="mOther" placeholder="例：會暈車，百岳56座（或填寫特殊體質、藥物過敏、登山經歷等）"></textarea>
+            <textarea id="mOther" placeholder="例：會暈車、特殊體質、藥物過敏或登山經歷等（無則免填）"></textarea>
           </div>
         </div>
 
@@ -477,7 +477,7 @@
         return;
       }
       if (!/^\d{4}[\/-]\d{1,2}[\/-]\d{1,2}$/.test(data.birth)) {
-        showToast("⚠️ 出生年月日請使用 YYYY/MM/DD 格式（例：1971/12/14）！");
+        showToast("⚠️ 出生年月日請使用 YYYY/MM/DD 格式（例：1980/01/01）！");
         document.getElementById("mBirth").focus();
         return;
       }
