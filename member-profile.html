@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台南市永青山岳協會｜L2-1 會員基本資料新增與維護系統</title>
+  <title>台南市永青山岳協會｜山友基本資料新增與維護</title>
   <style>
     :root {
       --bg-page: #F5F7F5;
@@ -115,7 +115,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: var(--primary-soft);
       border-left: 4px solid var(--primary-mid);
       border-radius: var(--radius-md);
@@ -124,6 +124,13 @@
       font-size: 14.5px;
       color: var(--primary);
       font-weight: 700;
+    }
+    .mode-bar span {
+      white-space: nowrap;
+    }
+    .mode-bar .btn-sm {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .section-title {
@@ -147,6 +154,33 @@
     label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; color: var(--text-main); }
     .req { color: var(--danger); margin-left: 2px; }
     .hint { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; display: block; }
+
+    /* 密碼顯示/隱藏外層容器 */
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pwd-wrap input {
+      padding-right: 76px;
+    }
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid #CBD5CF;
+      background: #F5F7F5;
+      color: var(--primary);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pwd-toggle-btn:hover {
+      background: var(--primary-soft);
+    }
 
     input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea {
       width: 100%;
@@ -260,7 +294,7 @@
     <section class="surface-card org-hero-card">
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
-      <div class="hero-subtitle">L2-1 會員基本資料新增與維護系統</div>
+      <div class="hero-subtitle">山友基本資料新增與維護</div>
     </section>
 
     <!-- 2. 入口選擇區（新增 vs 維護） -->
@@ -290,7 +324,7 @@
     <section class="surface-card" id="loginScreen" style="display:none;">
       <div class="mode-bar">
         <span>🔐 維護模式：身分驗證</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回選擇</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回</button>
       </div>
       <div class="form-grid">
         <div>
@@ -299,7 +333,10 @@
         </div>
         <div>
           <label for="loginPwd">驗證密碼（共 8 碼）<span class="req">*</span></label>
-          <input type="password" id="loginPwd" placeholder="身分證後4碼 + 手機後4碼" maxlength="8" />
+          <div class="pwd-wrap">
+            <input type="password" id="loginPwd" placeholder="身分證後4碼 + 手機後4碼" maxlength="8" />
+            <button type="button" class="pwd-toggle-btn" id="togglePwdBtn" onclick="togglePasswordVisibility()">👁 顯示</button>
+          </div>
           <span class="hint">例：身分證後4碼 6789 + 手機後4碼 5678 → 67895678</span>
         </div>
       </div>
@@ -331,7 +368,7 @@
 
       <div class="mode-bar">
         <span id="formModeLabel">➕ 新增山友資料模式</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回選擇</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回</button>
       </div>
 
       <section class="surface-card">
@@ -429,6 +466,18 @@
     let verifiedPassword = "";
     let isSubmitting = false;
 
+    function togglePasswordVisibility() {
+      const input = document.getElementById("loginPwd");
+      const btn = document.getElementById("togglePwdBtn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈 隱藏";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁 顯示";
+      }
+    }
+
     function showOnly(sectionId) {
       ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen"].forEach(id => {
         document.getElementById(id).style.display = (id === sectionId) ? "block" : "none";
@@ -438,6 +487,9 @@
 
     function backToEntry() {
       verifiedPassword = "";
+      // 重置密碼欄為隱藏狀態
+      document.getElementById("loginPwd").type = "password";
+      document.getElementById("togglePwdBtn").textContent = "👁 顯示";
       showOnly("entryScreen");
     }
 
@@ -455,7 +507,7 @@
       resetFormFields();
       document.getElementById("mIdNo").readOnly = false;
       document.getElementById("idHint").textContent = "系統以身分證號碼建立唯一資料（已建檔者請改用維護模式）";
-      document.getElementById("formModeLabel").textContent = "➕ 新增山友資料模式（空白建檔）";
+      document.getElementById("formModeLabel").textContent = "➕ 新增山友資料模式";
       document.getElementById("submitBtn").textContent = "💾 送出新增基本資料";
       showOnly("formWorkspace");
     }
@@ -463,6 +515,8 @@
     function openLoginScreen() {
       document.getElementById("loginIdNo").value = "";
       document.getElementById("loginPwd").value = "";
+      document.getElementById("loginPwd").type = "password";
+      document.getElementById("togglePwdBtn").textContent = "👁 顯示";
       showOnly("loginScreen");
     }
 
@@ -519,7 +573,7 @@
         document.getElementById("privacyAgree").checked = false;
 
         document.getElementById("idHint").textContent = "維護模式下已鎖定身分證號碼，防止誤改";
-        document.getElementById("formModeLabel").textContent = "✏️ 維護模式（已帶出原建檔資料）";
+        document.getElementById("formModeLabel").textContent = "✏️ 維護模式（已帶出原資料）";
         document.getElementById("submitBtn").textContent = "💾 儲存更新基本資料";
         showOnly("formWorkspace");
         showToast("✅ 驗證成功，已帶出您之前的資料！");
@@ -600,7 +654,7 @@
           currentMode === "update" ? "個人基本資料已更新！" : "新會員資料建檔完成！";
         document.getElementById("receiptDetailBox").innerHTML = `
           <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
-            儲存時間：${timeStr}（已同步至協會 L2-1 獨立個資試算表）
+            儲存時間：${timeStr}（已同步至協會獨立個資試算表）
           </div>
           <div><strong>1. 姓名：</strong>${escapeHTML(data.name)}</div>
           <div><strong>2. 身分證號碼：</strong>${escapeHTML(maskedId)}（已隱碼保護）</div>
