@@ -30,8 +30,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       padding: 0 0 60px 0;
@@ -62,9 +60,10 @@
     /* 1. 精緻手冊標頭卡（手機單行自適應） */
     .org-hero-card {
       text-align: center;
-      padding: 26px 14px 22px;
+      padding: 24px 14px 18px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
       border-top: 5px solid var(--primary);
+      margin-bottom: 12px;
     }
     .cert-pill {
       display: inline-block;
@@ -96,29 +95,55 @@
       letter-spacing: 0.4px;
     }
 
-    /* 快速導覽膠囊列 */
-    .quick-nav {
+    /* 分頁導覽列（Sticky 膠囊頁籤） */
+    .tab-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245, 247, 245, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+      margin-bottom: 6px;
+    }
+    .tab-bar {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-top: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 2px;
     }
-    .quick-nav a {
-      text-decoration: none;
-      background: var(--bg-subtle);
-      color: var(--primary);
-      border: 1px solid #D1DDD6;
-      padding: 5px 12px;
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      min-height: 42px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: all 0.15s ease;
+      border: 1.5px solid #D1DDD6;
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
     }
-    .quick-nav a:hover {
+    .tab-btn.active {
       background: var(--primary);
       color: #FFFFFF;
       border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(20, 54, 42, 0.22);
+    }
+
+    /* 分頁內容切換動畫 */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .section-title {
@@ -415,17 +440,21 @@
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
       <div class="hero-subtitle">官方數位服務入口網站</div>
-      <nav class="quick-nav">
-        <a href="#services">🚀 數位服務</a>
-        <a href="#about">🏛️ 基本介紹</a>
-        <a href="#news">📢 最新公告</a>
-        <a href="#reviews">📸 活動回顧</a>
-        <a href="#safety">🛡️ 安全宣導</a>
-      </nav>
     </header>
 
-    <!-- 4. 四大核心數位服務入口 -->
-    <section class="surface-card" id="services">
+    <!-- 獨立分頁導覽列（滑動時固定於上方） -->
+    <div class="tab-bar-wrap">
+      <nav class="tab-bar" role="tablist" aria-label="入口網站分頁">
+        <button class="tab-btn active" data-tab="services" onclick="switchTab('services', this)">🚀 數位服務</button>
+        <button class="tab-btn" data-tab="about" onclick="switchTab('about', this)">🏛️ 基本介紹</button>
+        <button class="tab-btn" data-tab="news" onclick="switchTab('news', this)">📢 最新公告</button>
+        <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews', this)">📸 活動回顧</button>
+        <button class="tab-btn" data-tab="safety" onclick="switchTab('safety', this)">🛡️ 安全宣導</button>
+      </nav>
+    </div>
+
+    <!-- 分頁 1：四大核心數位服務入口 -->
+    <section class="surface-card tab-panel active" id="tab-services">
       <h2 class="section-title">🚀 數位服務快速入口</h2>
       <div class="portal-grid">
         <a class="portal-btn" href="https://yongqing-tainan.github.io/yongqing-2027/trip-guidebook.html" target="_blank" rel="noopener">
@@ -462,9 +491,9 @@
       </div>
     </section>
 
-    <!-- 1. 基本介紹 -->
-    <section class="surface-card" id="about">
-      <h2 class="section-title">🏛️ 一、協會基本介紹</h2>
+    <!-- 分頁 2：基本介紹 -->
+    <section class="surface-card tab-panel" id="tab-about">
+      <h2 class="section-title">🏛️ 協會基本介紹</h2>
       <p class="intro-text">
         <strong>台南市永青山岳協會</strong>成立於中華民國 88 年 1 月 3 日（南市府社字第 558 號立案證書），是一群熱愛山林、重視安全與團隊互助的山友所組成的在地非營利登山社團。
       </p>
@@ -487,22 +516,22 @@
       </div>
     </section>
 
-    <!-- 2. 即時活動與訊息公告 -->
-    <section class="surface-card" id="news">
-      <h2 class="section-title">📢 二、即時活動與訊息公告</h2>
+    <!-- 分頁 3：即時活動與訊息公告 -->
+    <section class="surface-card tab-panel" id="tab-news">
+      <h2 class="section-title">📢 即時活動與訊息公告</h2>
       <div id="newsContainer"></div>
     </section>
 
-    <!-- 3. 活動回顧（依年份分類 + Google 雲端縮圖） -->
-    <section class="surface-card" id="reviews">
-      <h2 class="section-title">📸 三、活動回顧（歷年精選）</h2>
+    <!-- 分頁 4：活動回顧（依年份分類 + Google 雲端縮圖） -->
+    <section class="surface-card tab-panel" id="tab-reviews">
+      <h2 class="section-title">📸 活動回顧（歷年精選）</h2>
       <div class="year-tabs" id="yearTabs"></div>
       <div id="reviewsContainer"></div>
     </section>
 
-    <!-- 5. 登山活動安全宣導（圖片、漫畫呈現） -->
-    <section class="surface-card" id="safety">
-      <h2 class="section-title">🛡️ 四、登山活動安全宣導</h2>
+    <!-- 分頁 5：登山活動安全宣導（圖片、漫畫呈現） -->
+    <section class="surface-card tab-panel" id="tab-safety">
+      <h2 class="section-title">🛡️ 登山活動安全宣導</h2>
       <p style="margin:0 0 12px 0;font-size:14.5px;color:var(--text-sub);">
         點擊任一宣導圖卡或漫畫即可放大檢視（圖片儲存於協會 Google 儲存空間）。
       </p>
@@ -523,17 +552,12 @@
   </div>
 
   <script>
-    /* =========================================================================
-       資料設定區（幹部未來只需更新下方陣列即可維護公告、活動回顧與安全宣導）
-       💡 協會 Google Drive 圖片轉直連縮圖格式：
-          將分享連結 .../d/檔案ID/view... 填入下方 gdriveThumb("檔案ID") 即可自動顯示
-       ========================================================================= */
     function gdriveThumb(fileId) {
       if (!fileId) return "";
       return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
     }
 
-    // 2. 即時活動與訊息公告
+    // 即時活動與訊息公告
     const NEWS_DATA = [
       {
         date: "2026/12/18",
@@ -558,7 +582,7 @@
       }
     ];
 
-    // 3. 活動回顧（依年份分類；將 Drive 檔案 ID 填入 thumbIds 即可顯示縮圖）
+    // 活動回顧（依年份分類；填入 Drive 檔案 ID 即可顯示縮圖）
     const REVIEWS_DATA = [
       {
         year: "2026",
@@ -594,7 +618,7 @@
       }
     ];
 
-    // 5. 登山活動安全宣導（已整合協會 Google 雲端 4 張圖片）
+    // 登山活動安全宣導（已整合協會 Google 雲端 4 張圖片）
     const SAFETY_DATA = [
       {
         title: "安全宣導圖卡 1",
@@ -623,6 +647,15 @@
     ];
 
     let activeYear = "ALL";
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     window.addEventListener("DOMContentLoaded", () => {
       renderNews();
