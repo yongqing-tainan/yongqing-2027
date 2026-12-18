@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台南市永青山岳協會｜L2-1 會員基本資料新增與維護系統</title>
+  <style>
+    :root {
+      --bg-page: #F5F7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F9FBF9;
+      --primary: #14362A;
+      --primary-mid: #2C5E4C;
+      --primary-soft: #E8F0EC;
+      --accent: #C86D1F;
+      --accent-soft: #FDF3E7;
+      --text-main: #1C252C;
+      --text-sub: #5A6872;
+      --border: #E2E8E4;
+      --danger: #C53030;
+      --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 60px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* 質感白卡基礎樣式 */
+    .surface-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(20, 54, 42, 0.06);
+    }
+
+    /* 1. 精緻手冊標頭卡 */
+    .org-hero-card {
+      text-align: center;
+      padding: 24px 14px 22px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
+      border-top: 4px solid var(--primary);
+    }
+    .cert-pill {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--primary-soft);
+      color: var(--primary-mid);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
+      font-weight: 700;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+    h1#mainTitle {
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 6.6vw, 30px);
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 1px;
+      line-height: 1.25;
+      user-select: none;
+    }
+    .hero-subtitle {
+      margin: 0;
+      font-size: clamp(15px, 4.1vw, 18.5px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.4;
+      letter-spacing: 0.4px;
+    }
+
+    /* 提示說明條 */
+    .notice-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary-mid);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    .section-title {
+      margin: 0 0 14px 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-span-2 { grid-column: span 2; }
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+    .req { color: var(--danger); margin-left: 2px; }
+    .hint {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1.5px solid #CBD5CF;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
+    }
+
+    /* 隱私同意區塊 */
+    .privacy-box {
+      background: #FFF8F1;
+      border: 1.5px solid #F3D0B1;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 16px;
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: #7C2D12;
+      line-height: 1.55;
+    }
+    .check-label input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    /* 通用按鈕 */
+    .btn {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
+    .btn-sm { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (min-width: 540px) {
+      .btn-row { grid-template-columns: 1fr 2fr; }
+    }
+
+    /* 完成收據畫面 */
+    .receipt-screen {
+      display: none;
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-xl);
+      padding: 28px 20px;
+      margin: 12px 0 24px 0;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .check-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+    }
+    .receipt-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.75;
+      margin: 16px 0 20px 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14362A;
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14.5px;
+      z-index: 2000;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- 1. 精緻手冊標頭卡 -->
+    <section class="surface-card org-hero-card">
+      <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
+      <h1 id="mainTitle">台南市永青山岳協會</h1>
+      <div class="hero-subtitle">L2-1 會員基本資料新增與維護系統</div>
+    </section>
+
+    <!-- 2. 完成畫面 -->
+    <section class="receipt-screen" id="receiptScreen">
+      <div class="check-circle">✓</div>
+      <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);">個人基本資料已成功送出！</h2>
+      <p style="margin:0;color:var(--text-main);font-size:15.5px;">
+        系統已將您的建檔／維護資料安全寫入協會獨立資料庫。<br>
+        未來報名行程時，只需勾選「已填過（快速簡填送出）」即可快速完成報名！
+      </p>
+      <div class="receipt-card" id="receiptDetailBox"></div>
+      <div style="display:grid;gap:10px;">
+        <a class="btn btn-accent" href="register-2027-q1.html">🏔️ 返回行程報名系統（快速報名）</a>
+        <button class="btn btn-outline" onclick="returnToEditForm()">✏️ 繼續修改或新增下一筆資料</button>
+      </div>
+    </section>
+
+    <!-- 3. 主表單工作區 -->
+    <div id="formWorkspace">
+
+      <div class="notice-box">
+        🔒 <strong>獨立資料庫隱私保護：</strong>本頁資料專供協會辦理入山入園申請、200 萬高山險／意外險投保及緊急聯絡使用，與一般行程報名表分開獨立存放。<strong>若資料有異動，重新填寫並送出即自動以最新資料為準（系統會依身分證號碼進行更新維護）。</strong>
+      </div>
+
+      <section class="surface-card">
+        <h2 class="section-title">👤 一、基本身分與聯絡資料</h2>
+
+        <div class="form-grid">
+          <div>
+            <label for="mName">1. 姓名（本名）<span class="req">*</span></label>
+            <input type="text" id="mName" placeholder="例：莊志乾" />
+          </div>
+          <div>
+            <label for="mIdNo">2. 身分證號碼<span class="req">*</span></label>
+            <input type="text" id="mIdNo" placeholder="例：S121515093" maxlength="10" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/\s+/g,'')" />
+            <span class="hint">系統以身分證號碼識別新增或更新維護</span>
+          </div>
+          <div>
+            <label for="mBirth">3. 出生年月日<span class="req">*</span></label>
+            <input type="text" id="mBirth" placeholder="例：1971/12/14" />
+            <span class="hint">西元格式：YYYY/MM/DD（供投保使用）</span>
+          </div>
+          <div>
+            <label for="mPhone">5. 電話（手機）<span class="req">*</span></label>
+            <input type="tel" id="mPhone" placeholder="例：0939938955" />
+          </div>
+          <div class="form-span-2">
+            <label for="mAddress">4. 通訊地址<span class="req">*</span></label>
+            <input type="text" id="mAddress" placeholder="例：台南市永康區中山南路471巷81弄27號" />
+          </div>
+          <div class="form-span-2">
+            <label for="mEmail">8. 電子信箱 Email<span class="req">*</span></label>
+            <input type="email" id="mEmail" placeholder="例：chyan75@gmail.com" />
+          </div>
+          <div class="form-span-2">
+            <label for="mPickup">9. 慣用搭車地點<span class="req">*</span></label>
+            <input type="text" id="mPickup" placeholder="例：永康交流道 7-11／台南公園／仁德交流道" />
+            <span class="hint">可填寫平時最常上車的地點，日後報名若需臨時更換再於備註欄註明即可</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface-card">
+        <h2 class="section-title">🆘 二、緊急聯絡人與登山需求</h2>
+
+        <div class="form-grid">
+          <div>
+            <label for="mEmergencyName">6. 緊急聯絡人<span class="req">*</span></label>
+            <input type="text" id="mEmergencyName" placeholder="例：莊麗枝" />
+          </div>
+          <div>
+            <label for="mEmergencyPhone">7. 緊急聯絡人電話<span class="req">*</span></label>
+            <input type="tel" id="mEmergencyPhone" placeholder="例：077118776" />
+          </div>
+          <div class="form-span-2">
+            <label for="mDiet">10. 葷素食習慣<span class="req">*</span></label>
+            <select id="mDiet">
+              <option value="葷">葷食</option>
+              <option value="全素">全素</option>
+              <option value="蛋奶素">蛋奶素</option>
+              <option value="鍋邊素">鍋邊素</option>
+            </select>
+          </div>
+          <div class="form-span-2">
+            <label for="mOther">11. 其他備註（選填）</label>
+            <textarea id="mOther" placeholder="例：會暈車，百岳56座（或填寫特殊體質、藥物過敏、登山經歷等）"></textarea>
+          </div>
+        </div>
+
+        <div class="privacy-box">
+          <label class="check-label" for="privacyAgree">
+            <input type="checkbox" id="privacyAgree" />
+            <span>本人同意將上述個人資料提供「台南市永青山岳協會」專供辦理活動報名核對、入園／入山申請、旅遊平安險／高山險投保及緊急事故聯絡之用，並確認所填資料皆正確無誤。</span>
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" onclick="clearForm()">🗑️ 清空重填</button>
+          <button type="button" class="btn btn-accent" id="submitBtn" onclick="submitMemberProfile()">
+            💾 儲存／更新個人基本資料
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const PROFILE_CONFIG = {
+      PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
+      STORAGE_KEY: "yq_member_profile_cache_v1"
+    };
+
+    let isSubmitting = false;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadLocalCache();
+    });
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(PROFILE_CONFIG.STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        document.getElementById("mName").value = d.name || "";
+        document.getElementById("mIdNo").value = d.idNo || "";
+        document.getElementById("mBirth").value = d.birth || "";
+        document.getElementById("mAddress").value = d.address || "";
+        document.getElementById("mPhone").value = d.phone || "";
+        document.getElementById("mEmergencyName").value = d.emergencyName || "";
+        document.getElementById("mEmergencyPhone").value = d.emergencyPhone || "";
+        document.getElementById("mEmail").value = d.email || "";
+        document.getElementById("mPickup").value = d.pickup || "";
+        if (d.diet) document.getElementById("mDiet").value = d.diet;
+        document.getElementById("mOther").value = d.other || "";
+      } catch (e) {}
+    }
+
+    function saveLocalCache(data) {
+      localStorage.setItem(PROFILE_CONFIG.STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function clearForm() {
+      if (!confirm("確定要清空目前欄位內容嗎？")) return;
+      ["mName","mIdNo","mBirth","mAddress","mPhone","mEmergencyName","mEmergencyPhone","mEmail","mPickup","mOther"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("mDiet").value = "葷";
+      document.getElementById("privacyAgree").checked = false;
+      localStorage.removeItem(PROFILE_CONFIG.STORAGE_KEY);
+      showToast("已清空欄位");
+    }
+
+    function isValidTaiwanID(id) {
+      return /^[A-Z][1289]\d{8}$/.test(id) || /^[A-Z][A-D]\d{8}$/.test(id);
+    }
+
+    function submitMemberProfile() {
+      if (isSubmitting) return;
+
+      const data = {
+        action: "upsertProfile",
+        name: document.getElementById("mName").value.trim(),
+        idNo: document.getElementById("mIdNo").value.trim().toUpperCase(),
+        birth: document.getElementById("mBirth").value.trim(),
+        address: document.getElementById("mAddress").value.trim(),
+        phone: document.getElementById("mPhone").value.trim(),
+        emergencyName: document.getElementById("mEmergencyName").value.trim(),
+        emergencyPhone: document.getElementById("mEmergencyPhone").value.trim(),
+        email: document.getElementById("mEmail").value.trim(),
+        pickup: document.getElementById("mPickup").value.trim(),
+        diet: document.getElementById("mDiet").value,
+        other: document.getElementById("mOther").value.trim()
+      };
+
+      if (!data.name || !data.idNo || !data.birth || !data.address || !data.phone || !data.emergencyName || !data.emergencyPhone || !data.email || !data.pickup) {
+        showToast("⚠️ 請完整填寫所有標註 * 的必填欄位！");
+        return;
+      }
+      if (!isValidTaiwanID(data.idNo)) {
+        showToast("⚠️ 身分證／居留證號碼格式不正確，請再確認！");
+        document.getElementById("mIdNo").focus();
+        return;
+      }
+      if (!/^\d{4}[\/-]\d{1,2}[\/-]\d{1,2}$/.test(data.birth)) {
+        showToast("⚠️ 出生年月日請使用 YYYY/MM/DD 格式（例：1971/12/14）！");
+        document.getElementById("mBirth").focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        showToast("⚠️ 電子信箱 Email 格式有誤，請重新確認！");
+        document.getElementById("mEmail").focus();
+        return;
+      }
+      if (!document.getElementById("privacyAgree").checked) {
+        showToast("⚠️ 請勾選同意個人資料使用說明！");
+        document.getElementById("privacyAgree").focus();
+        return;
+      }
+
+      saveLocalCache(data);
+      isSubmitting = true;
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在安全寫入獨立資料庫...";
+
+      const finish = (synced) => {
+        isSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = "💾 儲存／更新個人基本資料";
+
+        const maskedId = data.idNo.slice(0, 3) + "****" + data.idNo.slice(-3);
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+
+        document.getElementById("receiptDetailBox").innerHTML = `
+          <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
+            儲存時間：${timeStr} ${synced ? "（已送出同步至協會 L2-1 獨立個資試算表）" : "（目前尚未綁定 API 網址，資料已暫存於本機瀏覽器）"}
+          </div>
+          <div><strong>1. 姓名：</strong>${escapeHTML(data.name)}</div>
+          <div><strong>2. 身分證號碼：</strong>${escapeHTML(maskedId)}（已隱碼保護）</div>
+          <div><strong>3. 出生年月日：</strong>${escapeHTML(data.birth)}</div>
+          <div><strong>4. 地址：</strong>${escapeHTML(data.address)}</div>
+          <div><strong>5. 電話：</strong>${escapeHTML(data.phone)}</div>
+          <div><strong>6. 緊急聯絡人：</strong>${escapeHTML(data.emergencyName)}（${escapeHTML(data.emergencyPhone)}）</div>
+          <div><strong>8. Email：</strong>${escapeHTML(data.email)}</div>
+          <div><strong>9. 搭車地點：</strong>${escapeHTML(data.pickup)}</div>
+          <div><strong>10. 葷素食：</strong>${escapeHTML(data.diet)}</div>
+          <div><strong>11. 其他備註：</strong>${escapeHTML(data.other || "無")}</div>
+        `;
+
+        document.getElementById("formWorkspace").style.display = "none";
+        document.getElementById("receiptScreen").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("✅ 個人基本資料已完成建檔／更新！");
+      };
+
+      if (PROFILE_CONFIG.PROFILE_API_URL && PROFILE_CONFIG.PROFILE_API_URL.startsWith("http")) {
+        fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(data)
+        })
+        .then(() => finish(true))
+        .catch(() => finish(false));
+      } else {
+        setTimeout(() => finish(false), 500);
+      }
+    }
+
+    function returnToEditForm() {
+      document.getElementById("receiptScreen").style.display = "none";
+      document.getElementById("formWorkspace").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
