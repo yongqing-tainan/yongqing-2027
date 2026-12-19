@@ -18,6 +18,7 @@
       --text-sub: #5A6872;
       --border: #E2E8E4;
       --danger: #C53030;
+      --danger-soft: #FEE2E2;
       --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
       --radius-xl: 20px;
       --radius-lg: 14px;
@@ -154,7 +155,9 @@
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #FCA5A5; }
     .btn-sm { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
+    .btn-xs { min-height: 32px; padding: 3px 10px; font-size: 13px; border-radius: 8px; }
 
     .mode-bar {
       display: flex;
@@ -170,6 +173,21 @@
       font-size: 14px;
       color: #7C2D12;
       font-weight: 700;
+    }
+
+    .editing-banner {
+      display: none;
+      background: #EFF6FF;
+      border: 1px solid #93C5FD;
+      color: #1E40AF;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .dup-notice {
@@ -224,6 +242,7 @@
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .record-trip { font-weight: 800; color: var(--primary); font-size: 15.5px; }
     .record-date { font-size: 13px; color: var(--text-sub); }
@@ -238,16 +257,37 @@
     .pts-1 { background: var(--primary-soft); color: var(--primary); }
     .pts-2 { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(200,109,31,0.3); }
 
-    .lb-row {
+    /* 幹部可展開排行榜 */
+    .lb-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .lb-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 15px;
+      padding: 12px 12px;
+      cursor: pointer;
       gap: 8px;
+      background: var(--bg-subtle);
     }
-    .lb-row:last-child { border-bottom: none; }
+    .lb-header:hover { background: var(--primary-soft); }
+    .lb-details {
+      display: none;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .lb-details.open { display: block; }
+    .admin-rec-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
 
     .modal-overlay {
       position: fixed;
@@ -334,17 +374,23 @@
       </div>
     </section>
 
-    <!-- 查詢結果容器（若有同名，會自動呈現多張卡片並於姓名後加括弧註記手機後4碼） -->
+    <!-- 查詢結果容器 -->
     <div id="resultContainer"></div>
 
     <!-- 幹部後台（連點主標題 5 下輸入 2701 解鎖） -->
     <section class="surface-card" id="adminScreen" style="display:none;">
       <div class="mode-bar">
-        <span>🛠️ 幹部後台：登錄次數與排行榜</span>
+        <span>🛠️ 幹部後台：登錄、查詢與修改</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="exitAdminMode()">← 登出返回</button>
       </div>
 
-      <h3 style="margin:0 0 10px;font-size:16.5px;color:var(--primary);">➕ 新增一筆登山紀錄</h3>
+      <h3 style="margin:0 0 10px;font-size:16.5px;color:var(--primary);" id="adFormTitle">➕ 新增一筆登山紀錄</h3>
+
+      <div class="editing-banner" id="editingBanner">
+        <span id="editingText">正在修改紀錄</span>
+        <button type="button" class="btn btn-outline btn-xs" onclick="cancelEditRecord()">取消修改</button>
+      </div>
+
       <div class="form-grid">
         <div>
           <label for="adName">山友大名 *</label>
@@ -375,19 +421,20 @@
           <input type="text" id="adNote" placeholder="例：嚮導／領隊" />
         </div>
       </div>
-      <button type="button" class="btn btn-primary" id="adSubmitBtn" style="width:100%;margin-top:12px;" onclick="adminAddRecord()">
+      <button type="button" class="btn btn-primary" id="adSubmitBtn" style="width:100%;margin-top:12px;" onclick="adminSaveRecord()">
         💾 寫入登山紀錄
       </button>
 
       <div style="margin-top:24px;padding-top:16px;border-top:1.5px dashed var(--border);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <h3 style="margin:0;font-size:16.5px;color:var(--primary);">🏅 全會年度排行榜</h3>
+          <h3 style="margin:0;font-size:16.5px;color:var(--primary);">🏅 全會年度排行榜（點選展開修改）</h3>
           <select id="lbYear" style="width:auto;min-height:38px;padding:4px 10px;font-size:14px;" onchange="loadAdminLeaderboard()">
             <option value="2027">2027 年</option>
             <option value="2026" selected>2026 年</option>
             <option value="ALL">全部年度</option>
           </select>
         </div>
+        <input type="text" id="lbSearch" placeholder="🔍 搜尋山友姓名快速篩選..." oninput="renderLeaderboard()" style="margin-bottom:10px;min-height:42px;font-size:15px;" />
         <div id="lbContainer" style="font-size:14.5px;color:var(--text-sub);">載入中...</div>
       </div>
     </section>
@@ -397,8 +444,8 @@
   <!-- 幹部驗證碼視窗 -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-box">
-      <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
-      <p style="margin:0 0 12px;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟登錄與排行榜後台。</p>
+      <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟登錄與管理後台。</p>
       <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="12" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminCode();" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal()">取消</button>
@@ -415,6 +462,9 @@
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
+    let adminLeaderboardCache = [];
+    let editingRowIndex = null; // null 代表新增模式，有數字代表正在修改該試算表列號
+    const expandedKeys = new Set();
 
     document.getElementById("adDate").value = new Date().toISOString().slice(0, 10);
 
@@ -548,11 +598,13 @@
           return;
         }
         adminCodeVerified = code;
+        adminLeaderboardCache = result.leaderboard || [];
         closeAdminModal();
         document.getElementById("queryScreen").style.display = "none";
         document.getElementById("resultContainer").innerHTML = "";
         document.getElementById("adminScreen").style.display = "block";
-        renderLeaderboard(result.leaderboard || []);
+        document.getElementById("lbSearch").value = "";
+        renderLeaderboard();
         showToast("✅ 已解鎖幹部後台");
       } catch (err) {
         showToast("⚠️ 連線失敗，請確認後端已部署");
@@ -564,11 +616,60 @@
 
     function exitAdminMode() {
       adminCodeVerified = "";
+      adminLeaderboardCache = [];
+      cancelEditRecord();
       document.getElementById("adminScreen").style.display = "none";
       document.getElementById("queryScreen").style.display = "block";
     }
 
-    async function adminAddRecord() {
+    function startEditRecord(rowIndex) {
+      let targetRec = null;
+      let targetPerson = null;
+      for (const person of adminLeaderboardCache) {
+        const found = (person.records || []).find(r => r.rowIndex === rowIndex);
+        if (found) {
+          targetRec = found;
+          targetPerson = person;
+          break;
+        }
+      }
+      if (!targetRec || !targetPerson) {
+        showToast("⚠️ 找不到該筆紀錄");
+        return;
+      }
+
+      editingRowIndex = rowIndex;
+      document.getElementById("adName").value = targetPerson.name || "";
+      document.getElementById("adLast4").value = targetPerson.phoneLast4 || "";
+      document.getElementById("adDate").value = targetRec.date || "";
+      document.getElementById("adType").value = targetRec.type === "多日" ? "多日" : "單日";
+      document.getElementById("adTrip").value = targetRec.tripName || "";
+      document.getElementById("adNote").value = targetRec.note || "";
+
+      document.getElementById("adFormTitle").textContent = "✏️ 修改登山紀錄";
+      document.getElementById("editingText").textContent = `正在修改：${targetPerson.name} - ${targetRec.tripName}`;
+      document.getElementById("editingBanner").style.display = "flex";
+      document.getElementById("adSubmitBtn").textContent = "💾 儲存修改";
+      document.getElementById("adSubmitBtn").className = "btn btn-accent";
+      document.getElementById("adminScreen").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function cancelEditRecord() {
+      editingRowIndex = null;
+      document.getElementById("adName").value = "";
+      document.getElementById("adLast4").value = "";
+      document.getElementById("adTrip").value = "";
+      document.getElementById("adNote").value = "";
+      document.getElementById("adType").value = "單日";
+      document.getElementById("adDate").value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("adFormTitle").textContent = "➕ 新增一筆登山紀錄";
+      document.getElementById("editingBanner").style.display = "none";
+      document.getElementById("adSubmitBtn").textContent = "💾 寫入登山紀錄";
+      document.getElementById("adSubmitBtn").className = "btn btn-primary";
+    }
+
+    async function adminSaveRecord() {
       const name = document.getElementById("adName").value.trim();
       const phoneLast4 = document.getElementById("adLast4").value.replace(/\D/g, "").slice(-4);
       const tripDate = document.getElementById("adDate").value.trim();
@@ -585,16 +686,18 @@
         return;
       }
 
+      const isEdit = editingRowIndex !== null;
       const btn = document.getElementById("adSubmitBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ 寫入中...";
+      btn.textContent = isEdit ? "⏳ 儲存修改中..." : "⏳ 寫入中...";
 
       try {
         const res = await fetch(REWARDS_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
-            action: "adminAddRecord",
+            action: isEdit ? "adminUpdateRecord" : "adminAddRecord",
+            rowIndex: editingRowIndex,
             adminCode: adminCodeVerified,
             name: name,
             phoneLast4: phoneLast4,
@@ -606,20 +709,45 @@
         });
         const result = await res.json();
         if (!result.ok) {
-          showToast("❌ " + (result.error || "寫入失敗"));
+          showToast("❌ " + (result.error || "操作失敗"));
           return;
         }
-        document.getElementById("adName").value = "";
-        document.getElementById("adLast4").value = "";
-        document.getElementById("adTrip").value = "";
-        document.getElementById("adNote").value = "";
-        showToast(`✅ 已成功新增（+${result.points} 次）`);
-        loadAdminLeaderboard();
+        showToast(isEdit ? "✅ 修改已儲存！" : `✅ 已成功新增（+${result.points} 次）`);
+        cancelEditRecord();
+        await loadAdminLeaderboard();
       } catch (err) {
         showToast("⚠️ 連線失敗，請稍後再試");
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 寫入登山紀錄";
+        if (editingRowIndex === null) {
+          btn.textContent = "💾 寫入登山紀錄";
+        }
+      }
+    }
+
+    async function adminDeleteRecord(rowIndex, labelText) {
+      if (!confirm(`確定要刪除「${labelText}」這筆紀錄嗎？\n刪除後將直接從試算表移除。`)) return;
+
+      try {
+        const res = await fetch(REWARDS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "adminDeleteRecord",
+            adminCode: adminCodeVerified,
+            rowIndex: rowIndex
+          })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "刪除失敗"));
+          return;
+        }
+        if (editingRowIndex === rowIndex) cancelEditRecord();
+        showToast("🗑️ 已刪除該筆紀錄");
+        await loadAdminLeaderboard();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
       }
     }
 
@@ -641,29 +769,68 @@
           box.textContent = "無法載入：" + (result.error || "");
           return;
         }
-        renderLeaderboard(result.leaderboard || []);
+        adminLeaderboardCache = result.leaderboard || [];
+        renderLeaderboard();
       } catch (err) {
         box.textContent = "連線失敗";
       }
     }
 
-    function renderLeaderboard(list) {
+    function toggleLbDetails(key) {
+      if (expandedKeys.has(key)) expandedKeys.delete(key);
+      else expandedKeys.add(key);
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
       const box = document.getElementById("lbContainer");
-      if (!list.length) {
-        box.innerHTML = `<div style="text-align:center;padding:12px;">目前尚無紀錄</div>`;
+      const q = (document.getElementById("lbSearch").value || "").trim().toUpperCase();
+      const filtered = adminLeaderboardCache.filter(item => {
+        if (!q) return true;
+        return String(item.name || "").toUpperCase().includes(q) ||
+               String(item.phoneLast4 || "").includes(q);
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div style="text-align:center;padding:12px;">查無符合條件的紀錄</div>`;
         return;
       }
-      box.innerHTML = list.map((item, idx) => {
-        const nameLabel = item.phoneLast4 ? `${escapeHTML(item.name)}（${escapeHTML(item.phoneLast4)}）` : escapeHTML(item.name);
-        return `
-          <div class="lb-row">
+
+      box.innerHTML = filtered.map((item, idx) => {
+        const key = `${item.name}__${item.phoneLast4}`;
+        const isOpen = expandedKeys.has(key);
+        const nameLabel = item.phoneLast4
+          ? `${escapeHTML(item.name)}（${escapeHTML(item.phoneLast4)}）`
+          : escapeHTML(item.name);
+
+        const recordsHtml = (item.records || []).map(rec => `
+          <div class="record-item" style="margin-bottom:6px;padding:10px;">
             <div>
-              <strong>#${idx + 1} ${nameLabel}</strong>
-              <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟)</span>
+              <div class="record-trip" style="font-size:14.5px;">${escapeHTML(rec.tripName)}</div>
+              <div class="record-date">${escapeHTML(rec.date)}${rec.note ? " ｜ " + escapeHTML(rec.note) : ""}</div>
             </div>
-            <div>
-              <strong style="color:var(--primary);">${item.totalCount} 次</strong> ｜
-              <strong style="color:var(--accent);">$${item.reward.amount.toLocaleString()}</strong>
+            <div class="admin-rec-actions">
+              <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); startEditRecord(${rec.rowIndex});">✏️ 修改</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="event.stopPropagation(); adminDeleteRecord(${rec.rowIndex}, '${escapeHTML(item.name + " - " + rec.tripName)}');">🗑️</button>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="lb-card">
+            <div class="lb-header" onclick="toggleLbDetails('${escapeHTML(key)}')">
+              <div>
+                <strong>#${idx + 1} ${nameLabel}</strong>
+                <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟) ${isOpen ? "▲" : "▼"}</span>
+              </div>
+              <div>
+                <strong style="color:var(--primary);">${item.totalCount} 次</strong> ｜
+                <strong style="color:var(--accent);">$${item.reward.amount.toLocaleString()}</strong>
+              </div>
+            </div>
+            <div class="lb-details ${isOpen ? "open" : ""}">
+              ${recordsHtml}
             </div>
           </div>
         `;
