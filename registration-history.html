@@ -6,21 +6,21 @@
   <title>台南市永青山岳協會｜個人報名紀錄查詢</title>
   <style>
     :root {
-      --bg-page: #F5F7F5;
+      --bg-page: #F8F9F6;
       --bg-card: #FFFFFF;
-      --bg-subtle: #F9FBF9;
-      --primary: #14362A;
-      --primary-mid: #2C5E4C;
-      --primary-soft: #E8F0EC;
+      --bg-subtle: #FBFCFA;
+      --primary: #2D5A43;
+      --primary-mid: #4A7C62;
+      --primary-soft: #EEF4F0;
       --accent: #C86D1F;
       --accent-soft: #FDF3E7;
       --text-main: #1C252C;
       --text-sub: #5A6872;
-      --border: #E2E8E4;
+      --border: #E5EAE6;
       --danger: #C53030;
       --danger-soft: #FEF2F2;
-      --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
+      --shadow-sm: 0 2px 8px rgba(45, 90, 67, 0.04);
+      --shadow-md: 0 8px 24px rgba(45, 90, 67, 0.06);
       --radius-xl: 20px;
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -47,14 +47,14 @@
       padding: 20px 18px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-md);
-      border: 1px solid rgba(20, 54, 42, 0.06);
+      border: 1px solid rgba(45, 90, 67, 0.05);
     }
 
     .org-hero-card {
       text-align: center;
       padding: 24px 14px 22px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
-      border-top: 4px solid var(--primary);
+      border-top: 5px solid var(--primary);
     }
     .cert-pill {
       display: inline-block;
@@ -71,7 +71,7 @@
     }
     h1#mainTitle {
       margin: 0 0 6px 0;
-      font-size: clamp(24px, 6.6vw, 30px);
+      font-size: clamp(24px, 6.6vw, 31px);
       font-weight: 900;
       color: var(--primary);
       letter-spacing: 1px;
@@ -81,7 +81,7 @@
     }
     .hero-subtitle {
       margin: 0;
-      font-size: clamp(15px, 4.1vw, 18.5px);
+      font-size: clamp(14.5px, 4vw, 18px);
       font-weight: 800;
       color: var(--accent);
       line-height: 1.4;
@@ -136,7 +136,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary-mid);
-      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
+      box-shadow: 0 0 0 3px rgba(45, 90, 67, 0.12);
     }
 
     .btn {
@@ -384,7 +384,7 @@
     .toast {
       position: fixed;
       top: 20px; left: 50%; transform: translateX(-50%);
-      background: #14362A; color: #FFFFFF;
+      background: #2D5A43; color: #FFFFFF;
       padding: 11px 20px; border-radius: 999px;
       font-weight: 700; font-size: 14.5px;
       z-index: 4000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
@@ -510,11 +510,11 @@
         <div id="cancelRecordsList"></div>
       </div>
 
-      <!-- 子頁 C：7 大清冊查詢與匯出（整合山友基本資料庫 + 報名資料庫） -->
+      <!-- 子頁 C：7 大清冊查詢與匯出（整合山友基本資料庫 + 報名資料庫，自動去重） -->
       <div id="adminTab-export" style="display:none;">
         <div class="form-grid" style="margin-bottom:10px;">
           <div>
-            <label for="exportTripSelect">選擇行程（預設全部有效報名）</label>
+            <label for="exportTripSelect">選擇行程（已自動去重，重複報名只算 1 人）</label>
             <select id="exportTripSelect" onchange="renderExportReport()">
               <option value="ALL">全部行程（有效報名）</option>
             </select>
@@ -637,29 +637,24 @@
 
   <script>
     const SYSTEM_CONFIG = {
-      // 報名資料庫 / 查詢紀錄 Apps Script（永青116年1-4月行程狀態控管表）
       HISTORY_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
-      // 山友基本資料庫 Apps Script（獨立資料庫，供幹部匯出保險/入園/入山清冊比對）
       PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
       PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/"
     };
 
-    // 山友模式狀態
     let allRecords = [];
     let currentFilter = "ALL";
 
-    // 幹部模式狀態
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
-    let adminRawRows = [];      // 報名表原始列
-    let adminProfiles = [];     // 山友基本資料陣列
-    let adminMergedItems = [];  // 拆分後的單筆行程明細（含基本資料合併）
+    let adminRawRows = [];
+    let adminProfiles = [];
+    let adminMergedItems = [];
     let activeReportType = "insurance";
     let editingRowIndex = -1;
     let cancelTarget = null;
 
-    // 連點主標題 5 下觸發幹部驗證
     document.getElementById("mainTitle").addEventListener("click", () => {
       titleClickCount++;
       clearTimeout(titleClickTimer);
@@ -905,7 +900,13 @@
       });
     }
 
-    // 依「姓名 + 手機數字」或「姓名 + Email」匹配山友基本資料
+    function getPersonKey(name, phone, email) {
+      const n = String(name || "").trim();
+      const p = String(phone || "").replace(/\D/g, "");
+      const e = String(email || "").trim().toLowerCase();
+      return n + "|" + (p || e);
+    }
+
     function findProfile(name, phone, email) {
       const nClean = String(name || "").trim();
       const pDigits = String(phone || "").replace(/\D/g, "");
@@ -936,10 +937,17 @@
     }
 
     function rebuildMergedItems() {
-      adminMergedItems = [];
+      const rawExpanded = [];
       const tripSet = new Map();
 
-      adminRawRows.forEach(row => {
+      const sortedRows = adminRawRows.slice().sort((a, b) => {
+        const ta = new Date(String(a.registerTime || "").replace(/-/g, "/")).getTime() || 0;
+        const tb = new Date(String(b.registerTime || "").replace(/-/g, "/")).getTime() || 0;
+        if (ta !== tb) return ta - tb;
+        return (a.rowIndex || 0) - (b.rowIndex || 0);
+      });
+
+      sortedRows.forEach(row => {
         const items = String(row.tripsSummary || "")
           .split(/[;；]+/)
           .map(s => s.trim())
@@ -949,7 +957,7 @@
         items.forEach((rawItem, idx) => {
           const parsed = parseTripLabel(rawItem);
           tripSet.set(parsed.tripKey, parsed.tripTitle);
-          adminMergedItems.push({
+          rawExpanded.push({
             rowIndex: row.rowIndex,
             itemIndex: idx,
             registerTime: row.registerTime || "",
@@ -963,7 +971,6 @@
             tripKey: parsed.tripKey,
             tripTitle: parsed.tripTitle,
             status: parsed.status,
-            // 來自山友基本資料庫
             hasProfile: !!prof,
             idNo: prof ? (prof.idNo || "") : "",
             birth: prof ? (prof.birth || "") : "",
@@ -977,15 +984,35 @@
         });
       });
 
-      // 更新行程下拉選單
+      // 去重規則：未取消取第一次、中間取消後重報取第二次、重複報名只算 1 人
+      const dedupMap = new Map();
+      rawExpanded.forEach(item => {
+        const key = item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email);
+        const prev = dedupMap.get(key);
+        const isCanceled = isCanceledStatus(item.status);
+
+        if (!prev) {
+          dedupMap.set(key, item);
+        } else {
+          const prevCanceled = isCanceledStatus(prev.status);
+          if (prevCanceled && !isCanceled) {
+            dedupMap.set(key, item);
+          } else if (!prevCanceled && isCanceled) {
+            dedupMap.set(key, item);
+          }
+        }
+      });
+
+      adminMergedItems = Array.from(dedupMap.values());
+
       const sel = document.getElementById("exportTripSelect");
-      const prev = sel.value;
+      const prevVal = sel.value;
       const options = [`<option value="ALL">全部行程</option>`];
       Array.from(tripSet.entries()).sort((a, b) => a[0].localeCompare(b[0])).forEach(([k, title]) => {
         options.push(`<option value="${escapeHTML(k)}">${escapeHTML(title)}</option>`);
       });
       sel.innerHTML = options.join("");
-      if (prev && (prev === "ALL" || tripSet.has(prev))) sel.value = prev;
+      if (prevVal && (prevVal === "ALL" || tripSet.has(prevVal))) sel.value = prevVal;
     }
 
     // ==================== 子頁 A：紀錄維護 CRUD ====================
@@ -1233,7 +1260,6 @@
             note: newNote || "無",
             tripsSummary: items.join("；"),
             cancelTime: newCancelField,
-            // 觸發後端寄送取消通知信
             sendCancelEmail: true,
             canceledTripTitle: cancelTarget.tripTitle,
             cancelTimeDisplay: cancelTime,
@@ -1316,7 +1342,7 @@
       const def = REPORT_DEFS[activeReportType];
       const items = getFilteredExportItems();
       const wrap = document.getElementById("exportTableWrap");
-      document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料`;
+      document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料（已去重）`;
 
       if (items.length === 0) {
         wrap.innerHTML = `<div class="empty-box" style="border:none;">目前篩選條件下無資料。</div>`;
