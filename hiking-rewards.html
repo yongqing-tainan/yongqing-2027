@@ -84,30 +84,6 @@
       color: var(--accent);
       line-height: 1.4;
     }
-    .hero-home-bar {
-      margin-top: 14px;
-      display: flex;
-      justify-content: center;
-    }
-    .home-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: var(--primary);
-      border: 1.5px solid #C6D4CC;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 2px 6px rgba(20, 54, 42, 0.06);
-      transition: all 0.15s ease;
-    }
-    .home-pill-btn:hover {
-      background: var(--primary-soft);
-      border-color: var(--primary-mid);
-    }
 
     .section-title {
       margin: 0 0 12px 0;
@@ -349,9 +325,6 @@
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
       <div class="hero-subtitle">爬山次數與獎勵查詢系統</div>
-      <div class="hero-home-bar">
-        <a class="home-pill-btn" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回首頁</a>
-      </div>
     </section>
 
     <!-- 獎勵規則說明卡 -->
@@ -382,7 +355,7 @@
       <div class="form-grid">
         <div>
           <label for="qName">山友大名</label>
-          <input type="text" id="qName" placeholder="請輸入本名（例：莊志乾）" onkeydown="if(event.key==='Enter') queryMemberRewards();" />
+          <input type="text" id="qName" placeholder="請輸入本名（例：王大明）" onkeydown="if(event.key==='Enter') queryMemberRewards();" />
         </div>
         <div>
           <label for="qYear">查詢年度</label>
