@@ -522,7 +522,8 @@
           <div>
             <label for="exportIncludeCanceled">名單範圍</label>
             <select id="exportIncludeCanceled" onchange="renderExportReport()">
-              <option value="ACTIVE">僅含有效／候補名單（不含已取消）</option>
+              <option value="OFFICIAL">正取名單</option>
+              <option value="ACTIVE" selected>正取及候補名單</option>
               <option value="ALL">包含已取消名單</option>
             </select>
           </div>
@@ -1333,7 +1334,12 @@
       const scope = document.getElementById("exportIncludeCanceled").value;
       return adminMergedItems.filter(it => {
         if (tripVal !== "ALL" && it.tripKey !== tripVal) return false;
-        if (scope === "ACTIVE" && isCanceledStatus(it.status)) return false;
+        if (scope === "OFFICIAL") {
+          return !isCanceledStatus(it.status) && !isWaitlistStatus(it.status);
+        }
+        if (scope === "ACTIVE") {
+          return !isCanceledStatus(it.status);
+        }
         return true;
       });
     }
