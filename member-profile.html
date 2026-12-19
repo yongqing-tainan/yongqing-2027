@@ -76,6 +76,7 @@
       letter-spacing: 1px;
       line-height: 1.25;
       user-select: none;
+      cursor: default;
     }
     .hero-subtitle {
       margin: 0;
@@ -125,13 +126,8 @@
       color: var(--primary);
       font-weight: 700;
     }
-    .mode-bar span {
-      white-space: nowrap;
-    }
-    .mode-bar .btn-sm {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .mode-bar span { white-space: nowrap; }
+    .mode-bar .btn-sm { white-space: nowrap; flex-shrink: 0; }
 
     .section-title {
       margin: 0 0 14px 0;
@@ -161,9 +157,7 @@
       display: flex;
       align-items: center;
     }
-    .pwd-wrap input {
-      padding-right: 76px;
-    }
+    .pwd-wrap input { padding-right: 76px; }
     .pwd-toggle-btn {
       position: absolute;
       right: 6px;
@@ -178,9 +172,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .pwd-toggle-btn:hover {
-      background: var(--primary-soft);
-    }
+    .pwd-toggle-btn:hover { background: var(--primary-soft); }
 
     input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea {
       width: 100%;
@@ -199,6 +191,101 @@
       outline: none;
       border-color: var(--primary-mid);
       box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
+    }
+
+    /* 唯讀會員身分欄位 */
+    .readonly-status-box {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1.5px solid #D1DBD5;
+      border-radius: var(--radius-md);
+      background: #F1F5F3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .member-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-non { background: #E5E7EB; color: #4B5563; }
+    .badge-member { background: #DCFCE7; color: #166534; }
+
+    /* 幹部後台樣式 */
+    .admin-toolbar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 540px) {
+      .admin-toolbar { grid-template-columns: 2fr 1fr; }
+    }
+    .admin-list { display: grid; gap: 10px; }
+    .admin-member-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+    .admin-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .admin-name { font-size: 16.5px; font-weight: 900; color: var(--primary); }
+    .admin-meta { font-size: 13px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.5; }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .status-pill-btn {
+      border: 1.5px solid #CBD5CF;
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .status-pill-btn:hover { border-color: var(--primary-mid); background: var(--primary-soft); }
+    .status-pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .status-pill-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* 驗證碼 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 3000;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
     }
 
     .privacy-box {
@@ -281,7 +368,7 @@
       background: #14362A; color: #FFFFFF;
       padding: 11px 20px; border-radius: 999px;
       font-weight: 700; font-size: 14.5px;
-      z-index: 2000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      z-index: 4000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
       display: none; max-width: 90%; text-align: center;
     }
   </style>
@@ -290,7 +377,7 @@
 
   <div class="container">
 
-    <!-- 1. 精緻手冊標頭卡 -->
+    <!-- 1. 精緻手冊標頭卡（山友模式無任何後台提示字眼） -->
     <section class="surface-card org-hero-card">
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
@@ -406,6 +493,14 @@
             <input type="text" id="mPickup" placeholder="例：永康交流道 7-11／台南公園／仁德交流道" />
             <span class="hint">可填寫平時最常上車的地點，日後報名若需臨時更換再於備註欄註明即可</span>
           </div>
+          <!-- 唯讀會員身分欄位 -->
+          <div class="form-span-2">
+            <label>12. 會員身分（唯讀，由協會審核維護）</label>
+            <div class="readonly-status-box">
+              <span id="mMemberBadge" class="member-badge badge-non">非會員</span>
+              <span style="font-size:12.5px;color:var(--text-sub);font-weight:600;">僅供查看，無法自行修改</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -452,6 +547,43 @@
       </section>
 
     </div>
+
+    <!-- 6. 幹部後台：會員身分維護畫面（連點主標題 5 下輸入驗證碼解鎖） -->
+    <section class="surface-card" id="adminScreen" style="display:none;">
+      <div class="mode-bar" style="background:#FDF3E7;border-left-color:var(--accent);color:#7C2D12;">
+        <span>🛠️ 幹部後台：會員身分點選維護</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exitAdminMode()">← 登出返回</button>
+      </div>
+
+      <div class="admin-toolbar">
+        <input type="text" id="adminSearch" placeholder="搜尋姓名、身分證後4碼或手機..." oninput="renderAdminList()" />
+        <select id="adminFilterStatus" onchange="renderAdminList()">
+          <option value="ALL">全部身分</option>
+          <option value="非會員">非會員</option>
+          <option value="會員">會員</option>
+        </select>
+      </div>
+
+      <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;" id="adminCountHint">
+        載入中...
+      </div>
+
+      <div class="admin-list" id="adminListContainer"></div>
+    </section>
+
+  </div>
+
+  <!-- 幹部驗證碼視窗 -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟會員身分維護功能。</p>
+      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="12" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminCode();" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adminVerifyBtn" onclick="confirmAdminCode()">驗證解鎖</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toastMsg"></div>
@@ -462,9 +594,179 @@
       PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/"
     };
 
+    const MEMBER_STATUS_OPTIONS = ["非會員", "會員"];
+
     let currentMode = "create"; // "create" | "update"
+    let currentMemberStatus = "非會員";
     let verifiedPassword = "";
     let isSubmitting = false;
+
+    // 幹部後台狀態
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    let adminCodeVerified = "";
+    let adminProfilesCache = [];
+
+    // 主標題連點 5 下觸發幹部驗證
+    document.getElementById("mainTitle").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openAdminModal();
+      }
+    });
+
+    function openAdminModal() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminModal").style.display = "flex";
+      setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    async function confirmAdminCode() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (!code) {
+        showToast("⚠️ 請輸入驗證碼！");
+        return;
+      }
+      const btn = document.getElementById("adminVerifyBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 驗證中...";
+
+      try {
+        const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListProfiles", adminCode: code })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "驗證碼錯誤"));
+          return;
+        }
+        adminCodeVerified = code;
+        adminProfilesCache = Array.isArray(result.profiles) ? result.profiles : [];
+        closeAdminModal();
+        document.getElementById("adminSearch").value = "";
+        document.getElementById("adminFilterStatus").value = "ALL";
+        renderAdminList();
+        showOnly("adminScreen");
+        showToast("✅ 已解鎖幹部後台");
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請確認 GAS 後端已更新並重新部署");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "驗證解鎖";
+      }
+    }
+
+    function exitAdminMode() {
+      adminCodeVerified = "";
+      adminProfilesCache = [];
+      showOnly("entryScreen");
+    }
+
+    function getMemberBadgeClass(status) {
+      return status === "會員" ? "badge-member" : "badge-non";
+    }
+
+    function updateReadonlyMemberBadge(status) {
+      const finalStatus = MEMBER_STATUS_OPTIONS.includes(status) ? status : "非會員";
+      currentMemberStatus = finalStatus;
+      const el = document.getElementById("mMemberBadge");
+      el.textContent = finalStatus;
+      el.className = "member-badge " + getMemberBadgeClass(finalStatus);
+    }
+
+    function renderAdminList() {
+      const q = document.getElementById("adminSearch").value.trim().toUpperCase();
+      const filterStatus = document.getElementById("adminFilterStatus").value;
+      const container = document.getElementById("adminListContainer");
+
+      const filtered = adminProfilesCache.filter(p => {
+        const st = p.memberStatus === "會員" ? "會員" : "非會員";
+        if (filterStatus !== "ALL" && st !== filterStatus) return false;
+        if (!q) return true;
+        return (
+          String(p.name || "").toUpperCase().includes(q) ||
+          String(p.idNo || "").toUpperCase().includes(q) ||
+          String(p.phone || "").toUpperCase().includes(q)
+        );
+      });
+
+      document.getElementById("adminCountHint").textContent = `共顯示 ${filtered.length} / ${adminProfilesCache.length} 筆山友資料`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;">查無符合條件的山友資料</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const st = p.memberStatus === "會員" ? "會員" : "非會員";
+        const maskedId = p.idNo ? (p.idNo.slice(0, 3) + "****" + p.idNo.slice(-3)) : "";
+        const buttonsHtml = MEMBER_STATUS_OPTIONS.map(opt => `
+          <button
+            type="button"
+            class="status-pill-btn ${st === opt ? "active" : ""}"
+            onclick="updateMemberStatusByAdmin('${escapeHTML(p.idNo)}', '${opt}', this)"
+          >${opt}</button>
+        `).join("");
+
+        return `
+          <div class="admin-member-card">
+            <div class="admin-card-head">
+              <span class="admin-name">${escapeHTML(p.name || "未填姓名")}</span>
+              <span class="member-badge ${getMemberBadgeClass(st)}">${escapeHTML(st)}</span>
+            </div>
+            <div class="admin-meta">
+              身分證：${escapeHTML(maskedId)} ｜ 電話：${escapeHTML(p.phone || "無")}
+            </div>
+            <div class="pill-group">${buttonsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateMemberStatusByAdmin(idNo, newStatus, btnEl) {
+      if (!adminCodeVerified) {
+        showToast("⚠️ 驗證已逾時，請重新解鎖");
+        return;
+      }
+      const card = btnEl.closest(".admin-member-card");
+      const btns = card.querySelectorAll(".status-pill-btn");
+      btns.forEach(b => b.disabled = true);
+
+      try {
+        const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "adminUpdateMemberStatus",
+            adminCode: adminCodeVerified,
+            idNo: idNo,
+            memberStatus: newStatus
+          })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "更新失敗"));
+          return;
+        }
+        const target = adminProfilesCache.find(item => item.idNo === idNo);
+        if (target) target.memberStatus = newStatus;
+        renderAdminList();
+        showToast(`✅ 已更新為「${newStatus}」`);
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      } finally {
+        btns.forEach(b => b.disabled = false);
+      }
+    }
 
     function togglePasswordVisibility() {
       const input = document.getElementById("loginPwd");
@@ -479,7 +781,7 @@
     }
 
     function showOnly(sectionId) {
-      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen"].forEach(id => {
+      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen", "adminScreen"].forEach(id => {
         document.getElementById(id).style.display = (id === sectionId) ? "block" : "none";
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -487,7 +789,6 @@
 
     function backToEntry() {
       verifiedPassword = "";
-      // 重置密碼欄為隱藏狀態
       document.getElementById("loginPwd").type = "password";
       document.getElementById("togglePwdBtn").textContent = "👁 顯示";
       showOnly("entryScreen");
@@ -499,6 +800,7 @@
       });
       document.getElementById("mDiet").value = "葷";
       document.getElementById("privacyAgree").checked = false;
+      updateReadonlyMemberBadge("非會員");
     }
 
     function openCreateMode() {
@@ -571,6 +873,9 @@
         document.getElementById("mDiet").value = d.diet || "葷";
         document.getElementById("mOther").value = d.other || "";
         document.getElementById("privacyAgree").checked = false;
+
+        // 顯示後台回傳的會員身分（唯讀）
+        updateReadonlyMemberBadge(d.memberStatus === "會員" ? "會員" : "非會員");
 
         document.getElementById("idHint").textContent = "維護模式下已鎖定身分證號碼，防止誤改";
         document.getElementById("formModeLabel").textContent = "✏️ 維護模式（已帶出原資料）";
@@ -666,6 +971,7 @@
           <div><strong>9. 搭車地點：</strong>${escapeHTML(data.pickup)}</div>
           <div><strong>10. 葷素食：</strong>${escapeHTML(data.diet)}</div>
           <div><strong>11. 其他備註：</strong>${escapeHTML(data.other || "無")}</div>
+          <div><strong>12. 會員身分：</strong>${escapeHTML(currentMemberStatus)}（由協會維護）</div>
         `;
         verifiedPassword = "";
         showOnly("receiptScreen");
