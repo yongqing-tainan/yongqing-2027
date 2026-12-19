@@ -39,7 +39,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 24px; }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px 14px 28px; }
 
     .surface-card {
       background: var(--bg-card);
@@ -77,6 +77,7 @@
       letter-spacing: 1px;
       line-height: 1.25;
       user-select: none;
+      cursor: default;
     }
     .hero-subtitle {
       margin: 0;
@@ -92,6 +93,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
       background: var(--primary-soft);
       border-left: 4px solid var(--primary-mid);
       border-radius: var(--radius-md);
@@ -101,41 +103,48 @@
       color: var(--primary);
       font-weight: 700;
     }
-    .mode-bar span { white-space: nowrap; }
-    .mode-bar .btn-sm { white-space: nowrap; flex-shrink: 0; }
+    .mode-bar.admin-bar {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      color: #7C2D12;
+    }
+    .mode-bar span { line-height: 1.35; }
+    .mode-bar .btn-sm { white-space: nowrap; flex-shrink: 0; margin-left: auto; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 600px) {
       .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-span-2 { grid-column: span 2; }
     }
 
-    label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; color: var(--text-main); }
+    label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; color: var(--text-main); }
     .req { color: var(--danger); margin-left: 2px; }
     .hint { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; display: block; }
 
-    input[type="text"], input[type="tel"], input[type="email"] {
+    input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea {
       width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      font-size: 16px;
+      min-height: 44px;
+      padding: 9px 12px;
+      font-size: 15.5px;
       border: 1.5px solid #CBD5CF;
       border-radius: var(--radius-md);
       background: #FFFFFF;
       color: var(--text-main);
       font-family: inherit;
     }
-    input:focus {
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary-mid);
       box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
     }
 
     .btn {
-      min-height: 48px;
-      padding: 10px 18px;
+      min-height: 46px;
+      padding: 10px 16px;
       border-radius: var(--radius-md);
       border: none;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -149,6 +158,7 @@
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
     .btn-sm { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
 
@@ -202,14 +212,8 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
-    .record-card.canceled {
-      border-left-color: var(--danger);
-      background: #FFFCFC;
-    }
-    .record-card.waitlist {
-      border-left-color: var(--accent);
-      background: #FFFDF9;
-    }
+    .record-card.canceled { border-left-color: var(--danger); background: #FFFCFC; }
+    .record-card.waitlist { border-left-color: var(--accent); background: #FFFDF9; }
     .record-top {
       display: flex;
       justify-content: space-between;
@@ -236,12 +240,7 @@
     .status-wait { background: var(--accent-soft); color: var(--accent); }
     .status-cancel { background: var(--danger-soft); color: var(--danger); }
 
-    .record-title {
-      font-size: 17.5px;
-      font-weight: 900;
-      color: var(--primary);
-      margin: 0 0 8px 0;
-    }
+    .record-title { font-size: 17px; font-weight: 900; color: var(--primary); margin: 0 0 8px 0; }
     .timeline-box {
       background: #FFFFFF;
       border: 1px dashed #CFDAD3;
@@ -252,11 +251,7 @@
       color: var(--text-main);
     }
     .timeline-cancel { color: var(--danger); font-weight: 700; }
-    .record-note {
-      margin-top: 8px;
-      font-size: 13.5px;
-      color: var(--text-sub);
-    }
+    .record-note { margin-top: 8px; font-size: 13.5px; color: var(--text-sub); }
 
     .empty-box {
       text-align: center;
@@ -267,13 +262,132 @@
       border: 1px dashed var(--border);
     }
 
+    /* 幹部後台專用 */
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .admin-tab-btn {
+      min-height: 44px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #D1DDD6;
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .admin-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .admin-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .admin-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+    }
+    table.export-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    table.export-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    table.export-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #EDF2EE;
+      vertical-align: top;
+      color: var(--text-main);
+    }
+    table.export-table tr:last-child td { border-bottom: none; }
+
+    .report-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .report-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5CF;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .report-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* 驗證碼與編輯 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 3000;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
     .toast {
       position: fixed;
       top: 20px; left: 50%; transform: translateX(-50%);
       background: #14362A; color: #FFFFFF;
       padding: 11px 20px; border-radius: 999px;
       font-weight: 700; font-size: 14.5px;
-      z-index: 2000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      z-index: 4000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
       display: none; max-width: 90%; text-align: center;
     }
 
@@ -289,7 +403,7 @@
 
   <div class="container">
 
-    <!-- 1. 精緻手冊標頭卡 -->
+    <!-- 1. 標頭卡（連點主標題 5 下輸入驗證碼解鎖幹部後台） -->
     <header class="surface-card org-hero-card">
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
@@ -323,7 +437,7 @@
       </div>
     </section>
 
-    <!-- 3. 查詢結果畫面 -->
+    <!-- 3. 山友查詢結果畫面 -->
     <section class="surface-card" id="resultScreen" style="display:none;">
       <div class="mode-bar">
         <span id="welcomeLabel">👋 歡迎查詢</span>
@@ -359,32 +473,216 @@
       </div>
     </section>
 
+    <!-- 4. 幹部後台作業區 -->
+    <section class="surface-card" id="adminScreen" style="display:none;">
+      <div class="mode-bar admin-bar">
+        <span>🛠️ 幹部後台：報名維護與清冊匯出</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exitAdminMode()">← 登出返回</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-atab="manage" onclick="switchAdminTab('manage', this)">📋 紀錄維護</button>
+        <button type="button" class="admin-tab-btn" data-atab="cancel" onclick="switchAdminTab('cancel', this)">✖ 登記取消</button>
+        <button type="button" class="admin-tab-btn" data-atab="export" onclick="switchAdminTab('export', this)">📥 查詢匯出</button>
+      </div>
+
+      <!-- 子頁 A：紀錄維護（新增 / 查詢 / 修改 / 刪除） -->
+      <div id="adminTab-manage">
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div>
+            <input type="text" id="adminSearch" placeholder="搜尋姓名、電話、Email 或行程..." oninput="renderAdminRecords()" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;min-height:44px;" onclick="openRecordModal(-1)">➕ 新增報名紀錄</button>
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:44px;" onclick="refreshAdminData()">🔄 重整</button>
+          </div>
+        </div>
+        <div class="hint" id="adminRecordCount" style="margin-bottom:10px;">載入中...</div>
+        <div id="adminRecordsList"></div>
+      </div>
+
+      <!-- 子頁 B：快速登記山友通知取消行程 -->
+      <div id="adminTab-cancel" style="display:none;">
+        <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
+          搜尋山友姓名或行程，一鍵將該筆報名標記為 <strong>[已取消]</strong> 並自動寫入取消時間與通知原因。
+        </p>
+        <input type="text" id="cancelSearch" placeholder="輸入山友姓名、電話或行程名稱篩選..." oninput="renderCancelList()" style="margin-bottom:12px;" />
+        <div id="cancelRecordsList"></div>
+      </div>
+
+      <!-- 子頁 C：7 大清冊查詢與匯出（整合山友基本資料庫 + 報名資料庫） -->
+      <div id="adminTab-export" style="display:none;">
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div>
+            <label for="exportTripSelect">選擇行程（預設全部有效報名）</label>
+            <select id="exportTripSelect" onchange="renderExportReport()">
+              <option value="ALL">全部行程（有效報名）</option>
+            </select>
+          </div>
+          <div>
+            <label for="exportIncludeCanceled">名單範圍</label>
+            <select id="exportIncludeCanceled" onchange="renderExportReport()">
+              <option value="ACTIVE">僅含有效／候補名單（不含已取消）</option>
+              <option value="ALL">包含已取消名單</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hint" id="profileMergeHint" style="margin-bottom:6px;">
+          正在檢查基本資料庫連線狀態...
+        </div>
+
+        <label style="margin-top:8px;">選擇要查詢／匯出的清冊類別：</label>
+        <div class="report-pills" id="reportPills">
+          <button type="button" class="report-pill active" data-rep="insurance" onclick="selectReportType('insurance', this)">a. 保險清冊</button>
+          <button type="button" class="report-pill" data-rep="park" onclick="selectReportType('park', this)">b. 入園申請</button>
+          <button type="button" class="report-pill" data-rep="mountain" onclick="selectReportType('mountain', this)">c. 入山申請</button>
+          <button type="button" class="report-pill" data-rep="pickup" onclick="selectReportType('pickup', this)">d. 搭車地點</button>
+          <button type="button" class="report-pill" data-rep="contact" onclick="selectReportType('contact', this)">e. 名字及電話</button>
+          <button type="button" class="report-pill" data-rep="diet" onclick="selectReportType('diet', this)">f. 葷素食</button>
+          <button type="button" class="report-pill" data-rep="note" onclick="selectReportType('note', this)">g. 註記事項</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn btn-accent btn-sm" onclick="downloadCurrentReportCSV()">📥 匯出 CSV（Excel 可開）</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyCurrentReportText()">📋 複製純文字（貼 LINE）</button>
+        </div>
+
+        <div class="hint" id="exportCountHint" style="margin-bottom:8px;"></div>
+        <div class="table-wrap" id="exportTableWrap"></div>
+      </div>
+    </section>
+
     <footer>
       © 台南市永青山岳協會｜南市府社字第558號立案證書<br>
       個人報名紀錄查詢系統
     </footer>
   </div>
 
+  <!-- 幹部驗證碼 Modal -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="modal-box" style="max-width:360px;">
+      <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟後台作業功能。</p>
+      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="12" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adminAuthBtn" onclick="confirmAdminAuth()">驗證解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增 / 修改報名紀錄 Modal -->
+  <div class="modal-overlay" id="recordEditModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 12px 0;font-size:18.5px;font-weight:900;color:var(--primary);" id="recordModalTitle">新增報名紀錄</h3>
+      <div class="form-grid">
+        <div>
+          <label for="recName">姓名<span class="req">*</span></label>
+          <input type="text" id="recName" placeholder="請輸入姓名" />
+        </div>
+        <div>
+          <label for="recPhone">行動電話<span class="req">*</span></label>
+          <input type="tel" id="recPhone" placeholder="例：0912345678" />
+        </div>
+        <div class="form-span-2">
+          <label for="recEmail">Email</label>
+          <input type="email" id="recEmail" placeholder="例：example@gmail.com" />
+        </div>
+        <div class="form-span-2">
+          <label for="recProfileDone">已確認山友基本資料建檔</label>
+          <select id="recProfileDone">
+            <option value="是（已確認）">是（已確認）</option>
+            <option value="否（待補件）">否（待補件）</option>
+          </select>
+        </div>
+        <div class="form-span-2">
+          <label for="recNote">備註（上車點/素食/取消原因等）</label>
+          <textarea id="recNote" placeholder="無特殊需求可填「無」"></textarea>
+        </div>
+        <div class="form-span-2">
+          <label for="recTrips">報名行程明細<span class="req">*</span></label>
+          <textarea id="recTrips" placeholder="例：R02 116年1月17日 (日) 力里山[正取登記]；R06 116年2月24日 (三) 白馬亭【春酒】[正取登記]"></textarea>
+          <span class="hint">多筆行程請以全形或半形分號（；）分隔，狀態標記可使用 [正取登記]、[候補登記]、[已取消]</span>
+        </div>
+        <div class="form-span-2">
+          <label for="recCancelTime">取消時間／紀錄（選填）</label>
+          <input type="text" id="recCancelTime" placeholder="例：2026/12/20 14:30（LINE 通知取消）" />
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:16px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeRecordModal()">取消</button>
+        <button type="button" class="btn btn-accent btn-sm" id="saveRecordBtn" onclick="saveAdminRecord()">💾 儲存紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 登記取消 Modal -->
+  <div class="modal-overlay" id="cancelActionModal">
+    <div class="modal-box" style="max-width:420px;">
+      <h3 style="margin:0 0 8px 0;font-size:18.5px;font-weight:900;color:var(--danger);">✖ 登記山友取消行程</h3>
+      <div id="cancelTargetInfo" style="font-size:14px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;"></div>
+      <label for="cancelTimeInput">取消時間</label>
+      <input type="text" id="cancelTimeInput" style="margin-bottom:10px;" />
+      <label for="cancelReasonInput">取消原因／備註（如：LINE通知、個人因素、出發前10日內）</label>
+      <textarea id="cancelReasonInput" placeholder="例：山友於 LINE 通知臨時有事取消"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCancelModal()">返回</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmCancelBtn" onclick="confirmTripCancel()">確認登記取消</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    /* =========================================================================
-       系統設定：已綁定查詢報名紀錄 Google Apps Script 網址
-       ========================================================================= */
-    const HISTORY_CONFIG = {
-      HISTORY_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec"
+    const SYSTEM_CONFIG = {
+      // 報名資料庫 / 查詢紀錄 Apps Script（永青116年1-4月行程狀態控管表）
+      HISTORY_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
+      // 山友基本資料庫 Apps Script（獨立資料庫，供幹部匯出保險/入園/入山清冊比對）
+      PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
+      PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/"
     };
 
+    // 山友模式狀態
     let allRecords = [];
     let currentFilter = "ALL";
 
+    // 幹部模式狀態
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    let adminCodeVerified = "";
+    let adminRawRows = [];      // 報名表原始列
+    let adminProfiles = [];     // 山友基本資料陣列
+    let adminMergedItems = [];  // 拆分後的單筆行程明細（含基本資料合併）
+    let activeReportType = "insurance";
+    let editingRowIndex = -1;
+    let cancelTarget = null;
+
+    // 連點主標題 5 下觸發幹部驗證
+    document.getElementById("mainTitle").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openAdminAuthModal();
+      }
+    });
+
+    function showOnly(id) {
+      ["loginScreen", "resultScreen", "adminScreen"].forEach(s => {
+        document.getElementById(s).style.display = (s === id) ? "block" : "none";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== 山友查詢功能 ====================
     function logoutToLogin() {
       allRecords = [];
       currentFilter = "ALL";
       document.getElementById("loginContact").value = "";
-      document.getElementById("resultScreen").style.display = "none";
-      document.getElementById("loginScreen").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showOnly("loginScreen");
     }
 
     function setStatusFilter(filter, btn) {
@@ -408,17 +706,13 @@
         document.getElementById("loginContact").focus();
         return;
       }
-      if (!HISTORY_CONFIG.HISTORY_API_URL || !HISTORY_CONFIG.HISTORY_API_URL.startsWith("http")) {
-        showToast("ℹ️ 尚未設定 HISTORY_API_URL，請先完成後端部署！");
-        return;
-      }
 
       const btn = document.getElementById("loginBtn");
       btn.disabled = true;
       btn.textContent = "⏳ 驗證身分並查詢紀錄中...";
 
       try {
-        const res = await fetch(HISTORY_CONFIG.HISTORY_API_URL, {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "queryHistory", name: name, contact: contact })
@@ -438,9 +732,7 @@
 
         updateStats();
         renderRecords();
-        document.getElementById("loginScreen").style.display = "none";
-        document.getElementById("resultScreen").style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        showOnly("resultScreen");
         showToast(`✅ 查詢成功，共 ${allRecords.length} 筆紀錄`);
       } catch (err) {
         showToast("⚠️ 連線失敗，請稍後再試或確認後端已部署");
@@ -450,20 +742,14 @@
       }
     }
 
-    function isCanceledStatus(status) {
-      return String(status || "").includes("取消");
-    }
-
-    function isWaitlistStatus(status) {
-      return String(status || "").includes("候補");
-    }
+    function isCanceledStatus(status) { return String(status || "").includes("取消"); }
+    function isWaitlistStatus(status) { return String(status || "").includes("候補"); }
 
     function updateStats() {
       const total = allRecords.length;
       const canceled = allRecords.filter(r => isCanceledStatus(r.status)).length;
-      const active = total - canceled;
       document.getElementById("statTotal").textContent = total;
-      document.getElementById("statActive").textContent = active;
+      document.getElementById("statActive").textContent = total - canceled;
       document.getElementById("statCanceled").textContent = canceled;
     }
 
@@ -486,20 +772,17 @@
         const waitlist = !canceled && isWaitlistStatus(r.status);
         const cardClass = canceled ? "canceled" : (waitlist ? "waitlist" : "");
         const badgeClass = canceled ? "status-cancel" : (waitlist ? "status-wait" : "status-ok");
-        const statusText = r.status || "已報名";
-
         const cancelLine = r.cancelTime
           ? `<div class="timeline-cancel">✖ 取消時間：${escapeHTML(r.cancelTime)}</div>`
           : "";
         const noteLine = r.note
           ? `<div class="record-note">📝 備註：${escapeHTML(r.note)}</div>`
           : "";
-
         return `
           <article class="record-card ${cardClass}">
             <div class="record-top">
               <span class="trip-date-pill">${escapeHTML(r.tripDate || "日期未註記")}</span>
-              <span class="status-badge ${badgeClass}">${escapeHTML(statusText)}</span>
+              <span class="status-badge ${badgeClass}">${escapeHTML(r.status || "已報名")}</span>
             </div>
             <h3 class="record-title">${escapeHTML(r.tripTitle || "未命名行程")}</h3>
             <div class="timeline-box">
@@ -510,6 +793,592 @@
           </article>
         `;
       }).join("");
+    }
+
+    // ==================== 幹部後台驗證與載入 ====================
+    function openAdminAuthModal() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminAuthModal").style.display = "flex";
+      setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById("adminAuthModal").style.display = "none";
+    }
+
+    async function confirmAdminAuth() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (!code) { showToast("⚠️ 請輸入驗證碼！"); return; }
+
+      const btn = document.getElementById("adminAuthBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 驗證中...";
+
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListRegistrations", adminCode: code })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "驗證碼錯誤"));
+          return;
+        }
+        adminCodeVerified = code;
+        adminRawRows = Array.isArray(result.rows) ? result.rows : [];
+        closeAdminAuthModal();
+        await loadAdminProfiles();
+        rebuildMergedItems();
+        renderAdminRecords();
+        renderCancelList();
+        renderExportReport();
+        showOnly("adminScreen");
+        showToast("✅ 已進入幹部後台！");
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請確認報名表 GAS 已更新並重新部署");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "驗證解鎖";
+      }
+    }
+
+    async function refreshAdminData() {
+      if (!adminCodeVerified) return;
+      showToast("🔄 正在同步最新報名與基本資料...");
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListRegistrations", adminCode: adminCodeVerified })
+        });
+        const result = await res.json();
+        if (result.ok) {
+          adminRawRows = Array.isArray(result.rows) ? result.rows : [];
+        }
+        await loadAdminProfiles();
+        rebuildMergedItems();
+        renderAdminRecords();
+        renderCancelList();
+        renderExportReport();
+        showToast("✅ 資料已更新");
+      } catch (err) {
+        showToast("⚠️ 更新失敗，請稍後再試");
+      }
+    }
+
+    async function loadAdminProfiles() {
+      const hint = document.getElementById("profileMergeHint");
+      try {
+        const res = await fetch(SYSTEM_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListProfiles", adminCode: adminCodeVerified })
+        });
+        const result = await res.json();
+        if (result.ok && Array.isArray(result.profiles)) {
+          adminProfiles = result.profiles;
+          hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆），匯出清冊將自動帶入身分證、生日、地址、緊急聯絡人與葷素食。`;
+        } else {
+          adminProfiles = [];
+          hint.textContent = "⚠️ 無法讀取山友基本資料庫（請確認驗證碼一致），清冊暫僅顯示報名表欄位。";
+        }
+      } catch (e) {
+        adminProfiles = [];
+        hint.textContent = "⚠️ 山友基本資料庫連線異常，清冊暫僅顯示報名表欄位。";
+      }
+    }
+
+    function exitAdminMode() {
+      adminCodeVerified = "";
+      adminRawRows = [];
+      adminProfiles = [];
+      adminMergedItems = [];
+      showOnly("loginScreen");
+    }
+
+    function switchAdminTab(tabName, btn) {
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["manage", "cancel", "export"].forEach(t => {
+        document.getElementById("adminTab-" + t).style.display = (t === tabName) ? "block" : "none";
+      });
+    }
+
+    // 依「姓名 + 手機數字」或「姓名 + Email」匹配山友基本資料
+    function findProfile(name, phone, email) {
+      const nClean = String(name || "").trim();
+      const pDigits = String(phone || "").replace(/\D/g, "");
+      const eClean = String(email || "").trim().toLowerCase();
+
+      return adminProfiles.find(p => {
+        const pn = String(p.name || "").trim();
+        const pp = String(p.phone || "").replace(/\D/g, "");
+        const pe = String(p.email || "").trim().toLowerCase();
+        if (pn !== nClean) return false;
+        if (pDigits.length >= 7 && pp === pDigits) return true;
+        if (eClean && pe === eClean) return true;
+        return false;
+      }) || adminProfiles.find(p => String(p.name || "").trim() === nClean) || null;
+    }
+
+    function parseTripLabel(item) {
+      const clean = String(item || "").trim();
+      let status = "已報名";
+      if (clean.includes("取消")) status = "已取消";
+      else if (clean.includes("候補")) status = "候補登記";
+      else if (clean.includes("正取")) status = "正取登記";
+
+      const m = clean.match(/^(R\d+)\s*(.*)$/);
+      const tripKey = m ? m[1] : clean.split(/\s+/)[0] || clean;
+      const tripTitle = clean.replace(/\[正取登記\]|\[候補登記\]|\[已取消\]/g, "").trim();
+      return { raw: clean, tripKey, tripTitle, status };
+    }
+
+    function rebuildMergedItems() {
+      adminMergedItems = [];
+      const tripSet = new Map();
+
+      adminRawRows.forEach(row => {
+        const items = String(row.tripsSummary || "")
+          .split(/[;；]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        const prof = findProfile(row.name, row.phone, row.email);
+
+        items.forEach((rawItem, idx) => {
+          const parsed = parseTripLabel(rawItem);
+          tripSet.set(parsed.tripKey, parsed.tripTitle);
+          adminMergedItems.push({
+            rowIndex: row.rowIndex,
+            itemIndex: idx,
+            registerTime: row.registerTime || "",
+            cancelTime: row.cancelTime || "",
+            name: row.name || "",
+            phone: row.phone || (prof ? prof.phone : ""),
+            email: row.email || (prof ? prof.email : ""),
+            regNote: row.note || "",
+            profileNote: prof ? (prof.other || "") : "",
+            tripsRaw: row.tripsSummary || "",
+            tripKey: parsed.tripKey,
+            tripTitle: parsed.tripTitle,
+            status: parsed.status,
+            // 來自山友基本資料庫
+            hasProfile: !!prof,
+            idNo: prof ? (prof.idNo || "") : "",
+            birth: prof ? (prof.birth || "") : "",
+            address: prof ? (prof.address || "") : "",
+            emergencyName: prof ? (prof.emergencyName || "") : "",
+            emergencyPhone: prof ? (prof.emergencyPhone || "") : "",
+            pickup: prof ? (prof.pickup || "") : "",
+            diet: prof ? (prof.diet || "") : "",
+            memberStatus: prof ? (prof.memberStatus || "非會員") : "未建檔"
+          });
+        });
+      });
+
+      // 更新行程下拉選單
+      const sel = document.getElementById("exportTripSelect");
+      const prev = sel.value;
+      const options = [`<option value="ALL">全部行程</option>`];
+      Array.from(tripSet.entries()).sort((a, b) => a[0].localeCompare(b[0])).forEach(([k, title]) => {
+        options.push(`<option value="${escapeHTML(k)}">${escapeHTML(title)}</option>`);
+      });
+      sel.innerHTML = options.join("");
+      if (prev && (prev === "ALL" || tripSet.has(prev))) sel.value = prev;
+    }
+
+    // ==================== 子頁 A：紀錄維護 CRUD ====================
+    function renderAdminRecords() {
+      const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+      const box = document.getElementById("adminRecordsList");
+      const filtered = adminRawRows.filter(r => {
+        if (!q) return true;
+        return (
+          String(r.name || "").toLowerCase().includes(q) ||
+          String(r.phone || "").toLowerCase().includes(q) ||
+          String(r.email || "").toLowerCase().includes(q) ||
+          String(r.tripsSummary || "").toLowerCase().includes(q) ||
+          String(r.note || "").toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById("adminRecordCount").textContent = `共 ${filtered.length} / ${adminRawRows.length} 筆原始報名紀錄`;
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="empty-box">查無符合條件的報名紀錄。</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.slice().reverse().map(r => {
+        const cancelBadge = r.cancelTime ? `<span class="status-badge status-cancel">有取消紀錄</span>` : "";
+        return `
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <strong>${escapeHTML(r.name || "未填姓名")}｜${escapeHTML(r.phone || "")}</strong>
+              ${cancelBadge}
+            </div>
+            <div style="font-size:13px;color:var(--text-sub);margin-bottom:6px;">
+              報名時間：${escapeHTML(r.registerTime || "無")} ｜ Email：${escapeHTML(r.email || "無")}
+              ${r.cancelTime ? `<br><span style="color:var(--danger);font-weight:700;">取消紀錄：${escapeHTML(r.cancelTime)}</span>` : ""}
+            </div>
+            <div style="font-size:14px;background:#fff;border:1px dashed #CFDAD3;border-radius:8px;padding:8px 10px;">
+              ${escapeHTML(r.tripsSummary || "")}
+              ${r.note && r.note !== "無" ? `<div style="margin-top:4px;font-size:13px;color:var(--text-sub);">📝 備註：${escapeHTML(r.note)}</div>` : ""}
+            </div>
+            <div class="admin-card-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openRecordModal(${r.rowIndex})">✏️ 修改</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminRecord(${r.rowIndex}, '${escapeHTML(r.name)}')">🗑️ 刪除</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openRecordModal(rowIndex) {
+      editingRowIndex = rowIndex;
+      const isEdit = rowIndex > 0;
+      document.getElementById("recordModalTitle").textContent = isEdit ? `✏️ 修改報名紀錄（第 ${rowIndex} 列）` : "➕ 新增報名紀錄";
+
+      if (isEdit) {
+        const row = adminRawRows.find(r => r.rowIndex === rowIndex);
+        if (!row) return;
+        document.getElementById("recName").value = row.name || "";
+        document.getElementById("recPhone").value = row.phone || "";
+        document.getElementById("recEmail").value = row.email || "";
+        document.getElementById("recProfileDone").value = row.profileDone || "是（已確認）";
+        document.getElementById("recNote").value = row.note || "";
+        document.getElementById("recTrips").value = row.tripsSummary || "";
+        document.getElementById("recCancelTime").value = row.cancelTime || "";
+      } else {
+        document.getElementById("recName").value = "";
+        document.getElementById("recPhone").value = "";
+        document.getElementById("recEmail").value = "";
+        document.getElementById("recProfileDone").value = "是（已確認）";
+        document.getElementById("recNote").value = "";
+        document.getElementById("recTrips").value = "";
+        document.getElementById("recCancelTime").value = "";
+      }
+      document.getElementById("recordEditModal").style.display = "flex";
+    }
+
+    function closeRecordModal() {
+      document.getElementById("recordEditModal").style.display = "none";
+    }
+
+    async function saveAdminRecord() {
+      const payload = {
+        action: editingRowIndex > 0 ? "adminUpdateRegistration" : "adminCreateRegistration",
+        adminCode: adminCodeVerified,
+        rowIndex: editingRowIndex,
+        name: document.getElementById("recName").value.trim(),
+        phone: document.getElementById("recPhone").value.trim(),
+        email: document.getElementById("recEmail").value.trim(),
+        profileDone: document.getElementById("recProfileDone").value,
+        note: document.getElementById("recNote").value.trim() || "無",
+        tripsSummary: document.getElementById("recTrips").value.trim(),
+        cancelTime: document.getElementById("recCancelTime").value.trim()
+      };
+
+      if (!payload.name || !payload.phone || !payload.tripsSummary) {
+        showToast("⚠️ 姓名、電話與報名行程明細為必填！");
+        return;
+      }
+
+      const btn = document.getElementById("saveRecordBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 儲存中...";
+
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "儲存失敗"));
+          return;
+        }
+        closeRecordModal();
+        showToast(editingRowIndex > 0 ? "✅ 已修改報名紀錄！" : "✅ 已新增報名紀錄！");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 儲存紀錄";
+      }
+    }
+
+    async function deleteAdminRecord(rowIndex, name) {
+      if (!confirm(`確定要刪除「${name}」（第 ${rowIndex} 列）的這筆報名紀錄嗎？此動作無法復原。`)) return;
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "adminDeleteRegistration",
+            adminCode: adminCodeVerified,
+            rowIndex: rowIndex
+          })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "刪除失敗"));
+          return;
+        }
+        showToast("🗑️ 已刪除該筆紀錄");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    // ==================== 子頁 B：快速登記山友通知取消 ====================
+    function renderCancelList() {
+      const q = (document.getElementById("cancelSearch").value || "").trim().toLowerCase();
+      const box = document.getElementById("cancelRecordsList");
+      const list = adminMergedItems.filter(it => {
+        if (!q) return true;
+        return (
+          it.name.toLowerCase().includes(q) ||
+          it.phone.toLowerCase().includes(q) ||
+          it.tripTitle.toLowerCase().includes(q)
+        );
+      });
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="empty-box">找不到符合的行程報名項目。</div>`;
+        return;
+      }
+
+      box.innerHTML = list.slice().reverse().map(it => {
+        const canceled = isCanceledStatus(it.status);
+        return `
+          <div class="admin-card" style="border-left:4px solid ${canceled ? 'var(--danger)' : 'var(--primary)'};">
+            <div class="admin-card-head">
+              <strong>${escapeHTML(it.name)}（${escapeHTML(it.phone)}）</strong>
+              <span class="status-badge ${canceled ? 'status-cancel' : 'status-ok'}">${escapeHTML(it.status)}</span>
+            </div>
+            <div style="font-size:14.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">${escapeHTML(it.tripTitle)}</div>
+            <div style="font-size:13px;color:var(--text-sub);">
+              報名時間：${escapeHTML(it.registerTime)}
+              ${it.cancelTime ? ` ｜ <span style="color:var(--danger);font-weight:700;">取消：${escapeHTML(it.cancelTime)}</span>` : ""}
+            </div>
+            ${!canceled ? `
+              <div class="admin-card-actions">
+                <button type="button" class="btn btn-danger btn-sm" onclick="openCancelModal(${it.rowIndex}, ${it.itemIndex})">✖ 登記山友取消此行程</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCancelModal(rowIndex, itemIndex) {
+      const target = adminMergedItems.find(it => it.rowIndex === rowIndex && it.itemIndex === itemIndex);
+      if (!target) return;
+      cancelTarget = target;
+      const now = new Date();
+      const nowStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+
+      document.getElementById("cancelTargetInfo").innerHTML = `
+        <strong>山友：</strong>${escapeHTML(target.name)}（${escapeHTML(target.phone)}）<br>
+        <strong>行程：</strong>${escapeHTML(target.tripTitle)}
+      `;
+      document.getElementById("cancelTimeInput").value = nowStr;
+      document.getElementById("cancelReasonInput").value = "";
+      document.getElementById("cancelActionModal").style.display = "flex";
+    }
+
+    function closeCancelModal() {
+      document.getElementById("cancelActionModal").style.display = "none";
+      cancelTarget = null;
+    }
+
+    async function confirmTripCancel() {
+      if (!cancelTarget) return;
+      const cancelTime = document.getElementById("cancelTimeInput").value.trim();
+      const reason = document.getElementById("cancelReasonInput").value.trim();
+      const row = adminRawRows.find(r => r.rowIndex === cancelTarget.rowIndex);
+      if (!row) return;
+
+      const items = String(row.tripsSummary || "").split(/[;；]+/).map(s => s.trim()).filter(Boolean);
+      if (items[cancelTarget.itemIndex]) {
+        items[cancelTarget.itemIndex] = items[cancelTarget.itemIndex]
+          .replace(/\[正取登記\]|\[候補登記\]|\[已取消\]/g, "")
+          .trim() + "[已取消]";
+      }
+      const cancelStamp = `${cancelTime}${reason ? `（${reason}）` : ""}`;
+      const newCancelField = row.cancelTime ? `${row.cancelTime}；${cancelStamp}` : `${cancelTarget.tripKey} ${cancelStamp}`;
+      const newNote = reason ? (row.note && row.note !== "無" ? `${row.note}；[取消] ${reason}` : `[取消] ${reason}`) : row.note;
+
+      const btn = document.getElementById("confirmCancelBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 登記中...";
+
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "adminUpdateRegistration",
+            adminCode: adminCodeVerified,
+            rowIndex: row.rowIndex,
+            name: row.name,
+            phone: row.phone,
+            email: row.email,
+            profileDone: row.profileDone || "是（已確認）",
+            note: newNote || "無",
+            tripsSummary: items.join("；"),
+            cancelTime: newCancelField
+          })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "取消登記失敗"));
+          return;
+        }
+        closeCancelModal();
+        showToast("✅ 已登記取消並留存時間紀錄！");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "確認登記取消";
+      }
+    }
+
+    // ==================== 子頁 C：7 大清冊查詢與匯出 ====================
+    const REPORT_DEFS = {
+      insurance: {
+        title: "山友保險清冊",
+        headers: ["行程", "姓名", "身分證字號", "出生年月日", "電話", "緊急聯絡人", "緊急聯絡電話", "會員身分", "狀態"],
+        mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔", r.memberStatus, r.status]
+      },
+      park: {
+        title: "山友入園申請資料",
+        headers: ["行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "Email", "緊急聯絡人", "緊急聯絡電話"],
+        mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.email, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"]
+      },
+      mountain: {
+        title: "山友入山申請資料",
+        headers: ["行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "緊急聯絡人", "緊急聯絡電話"],
+        mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"]
+      },
+      pickup: {
+        title: "山友搭車地點",
+        headers: ["行程", "姓名", "電話", "慣用搭車地點", "報名備註"],
+        mapRow: r => [r.tripTitle, r.name, r.phone, r.pickup || "未建檔", r.regNote]
+      },
+      contact: {
+        title: "山友名字及電話",
+        headers: ["行程", "姓名", "電話", "Email", "會員身分", "狀態"],
+        mapRow: r => [r.tripTitle, r.name, r.phone, r.email, r.memberStatus, r.status]
+      },
+      diet: {
+        title: "山友葷素食",
+        headers: ["行程", "姓名", "葷素食", "電話", "報名備註"],
+        mapRow: r => [r.tripTitle, r.name, r.diet || "未建檔", r.phone, r.regNote]
+      },
+      note: {
+        title: "山友註記事項",
+        headers: ["行程", "姓名", "電話", "報名備註", "個資其他備註", "取消紀錄"],
+        mapRow: r => [r.tripTitle, r.name, r.phone, r.regNote, r.profileNote, r.cancelTime]
+      }
+    };
+
+    function selectReportType(type, btn) {
+      activeReportType = type;
+      document.querySelectorAll("#reportPills .report-pill").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderExportReport();
+    }
+
+    function getFilteredExportItems() {
+      const tripVal = document.getElementById("exportTripSelect").value;
+      const scope = document.getElementById("exportIncludeCanceled").value;
+      return adminMergedItems.filter(it => {
+        if (tripVal !== "ALL" && it.tripKey !== tripVal) return false;
+        if (scope === "ACTIVE" && isCanceledStatus(it.status)) return false;
+        return true;
+      });
+    }
+
+    function renderExportReport() {
+      const def = REPORT_DEFS[activeReportType];
+      const items = getFilteredExportItems();
+      const wrap = document.getElementById("exportTableWrap");
+      document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料`;
+
+      if (items.length === 0) {
+        wrap.innerHTML = `<div class="empty-box" style="border:none;">目前篩選條件下無資料。</div>`;
+        return;
+      }
+
+      const thead = `<tr>${def.headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
+      const tbody = items.map(r => {
+        const vals = def.mapRow(r);
+        return `<tr>${vals.map(v => `<td>${escapeHTML(v || "")}</td>`).join("")}</tr>`;
+      }).join("");
+
+      wrap.innerHTML = `<table class="export-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+    }
+
+    function csvCell(val) {
+      const s = String(val || "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function downloadCurrentReportCSV() {
+      const def = REPORT_DEFS[activeReportType];
+      const items = getFilteredExportItems();
+      if (items.length === 0) { showToast("⚠️ 無資料可匯出"); return; }
+
+      const lines = [def.headers.map(csvCell).join(",")];
+      items.forEach(r => lines.push(def.mapRow(r).map(csvCell).join(",")));
+
+      const bom = "﻿";
+      const blob = new Blob([bom + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const tripVal = document.getElementById("exportTripSelect").value;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `永青_${def.title}_${tripVal}_${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`📥 已匯出 ${def.title} CSV！`);
+    }
+
+    function copyCurrentReportText() {
+      const def = REPORT_DEFS[activeReportType];
+      const items = getFilteredExportItems();
+      if (items.length === 0) { showToast("⚠️ 無資料可複製"); return; }
+
+      const lines = [`【永青｜${def.title}（共 ${items.length} 人）】`];
+      items.forEach((r, idx) => {
+        const vals = def.mapRow(r).filter(v => v && v !== "無").join(" / ");
+        lines.push(`${idx + 1}. ${vals}`);
+      });
+      const text = lines.join("
+");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("📋 已複製純文字，可直接貼到 LINE！"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("📋 已複製純文字，可直接貼到 LINE！");
+      }
     }
 
     function showToast(msg) {
