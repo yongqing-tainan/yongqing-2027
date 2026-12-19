@@ -216,6 +216,8 @@
     }
     .badge-non { background: #E5E7EB; color: #4B5563; }
     .badge-member { background: #DCFCE7; color: #166534; }
+    .badge-warn { background: #FEF3C7; color: #92400E; }
+    .badge-err { background: #FEE2E2; color: #991B1B; }
 
     /* 幹部後台樣式 */
     .admin-toolbar {
@@ -280,7 +282,7 @@
     }
     .status-pill-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* 所有山友資料總表 */
+    /* 所有山友資料總表 & 匯入預覽表 */
     .table-wrap {
       overflow-x: auto;
       border: 1.5px solid var(--border);
@@ -312,6 +314,32 @@
     }
     table.data-table tr:last-child td { border-bottom: none; }
     table.data-table td.wrap-cell { white-space: normal; min-width: 180px; }
+
+    /* 大量匯入區塊 */
+    .import-box {
+      background: var(--bg-subtle);
+      border: 1.5px dashed #A8C0B4;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .import-file-input {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5CF;
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+    .bottom-logout-wrap {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
+      text-align: center;
+    }
 
     /* 驗證碼 Modal */
     .modal-overlay {
@@ -605,7 +633,6 @@
     <section class="surface-card" id="adminScreen" style="display:none;">
       <div class="mode-bar" style="background:#FDF3E7;border-left-color:var(--accent);color:#7C2D12;">
         <span>🛠️ 幹部後台：山友資料維護</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="exitAdminMode()">← 登出返回</button>
       </div>
 
       <div class="admin-toolbar">
@@ -619,8 +646,8 @@
 
       <div class="admin-export-bar">
         <button type="button" class="btn btn-primary btn-sm" onclick="openAllMembersTable()">📋 查看所有山友資料</button>
-        <button type="button" class="btn btn-accent btn-sm" onclick="exportAllProfilesCSV()">📥 匯出全部 CSV</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btnExportFiltered" onclick="exportFilteredProfilesCSV()">📄 匯出篩選結果</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="exportAllProfilesCSV()">📥 匯出 CSV（Excel 可開）</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openBulkImportScreen()">📤 大量匯入會員資料</button>
       </div>
 
       <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;" id="adminCountHint">
@@ -628,6 +655,11 @@
       </div>
 
       <div class="admin-list" id="adminListContainer"></div>
+
+      <!-- 登出返回鍵置於最下方 -->
+      <div class="bottom-logout-wrap">
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="exitAdminMode()">← 登出返回</button>
+      </div>
     </section>
 
     <!-- 7. 幹部後台：查看所有山友完整資料表 -->
@@ -644,6 +676,61 @@
 
       <div style="font-size:13px;color:var(--text-sub);" id="adminTableCountHint"></div>
       <div class="table-wrap" id="allMembersTableWrap"></div>
+
+      <div class="bottom-logout-wrap">
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="exitAdminMode()">← 登出返回</button>
+      </div>
+    </section>
+
+    <!-- 8. 幹部後台：會員資料大量匯入 -->
+    <section class="surface-card" id="adminImportScreen" style="display:none;">
+      <div class="mode-bar" style="background:#FDF3E7;border-left-color:var(--accent);color:#7C2D12;">
+        <span>📤 幹部後台：會員資料大量匯入</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="showOnly('adminScreen')">← 返回維護列表</button>
+      </div>
+
+      <div class="import-box">
+        <div style="font-weight:900;color:var(--primary);margin-bottom:6px;">步驟 1：下載範本並準備資料</div>
+        <p style="margin:0 0 10px 0;font-size:13.5px;color:var(--text-sub);">
+          欄位順序：姓名、身分證號碼、出生年月日、電話、通訊地址、緊急聯絡人、緊急聯絡人電話、Email、慣用搭車地點、葷素食、其他備註、會員身分。<br>
+          「會員身分」留空時預設帶入「非會員」；「葷素食」留空時預設帶入「葷」。
+        </p>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadImportTemplateCSV()">📄 下載 CSV 匯入範本</button>
+      </div>
+
+      <div class="import-box">
+        <div style="font-weight:900;color:var(--primary);margin-bottom:6px;">步驟 2：上傳 CSV 檔 或 直接從 Excel 貼上</div>
+        <label for="bulkFileInput">方法 A：選擇 CSV 檔案（UTF-8）</label>
+        <input type="file" id="bulkFileInput" class="import-file-input" accept=".csv,text/csv" onchange="handleBulkFileUpload(event)" />
+
+        <label for="bulkPasteArea" style="margin-top:12px;">方法 B：直接貼上 CSV 或 Excel 複製的多列資料</label>
+        <textarea id="bulkPasteArea" placeholder="可貼上含標題列或不含標題列的多列資料（支援逗號分隔 CSV 或 Excel 複製的 Tab 分隔格式）" style="min-height:110px;"></textarea>
+
+        <div class="form-grid" style="margin-top:12px;">
+          <div>
+            <label for="bulkDupMode">遇到重複身分證號碼時</label>
+            <select id="bulkDupMode">
+              <option value="skip">略過（保留資料庫原本資料）</option>
+              <option value="overwrite">覆蓋更新（以本次匯入為準）</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="parseBulkInputAndPreview()">🔍 解析並預覽資料</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bulkPreviewSection" style="display:none;">
+        <div style="font-size:14px;font-weight:800;color:var(--primary);margin-bottom:6px;" id="bulkPreviewSummary"></div>
+        <div class="table-wrap" id="bulkPreviewTableWrap"></div>
+        <div class="btn-row" style="grid-template-columns:1fr;">
+          <button type="button" class="btn btn-accent" id="bulkConfirmBtn" onclick="confirmBulkImport()">🚀 確認大量匯入至資料庫</button>
+        </div>
+      </div>
+
+      <div class="bottom-logout-wrap">
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="exitAdminMode()">← 登出返回</button>
+      </div>
     </section>
 
   </div>
@@ -670,6 +757,10 @@
     };
 
     const MEMBER_STATUS_OPTIONS = ["非會員", "會員"];
+    const IMPORT_HEADERS = [
+      "姓名", "身分證號碼", "出生年月日", "電話", "通訊地址",
+      "緊急聯絡人", "緊急聯絡人電話", "Email", "慣用搭車地點", "葷素食", "其他備註", "會員身分"
+    ];
 
     let currentMode = "create"; // "create" | "update" | "adminEdit"
     let currentMemberStatus = "非會員";
@@ -681,6 +772,7 @@
     let titleClickTimer = null;
     let adminCodeVerified = "";
     let adminProfilesCache = [];
+    let bulkParsedRows = [];
 
     document.getElementById("mainTitle").addEventListener("click", () => {
       titleClickCount++;
@@ -742,6 +834,7 @@
     function exitAdminMode() {
       adminCodeVerified = "";
       adminProfilesCache = [];
+      bulkParsedRows = [];
       showOnly("entryScreen");
     }
 
@@ -777,10 +870,6 @@
       const filtered = getFilteredAdminProfiles();
 
       document.getElementById("adminCountHint").textContent = `共顯示 ${filtered.length} / ${adminProfilesCache.length} 筆山友資料`;
-      const filterStatusVal = document.getElementById("adminFilterStatus").value;
-      const filterLabel = filterStatusVal === "ALL" ? "篩選結果" : filterStatusVal;
-      const fBtn = document.getElementById("btnExportFiltered");
-      if (fBtn) fBtn.textContent = `📄 匯出${filterLabel}（${filtered.length} 筆）`;
 
       if (filtered.length === 0) {
         container.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;">查無符合條件的山友資料</div>`;
@@ -821,17 +910,13 @@
 
     function openAllMembersTable() {
       const list = adminProfilesCache;
-      const headers = [
-        "姓名", "身分證號碼", "出生年月日", "電話", "通訊地址",
-        "緊急聯絡人", "緊急聯絡人電話", "Email", "慣用搭車地點", "葷素食", "其他備註", "會員身分"
-      ];
       document.getElementById("adminTableCountHint").textContent = `共 ${list.length} 筆山友完整資料（左右滑動可查看全部欄位）`;
 
       const wrap = document.getElementById("allMembersTableWrap");
       if (list.length === 0) {
         wrap.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;">目前尚無山友資料</div>`;
       } else {
-        const thead = `<tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
+        const thead = `<tr>${IMPORT_HEADERS.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
         const tbody = list.map(p => {
           const st = p.memberStatus === "會員" ? "會員" : "非會員";
           return `
@@ -866,11 +951,7 @@
         showToast("⚠️ 目前沒有可匯出的山友資料");
         return;
       }
-      const headers = [
-        "姓名", "身分證號碼", "出生年月日", "電話", "通訊地址",
-        "緊急聯絡人", "緊急聯絡人電話", "Email", "慣用搭車地點", "葷素食", "其他備註", "會員身分"
-      ];
-      const lines = [headers.map(csvCell).join(",")];
+      const lines = [IMPORT_HEADERS.map(csvCell).join(",")];
       list.forEach(p => {
         const st = p.memberStatus === "會員" ? "會員" : "非會員";
         const row = [
@@ -899,9 +980,227 @@
     }
 
     function exportFilteredProfilesCSV() {
-      const filterStatus = document.getElementById("adminFilterStatus").value;
-      const label = filterStatus === "ALL" ? "篩選" : filterStatus;
-      downloadProfilesCSV(getFilteredAdminProfiles(), label);
+      downloadProfilesCSV(getFilteredAdminProfiles(), "篩選");
+    }
+
+    // ==================== 大量匯入功能 ====================
+    function openBulkImportScreen() {
+      bulkParsedRows = [];
+      document.getElementById("bulkFileInput").value = "";
+      document.getElementById("bulkPasteArea").value = "";
+      document.getElementById("bulkPreviewSection").style.display = "none";
+      showOnly("adminImportScreen");
+    }
+
+    function downloadImportTemplateCSV() {
+      const sample = [
+        "王大明", "A123456789", "1980/01/01", "0912345678", "台南市中西區中正路1號",
+        "陳小華", "0987654321", "example@gmail.com", "永康交流道7-11", "葷", "", "會員"
+      ];
+      const lines = [IMPORT_HEADERS.map(csvCell).join(","), sample.map(csvCell).join(",")];
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "永青_山友大量匯入範本.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📄 已下載大量匯入範本 CSV！");
+    }
+
+    function handleBulkFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("bulkPasteArea").value = String(e.target.result || "");
+        parseBulkInputAndPreview();
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function splitDelimitedLine(line, delimiter) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delimiter && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parseBulkInputAndPreview() {
+      const raw = document.getElementById("bulkPasteArea").value.replace(/^\uFEFF/, "").trim();
+      if (!raw) {
+        showToast("⚠️ 請先選擇 CSV 檔案或貼上資料！");
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast("⚠️ 找不到有效的資料列！");
+        return;
+      }
+
+      // 偵測分隔符：若有 Tab 優先用 Tab（方便直接從 Excel 貼上），否則用逗號
+      const delimiter = lines[0].includes("\t") ? "\t" : ",";
+      const firstCols = splitDelimitedLine(lines[0], delimiter);
+      const isHeader = firstCols.some(c => c.includes("姓名") || c.includes("身分證"));
+      const dataLines = isHeader ? lines.slice(1) : lines;
+
+      const existingIds = new Set(adminProfilesCache.map(p => String(p.idNo || "").trim().toUpperCase()));
+      const seenInBatch = new Set();
+
+      bulkParsedRows = [];
+      let validCount = 0;
+      let dupCount = 0;
+      let invalidCount = 0;
+
+      dataLines.forEach(line => {
+        const cols = splitDelimitedLine(line, delimiter);
+        const name = String(cols[0] || "").trim();
+        const idNo = String(cols[1] || "").trim().toUpperCase().replace(/\s+/g, "");
+        const birth = String(cols[2] || "").trim();
+        const phone = String(cols[3] || "").trim();
+        const address = String(cols[4] || "").trim();
+        const emergencyName = String(cols[5] || "").trim();
+        const emergencyPhone = String(cols[6] || "").trim();
+        const email = String(cols[7] || "").trim();
+        const pickup = String(cols[8] || "").trim();
+        const diet = String(cols[9] || "葷").trim() || "葷";
+        const other = String(cols[10] || "").trim();
+        const memberStatus = String(cols[11] || "").trim() === "會員" ? "會員" : "非會員";
+
+        let checkTag = "ok";
+        let checkMsg = "可新增";
+
+        if (!name || !idNo || !isValidTaiwanID(idNo)) {
+          checkTag = "err";
+          checkMsg = !name ? "缺姓名" : "身分證格式誤";
+          invalidCount++;
+        } else if (seenInBatch.has(idNo)) {
+          checkTag = "err";
+          checkMsg = "批次內重複";
+          invalidCount++;
+        } else if (existingIds.has(idNo)) {
+          checkTag = "dup";
+          checkMsg = "資料庫已存在";
+          dupCount++;
+          validCount++;
+        } else {
+          validCount++;
+        }
+
+        if (idNo) seenInBatch.add(idNo);
+
+        bulkParsedRows.push({
+          name, idNo, birth, phone, address, emergencyName, emergencyPhone,
+          email, pickup, diet, other, memberStatus, checkTag, checkMsg
+        });
+      });
+
+      const dupMode = document.getElementById("bulkDupMode").value;
+      document.getElementById("bulkPreviewSummary").textContent =
+        `共解析 ${bulkParsedRows.length} 筆｜格式正確 ${validCount} 筆（含重複 ${dupCount} 筆，將「${dupMode === "overwrite" ? "覆蓋更新" : "略過"}」）｜格式有誤 ${invalidCount} 筆`;
+
+      const previewHeaders = ["檢查結果", ...IMPORT_HEADERS];
+      const thead = `<tr>${previewHeaders.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
+      const tbody = bulkParsedRows.map(r => {
+        const badgeCls = r.checkTag === "ok" ? "badge-member" : (r.checkTag === "dup" ? "badge-warn" : "badge-err");
+        return `
+          <tr>
+            <td><span class="member-badge ${badgeCls}">${escapeHTML(r.checkMsg)}</span></td>
+            <td><strong>${escapeHTML(r.name)}</strong></td>
+            <td>${escapeHTML(r.idNo)}</td>
+            <td>${escapeHTML(r.birth)}</td>
+            <td>${escapeHTML(r.phone)}</td>
+            <td class="wrap-cell">${escapeHTML(r.address)}</td>
+            <td>${escapeHTML(r.emergencyName)}</td>
+            <td>${escapeHTML(r.emergencyPhone)}</td>
+            <td>${escapeHTML(r.email)}</td>
+            <td class="wrap-cell">${escapeHTML(r.pickup)}</td>
+            <td>${escapeHTML(r.diet)}</td>
+            <td class="wrap-cell">${escapeHTML(r.other)}</td>
+            <td>${escapeHTML(r.memberStatus)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("bulkPreviewTableWrap").innerHTML =
+        `<table class="data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+      document.getElementById("bulkPreviewSection").style.display = "block";
+      showToast(`已解析 ${bulkParsedRows.length} 筆資料，請確認預覽結果！`);
+    }
+
+    async function confirmBulkImport() {
+      const validProfiles = bulkParsedRows
+        .filter(r => r.checkTag !== "err")
+        .map(({ checkTag, checkMsg, ...rest }) => rest);
+
+      if (validProfiles.length === 0) {
+        showToast("⚠️ 沒有符合格式可匯入的資料！");
+        return;
+      }
+
+      const dupMode = document.getElementById("bulkDupMode").value;
+      const btn = document.getElementById("bulkConfirmBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在大量匯入資料庫...";
+
+      try {
+        const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "adminBulkImportProfiles",
+            adminCode: adminCodeVerified,
+            mode: dupMode,
+            profiles: validProfiles
+          })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "大量匯入失敗"));
+          return;
+        }
+
+        // 重新拉取最新清單
+        const listRes = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListProfiles", adminCode: adminCodeVerified })
+        });
+        const listResult = await listRes.json();
+        if (listResult.ok && Array.isArray(listResult.profiles)) {
+          adminProfilesCache = listResult.profiles;
+        }
+
+        renderAdminList();
+        showOnly("adminScreen");
+        showToast(`✅ 匯入完成！新增 ${result.added || 0} 筆、更新 ${result.updated || 0} 筆、略過 ${result.skipped || 0} 筆`);
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請確認 GAS 後端已加入 adminBulkImportProfiles 並部署新版本！");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 確認大量匯入至資料庫";
+      }
     }
 
     function openAdminEditProfile(idNo) {
@@ -988,7 +1287,7 @@
     }
 
     function showOnly(sectionId) {
-      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen", "adminScreen", "adminTableScreen"].forEach(id => {
+      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen", "adminScreen", "adminTableScreen", "adminImportScreen"].forEach(id => {
         document.getElementById(id).style.display = (id === sectionId) ? "block" : "none";
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
