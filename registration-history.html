@@ -504,7 +504,7 @@
       <!-- 子頁 B：快速登記山友通知取消行程 -->
       <div id="adminTab-cancel" style="display:none;">
         <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
-          搜尋山友姓名或行程，一鍵將該筆報名標記為 <strong>[已取消]</strong> 並自動寫入取消時間與通知原因。
+          搜尋山友姓名或行程，一鍵將該筆報名標記為 <strong>[已取消]</strong> 並自動寫入取消時間與通知原因，同時發送 Email 通知山友。
         </p>
         <input type="text" id="cancelSearch" placeholder="輸入山友姓名、電話或行程名稱篩選..." oninput="renderCancelList()" style="margin-bottom:12px;" />
         <div id="cancelRecordsList"></div>
@@ -1135,7 +1135,7 @@
       }
     }
 
-    // ==================== 子頁 B：快速登記山友通知取消 ====================
+    // ==================== 子頁 B：快速登記山友通知取消（含自動寄發 Email） ====================
     function renderCancelList() {
       const q = (document.getElementById("cancelSearch").value || "").trim().toLowerCase();
       const box = document.getElementById("cancelRecordsList");
@@ -1216,7 +1216,7 @@
 
       const btn = document.getElementById("confirmCancelBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ 登記中...";
+      btn.textContent = "⏳ 登記並寄信通知中...";
 
       try {
         const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
@@ -1232,7 +1232,12 @@
             profileDone: row.profileDone || "是（已確認）",
             note: newNote || "無",
             tripsSummary: items.join("；"),
-            cancelTime: newCancelField
+            cancelTime: newCancelField,
+            // 觸發後端寄送取消通知信
+            sendCancelEmail: true,
+            canceledTripTitle: cancelTarget.tripTitle,
+            cancelTimeDisplay: cancelTime,
+            cancelReason: reason
           })
         });
         const result = await res.json();
@@ -1241,7 +1246,7 @@
           return;
         }
         closeCancelModal();
-        showToast("✅ 已登記取消並留存時間紀錄！");
+        showToast(result.emailSent ? "✅ 已登記取消，並寄出 Email 通知！" : "✅ 已登記取消！（該筆無 Email 未寄信）");
         await refreshAdminData();
       } catch (err) {
         showToast("⚠️ 連線失敗，請稍後再試");
@@ -1340,8 +1345,8 @@
       const lines = [def.headers.map(csvCell).join(",")];
       items.forEach(r => lines.push(def.mapRow(r).map(csvCell).join(",")));
 
-      const bom = "﻿";
-      const blob = new Blob([bom + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const tripVal = document.getElementById("exportTripSelect").value;
