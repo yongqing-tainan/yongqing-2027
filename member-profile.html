@@ -112,7 +112,6 @@
     .entry-title { font-size: 17px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
     .entry-desc { font-size: 13.5px; color: var(--text-sub); }
 
-    /* 修正手機窄螢幕凸出問題 */
     .mode-bar {
       display: flex;
       justify-content: space-between;
@@ -194,7 +193,6 @@
       box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
     }
 
-    /* 唯讀會員身分欄位 */
     .readonly-status-box {
       min-height: 46px;
       padding: 10px 12px;
@@ -224,10 +222,16 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     @media (min-width: 540px) {
       .admin-toolbar { grid-template-columns: 2fr 1fr; }
+    }
+    .admin-export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .admin-list { display: grid; gap: 10px; }
     .admin-member-card {
@@ -275,6 +279,39 @@
       color: #FFFFFF;
     }
     .status-pill-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* 所有山友資料總表 */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      margin-top: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 960px;
+    }
+    table.data-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #EDF2EE;
+      vertical-align: top;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table td.wrap-cell { white-space: normal; min-width: 180px; }
 
     /* 驗證碼 Modal */
     .modal-overlay {
@@ -502,7 +539,6 @@
             <span class="hint">可填寫平時最常上車的地點，日後報名若需臨時更換再於備註欄註明即可</span>
           </div>
 
-          <!-- 會員身分欄位：山友唯讀 / 幹部可切換 -->
           <div class="form-span-2" id="memberReadonlyWrap">
             <label>12. 會員身分（唯讀，由協會審核維護）</label>
             <div class="readonly-status-box">
@@ -581,11 +617,32 @@
         </select>
       </div>
 
+      <div class="admin-export-bar">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAllMembersTable()">📋 查看所有山友資料</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="exportAllProfilesCSV()">📥 匯出 CSV（Excel 可開）</button>
+      </div>
+
       <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;" id="adminCountHint">
         載入中...
       </div>
 
       <div class="admin-list" id="adminListContainer"></div>
+    </section>
+
+    <!-- 7. 幹部後台：查看所有山友完整資料表 -->
+    <section class="surface-card" id="adminTableScreen" style="display:none;">
+      <div class="mode-bar" style="background:#FDF3E7;border-left-color:var(--accent);color:#7C2D12;">
+        <span>📋 所有山友完整資料總表</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="showOnly('adminScreen')">← 返回維護列表</button>
+      </div>
+
+      <div class="admin-export-bar">
+        <button type="button" class="btn btn-accent btn-sm" onclick="exportAllProfilesCSV()">📥 匯出 CSV（Excel 可開）</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportFilteredProfilesCSV()">📄 僅匯出目前篩選結果</button>
+      </div>
+
+      <div style="font-size:13px;color:var(--text-sub);" id="adminTableCountHint"></div>
+      <div class="table-wrap" id="allMembersTableWrap"></div>
     </section>
 
   </div>
@@ -624,7 +681,6 @@
     let adminCodeVerified = "";
     let adminProfilesCache = [];
 
-    // 主標題連點 5 下觸發幹部驗證
     document.getElementById("mainTitle").addEventListener("click", () => {
       titleClickCount++;
       clearTimeout(titleClickTimer);
@@ -700,12 +756,10 @@
       el.className = "member-badge " + getMemberBadgeClass(finalStatus);
     }
 
-    function renderAdminList() {
+    function getFilteredAdminProfiles() {
       const q = document.getElementById("adminSearch").value.trim().toUpperCase();
       const filterStatus = document.getElementById("adminFilterStatus").value;
-      const container = document.getElementById("adminListContainer");
-
-      const filtered = adminProfilesCache.filter(p => {
+      return adminProfilesCache.filter(p => {
         const st = p.memberStatus === "會員" ? "會員" : "非會員";
         if (filterStatus !== "ALL" && st !== filterStatus) return false;
         if (!q) return true;
@@ -715,6 +769,11 @@
           String(p.phone || "").toUpperCase().includes(q)
         );
       });
+    }
+
+    function renderAdminList() {
+      const container = document.getElementById("adminListContainer");
+      const filtered = getFilteredAdminProfiles();
 
       document.getElementById("adminCountHint").textContent = `共顯示 ${filtered.length} / ${adminProfilesCache.length} 筆山友資料`;
 
@@ -755,6 +814,89 @@
       }).join("");
     }
 
+    function openAllMembersTable() {
+      const list = adminProfilesCache;
+      const headers = [
+        "姓名", "身分證號碼", "出生年月日", "電話", "通訊地址",
+        "緊急聯絡人", "緊急聯絡人電話", "Email", "慣用搭車地點", "葷素食", "其他備註", "會員身分"
+      ];
+      document.getElementById("adminTableCountHint").textContent = `共 ${list.length} 筆山友完整資料（左右滑動可查看全部欄位）`;
+
+      const wrap = document.getElementById("allMembersTableWrap");
+      if (list.length === 0) {
+        wrap.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;">目前尚無山友資料</div>`;
+      } else {
+        const thead = `<tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
+        const tbody = list.map(p => {
+          const st = p.memberStatus === "會員" ? "會員" : "非會員";
+          return `
+            <tr>
+              <td><strong>${escapeHTML(p.name || "")}</strong></td>
+              <td>${escapeHTML(p.idNo || "")}</td>
+              <td>${escapeHTML(p.birth || "")}</td>
+              <td>${escapeHTML(p.phone || "")}</td>
+              <td class="wrap-cell">${escapeHTML(p.address || "")}</td>
+              <td>${escapeHTML(p.emergencyName || "")}</td>
+              <td>${escapeHTML(p.emergencyPhone || "")}</td>
+              <td>${escapeHTML(p.email || "")}</td>
+              <td class="wrap-cell">${escapeHTML(p.pickup || "")}</td>
+              <td>${escapeHTML(p.diet || "葷")}</td>
+              <td class="wrap-cell">${escapeHTML(p.other || "")}</td>
+              <td><span class="member-badge ${getMemberBadgeClass(st)}">${escapeHTML(st)}</span></td>
+            </tr>
+          `;
+        }).join("");
+        wrap.innerHTML = `<table class="data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+      }
+      showOnly("adminTableScreen");
+    }
+
+    function csvCell(val) {
+      const s = String(val || "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function downloadProfilesCSV(list, label) {
+      if (!list || list.length === 0) {
+        showToast("⚠️ 目前沒有可匯出的山友資料");
+        return;
+      }
+      const headers = [
+        "姓名", "身分證號碼", "出生年月日", "電話", "通訊地址",
+        "緊急聯絡人", "緊急聯絡人電話", "Email", "慣用搭車地點", "葷素食", "其他備註", "會員身分"
+      ];
+      const lines = [headers.map(csvCell).join(",")];
+      list.forEach(p => {
+        const st = p.memberStatus === "會員" ? "會員" : "非會員";
+        const row = [
+          p.name || "", p.idNo || "", p.birth || "", p.phone || "", p.address || "",
+          p.emergencyName || "", p.emergencyPhone || "", p.email || "", p.pickup || "",
+          p.diet || "葷", p.other || "", st
+        ];
+        lines.push(row.map(csvCell).join(","));
+      });
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `永青_山友基本資料_${label}_${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`📥 已匯出 ${list.length} 筆山友資料 CSV！`);
+    }
+
+    function exportAllProfilesCSV() {
+      downloadProfilesCSV(adminProfilesCache, "全部");
+    }
+
+    function exportFilteredProfilesCSV() {
+      downloadProfilesCSV(getFilteredAdminProfiles(), "篩選");
+    }
+
     function openAdminEditProfile(idNo) {
       const target = adminProfilesCache.find(p => p.idNo === idNo);
       if (!target) {
@@ -776,7 +918,6 @@
       document.getElementById("mDiet").value = target.diet || "葷";
       document.getElementById("mOther").value = target.other || "";
 
-      // 切換為幹部可編輯會員身分下拉選單，並隱藏山友同意書勾選欄
       document.getElementById("memberReadonlyWrap").style.display = "none";
       document.getElementById("memberAdminSelectWrap").style.display = "block";
       document.getElementById("mMemberStatusAdmin").value = target.memberStatus === "會員" ? "會員" : "非會員";
@@ -840,7 +981,7 @@
     }
 
     function showOnly(sectionId) {
-      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen", "adminScreen"].forEach(id => {
+      ["entryScreen", "loginScreen", "formWorkspace", "receiptScreen", "adminScreen", "adminTableScreen"].forEach(id => {
         document.getElementById(id).style.display = (id === sectionId) ? "block" : "none";
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
