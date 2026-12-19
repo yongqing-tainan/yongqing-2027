@@ -1341,8 +1341,7 @@
       items.forEach(r => lines.push(def.mapRow(r).map(csvCell).join(",")));
 
       const bom = "﻿";
-      const blob = new Blob([bom + lines.join("
-")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([bom + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const tripVal = document.getElementById("exportTripSelect").value;
@@ -1366,8 +1365,7 @@
         const vals = def.mapRow(r).filter(v => v && v !== "無").join(" / ");
         lines.push(`${idx + 1}. ${vals}`);
       });
-      const text = lines.join("
-");
+      const text = lines.join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast("📋 已複製純文字，可直接貼到 LINE！"));
       } else {
