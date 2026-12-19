@@ -619,7 +619,8 @@
 
       <div class="admin-export-bar">
         <button type="button" class="btn btn-primary btn-sm" onclick="openAllMembersTable()">📋 查看所有山友資料</button>
-        <button type="button" class="btn btn-accent btn-sm" onclick="exportAllProfilesCSV()">📥 匯出 CSV（Excel 可開）</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="exportAllProfilesCSV()">📥 匯出全部 CSV</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportFiltered" onclick="exportFilteredProfilesCSV()">📄 匯出篩選結果</button>
       </div>
 
       <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;" id="adminCountHint">
@@ -776,6 +777,10 @@
       const filtered = getFilteredAdminProfiles();
 
       document.getElementById("adminCountHint").textContent = `共顯示 ${filtered.length} / ${adminProfilesCache.length} 筆山友資料`;
+      const filterStatusVal = document.getElementById("adminFilterStatus").value;
+      const filterLabel = filterStatusVal === "ALL" ? "篩選結果" : filterStatusVal;
+      const fBtn = document.getElementById("btnExportFiltered");
+      if (fBtn) fBtn.textContent = `📄 匯出${filterLabel}（${filtered.length} 筆）`;
 
       if (filtered.length === 0) {
         container.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:20px;">查無符合條件的山友資料</div>`;
@@ -894,7 +899,9 @@
     }
 
     function exportFilteredProfilesCSV() {
-      downloadProfilesCSV(getFilteredAdminProfiles(), "篩選");
+      const filterStatus = document.getElementById("adminFilterStatus").value;
+      const label = filterStatus === "ALL" ? "篩選" : filterStatus;
+      downloadProfilesCSV(getFilteredAdminProfiles(), label);
     }
 
     function openAdminEditProfile(idNo) {
