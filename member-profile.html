@@ -112,22 +112,24 @@
     .entry-title { font-size: 17px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
     .entry-desc { font-size: 13.5px; color: var(--text-sub); }
 
+    /* 修正手機窄螢幕凸出問題 */
     .mode-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       background: var(--primary-soft);
       border-left: 4px solid var(--primary-mid);
       border-radius: var(--radius-md);
-      padding: 10px 14px;
+      padding: 10px 12px;
       margin-bottom: 14px;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--primary);
       font-weight: 700;
     }
-    .mode-bar span { white-space: nowrap; }
-    .mode-bar .btn-sm { white-space: nowrap; flex-shrink: 0; }
+    .mode-bar span { line-height: 1.35; }
+    .mode-bar .btn-sm { white-space: nowrap; flex-shrink: 0; margin-left: auto; }
 
     .section-title {
       margin: 0 0 14px 0;
@@ -151,7 +153,6 @@
     .req { color: var(--danger); margin-left: 2px; }
     .hint { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; display: block; }
 
-    /* 密碼顯示/隱藏外層容器 */
     .pwd-wrap {
       position: relative;
       display: flex;
@@ -244,18 +245,25 @@
     }
     .admin-name { font-size: 16.5px; font-weight: 900; color: var(--primary); }
     .admin-meta { font-size: 13px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.5; }
+    .admin-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .pill-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     .status-pill-btn {
       border: 1.5px solid #CBD5CF;
       background: #FFFFFF;
       color: var(--text-main);
       border-radius: 999px;
-      padding: 7px 18px;
-      font-size: 14px;
+      padding: 6px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -450,12 +458,12 @@
       </div>
     </section>
 
-    <!-- 5. 主表單工作區 -->
+    <!-- 5. 主表單工作區（新增 / 山友維護 / 幹部編輯 共用） -->
     <div id="formWorkspace" style="display:none;">
 
-      <div class="mode-bar">
+      <div class="mode-bar" id="formModeBar">
         <span id="formModeLabel">➕ 新增山友資料模式</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="backToEntry()">← 返回</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="cancelFormWorkspace()">← 返回</button>
       </div>
 
       <section class="surface-card">
@@ -493,13 +501,22 @@
             <input type="text" id="mPickup" placeholder="例：永康交流道 7-11／台南公園／仁德交流道" />
             <span class="hint">可填寫平時最常上車的地點，日後報名若需臨時更換再於備註欄註明即可</span>
           </div>
-          <!-- 唯讀會員身分欄位 -->
-          <div class="form-span-2">
+
+          <!-- 會員身分欄位：山友唯讀 / 幹部可切換 -->
+          <div class="form-span-2" id="memberReadonlyWrap">
             <label>12. 會員身分（唯讀，由協會審核維護）</label>
             <div class="readonly-status-box">
               <span id="mMemberBadge" class="member-badge badge-non">非會員</span>
               <span style="font-size:12.5px;color:var(--text-sub);font-weight:600;">僅供查看，無法自行修改</span>
             </div>
+          </div>
+
+          <div class="form-span-2" id="memberAdminSelectWrap" style="display:none;">
+            <label for="mMemberStatusAdmin">12. 會員身分（幹部編輯）<span class="req">*</span></label>
+            <select id="mMemberStatusAdmin">
+              <option value="非會員">非會員</option>
+              <option value="會員">會員</option>
+            </select>
           </div>
         </div>
       </section>
@@ -531,7 +548,7 @@
           </div>
         </div>
 
-        <div class="privacy-box">
+        <div class="privacy-box" id="privacyBoxWrap">
           <label class="check-label" for="privacyAgree">
             <input type="checkbox" id="privacyAgree" />
             <span>本人同意將上述個人資料提供「台南市永青山岳協會」專供辦理活動報名核對、入園／入山申請、旅遊平安險／高山險投保及緊急事故聯絡之用，並確認所填資料皆正確無誤。</span>
@@ -539,7 +556,7 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-outline" onclick="backToEntry()">取消返回</button>
+          <button type="button" class="btn btn-outline" onclick="cancelFormWorkspace()">取消返回</button>
           <button type="button" class="btn btn-accent" id="submitBtn" onclick="submitMemberProfile()">
             💾 儲存個人基本資料
           </button>
@@ -548,10 +565,10 @@
 
     </div>
 
-    <!-- 6. 幹部後台：會員身分維護畫面（連點主標題 5 下輸入驗證碼解鎖） -->
+    <!-- 6. 幹部後台：山友資料總覽與維護（連點主標題 5 下輸入驗證碼解鎖） -->
     <section class="surface-card" id="adminScreen" style="display:none;">
       <div class="mode-bar" style="background:#FDF3E7;border-left-color:var(--accent);color:#7C2D12;">
-        <span>🛠️ 幹部後台：會員身分點選維護</span>
+        <span>🛠️ 幹部後台：山友資料維護</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="exitAdminMode()">← 登出返回</button>
       </div>
 
@@ -577,7 +594,7 @@
   <div class="modal-overlay" id="adminModal">
     <div class="modal-box">
       <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
-      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟會員身分維護功能。</p>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟山友資料維護功能。</p>
       <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="12" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminCode();" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminModal()">取消</button>
@@ -596,7 +613,7 @@
 
     const MEMBER_STATUS_OPTIONS = ["非會員", "會員"];
 
-    let currentMode = "create"; // "create" | "update"
+    let currentMode = "create"; // "create" | "update" | "adminEdit"
     let currentMemberStatus = "非會員";
     let verifiedPassword = "";
     let isSubmitting = false;
@@ -709,11 +726,12 @@
       container.innerHTML = filtered.map(p => {
         const st = p.memberStatus === "會員" ? "會員" : "非會員";
         const maskedId = p.idNo ? (p.idNo.slice(0, 3) + "****" + p.idNo.slice(-3)) : "";
+        const safeId = escapeHTML(p.idNo);
         const buttonsHtml = MEMBER_STATUS_OPTIONS.map(opt => `
           <button
             type="button"
             class="status-pill-btn ${st === opt ? "active" : ""}"
-            onclick="updateMemberStatusByAdmin('${escapeHTML(p.idNo)}', '${opt}', this)"
+            onclick="updateMemberStatusByAdmin('${safeId}', '${opt}', this)"
           >${opt}</button>
         `).join("");
 
@@ -726,10 +744,51 @@
             <div class="admin-meta">
               身分證：${escapeHTML(maskedId)} ｜ 電話：${escapeHTML(p.phone || "無")}
             </div>
-            <div class="pill-group">${buttonsHtml}</div>
+            <div class="admin-actions-row">
+              <div class="pill-group">${buttonsHtml}</div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAdminEditProfile('${safeId}')">
+                ✏️ 編輯完整資料
+              </button>
+            </div>
           </div>
         `;
       }).join("");
+    }
+
+    function openAdminEditProfile(idNo) {
+      const target = adminProfilesCache.find(p => p.idNo === idNo);
+      if (!target) {
+        showToast("⚠️ 找不到該筆山友資料");
+        return;
+      }
+
+      currentMode = "adminEdit";
+      document.getElementById("mName").value = target.name || "";
+      document.getElementById("mIdNo").value = target.idNo || "";
+      document.getElementById("mIdNo").readOnly = true;
+      document.getElementById("mBirth").value = target.birth || "";
+      document.getElementById("mAddress").value = target.address || "";
+      document.getElementById("mPhone").value = target.phone || "";
+      document.getElementById("mEmergencyName").value = target.emergencyName || "";
+      document.getElementById("mEmergencyPhone").value = target.emergencyPhone || "";
+      document.getElementById("mEmail").value = target.email || "";
+      document.getElementById("mPickup").value = target.pickup || "";
+      document.getElementById("mDiet").value = target.diet || "葷";
+      document.getElementById("mOther").value = target.other || "";
+
+      // 切換為幹部可編輯會員身分下拉選單，並隱藏山友同意書勾選欄
+      document.getElementById("memberReadonlyWrap").style.display = "none";
+      document.getElementById("memberAdminSelectWrap").style.display = "block";
+      document.getElementById("mMemberStatusAdmin").value = target.memberStatus === "會員" ? "會員" : "非會員";
+      document.getElementById("privacyBoxWrap").style.display = "none";
+
+      document.getElementById("idHint").textContent = "幹部編輯模式已鎖定身分證號碼（索引鍵）";
+      document.getElementById("formModeBar").style.background = "#FDF3E7";
+      document.getElementById("formModeBar").style.borderLeftColor = "var(--accent)";
+      document.getElementById("formModeBar").style.color = "#7C2D12";
+      document.getElementById("formModeLabel").textContent = `🛠️ 幹部編輯：${target.name || target.idNo}`;
+      document.getElementById("submitBtn").textContent = "💾 儲存幹部修改並返回列表";
+      showOnly("formWorkspace");
     }
 
     async function updateMemberStatusByAdmin(idNo, newStatus, btnEl) {
@@ -738,7 +797,7 @@
         return;
       }
       const card = btnEl.closest(".admin-member-card");
-      const btns = card.querySelectorAll(".status-pill-btn");
+      const btns = card.querySelectorAll("button");
       btns.forEach(b => b.disabled = true);
 
       try {
@@ -787,11 +846,28 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function cancelFormWorkspace() {
+      if (currentMode === "adminEdit") {
+        showOnly("adminScreen");
+      } else {
+        backToEntry();
+      }
+    }
+
     function backToEntry() {
       verifiedPassword = "";
       document.getElementById("loginPwd").type = "password";
       document.getElementById("togglePwdBtn").textContent = "👁 顯示";
       showOnly("entryScreen");
+    }
+
+    function restoreMemberFormUI() {
+      document.getElementById("memberReadonlyWrap").style.display = "block";
+      document.getElementById("memberAdminSelectWrap").style.display = "none";
+      document.getElementById("privacyBoxWrap").style.display = "block";
+      document.getElementById("formModeBar").style.background = "";
+      document.getElementById("formModeBar").style.borderLeftColor = "";
+      document.getElementById("formModeBar").style.color = "";
     }
 
     function resetFormFields() {
@@ -806,6 +882,7 @@
     function openCreateMode() {
       currentMode = "create";
       verifiedPassword = "";
+      restoreMemberFormUI();
       resetFormFields();
       document.getElementById("mIdNo").readOnly = false;
       document.getElementById("idHint").textContent = "系統以身分證號碼建立唯一資料（已建檔者請改用維護模式）";
@@ -859,6 +936,7 @@
         const d = result.profile || {};
         currentMode = "update";
         verifiedPassword = pwd;
+        restoreMemberFormUI();
 
         document.getElementById("mName").value = d.name || "";
         document.getElementById("mIdNo").value = d.idNo || idNo;
@@ -874,7 +952,6 @@
         document.getElementById("mOther").value = d.other || "";
         document.getElementById("privacyAgree").checked = false;
 
-        // 顯示後台回傳的會員身分（唯讀）
         updateReadonlyMemberBadge(d.memberStatus === "會員" ? "會員" : "非會員");
 
         document.getElementById("idHint").textContent = "維護模式下已鎖定身分證號碼，防止誤改";
@@ -893,8 +970,10 @@
     async function submitMemberProfile() {
       if (isSubmitting) return;
 
+      const isAdminEdit = currentMode === "adminEdit";
       const data = {
-        action: currentMode === "update" ? "updateProfile" : "createProfile",
+        action: isAdminEdit ? "adminUpdateProfile" : (currentMode === "update" ? "updateProfile" : "createProfile"),
+        adminCode: isAdminEdit ? adminCodeVerified : "",
         password: currentMode === "update" ? verifiedPassword : "",
         name: document.getElementById("mName").value.trim(),
         idNo: document.getElementById("mIdNo").value.trim().toUpperCase(),
@@ -906,7 +985,8 @@
         email: document.getElementById("mEmail").value.trim(),
         pickup: document.getElementById("mPickup").value.trim(),
         diet: document.getElementById("mDiet").value,
-        other: document.getElementById("mOther").value.trim()
+        other: document.getElementById("mOther").value.trim(),
+        memberStatus: isAdminEdit ? document.getElementById("mMemberStatusAdmin").value : currentMemberStatus
       };
 
       if (!data.name || !data.idNo || !data.birth || !data.address || !data.phone || !data.emergencyName || !data.emergencyPhone || !data.email || !data.pickup) {
@@ -928,7 +1008,7 @@
         document.getElementById("mEmail").focus();
         return;
       }
-      if (!document.getElementById("privacyAgree").checked) {
+      if (!isAdminEdit && !document.getElementById("privacyAgree").checked) {
         showToast("⚠️ 請勾選同意個人資料使用說明！");
         document.getElementById("privacyAgree").focus();
         return;
@@ -937,7 +1017,7 @@
       isSubmitting = true;
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ 正在安全寫入獨立資料庫...";
+      btn.textContent = "⏳ 正在安全寫入資料庫...";
 
       try {
         const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
@@ -948,6 +1028,30 @@
         const result = await res.json();
         if (!result.ok) {
           showToast("❌ " + (result.error || "送出失敗"));
+          return;
+        }
+
+        if (isAdminEdit) {
+          const idx = adminProfilesCache.findIndex(p => p.idNo === data.idNo);
+          if (idx !== -1) {
+            adminProfilesCache[idx] = {
+              name: data.name,
+              idNo: data.idNo,
+              birth: data.birth,
+              address: data.address,
+              phone: data.phone,
+              emergencyName: data.emergencyName,
+              emergencyPhone: data.emergencyPhone,
+              email: data.email,
+              pickup: data.pickup,
+              diet: data.diet,
+              other: data.other,
+              memberStatus: data.memberStatus
+            };
+          }
+          renderAdminList();
+          showOnly("adminScreen");
+          showToast(`✅ 已更新「${data.name}」的完整資料！`);
           return;
         }
 
@@ -981,7 +1085,9 @@
       } finally {
         isSubmitting = false;
         btn.disabled = false;
-        btn.textContent = currentMode === "update" ? "💾 儲存更新基本資料" : "💾 送出新增基本資料";
+        btn.textContent = isAdminEdit
+          ? "💾 儲存幹部修改並返回列表"
+          : (currentMode === "update" ? "💾 儲存更新基本資料" : "💾 送出新增基本資料");
       }
     }
 
