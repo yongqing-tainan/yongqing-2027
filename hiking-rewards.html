@@ -118,7 +118,8 @@
     }
 
     label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; }
-    input[type="text"], input[type="date"], input[type="password"], select {
+    .hint { font-size: 12.5px; color: var(--text-sub); margin-top: 3px; display: block; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="password"], select {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -171,7 +172,17 @@
       font-weight: 700;
     }
 
-    /* 查詢結果儀表板 */
+    .dup-notice {
+      background: #FDF3E7;
+      border: 1px solid rgba(200, 109, 31, 0.35);
+      color: #7C2D12;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -234,6 +245,7 @@
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       font-size: 15px;
+      gap: 8px;
     }
     .lb-row:last-child { border-bottom: none; }
 
@@ -297,7 +309,7 @@
       </div>
     </section>
 
-    <!-- 山友查詢區 -->
+    <!-- 山友查詢區（只需輸入姓名） -->
     <section class="surface-card" id="queryScreen">
       <h2 class="section-title">🔍 查詢個人累計次數</h2>
       <div class="form-grid">
@@ -322,33 +334,8 @@
       </div>
     </section>
 
-    <!-- 查詢結果區 -->
-    <section class="surface-card" id="resultCard" style="display:none;">
-      <h2 class="section-title" id="resHeader">📊 查詢結果</h2>
-      <div class="summary-grid">
-        <div class="stat-card">
-          <div class="stat-label">累計次數</div>
-          <div class="stat-value" id="resTotal">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">目前達標獎金</div>
-          <div class="stat-value accent" id="resMoney">$0</div>
-        </div>
-      </div>
-
-      <div style="margin:12px 0 16px;">
-        <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--primary);">
-          <span id="resTierText">累積中</span>
-          <span id="resNextText">距離 10 次還差 10 次</span>
-        </div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" id="resProgress" style="width:0%;"></div>
-        </div>
-      </div>
-
-      <h3 style="margin:14px 0 8px;font-size:16px;color:var(--primary);">📝 行程明細</h3>
-      <div id="resList"></div>
-    </section>
+    <!-- 查詢結果容器（若有同名，會自動呈現多張卡片並於姓名後加括弧註記手機後4碼） -->
+    <div id="resultContainer"></div>
 
     <!-- 幹部後台（連點主標題 5 下輸入 2701 解鎖） -->
     <section class="surface-card" id="adminScreen" style="display:none;">
@@ -364,12 +351,13 @@
           <input type="text" id="adName" placeholder="請輸入山友本名" />
         </div>
         <div>
+          <label for="adLast4">手機後 4 碼（選填）</label>
+          <input type="tel" id="adLast4" placeholder="平時免填，同名時才填" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" />
+          <span class="hint">若遇到同名山友再填寫即可區分</span>
+        </div>
+        <div>
           <label for="adDate">行程日期 *</label>
           <input type="date" id="adDate" />
-        </div>
-        <div class="form-span-2">
-          <label for="adTrip">行程名稱 *</label>
-          <input type="text" id="adTrip" placeholder="例：北大武山／加里山" />
         </div>
         <div>
           <label for="adType">行程類型 *</label>
@@ -378,9 +366,13 @@
             <option value="多日">多日行程（+2 次）</option>
           </select>
         </div>
-        <div>
+        <div class="form-span-2">
+          <label for="adTrip">行程名稱 *</label>
+          <input type="text" id="adTrip" placeholder="例：北大武山／加里山" />
+        </div>
+        <div class="form-span-2">
           <label for="adNote">備註（選填）</label>
-          <input type="text" id="adNote" placeholder="例：響導／領隊" />
+          <input type="text" id="adNote" placeholder="例：嚮導／領隊" />
         </div>
       </div>
       <button type="button" class="btn btn-primary" id="adSubmitBtn" style="width:100%;margin-top:12px;" onclick="adminAddRecord()">
@@ -424,10 +416,8 @@
     let titleClickTimer = null;
     let adminCodeVerified = "";
 
-    // 預設今天日期
     document.getElementById("adDate").value = new Date().toISOString().slice(0, 10);
 
-    // 連點主標題 5 下觸發幹部驗證
     document.getElementById("mainTitle").addEventListener("click", () => {
       titleClickCount++;
       clearTimeout(titleClickTimer);
@@ -447,6 +437,7 @@
     async function queryMemberRewards() {
       const name = document.getElementById("qName").value.trim();
       const year = document.getElementById("qYear").value;
+
       if (!name) {
         showToast("⚠️ 請先輸入山友大名！");
         document.getElementById("qName").focus();
@@ -454,6 +445,7 @@
       }
 
       const btn = document.getElementById("queryBtn");
+      const container = document.getElementById("resultContainer");
       btn.disabled = true;
       btn.textContent = "⏳ 查詢中...";
 
@@ -465,36 +457,70 @@
         });
         const result = await res.json();
         if (!result.ok) {
-          document.getElementById("resultCard").style.display = "none";
+          container.innerHTML = "";
           showToast("❌ " + (result.error || "查無資料"));
           return;
         }
 
-        const r = result.reward;
+        const list = result.results || [];
+        const hasDup = list.length > 1;
         const yearLabel = result.year === "ALL" ? "全部年度" : `${result.year} 年`;
-        document.getElementById("resHeader").textContent = `📊 ${result.name}（${yearLabel}）`;
-        document.getElementById("resTotal").textContent = `${result.totalCount} 次`;
-        document.getElementById("resMoney").textContent = `$${r.amount.toLocaleString()}`;
-        document.getElementById("resTierText").textContent = `目前狀態：${r.tier}`;
-        document.getElementById("resNextText").textContent = r.nextTarget
-          ? `距離 ${r.nextTarget} 次還差 ${r.diff} 次`
-          : `🎉 已達最高獎勵級距！`;
 
-        const pct = Math.min(100, Math.round((result.totalCount / 30) * 100));
-        document.getElementById("resProgress").style.width = `${pct}%`;
+        let html = "";
+        if (hasDup) {
+          html += `<div class="dup-notice">ℹ️ 系統查到 ${list.length} 位同名山友，已於名字後方括弧註記手機後 4 碼供辨識。</div>`;
+        }
 
-        document.getElementById("resList").innerHTML = result.records.map(rec => `
-          <div class="record-item">
-            <div>
-              <div class="record-trip">${escapeHTML(rec.tripName)}</div>
-              <div class="record-date">${escapeHTML(rec.date)}${rec.note ? " ｜ " + escapeHTML(rec.note) : ""}</div>
+        html += list.map(person => {
+          const r = person.reward;
+          const displayName = (hasDup || person.phoneLast4)
+            ? `${escapeHTML(person.name)}${person.phoneLast4 ? `（${escapeHTML(person.phoneLast4)}）` : (hasDup ? "（未註記後4碼）" : "")}`
+            : escapeHTML(person.name);
+          const pct = Math.min(100, Math.round((person.totalCount / 30) * 100));
+          const nextText = r.nextTarget
+            ? `距離 ${r.nextTarget} 次還差 ${r.diff} 次`
+            : `🎉 已達最高獎勵級距！`;
+
+          const recordsHtml = person.records.map(rec => `
+            <div class="record-item">
+              <div>
+                <div class="record-trip">${escapeHTML(rec.tripName)}</div>
+                <div class="record-date">${escapeHTML(rec.date)}${rec.note ? " ｜ " + escapeHTML(rec.note) : ""}</div>
+              </div>
+              <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
             </div>
-            <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
-          </div>
-        `).join("");
+          `).join("");
 
-        document.getElementById("resultCard").style.display = "block";
-        document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return `
+            <section class="surface-card">
+              <h2 class="section-title">📊 ${displayName}｜${yearLabel}</h2>
+              <div class="summary-grid">
+                <div class="stat-card">
+                  <div class="stat-label">累計次數</div>
+                  <div class="stat-value">${person.totalCount} 次</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">目前達標獎金</div>
+                  <div class="stat-value accent">$${r.amount.toLocaleString()}</div>
+                </div>
+              </div>
+              <div style="margin:12px 0 16px;">
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--primary);">
+                  <span>目前狀態：${escapeHTML(r.tier)}</span>
+                  <span>${nextText}</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" style="width:${pct}%;"></div>
+                </div>
+              </div>
+              <h3 style="margin:14px 0 8px;font-size:16px;color:var(--primary);">📝 行程明細</h3>
+              ${recordsHtml}
+            </section>
+          `;
+        }).join("");
+
+        container.innerHTML = html;
+        container.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } catch (err) {
         showToast("⚠️ 連線失敗，請確認 API 網址是否已設定並正確部署");
       } finally {
@@ -524,7 +550,7 @@
         adminCodeVerified = code;
         closeAdminModal();
         document.getElementById("queryScreen").style.display = "none";
-        document.getElementById("resultCard").style.display = "none";
+        document.getElementById("resultContainer").innerHTML = "";
         document.getElementById("adminScreen").style.display = "block";
         renderLeaderboard(result.leaderboard || []);
         showToast("✅ 已解鎖幹部後台");
@@ -544,6 +570,7 @@
 
     async function adminAddRecord() {
       const name = document.getElementById("adName").value.trim();
+      const phoneLast4 = document.getElementById("adLast4").value.replace(/\D/g, "").slice(-4);
       const tripDate = document.getElementById("adDate").value.trim();
       const tripName = document.getElementById("adTrip").value.trim();
       const tripType = document.getElementById("adType").value;
@@ -551,6 +578,10 @@
 
       if (!name || !tripName) {
         showToast("⚠️ 請填寫山友大名與行程名稱！");
+        return;
+      }
+      if (phoneLast4 && phoneLast4.length !== 4) {
+        showToast("⚠️ 手機後 4 碼若要填寫，請輸入完整 4 碼（或直接留白）！");
         return;
       }
 
@@ -566,6 +597,7 @@
             action: "adminAddRecord",
             adminCode: adminCodeVerified,
             name: name,
+            phoneLast4: phoneLast4,
             tripDate: tripDate,
             tripName: tripName,
             tripType: tripType,
@@ -578,6 +610,7 @@
           return;
         }
         document.getElementById("adName").value = "";
+        document.getElementById("adLast4").value = "";
         document.getElementById("adTrip").value = "";
         document.getElementById("adNote").value = "";
         showToast(`✅ 已成功新增（+${result.points} 次）`);
@@ -620,12 +653,21 @@
         box.innerHTML = `<div style="text-align:center;padding:12px;">目前尚無紀錄</div>`;
         return;
       }
-      box.innerHTML = list.map((item, idx) => `
-        <div class="lb-row">
-          <div><strong>#${idx + 1} ${escapeHTML(item.name)}</strong> <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟)</span></div>
-          <div><strong style="color:var(--primary);">${item.totalCount} 次</strong> ｜ <strong style="color:var(--accent);">$${item.reward.amount.toLocaleString()}</strong></div>
-        </div>
-      `).join("");
+      box.innerHTML = list.map((item, idx) => {
+        const nameLabel = item.phoneLast4 ? `${escapeHTML(item.name)}（${escapeHTML(item.phoneLast4)}）` : escapeHTML(item.name);
+        return `
+          <div class="lb-row">
+            <div>
+              <strong>#${idx + 1} ${nameLabel}</strong>
+              <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟)</span>
+            </div>
+            <div>
+              <strong style="color:var(--primary);">${item.totalCount} 次</strong> ｜
+              <strong style="color:var(--accent);">$${item.reward.amount.toLocaleString()}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function showToast(msg) {
