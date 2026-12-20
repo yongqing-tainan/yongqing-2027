@@ -1070,7 +1070,7 @@
         elevationGain: "A線約 +920m／B線約 +400m",
         maxAltitude: "1,305 公尺",
         duration: "約 4–6.5 小時",
-        guideName: "郭靜儒、黃培馨",
+        guideName: "沈良世",
         guidePhone: "0919-115-009",
         feeShort: "大巴 600 元",
         fee: "大巴 600 元（均含 200 萬元活動意外險）",
@@ -1168,13 +1168,13 @@
         month: "4月",
         category: "中級山／健腳縱走",
         tagLabel: "嘉義綠色長城",
-        title: "凍子頂山縱走崁頭山",
+        title: "凍仔頂縱走崁頭山",
         tagline: "從嘉義大埔由北往南縱走綠色長城，一路連走至台南東山仙公廟",
         distance: "約 11.0 公里（A進B出）",
         elevationGain: "約 +680m / -890m",
         maxAltitude: "1,180 公尺",
         duration: "約 5–6 小時",
-        guideName: "郭靜儒、黃培馨",
+        guideName: "湯盛驊",
         guidePhone: "0919-635-826",
         feeShort: "大巴 550 元",
         fee: "大巴 550 元（均含 200 萬元活動意外險）",
@@ -1937,6 +1937,12 @@
       }
     }
 
+    function isProtectedAdminAccount(c) {
+      const label = String(c && c.label || "").trim();
+      const code = String(c && c.code || "").trim();
+      return label === "莊志乾" || code === "Address@1149";
+    }
+
     function renderAdminCodes() {
       const box = document.getElementById("adminCodesList");
       if (!box) return;
@@ -1944,23 +1950,31 @@
         box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
         return;
       }
-      box.innerHTML = adminCodesList.map(c => `
+      box.innerHTML = adminCodesList.map(c => {
+        const protectedAcct = isProtectedAdminAccount(c);
+        return `
         <div class="code-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
           <div>
             <strong>${escapeHTML(c.label)}</strong>
             <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}" style="margin-left:6px;">${c.active ? '啟用中' : '已停用'}</span>
+            ${protectedAcct ? '<span class="status-badge status-ok" style="margin-left:4px;">🛡️ 系統保護</span>' : ''}
             <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">驗證碼：<code>${escapeHTML(c.code)}</code></div>
           </div>
           <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">
-              ${c.active ? '⏸ 停用' : '▶ 啟用'}
-            </button>
-            <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
-              🗑️ 刪除
-            </button>
+            ${protectedAcct ? `
+              <span style="font-size:12.5px;color:var(--text-sub);font-weight:700;">不可停用／刪除</span>
+            ` : `
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">
+                ${c.active ? '⏸ 停用' : '▶ 啟用'}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
+                🗑️ 刪除
+              </button>
+            `}
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     async function addAdminCode() {
