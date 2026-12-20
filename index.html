@@ -1342,7 +1342,22 @@
       renderReviews();
     }
 
-    function renderReviews() {
+        function formatReviewDate(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      // Already clean format like 2026/01/04 or 2026-01-04
+      if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return s.replace(/-/g, "/");
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}/${m}/${day}`;
+      }
+      return s;
+    }
+
+function renderReviews() {
       const box = document.getElementById("reviewsContainer");
       const list = activeYear === "ALL"
         ? state.reviews
@@ -1371,6 +1386,7 @@
           <div class="review-card">
             <div class="review-header">
               <div class="review-title">${escapeHTML(r.title || "")}</div>
+              ${r.date ? `<span class="review-date">${escapeHTML(formatReviewDate(r.date))}</span>` : ""}
             </div>
             ${r.desc ? `<p class="review-desc">${escapeHTML(r.desc)}</p>` : ""}
             ${thumbsHtml}
