@@ -265,18 +265,18 @@
     /* 幹部後台專用 */
     .admin-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 14px;
     }
     .admin-tab-btn {
       min-height: 44px;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 10px;
       border: 1.5px solid #D1DDD6;
       background: #FFFFFF;
       color: var(--text-sub);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -357,6 +357,12 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #FFFFFF;
+    }
+
+    .bottom-logout-wrap {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
     }
 
     /* 驗證碼與編輯 Modal */
@@ -441,7 +447,6 @@
     <section class="surface-card" id="resultScreen" style="display:none;">
       <div class="mode-bar">
         <span id="welcomeLabel">👋 歡迎查詢</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="logoutToLogin()">登出</button>
       </div>
 
       <div class="stat-strip">
@@ -451,7 +456,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-num accent" id="statActive">0</div>
-          <div class="stat-label">有效報名</div>
+          <div class="stat-label">正取報名</div>
         </div>
         <div class="stat-box">
           <div class="stat-num danger" id="statCanceled">0</div>
@@ -461,7 +466,7 @@
 
       <div class="filter-row" id="statusFilters">
         <button type="button" class="chip active" onclick="setStatusFilter('ALL', this)">全部紀錄</button>
-        <button type="button" class="chip" onclick="setStatusFilter('ACTIVE', this)">有效／候補</button>
+        <button type="button" class="chip" onclick="setStatusFilter('ACTIVE', this)">正取／候補</button>
         <button type="button" class="chip" onclick="setStatusFilter('CANCELED', this)">已取消</button>
       </div>
 
@@ -470,20 +475,21 @@
       <div style="display:grid;gap:10px;margin-top:18px;">
         <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/register-2027-q1.html">🏔️ 前往報名與狀態看板</a>
         <a class="btn btn-outline" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回入口網站</a>
+        <button type="button" class="btn btn-outline" onclick="logoutToLogin()">← 登出返回</button>
       </div>
     </section>
 
     <!-- 4. 幹部後台作業區 -->
     <section class="surface-card" id="adminScreen" style="display:none;">
       <div class="mode-bar admin-bar">
-        <span>🛠️ 幹部後台：報名維護與清冊匯出</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="exitAdminMode()">← 登出返回</button>
+        <span id="adminHeaderTitle">🛠️ 幹部後台：報名維護與清冊匯出</span>
       </div>
 
       <div class="admin-tabs">
         <button type="button" class="admin-tab-btn active" data-atab="manage" onclick="switchAdminTab('manage', this)">📋 紀錄維護</button>
-        <button type="button" class="admin-tab-btn" data-atab="cancel" onclick="switchAdminTab('cancel', this)">✖ 登記取消</button>
+        <button type="button" class="admin-tab-btn" data-atab="cancel" onclick="switchAdminTab('cancel', this)">⇄ 取消/遞補</button>
         <button type="button" class="admin-tab-btn" data-atab="export" onclick="switchAdminTab('export', this)">📥 查詢匯出</button>
+        <button type="button" class="admin-tab-btn" data-atab="codes" onclick="switchAdminTab('codes', this)">🔑 驗證碼</button>
       </div>
 
       <!-- 子頁 A：紀錄維護（新增 / 查詢 / 修改 / 刪除） -->
@@ -501,10 +507,10 @@
         <div id="adminRecordsList"></div>
       </div>
 
-      <!-- 子頁 B：快速登記山友通知取消行程 -->
+      <!-- 子頁 B：登記取消與候補升正取（均自動寄發 Email 通知） -->
       <div id="adminTab-cancel" style="display:none;">
         <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
-          搜尋山友姓名或行程，一鍵將該筆報名標記為 <strong>[已取消]</strong> 並自動寫入取消時間與通知原因，同時發送 Email 通知山友。
+          搜尋山友姓名或行程：可一鍵將報名標記為 <strong>[已取消]</strong> 並寄出取消通知；針對<strong>「候補登記」</strong>項目，可直接點選 <strong>「⬆ 升為正取並寄 Email 通知」</strong> 執行遞補。
         </p>
         <input type="text" id="cancelSearch" placeholder="輸入山友姓名、電話或行程名稱篩選..." oninput="renderCancelList()" style="margin-bottom:12px;" />
         <div id="cancelRecordsList"></div>
@@ -552,10 +558,36 @@
         <div class="hint" id="exportCountHint" style="margin-bottom:8px;"></div>
         <div class="table-wrap" id="exportTableWrap"></div>
       </div>
+
+      <!-- 子頁 D：多組幹部驗證碼管理 -->
+      <div id="adminTab-codes" style="display:none;">
+        <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
+          可設定多組幹部專屬驗證碼（寫入試算表 <code>AdminCodes</code> 分頁，預設含「莊志乾／Address@1149」與「幹部共用／2701」），隨時新增、啟用、停用或刪除。
+        </p>
+        <div class="admin-card" style="background:#FFFFFF;">
+          <div class="form-grid">
+            <div>
+              <label for="newCodeLabel">幹部姓名／名稱</label>
+              <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
+            </div>
+            <div>
+              <label for="newCodeValue">驗證碼</label>
+              <input type="text" id="newCodeValue" placeholder="例：Address@1149" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;min-height:42px;" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
+        </div>
+        <div id="adminCodesList" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- 登出返回鍵置於最下面 -->
+      <div class="bottom-logout-wrap">
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="exitAdminMode()">← 登出返回</button>
+      </div>
     </section>
 
     <footer>
-      © 台南市永青山岳協會｜南市府社字第558號立案證書<br>
+      © 台南市永青山岳協會<br>
       個人報名紀錄查詢系統
     </footer>
   </div>
@@ -565,7 +597,7 @@
     <div class="modal-box" style="max-width:360px;">
       <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
       <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以開啟後台作業功能。</p>
-      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="12" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
+      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="32" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
         <button type="button" class="btn btn-primary btn-sm" id="adminAuthBtn" onclick="confirmAdminAuth()">驗證解鎖</button>
@@ -652,6 +684,7 @@
     let adminRawRows = [];
     let adminProfiles = [];
     let adminMergedItems = [];
+    let adminCodesList = [];
     let activeReportType = "insurance";
     let editingRowIndex = -1;
     let cancelTarget = null;
@@ -823,8 +856,12 @@
         }
         adminCodeVerified = code;
         adminRawRows = Array.isArray(result.rows) ? result.rows : [];
+        if (result.adminName) {
+          document.getElementById("adminHeaderTitle").textContent = `🛠️ 幹部後台（${result.adminName}）`;
+        }
         closeAdminAuthModal();
         await loadAdminProfiles();
+        await loadAdminCodes();
         rebuildMergedItems();
         renderAdminRecords();
         renderCancelList();
@@ -877,7 +914,7 @@
           hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆），匯出清冊將自動帶入身分證、生日、地址、緊急聯絡人與葷素食。`;
         } else {
           adminProfiles = [];
-          hint.textContent = "⚠️ 無法讀取山友基本資料庫（請確認驗證碼一致），清冊暫僅顯示報名表欄位。";
+          hint.textContent = "⚠️ 無法讀取山友基本資料庫（請確認驗證碼一致或使用 2701），清冊暫僅顯示報名表欄位。";
         }
       } catch (e) {
         adminProfiles = [];
@@ -890,15 +927,17 @@
       adminRawRows = [];
       adminProfiles = [];
       adminMergedItems = [];
+      adminCodesList = [];
       showOnly("loginScreen");
     }
 
     function switchAdminTab(tabName, btn) {
       document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["manage", "cancel", "export"].forEach(t => {
+      ["manage", "cancel", "export", "codes"].forEach(t => {
         document.getElementById("adminTab-" + t).style.display = (t === tabName) ? "block" : "none";
       });
+      if (tabName === "codes") loadAdminCodes();
     }
 
     function getPersonKey(name, phone, email) {
@@ -985,7 +1024,6 @@
         });
       });
 
-      // 去重規則：未取消取第一次、中間取消後重報取第二次、重複報名只算 1 人
       const dedupMap = new Map();
       rawExpanded.forEach(item => {
         const key = item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email);
@@ -1163,7 +1201,7 @@
       }
     }
 
-    // ==================== 子頁 B：快速登記山友通知取消（含自動寄發 Email） ====================
+    // ==================== 子頁 B：快速登記山友通知取消 & 候補升正取寄信 ====================
     function renderCancelList() {
       const q = (document.getElementById("cancelSearch").value || "").trim().toLowerCase();
       const box = document.getElementById("cancelRecordsList");
@@ -1183,11 +1221,15 @@
 
       box.innerHTML = list.slice().reverse().map(it => {
         const canceled = isCanceledStatus(it.status);
+        const isWait = !canceled && isWaitlistStatus(it.status);
+        const borderCol = canceled ? "var(--danger)" : (isWait ? "var(--accent)" : "var(--primary)");
+        const badgeCls = canceled ? "status-cancel" : (isWait ? "status-wait" : "status-ok");
+
         return `
-          <div class="admin-card" style="border-left:4px solid ${canceled ? 'var(--danger)' : 'var(--primary)'};">
+          <div class="admin-card" style="border-left:4px solid ${borderCol};">
             <div class="admin-card-head">
               <strong>${escapeHTML(it.name)}（${escapeHTML(it.phone)}）</strong>
-              <span class="status-badge ${canceled ? 'status-cancel' : 'status-ok'}">${escapeHTML(it.status)}</span>
+              <span class="status-badge ${badgeCls}">${escapeHTML(it.status)}</span>
             </div>
             <div style="font-size:14.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">${escapeHTML(it.tripTitle)}</div>
             <div style="font-size:13px;color:var(--text-sub);">
@@ -1196,12 +1238,49 @@
             </div>
             ${!canceled ? `
               <div class="admin-card-actions">
+                ${isWait ? `<button type="button" class="btn btn-primary btn-sm" onclick="promoteWaitlist(${it.rowIndex}, ${it.itemIndex})">⬆ 升為正取並寄 Email 通知</button>` : ""}
                 <button type="button" class="btn btn-danger btn-sm" onclick="openCancelModal(${it.rowIndex}, ${it.itemIndex})">✖ 登記山友取消此行程</button>
               </div>
             ` : ""}
           </div>
         `;
       }).join("");
+    }
+
+    async function promoteWaitlist(rowIndex, itemIndex) {
+      const target = adminMergedItems.find(it => it.rowIndex === rowIndex && it.itemIndex === itemIndex);
+      if (!target) return;
+      if (!confirm(`確定要將「${target.name}」的「${target.tripTitle}」由候補升為正取，並寄送 Email 遞補通知信嗎？`)) return;
+
+      const promoteNote = prompt("遞補備註（選填，可直接按確定）：", "幹部確認遞補為正取");
+      if (promoteNote === null) return;
+
+      showToast("⏳ 正在升為正取並寄發 Email 通知...");
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "adminPromoteWaitlist",
+            adminCode: adminCodeVerified,
+            rowIndex: target.rowIndex,
+            itemIndex: target.itemIndex,
+            name: target.name,
+            email: target.email,
+            tripTitle: target.tripTitle,
+            promoteNote: promoteNote.trim()
+          })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "遞補失敗"));
+          return;
+        }
+        showToast(result.emailSent ? "✅ 已升為正取並寄出 Email 通知！" : "✅ 已升為正取！（該筆無 Email 未寄信）");
+        await refreshAdminData();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請確認 GAS 後端已更新並重新部署");
+      }
     }
 
     function openCancelModal(rowIndex, itemIndex) {
@@ -1413,6 +1492,121 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
         showToast("📋 已複製純文字，可直接貼到 LINE！");
+      }
+    }
+
+    // ==================== 子頁 D：多組幹部驗證碼管理 ====================
+    async function loadAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      box.innerHTML = `<div class="hint">載入驗證碼中...</div>`;
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          box.innerHTML = `<div class="hint" style="color:var(--danger);">無法讀取驗證碼：${escapeHTML(result.error || "")}</div>`;
+          return;
+        }
+        adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        renderAdminCodes();
+      } catch (err) {
+        box.innerHTML = `<div class="hint" style="color:var(--danger);">連線失敗，請確認 GAS 已更新並部署</div>`;
+      }
+    }
+
+    function renderAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      if (adminCodesList.length === 0) {
+        box.innerHTML = `<div class="empty-box">目前尚無驗證碼資料</div>`;
+        return;
+      }
+      box.innerHTML = adminCodesList.map(c => `
+        <div class="admin-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
+          <div class="admin-card-head">
+            <strong>${escapeHTML(c.label)}</strong>
+            <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}">${c.active ? '啟用中' : '已停用'}</span>
+          </div>
+          <div style="font-size:13.5px;color:var(--text-sub);margin-bottom:8px;">
+            驗證碼：<code>${escapeHTML(c.code)}</code>
+          </div>
+          <div class="admin-card-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">
+              ${c.active ? '⏸ 停用' : '▶ 啟用'}
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
+              🗑️ 刪除
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function addAdminCode() {
+      const label = document.getElementById("newCodeLabel").value.trim();
+      const code = document.getElementById("newCodeValue").value.trim();
+      if (!label || !code) {
+        showToast("⚠️ 請輸入幹部名稱與驗證碼！");
+        return;
+      }
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label: label, code: code })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "新增失敗"));
+          return;
+        }
+        document.getElementById("newCodeLabel").value = "";
+        document.getElementById("newCodeValue").value = "";
+        showToast("✅ 已新增幹部驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function toggleAdminCode(rowIndex, nextActive) {
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex: rowIndex, active: nextActive })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "更新失敗"));
+          return;
+        }
+        showToast(nextActive ? "✅ 已啟用該驗證碼" : "⏸ 已停用該驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function deleteAdminCode(rowIndex, label) {
+      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
+      try {
+        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex: rowIndex })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "刪除失敗"));
+          return;
+        }
+        showToast("🗑️ 已刪除驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
       }
     }
 
