@@ -597,15 +597,15 @@
     <!-- 幹部編修工作台 -->
     <section class="admin-panel" id="adminPanel">
       <div class="admin-subtabs" id="adminSubtabs">
-        <button class="admin-subtab active" onclick="switchAdminSubtab('reviews', this)">📸 行程回顧</button>
-        <button class="admin-subtab" onclick="switchAdminSubtab('about', this)">🏛️ 介紹</button>
+        <button class="admin-subtab active" onclick="switchAdminSubtab('about', this)">🏛️ 介紹</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('news', this)">📢 公告</button>
+        <button class="admin-subtab" onclick="switchAdminSubtab('reviews', this)">📸 行程回顧</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('safety', this)">🛡️ 安全</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('codes', this)">🔑 驗證碼</button>
       </div>
 
       <!-- 編修：行程回顧 -->
-      <div id="adminSub-reviews">
+      <div id="adminSub-reviews" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);" id="reviewFormTitle">➕ 新增／修改行程回顧</h3>
         <div class="form-grid cols-2">
           <div>
@@ -641,7 +641,7 @@
       </div>
 
       <!-- 編修：介紹 -->
-      <div id="adminSub-about" style="display:none;">
+      <div id="adminSub-about">
         <h3 style="margin:0 0 10px;color:var(--primary);">🏛️ 編修協會介紹</h3>
         <div class="form-grid">
           <div>
@@ -1313,7 +1313,7 @@
         <div class="news-item">
           <div class="news-meta">
             ${n.tag ? `<span class="news-tag ${escapeHTML(n.tagClass || "")}">${escapeHTML(n.tag)}</span>` : ""}
-            ${n.date ? `<span>${escapeHTML(n.date)}</span>` : ""}
+            ${n.date ? `<span>${escapeHTML(formatReviewDate(n.date))}</span>` : ""}
           </div>
           ${n.title ? `<div class="news-title">${escapeHTML(n.title)}</div>` : ""}
           ${n.desc ? `<div class="news-desc">${escapeHTML(n.desc)}</div>` : ""}
@@ -1655,7 +1655,7 @@ function renderReviews() {
       const r = state.reviews[idx];
       document.getElementById("reviewFormTitle").textContent = "✏️ 修改行程回顧";
       document.getElementById("revYear").value = r.year || "2027";
-      document.getElementById("revDate").value = r.date || "";
+      document.getElementById("revDate").value = formatReviewDate(r.date);
       document.getElementById("revTitle").value = r.title || "";
       document.getElementById("revDesc").value = r.desc || "";
       document.getElementById("revPhotos").value = (r.photos || []).join("\n");
@@ -1705,7 +1705,7 @@ function renderReviews() {
       editingNewsIdx = idx;
       const n = state.news[idx];
       document.getElementById("newsFormTitle").textContent = "✏️ 修改公告";
-      document.getElementById("newsDate").value = n.date || "";
+      document.getElementById("newsDate").value = formatReviewDate(n.date);
       document.getElementById("newsTagText").value = n.tag || "";
       document.getElementById("newsTagStyle").value = n.tagClass || "";
       document.getElementById("newsTitle").value = n.title || "";
@@ -1778,7 +1778,7 @@ function renderReviews() {
 
       document.getElementById("adminNewsList").innerHTML = state.news.map((n, i) => `
         <div class="admin-item-row">
-          <div><strong>${escapeHTML(n.title)}</strong> <span style="font-size:12.5px;color:var(--text-sub);">(${escapeHTML(n.date)})</span></div>
+          <div><strong>${escapeHTML(n.title)}</strong> <span style="font-size:12.5px;color:var(--text-sub);">(${escapeHTML(formatReviewDate(n.date))})</span></div>
           <div style="display:flex;gap:6px;">
             <button class="btn btn-outline btn-sm" onclick="editNewsItem(${i})">✏️</button>
             <button class="btn btn-danger btn-sm" onclick="deleteNewsItem(${i})">🗑️</button>
