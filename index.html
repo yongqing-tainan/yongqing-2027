@@ -18,6 +18,7 @@
       --text-sub: #5A6872;
       --border: #E2E8E4;
       --danger: #C53030;
+      --danger-soft: #FEF2F2;
       --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
       --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
       --radius-xl: 20px;
@@ -32,7 +33,7 @@
 
     body {
       margin: 0;
-      padding: 0 0 60px 0;
+      padding: 0 0 68px 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
@@ -47,7 +48,6 @@
       padding: 14px 14px 28px;
     }
 
-    /* 質感白卡基礎樣式 */
     .surface-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
@@ -57,7 +57,6 @@
       border: 1px solid rgba(20, 54, 42, 0.06);
     }
 
-    /* 1. 精緻手冊標頭卡（手機單行自適應） */
     .org-hero-card {
       text-align: center;
       padding: 24px 14px 18px;
@@ -85,6 +84,8 @@
       color: var(--primary);
       letter-spacing: 1px;
       line-height: 1.25;
+      cursor: pointer;
+      user-select: none;
     }
     .hero-subtitle {
       margin: 0;
@@ -95,7 +96,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* 分頁導覽列（手機一螢幕完整顯示免橫向滑動） */
     .tab-bar-wrap {
       position: sticky;
       top: 0;
@@ -129,10 +129,7 @@
       box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
-    .tab-btn .tab-icon {
-      font-size: 17px;
-      line-height: 1;
-    }
+    .tab-btn .tab-icon { font-size: 17px; line-height: 1; }
     .tab-btn.active {
       background: var(--primary);
       color: #FFFFFF;
@@ -152,11 +149,7 @@
       .tab-btn .tab-icon { font-size: 16px; }
     }
 
-    /* 分頁內容切換動畫 */
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -170,9 +163,125 @@
       margin: 0 0 12px 0;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       border-bottom: 1.5px dashed var(--border);
       padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 後台編修面板 */
+    .admin-banner {
+      display: none;
+      background: linear-gradient(90deg, #7C2D12, #9A3412);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(124, 45, 18, 0.2);
+    }
+    body.admin-mode .admin-banner { display: block; }
+    .admin-banner-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-panel {
+      display: none;
+      background: #FFFDF8;
+      border: 1.5px solid #F59E0B;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    body.admin-mode .admin-panel { display: block; }
+
+    .admin-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .admin-subtab {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #D97706;
+      background: #FFFFFF;
+      color: #9A3412;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-subtab.active {
+      background: #C86D1F;
+      color: #FFFFFF;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+      .form-span-2 { grid-column: span 2; }
+    }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1.5px solid #CBD5CF;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+    textarea { min-height: 84px; resize: vertical; }
+
+    .btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+
+    .admin-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     /* 數位服務快捷入口 */
@@ -181,9 +290,7 @@
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 560px) {
-      .portal-grid { grid-template-columns: 1fr 1fr; }
-    }
+    @media (min-width: 560px) { .portal-grid { grid-template-columns: 1fr 1fr; } }
     .portal-btn {
       display: flex;
       flex-direction: column;
@@ -213,24 +320,11 @@
       align-items: center;
       gap: 6px;
     }
-    .portal-btn-desc {
-      font-size: 13.5px;
-      color: var(--text-sub);
-      line-height: 1.45;
-    }
-    .portal-btn-go {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
-    }
+    .portal-btn-desc { font-size: 13.5px; color: var(--text-sub); line-height: 1.45; }
+    .portal-btn-go { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--accent); }
 
-    /* 1. 基本介紹 */
-    .intro-text {
-      margin: 0 0 12px 0;
-      font-size: 15.5px;
-      color: var(--text-main);
-    }
+    /* 基本介紹 */
+    .intro-text { margin: 0 0 12px 0; font-size: 15.5px; color: var(--text-main); white-space: pre-line; }
     .stat-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -246,7 +340,7 @@
     .stat-num { font-size: 17px; font-weight: 900; color: var(--primary); }
     .stat-label { font-size: 12px; color: var(--primary-mid); font-weight: 700; }
 
-    /* 2. 即時活動與訊息公告 */
+    /* 即時活動與訊息公告 */
     .news-item {
       padding: 12px 14px;
       border-radius: var(--radius-md);
@@ -274,9 +368,9 @@
     }
     .news-tag.green { background: var(--primary-soft); color: var(--primary-mid); }
     .news-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
-    .news-desc { font-size: 14px; color: var(--text-sub); margin-top: 3px; }
+    .news-desc { font-size: 14px; color: var(--text-sub); margin-top: 3px; white-space: pre-line; }
 
-    /* 3. 活動回顧（年份篩選 + 縮圖） */
+    /* 活動回顧（年份篩選 + 縮圖） */
     .year-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -324,7 +418,7 @@
       border-radius: 999px;
       border: 1px solid var(--border);
     }
-    .review-desc { font-size: 14px; color: var(--text-sub); margin: 0 0 10px 0; }
+    .review-desc { font-size: 14px; color: var(--text-sub); margin: 0 0 10px 0; white-space: pre-line; }
     .thumb-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -347,57 +441,44 @@
       transition: transform 0.2s ease;
     }
     .thumb-box:hover img { transform: scale(1.05); }
-    .thumb-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: var(--primary-mid);
-      font-weight: 700;
-      padding: 6px;
-      text-align: center;
-      background: var(--primary-soft);
-    }
 
-    /* 5. 登山活動安全宣導（漫畫與圖卡） */
+    /* 登山活動安全宣導（精簡縮圖＋抬頭＋文字說明區） */
     .safety-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 10px;
     }
-    @media (min-width: 560px) {
-      .safety-grid { grid-template-columns: 1fr 1fr; }
-    }
+    @media (min-width: 560px) { .safety-grid { grid-template-columns: 1fr 1fr; } }
     .safety-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       background: var(--bg-subtle);
       border: 1.5px solid #D1DDD6;
       border-radius: var(--radius-lg);
-      overflow: hidden;
+      padding: 10px;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .safety-card:hover { transform: translateY(-2px); }
-    .safety-img-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .safety-card:hover { transform: translateY(-2px); border-color: var(--primary-mid); }
+    .safety-thumb {
+      flex: 0 0 96px;
+      width: 96px;
+      height: 74px;
+      border-radius: 10px;
       overflow: hidden;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
     }
-    .safety-img-wrap img {
+    .safety-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .safety-body { padding: 12px; }
-    .safety-title { font-size: 15.5px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
-    .safety-desc { font-size: 13.5px; color: var(--text-sub); margin: 0; }
+    .safety-body { flex: 1; min-width: 0; }
+    .safety-title { font-size: 15px; font-weight: 900; color: var(--primary); margin-bottom: 3px; }
+    .safety-desc { font-size: 13px; color: var(--text-sub); margin: 0; line-height: 1.45; white-space: pre-line; }
 
     /* 放大檢視燈箱 */
     .lightbox {
@@ -414,7 +495,7 @@
     .lightbox.open { display: flex; }
     .lightbox img {
       max-width: 100%;
-      max-height: 78vh;
+      max-height: 76vh;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
       background: #FFFFFF;
@@ -425,6 +506,7 @@
       font-size: 15px;
       font-weight: 700;
       text-align: center;
+      max-width: 680px;
     }
     .lightbox-close {
       position: absolute;
@@ -440,6 +522,44 @@
       cursor: pointer;
     }
 
+    /* 幹部驗證碼 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 24, 19, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 3100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14362A;
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14.5px;
+      z-index: 4000;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
     footer {
       text-align: center;
       font-size: 13px;
@@ -452,14 +572,133 @@
 
   <div class="container">
 
-    <!-- 頂部手冊風格標頭卡 -->
+    <!-- 頂部手冊風格標頭卡（連點主標題 5 下解鎖幹部編修模式） -->
     <header class="surface-card org-hero-card">
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
       <div class="hero-subtitle">官方數位服務入口網站</div>
     </header>
 
-    <!-- 獨立分頁導覽列（5格等寬，手機單行完整顯示） -->
+    <!-- 幹部模式頂部橫幅 -->
+    <div class="admin-banner" id="adminBanner">
+      <div class="admin-banner-inner">
+        <span id="adminBannerLabel">🛡️ 幹部內容編修模式（已驗證解鎖）</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-outline" onclick="exportPortalConfigJSON()">📋 匯出設定 JSON</button>
+          <button class="btn btn-sm btn-outline" onclick="exitAdminMode()">退出後台</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幹部編修工作台 -->
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-subtabs" id="adminSubtabs">
+        <button class="admin-subtab active" onclick="switchAdminSubtab('reviews', this)">📸 行程回顧</button>
+        <button class="admin-subtab" onclick="switchAdminSubtab('about', this)">🏛️ 介紹</button>
+        <button class="admin-subtab" onclick="switchAdminSubtab('news', this)">📢 公告</button>
+        <button class="admin-subtab" onclick="switchAdminSubtab('safety', this)">🛡️ 安全</button>
+      </div>
+
+      <!-- 編修：行程回顧 -->
+      <div id="adminSub-reviews">
+        <h3 style="margin:0 0 10px;color:var(--primary);" id="reviewFormTitle">➕ 新增／修改行程回顧</h3>
+        <div class="form-grid cols-2">
+          <div>
+            <label for="revYear">年份</label>
+            <input type="text" id="revYear" value="2026" placeholder="例：2026" />
+          </div>
+          <div>
+            <label for="revDate">日期區間</label>
+            <input type="text" id="revDate" placeholder="例：2026/12/06" />
+          </div>
+          <div class="form-span-2">
+            <label for="revTitle">行程名稱 *</label>
+            <input type="text" id="revTitle" placeholder="例：南大武山縱走" />
+          </div>
+          <div class="form-span-2">
+            <label for="revDesc">文字說明區（留白則不呈現）</label>
+            <textarea id="revDesc" placeholder="輸入回顧文字說明..."></textarea>
+          </div>
+          <div class="form-span-2">
+            <label for="revPhotos">照片檔案 ID 或網址（每行一筆，留白則不呈現；LINE 皆轉為 lh3 直連）</label>
+            <textarea id="revPhotos" placeholder="1kX0b7r-oqCZpimkSRy78qjaTum4KaNwm"></textarea>
+          </div>
+          <div class="form-span-2">
+            <label for="revAlbumUrl">雲端資料夾／相簿連結（選填）</label>
+            <input type="text" id="revAlbumUrl" placeholder="https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" onclick="saveReviewItem()">💾 儲存行程回顧</button>
+          <button class="btn btn-outline btn-sm" onclick="resetReviewForm()">清空表單</button>
+        </div>
+        <div id="adminReviewsList" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- 編修：介紹 -->
+      <div id="adminSub-about" style="display:none;">
+        <h3 style="margin:0 0 10px;color:var(--primary);">🏛️ 編修協會介紹</h3>
+        <div class="form-grid">
+          <div>
+            <label for="aboutP1">介紹段落 1</label>
+            <textarea id="aboutP1"></textarea>
+          </div>
+          <div>
+            <label for="aboutP2">介紹段落 2</label>
+            <textarea id="aboutP2"></textarea>
+          </div>
+        </div>
+        <div class="form-grid cols-2" style="margin-top:8px;">
+          <div><label for="stat1Num">數據 1 數值</label><input type="text" id="stat1Num" /></div>
+          <div><label for="stat1Label">數據 1 標題</label><input type="text" id="stat1Label" /></div>
+          <div><label for="stat2Num">數據 2 數值</label><input type="text" id="stat2Num" /></div>
+          <div><label for="stat2Label">數據 2 標題</label><input type="text" id="stat2Label" /></div>
+          <div><label for="stat3Num">數據 3 數值</label><input type="text" id="stat3Num" /></div>
+          <div><label for="stat3Label">數據 3 標題</label><input type="text" id="stat3Label" /></div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveAboutData()">💾 儲存介紹內容</button>
+      </div>
+
+      <!-- 編修：公告 -->
+      <div id="adminSub-news" style="display:none;">
+        <h3 style="margin:0 0 10px;color:var(--primary);">📢 新增／修改公告</h3>
+        <div class="form-grid cols-2">
+          <div><label for="newsDate">日期</label><input type="text" id="newsDate" placeholder="2026/12/20" /></div>
+          <div>
+            <label for="newsTag">標籤樣式</label>
+            <select id="newsTagStyle">
+              <option value="">暖橘標籤</option>
+              <option value="green">深森綠標籤</option>
+            </select>
+          </div>
+          <div class="form-span-2"><label for="newsTagText">標籤文字</label><input type="text" id="newsTagText" placeholder="報名開放" /></div>
+          <div class="form-span-2"><label for="newsTitle">公告抬頭 *</label><input type="text" id="newsTitle" /></div>
+          <div class="form-span-2"><label for="newsDesc">公告說明</label><textarea id="newsDesc"></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-accent btn-sm" onclick="saveNewsItem()">💾 儲存公告</button>
+          <button class="btn btn-outline btn-sm" onclick="resetNewsForm()">清空</button>
+        </div>
+        <div id="adminNewsList" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- 編修：安全 -->
+      <div id="adminSub-safety" style="display:none;">
+        <h3 style="margin:0 0 10px;color:var(--primary);">🛡️ 新增／修改安全宣導圖卡</h3>
+        <div class="form-grid cols-2">
+          <div><label for="safeTitle">宣導抬頭 *</label><input type="text" id="safeTitle" /></div>
+          <div><label for="safeFileId">Google 圖片 ID 或網址</label><input type="text" id="safeFileId" /></div>
+          <div class="form-span-2"><label for="safeDesc">文字說明區</label><textarea id="safeDesc"></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-accent btn-sm" onclick="saveSafetyItem()">💾 儲存安全宣導</button>
+          <button class="btn btn-outline btn-sm" onclick="resetSafetyForm()">清空</button>
+        </div>
+        <div id="adminSafetyList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 獨立分頁導覽列 -->
     <div class="tab-bar-wrap">
       <nav class="tab-bar" role="tablist" aria-label="入口網站分頁">
         <button class="tab-btn active" data-tab="services" onclick="switchTab('services', this)">
@@ -537,26 +776,7 @@
     <!-- 分頁 2：基本介紹 -->
     <section class="surface-card tab-panel" id="tab-about">
       <h2 class="section-title">🏛️ 協會基本介紹</h2>
-      <p class="intro-text">
-        <strong>台南市永青山岳協會</strong>成立於中華民國 88 年 1 月 3 日（南市府社字第 558 號立案證書），是一群熱愛山林、重視安全與團隊互助的山友所組成的在地非營利登山社團。
-      </p>
-      <p class="intro-text" style="margin-bottom:0;">
-        協會行程涵蓋<strong>入門郊山／聯誼、台灣小百岳集章、中級山健腳縱走</strong>至<strong>百岳與多日高山縱走</strong>，每團皆由具備經驗之嚮導帶隊，並落實行前評估與活動意外／高山保險制度，陪伴山友安全走進台灣山林。
-      </p>
-      <div class="stat-strip">
-        <div class="stat-box">
-          <div class="stat-num">1999年</div>
-          <div class="stat-label">創會成立</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">第558號</div>
-          <div class="stat-label">立案證書</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">200萬</div>
-          <div class="stat-label">意外/高山險</div>
-        </div>
-      </div>
+      <div id="aboutContainer"></div>
     </section>
 
     <!-- 分頁 3：即時活動與訊息公告 -->
@@ -572,19 +792,32 @@
       <div id="reviewsContainer"></div>
     </section>
 
-    <!-- 分頁 5：登山活動安全宣導（圖片、漫畫呈現） -->
+    <!-- 分頁 5：登山活動安全宣導（精簡縮圖＋抬頭＋文字說明） -->
     <section class="surface-card tab-panel" id="tab-safety">
       <h2 class="section-title">🛡️ 登山活動安全宣導</h2>
-      <p style="margin:0 0 12px 0;font-size:14.5px;color:var(--text-sub);">
-        點擊任一宣導圖卡或漫畫即可放大檢視（圖片儲存於協會 Google 儲存空間）。
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
+        點擊任一宣導圖卡即可放大檢視完整內容（LINE 內建瀏覽器可順暢開啟）。
       </p>
       <div class="safety-grid" id="safetyContainer"></div>
     </section>
 
     <footer>
-      © 台南市永青山岳協會｜南市府社字第558號立案證書<br>
+      © 台南市永青山岳協會<br>
       數位服務整合入口・手機與電腦皆適用
     </footer>
+  </div>
+
+  <!-- 幹部驗證碼登入 Modal（比照 2027年 5–8月行程心動票選與許願池） -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以解鎖首頁內容編修模式。</p>
+      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="32" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adminAuthBtn" onclick="confirmAdminAuth()">驗證解鎖</button>
+      </div>
+    </div>
   </div>
 
   <!-- 圖片放大燈箱 -->
@@ -594,14 +827,26 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script>
-    function gdriveThumb(fileId) {
-      if (!fileId) return "";
-      return `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
-    }
+  <div class="toast" id="toastMsg"></div>
 
-    // 即時活動與訊息公告
-    const NEWS_DATA = [
+  <script>
+    const PORTAL_CONFIG = {
+      AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
+      DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV",
+      STORAGE_KEY: "yq_portal_home_v2"
+    };
+
+    const DEFAULT_ABOUT = {
+      p1: "台南市永青山岳協會成立於中華民國 88 年 1 月 3 日（南市府社字第 558 號立案證書），是一群熱愛山林、重視安全與團隊互助的山友所組成的在地非營利登山社團。",
+      p2: "協會行程涵蓋入門郊山／聯誼、台灣小百岳集章、中級山健腳縱走至百岳與多日高山縱走，每團皆由具備經驗之嚮導帶隊，並落實行前評估與活動意外／高山保險制度，陪伴山友安全走進台灣山林。",
+      stats: [
+        { num: "1999年", label: "創會成立" },
+        { num: "第558號", label: "立案證書" },
+        { num: "200萬", label: "意外/高山險" }
+      ]
+    };
+
+    const DEFAULT_NEWS = [
       {
         date: "2026/12/18",
         tag: "報名開放",
@@ -621,75 +866,101 @@
         tag: "會務公告",
         tagClass: "green",
         title: "2027年5–8月夏季行程票選與許願池開放中",
-        desc: "每人限投 4 票＋最多 2 項許願，歡迎大家踴躍參與規劃下一季路線。"
+        desc: "每人限投 6 票＋最多 2 項許願，歡迎大家踴躍參與規劃下一季路線。"
       }
     ];
 
-    // 活動回顧（依年份分類；填入 Drive 檔案 ID 即可顯示縮圖）
-    const REVIEWS_DATA = [
+    const DEFAULT_REVIEWS = [
       {
         year: "2026",
-        date: "2026/12/06",
-        title: "雙流三花（帽子山・婆豬古山）",
-        desc: "冬季暖陽健行，隊員依時於 12:30 前順利通過帽子山步道／婆豬古山叉路口，全程安全完登。",
-        thumbIds: ["", "", ""],
-        albumUrl: ""
+        date: "2026/12/20",
+        title: "2026 雲端行程精選資料夾",
+        desc: "已同步匯入協會 Google 雲端資料夾行程紀錄，點擊下方縮圖或資料夾連結即可查看。",
+        photos: ["1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV"],
+        albumUrl: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV"
       },
       {
         year: "2026",
-        date: "2026/11/03–06",
-        title: "新康橫斷多日縱走",
-        desc: "四天重裝挑戰中央山脈南二段支稜，飽覽壯闊雲海與嘉明湖晨曦。",
-        thumbIds: ["", "", ""],
-        albumUrl: ""
-      },
-      {
-        year: "2026",
-        date: "2026/10/04–06",
-        title: "武陵四秀三日行",
-        desc: "完登品田山、池有山、桃山與喀拉業山，聖稜線展望極佳。",
-        thumbIds: ["", "", ""],
-        albumUrl: ""
-      },
-      {
-        year: "2025",
-        date: "2025/05/10–12",
-        title: "大霸尖山（九九山莊）",
-        desc: "雪霸國家公園世紀奇峰朝聖之旅，隊員相互扶持順利達陣。",
-        thumbIds: ["", "", ""],
-        albumUrl: ""
+        date: "2026/12",
+        title: "2026 年度山域精選回顧",
+        desc: "完成多場百岳、中級山與小百岳路線，感謝幹部與嚮導群陪伴山友平安登頂。",
+        photos: [],
+        albumUrl: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV"
       }
     ];
 
-    // 登山活動安全宣導（已整合協會 Google 雲端 4 張圖片）
-    const SAFETY_DATA = [
+    const DEFAULT_SAFETY = [
       {
         title: "安全宣導圖卡 1",
-        desc: "點擊圖片可放大檢視完整內容。",
-        fileId: "1kX0b7r-oqCZpimkSRy78qjaTum4KaNwm",
-        placeholder: ""
+        desc: "行前裝備檢核與天氣評估重點，避免貿然入山。",
+        fileId: "1kX0b7r-oqCZpimkSRy78qjaTum4KaNwm"
       },
       {
         title: "安全宣導圖卡 2",
-        desc: "點擊圖片可放大檢視完整內容。",
-        fileId: "1Y9WoBBbvWavN6nNM8OdXVE6GD4BqShCv",
-        placeholder: ""
+        desc: "高山保暖與洋蔥式穿法提醒，預防失溫風險。",
+        fileId: "1Y9WoBBbvWavN6nNM8OdXVE6GD4BqShCv"
       },
       {
         title: "安全宣導圖卡 3",
-        desc: "點擊圖片可放大檢視完整內容。",
-        fileId: "1JSs4Bhv1QvTCBjspQ1LGAy2x7lHaPNzc",
-        placeholder: ""
+        desc: "行進節奏控制與隊伍通訊原則，維持安全間距。",
+        fileId: "1JSs4Bhv1QvTCBjspQ1LGAy2x7lHaPNzc"
       },
       {
         title: "安全宣導圖卡 4",
-        desc: "點擊圖片可放大檢視完整內容。",
-        fileId: "1ioqhHG7sb4MnFechXgGs2zdpvh7FzStN",
-        placeholder: ""
+        desc: "突發狀況通報與撤退決策，平安下山最重要。",
+        fileId: "1ioqhHG7sb4MnFechXgGs2zdpvh7FzStN"
       }
     ];
 
-    let activeYear = "ALL";
+    let state = {
+      about: JSON.parse(JSON.stringify(DEFAULT_ABOUT)),
+      news: JSON.parse(JSON.stringify(DEFAULT_NEWS)),
+      reviews: JSON.parse(JSON.stringify(DEFAULT_REVIEWS)),
+      safety: JSON.parse(JSON.stringify(DEFAULT_SAFETY))
+    };
+
+    let activeYear = "2026";
+    let editingReviewIdx = -1;
+    let editingNewsIdx = -1;
+    let editingSafetyIdx = -1;
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    let adminCodeVerified = "";
+
+    function extractDriveIdOrUrl(input) {
+      const s = String(input || "").trim();
+      if (!s) return "";
+      const matchFile = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (matchFile) return matchFile[1];
+      const matchFolder = s.match(/folders\/([a-zA-Z0-9_-]+)/);
+      if (matchFolder) return matchFolder[1];
+      return s;
+    }
+
+    function lineSafeImageUrl(input) {
+      const id = extractDriveIdOrUrl(input);
+      if (!id) return "";
+      if (/^https?:\/\//i.test(id)) return id;
+      return `https://lh3.googleusercontent.com/d/${id}=w1000`;
+    }
+
+    function loadPortalState() {
+      try {
+        const raw = localStorage.getItem(PORTAL_CONFIG.STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.about) state.about = parsed.about;
+        if (Array.isArray(parsed.news)) state.news = parsed.news;
+        if (Array.isArray(parsed.reviews)) {
+          state.reviews = parsed.reviews.filter(r => String(r.year || "") !== "2025");
+        }
+        if (Array.isArray(parsed.safety)) state.safety = parsed.safety;
+      } catch (e) {}
+    }
+
+    function savePortalState() {
+      localStorage.setItem(PORTAL_CONFIG.STORAGE_KEY, JSON.stringify(state));
+    }
 
     function switchTab(tabId, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -700,33 +971,74 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function switchAdminSubtab(subId, btn) {
+      document.querySelectorAll(".admin-subtab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["reviews", "about", "news", "safety"].forEach(k => {
+        document.getElementById("adminSub-" + k).style.display = (k === subId) ? "block" : "none";
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      loadPortalState();
+      renderAll();
+      syncAdminForms();
+    });
+
+    function renderAll() {
+      renderAbout();
       renderNews();
       renderYearTabs();
       renderReviews();
       renderSafety();
-    });
+      renderAdminLists();
+    }
+
+    function renderAbout() {
+      const box = document.getElementById("aboutContainer");
+      const a = state.about || DEFAULT_ABOUT;
+      const p1 = a.p1 ? `<p class="intro-text">${escapeHTML(a.p1)}</p>` : "";
+      const p2 = a.p2 ? `<p class="intro-text" style="margin-bottom:0;">${escapeHTML(a.p2)}</p>` : "";
+      const stats = (a.stats || []).filter(s => s.num || s.label);
+      const statHtml = stats.length ? `
+        <div class="stat-strip">
+          ${stats.map(s => `
+            <div class="stat-box">
+              <div class="stat-num">${escapeHTML(s.num)}</div>
+              <div class="stat-label">${escapeHTML(s.label)}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+      box.innerHTML = (p1 + p2 + statHtml) || `<div style="color:var(--text-sub);">尚無介紹內容。</div>`;
+    }
 
     function renderNews() {
       const box = document.getElementById("newsContainer");
-      box.innerHTML = NEWS_DATA.map(n => `
+      const list = state.news || [];
+      if (!list.length) {
+        box.innerHTML = `<div style="color:var(--text-sub);">目前無公告事項。</div>`;
+        return;
+      }
+      box.innerHTML = list.map(n => `
         <div class="news-item">
           <div class="news-meta">
-            <span class="news-tag ${n.tagClass}">${escapeHTML(n.tag)}</span>
-            <span>${escapeHTML(n.date)}</span>
+            ${n.tag ? `<span class="news-tag ${escapeHTML(n.tagClass || "")}">${escapeHTML(n.tag)}</span>` : ""}
+            ${n.date ? `<span>${escapeHTML(n.date)}</span>` : ""}
           </div>
-          <div class="news-title">${escapeHTML(n.title)}</div>
-          <div class="news-desc">${escapeHTML(n.desc)}</div>
+          ${n.title ? `<div class="news-title">${escapeHTML(n.title)}</div>` : ""}
+          ${n.desc ? `<div class="news-desc">${escapeHTML(n.desc)}</div>` : ""}
         </div>
       `).join("");
     }
 
     function renderYearTabs() {
-      const years = ["ALL", ...new Set(REVIEWS_DATA.map(r => r.year))].sort((a, b) => {
+      const years = ["ALL", ...new Set((state.reviews || []).map(r => String(r.year || "2026")))].sort((a, b) => {
         if (a === "ALL") return -1;
         if (b === "ALL") return 1;
         return Number(b) - Number(a);
       });
+      if (!years.includes(activeYear)) activeYear = years.includes("2026") ? "2026" : "ALL";
       const box = document.getElementById("yearTabs");
       box.innerHTML = years.map(y => `
         <button class="year-tab ${y === activeYear ? "active" : ""}" onclick="setYear('${y}')">
@@ -743,31 +1055,38 @@
 
     function renderReviews() {
       const box = document.getElementById("reviewsContainer");
-      const list = activeYear === "ALL" ? REVIEWS_DATA : REVIEWS_DATA.filter(r => r.year === activeYear);
-      if (list.length === 0) {
-        box.innerHTML = `<div style="color:var(--text-sub);text-align:center;padding:16px;">該年份暫無回顧紀錄。</div>`;
+      const list = activeYear === "ALL"
+        ? state.reviews
+        : state.reviews.filter(r => String(r.year || "") === activeYear);
+
+      if (!list.length) {
+        box.innerHTML = `<div style="color:var(--text-sub);text-align:center;padding:16px;">該年份尚無回顧紀錄。</div>`;
         return;
       }
+
       box.innerHTML = list.map(r => {
-        const thumbs = (r.thumbIds || []).map((fid, i) => {
-          const url = gdriveThumb(fid);
-          if (url) {
-            return `<div class="thumb-box" onclick="openLightbox('${url}', '${escapeHTML(r.title)}（照片 ${i + 1}）')"><img src="${url}" alt="${escapeHTML(r.title)}" loading="lazy" /></div>`;
-          }
-          return `<div class="thumb-box"><div class="thumb-placeholder">📷 照片 ${i + 1}<br><span style="font-weight:500;font-size:11px;">協會雲端待連結</span></div></div>`;
-        }).join("");
-        const albumLink = r.albumUrl
-          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟協會 Google 相簿 →</a></div>`
+        const photos = (r.photos || []).map(lineSafeImageUrl).filter(Boolean);
+        const thumbsHtml = photos.length ? `
+          <div class="thumb-grid">
+            ${photos.map((url, i) => `
+              <div class="thumb-box" onclick="openLightbox('${escapeHTML(url)}', '${escapeHTML(r.title)}（照片 ${i + 1}）')">
+                <img src="${escapeHTML(url)}" alt="${escapeHTML(r.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+        const albumHtml = r.albumUrl
+          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端資料夾 →</a></div>`
           : "";
         return `
           <div class="review-card">
             <div class="review-header">
-              <div class="review-title">${escapeHTML(r.title)}</div>
-              <span class="review-date">${escapeHTML(r.date)}</span>
+              <div class="review-title">${escapeHTML(r.title || "")}</div>
+              ${r.date ? `<span class="review-date">${escapeHTML(r.date)}</span>` : ""}
             </div>
-            <p class="review-desc">${escapeHTML(r.desc)}</p>
-            <div class="thumb-grid">${thumbs}</div>
-            ${albumLink}
+            ${r.desc ? `<p class="review-desc">${escapeHTML(r.desc)}</p>` : ""}
+            ${thumbsHtml}
+            ${albumHtml}
           </div>
         `;
       }).join("");
@@ -775,22 +1094,275 @@
 
     function renderSafety() {
       const box = document.getElementById("safetyContainer");
-      box.innerHTML = SAFETY_DATA.map(s => {
-        const url = gdriveThumb(s.fileId);
-        const media = url
-          ? `<img src="${url}" alt="${escapeHTML(s.title)}" loading="lazy" />`
-          : `<div class="thumb-placeholder" style="white-space:pre-line;font-size:13.5px;background:var(--accent-soft);color:#9A3412;">${escapeHTML(s.placeholder)}</div>`;
-        const clickAttr = url ? `onclick="openLightbox('${url}', '${escapeHTML(s.title)}')"` : "";
+      const list = state.safety || [];
+      if (!list.length) {
+        box.innerHTML = `<div style="color:var(--text-sub);">尚無安全宣導圖卡。</div>`;
+        return;
+      }
+      box.innerHTML = list.map(s => {
+        const url = lineSafeImageUrl(s.fileId);
+        const clickAttr = url ? `onclick="openLightbox('${escapeHTML(url)}', '${escapeHTML(s.title)}')"` : "";
         return `
           <div class="safety-card" ${clickAttr}>
-            <div class="safety-img-wrap">${media}</div>
+            ${url ? `<div class="safety-thumb"><img src="${escapeHTML(url)}" alt="${escapeHTML(s.title)}" loading="lazy" /></div>` : ""}
             <div class="safety-body">
-              <div class="safety-title">${escapeHTML(s.title)}</div>
-              <p class="safety-desc">${escapeHTML(s.desc)}</p>
+              ${s.title ? `<div class="safety-title">${escapeHTML(s.title)}</div>` : ""}
+              ${s.desc ? `<p class="safety-desc">${escapeHTML(s.desc)}</p>` : ""}
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    /* 後台認證（比照 2027年 5–8月行程心動票選與許願池，無莊志乾隱藏保護限制） */
+    document.getElementById("mainTitle").addEventListener("click", () => {
+      if (document.body.classList.contains("admin-mode")) return;
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openAdminAuthModal();
+      }
+    });
+
+    function openAdminAuthModal() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminAuthModal").style.display = "flex";
+      setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
+    }
+    function closeAdminAuthModal() {
+      document.getElementById("adminAuthModal").style.display = "none";
+    }
+    async function confirmAdminAuth() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (!code) { showToast("⚠️ 請輸入幹部驗證碼！"); return; }
+      const btn = document.getElementById("adminAuthBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 驗證中...";
+      try {
+        const res = await fetch(PORTAL_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: code })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "驗證碼錯誤"));
+          return;
+        }
+        adminCodeVerified = code;
+        const matched = (result.codes || []).find(c => c.active && c.code === code);
+        document.getElementById("adminBannerLabel").textContent =
+          `🛡️ 幹部內容編修模式（${matched ? matched.label : "已驗證"}）`;
+        closeAdminAuthModal();
+        document.body.classList.add("admin-mode");
+        syncAdminForms();
+        renderAdminLists();
+        showToast("✅ 已解鎖首頁編修後台");
+      } catch (err) {
+        showToast("⚠️ 驗證連線失敗，請稍後再試");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "驗證解鎖";
+      }
+    }
+    function exitAdminMode() {
+      adminCodeVerified = "";
+      document.body.classList.remove("admin-mode");
+      showToast("已退出編修後台");
+    }
+
+    /* 後台編修操作 */
+    function syncAdminForms() {
+      document.getElementById("aboutP1").value = state.about.p1 || "";
+      document.getElementById("aboutP2").value = state.about.p2 || "";
+      const st = state.about.stats || [];
+      document.getElementById("stat1Num").value = st[0]?.num || "";
+      document.getElementById("stat1Label").value = st[0]?.label || "";
+      document.getElementById("stat2Num").value = st[1]?.num || "";
+      document.getElementById("stat2Label").value = st[1]?.label || "";
+      document.getElementById("stat3Num").value = st[2]?.num || "";
+      document.getElementById("stat3Label").value = st[2]?.label || "";
+    }
+
+    function saveAboutData() {
+      state.about = {
+        p1: document.getElementById("aboutP1").value.trim(),
+        p2: document.getElementById("aboutP2").value.trim(),
+        stats: [
+          { num: document.getElementById("stat1Num").value.trim(), label: document.getElementById("stat1Label").value.trim() },
+          { num: document.getElementById("stat2Num").value.trim(), label: document.getElementById("stat2Label").value.trim() },
+          { num: document.getElementById("stat3Num").value.trim(), label: document.getElementById("stat3Label").value.trim() }
+        ]
+      };
+      savePortalState();
+      renderAbout();
+      showToast("✅ 已更新協會介紹");
+    }
+
+    function saveReviewItem() {
+      const title = document.getElementById("revTitle").value.trim();
+      if (!title) { showToast("⚠️ 請輸入行程名稱！"); return; }
+      const photos = document.getElementById("revPhotos").value
+        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const item = {
+        year: document.getElementById("revYear").value.trim() || "2026",
+        date: document.getElementById("revDate").value.trim(),
+        title,
+        desc: document.getElementById("revDesc").value.trim(),
+        photos,
+        albumUrl: document.getElementById("revAlbumUrl").value.trim()
+      };
+      if (editingReviewIdx >= 0) state.reviews[editingReviewIdx] = item;
+      else state.reviews.unshift(item);
+      savePortalState();
+      resetReviewForm();
+      renderYearTabs();
+      renderReviews();
+      renderAdminLists();
+      showToast("✅ 已儲存行程回顧");
+    }
+    function editReviewItem(idx) {
+      editingReviewIdx = idx;
+      const r = state.reviews[idx];
+      document.getElementById("reviewFormTitle").textContent = "✏️ 修改行程回顧";
+      document.getElementById("revYear").value = r.year || "2026";
+      document.getElementById("revDate").value = r.date || "";
+      document.getElementById("revTitle").value = r.title || "";
+      document.getElementById("revDesc").value = r.desc || "";
+      document.getElementById("revPhotos").value = (r.photos || []).join("\n");
+      document.getElementById("revAlbumUrl").value = r.albumUrl || "";
+    }
+    function deleteReviewItem(idx) {
+      if (!confirm("確定刪除此筆行程回顧？")) return;
+      state.reviews.splice(idx, 1);
+      if (editingReviewIdx === idx) resetReviewForm();
+      savePortalState();
+      renderYearTabs();
+      renderReviews();
+      renderAdminLists();
+      showToast("🗑️ 已刪除行程回顧");
+    }
+    function resetReviewForm() {
+      editingReviewIdx = -1;
+      document.getElementById("reviewFormTitle").textContent = "➕ 新增／修改行程回顧";
+      document.getElementById("revDate").value = "";
+      document.getElementById("revTitle").value = "";
+      document.getElementById("revDesc").value = "";
+      document.getElementById("revPhotos").value = "";
+      document.getElementById("revAlbumUrl").value = PORTAL_CONFIG.DRIVE_FOLDER_URL;
+    }
+
+    function saveNewsItem() {
+      const title = document.getElementById("newsTitle").value.trim();
+      if (!title) { showToast("⚠️ 請輸入公告抬頭！"); return; }
+      const item = {
+        date: document.getElementById("newsDate").value.trim(),
+        tag: document.getElementById("newsTagText").value.trim(),
+        tagClass: document.getElementById("newsTagStyle").value,
+        title,
+        desc: document.getElementById("newsDesc").value.trim()
+      };
+      if (editingNewsIdx >= 0) state.news[editingNewsIdx] = item;
+      else state.news.unshift(item);
+      savePortalState();
+      resetNewsForm();
+      renderNews();
+      renderAdminLists();
+      showToast("✅ 已儲存公告");
+    }
+    function editNewsItem(idx) {
+      editingNewsIdx = idx;
+      const n = state.news[idx];
+      document.getElementById("newsDate").value = n.date || "";
+      document.getElementById("newsTagText").value = n.tag || "";
+      document.getElementById("newsTagStyle").value = n.tagClass || "";
+      document.getElementById("newsTitle").value = n.title || "";
+      document.getElementById("newsDesc").value = n.desc || "";
+    }
+    function deleteNewsItem(idx) {
+      state.news.splice(idx, 1);
+      savePortalState();
+      renderNews();
+      renderAdminLists();
+    }
+    function resetNewsForm() {
+      editingNewsIdx = -1;
+      ["newsDate", "newsTagText", "newsTitle", "newsDesc"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    function saveSafetyItem() {
+      const title = document.getElementById("safeTitle").value.trim();
+      if (!title) { showToast("⚠️ 請輸入安全宣導抬頭！"); return; }
+      const item = {
+        title,
+        fileId: document.getElementById("safeFileId").value.trim(),
+        desc: document.getElementById("safeDesc").value.trim()
+      };
+      if (editingSafetyIdx >= 0) state.safety[editingSafetyIdx] = item;
+      else state.safety.push(item);
+      savePortalState();
+      resetSafetyForm();
+      renderSafety();
+      renderAdminLists();
+      showToast("✅ 已儲存安全宣導");
+    }
+    function editSafetyItem(idx) {
+      editingSafetyIdx = idx;
+      const s = state.safety[idx];
+      document.getElementById("safeTitle").value = s.title || "";
+      document.getElementById("safeFileId").value = s.fileId || "";
+      document.getElementById("safeDesc").value = s.desc || "";
+    }
+    function deleteSafetyItem(idx) {
+      state.safety.splice(idx, 1);
+      savePortalState();
+      renderSafety();
+      renderAdminLists();
+    }
+    function resetSafetyForm() {
+      editingSafetyIdx = -1;
+      ["safeTitle", "safeFileId", "safeDesc"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    function renderAdminLists() {
+      document.getElementById("adminReviewsList").innerHTML = state.reviews.map((r, i) => `
+        <div class="admin-item-row">
+          <div><strong>[${escapeHTML(r.year)}] ${escapeHTML(r.title)}</strong> <span style="font-size:12.5px;color:var(--text-sub);">(${(r.photos||[]).length} 張圖)</span></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="editReviewItem(${i})">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteReviewItem(${i})">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("adminNewsList").innerHTML = state.news.map((n, i) => `
+        <div class="admin-item-row">
+          <div><strong>${escapeHTML(n.title)}</strong> <span style="font-size:12.5px;color:var(--text-sub);">(${escapeHTML(n.date)})</span></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="editNewsItem(${i})">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteNewsItem(${i})">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("adminSafetyList").innerHTML = state.safety.map((s, i) => `
+        <div class="admin-item-row">
+          <div><strong>${escapeHTML(s.title)}</strong></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="editSafetyItem(${i})">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSafetyItem(${i})">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function exportPortalConfigJSON() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(() => showToast("📋 已複製首頁設定 JSON！"));
+      }
     }
 
     function openLightbox(url, caption) {
@@ -798,12 +1370,17 @@
       document.getElementById("lightboxCaption").textContent = caption;
       document.getElementById("lightbox").classList.add("open");
     }
-
     function closeLightbox() {
       document.getElementById("lightbox").classList.remove("open");
       document.getElementById("lightboxImg").src = "";
     }
-
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
     function escapeHTML(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
