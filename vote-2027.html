@@ -806,6 +806,21 @@
         .then(data => {
           if (data && data.ok) {
             cadreState.voterRecords = data.voterRecords || {};
+            if (data.claims && typeof data.claims === "object") {
+              Object.keys(data.claims).forEach(tid => {
+                const remoteC = data.claims[tid];
+                const localC = cadreState.claims[tid];
+                if (!localC || !localC.dirty) {
+                  cadreState.claims[tid] = {
+                    leader: remoteC.leader || "",
+                    guide: remoteC.guide || "",
+                    reroute: remoteC.reroute || { active: false },
+                    dirty: false,
+                    lastSync: remoteC.lastSync || "已同步試算表"
+                  };
+                }
+              });
+            }
             saveCadreStorage();
             renderTrips();
             renderAggregatedWishes();
@@ -1474,35 +1489,65 @@
         return;
       }
 
+      if (!CONFIG.VOTE_API_URL || !CONFIG.VOTE_API_URL.startsWith("http")) {
+        showToast("⚠️ 尚未設定 VOTE_API_URL");
+        return;
+      }
+
       isSubmitting = true;
-      const done = (synced) => {
+      const payload = JSON.stringify({ action: "claim", passcode: adminCodeVerified, cadreName, rows });
+
+      fetch(CONFIG.VOTE_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: payload
+      })
+      .then(res => res.json())
+      .then(result => {
         isSubmitting = false;
+        if (!result || !result.ok) {
+          showToast("❌ 後端寫入失敗：" + (result && result.error ? result.error : "請檢查 Apps Script"));
+          return;
+        }
         const syncTime = getShortTimeStr();
         TRIPS_DATA.forEach(t => {
           if (cadreState.claims[t.id]?.dirty) {
             cadreState.claims[t.id].dirty = false;
-            cadreState.claims[t.id].lastSync = synced ? `已於 ${syncTime} 寫入試算表` : `本機暫存 (${syncTime})`;
+            cadreState.claims[t.id].lastSync = `已於 ${syncTime} 寫入試算表`;
           }
         });
         Object.values(cadreState.wishClaims || {}).forEach(wc => { if (wc?.dirty) wc.dirty = false; });
         saveCadreStorage();
         renderTrips();
         renderAggregatedWishes();
-        showToast(synced ? `🎉 已寫入 ${rows.length} 筆紀錄至試算表！` : "⚠️ 尚未設定 VOTE_API_URL");
-      };
-
-      if (CONFIG.VOTE_API_URL && CONFIG.VOTE_API_URL.startsWith("http")) {
+        showToast(`🎉 已寫入 ${rows.length} 筆紀錄至試算表！`);
+        syncFromCloud(true);
+      })
+      .catch(() => {
         fetch(CONFIG.VOTE_API_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "claim", passcode: adminCodeVerified, cadreName, rows })
+          body: payload
         })
-        .then(() => done(true))
-        .catch(() => done(false));
-      } else {
-        done(false);
-      }
+        .then(() => {
+          isSubmitting = false;
+          const syncTime = getShortTimeStr();
+          TRIPS_DATA.forEach(t => {
+            if (cadreState.claims[t.id]?.dirty) {
+              cadreState.claims[t.id].dirty = false;
+              cadreState.claims[t.id].lastSync = `已送出 (${syncTime}，請核對試算表)`;
+            }
+          });
+          saveCadreStorage();
+          renderTrips();
+          showToast("⚠️ 已送出（瀏覽器未回傳狀態），請至試算表核對");
+        })
+        .catch(() => {
+          isSubmitting = false;
+          showToast("❌ 連線失敗，請檢查網路與部署網址");
+        });
+      });
     }
 
     function resetAllCadreData() {
