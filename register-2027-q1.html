@@ -18,6 +18,7 @@
       --text-sub: #5A6872;
       --border: #E5EAE6;
       --danger: #C53030;
+      --danger-soft: #FEF2F2;
       --shadow-sm: 0 2px 8px rgba(45, 90, 67, 0.04);
       --shadow-md: 0 8px 24px rgba(45, 90, 67, 0.06);
       --radius-xl: 20px;
@@ -25,10 +26,7 @@
       --radius-md: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -41,7 +39,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 幹部模式頂部橫幅 */
     .cadre-banner {
       display: none;
       background: linear-gradient(90deg, #7C2D12, #9A3412);
@@ -63,13 +60,8 @@
       flex-wrap: wrap;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px 14px 28px;
-    }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px 14px 28px; }
 
-    /* 質感白卡基礎樣式（比照入口網站） */
     .surface-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
@@ -79,7 +71,6 @@
       border: 1px solid rgba(45, 90, 67, 0.05);
     }
 
-    /* 1. 精緻手冊標頭卡（比照入口網站） */
     .org-hero-card {
       text-align: center;
       padding: 24px 14px 18px;
@@ -119,26 +110,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* 返回入口網站導覽列 */
-    .mode-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary-mid);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 14.5px;
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .mode-bar span { line-height: 1.35; }
-    .mode-bar .btn-sm { white-space: nowrap; flex-shrink: 0; margin-left: auto; }
-
-    /* 2. 篩選與搜尋區 */
     .filter-card { padding: 16px; }
     .pill-grid-2col {
       display: grid;
@@ -194,7 +165,6 @@
       pointer-events: none;
     }
 
-    /* 3. 行程卡片 */
     .toc-card {
       background: var(--bg-card);
       border-radius: var(--radius-xl);
@@ -209,10 +179,7 @@
       background: #FFFDFB;
       box-shadow: 0 8px 22px rgba(200, 109, 31, 0.12);
     }
-    .toc-card.closed-trip {
-      opacity: 0.68;
-      background: #FAFBFB;
-    }
+    .toc-card.closed-trip { opacity: 0.68; background: #FAFBFB; }
 
     .toc-top-bar {
       display: flex;
@@ -282,7 +249,6 @@
       line-height: 1.55;
     }
 
-    /* 動態狀態條 */
     .status-strip {
       border-radius: var(--radius-md);
       padding: 10px 12px;
@@ -323,7 +289,6 @@
     .st-cancelled  { background: #FEF2F2; color: #991B1B; border-left-color: #991B1B; }
     .st-draft      { background: #F4F8FE; color: #1E40AF; border-left-color: #3B82F6; }
 
-    /* 純淨嚮導列 */
     .guide-bar {
       display: flex;
       align-items: center;
@@ -353,19 +318,13 @@
       text-decoration: none;
     }
 
-    /* 單行雙按鈕 */
     .toc-btn-row {
       display: grid;
       grid-template-columns: 1fr 1.35fr;
       gap: 10px;
     }
-    .toc-btn-row .btn {
-      white-space: nowrap;
-      padding: 9px 10px;
-      font-size: 15px;
-    }
+    .toc-btn-row .btn { white-space: nowrap; padding: 9px 10px; font-size: 15px; }
 
-    /* 獨立內頁導覽 */
     .detail-nav-bar {
       display: flex;
       justify-content: space-between;
@@ -426,7 +385,6 @@
       color: var(--text-main);
     }
 
-    /* 通用按鈕與表單 */
     .btn {
       min-height: 44px;
       padding: 10px 16px;
@@ -446,11 +404,11 @@
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
     .btn-line { background: #06C755; color: #FFFFFF; }
     .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 14px; }
 
-    /* L2-1 分流提示框 */
     .profile-gate-box {
       background: var(--primary-soft);
       border: 1.5px solid #B7CCC1;
@@ -470,18 +428,10 @@
       gap: 10px;
       margin-top: 12px;
     }
-    @media (min-width: 540px) {
-      .gate-btn-grid { grid-template-columns: 1fr 1fr; }
-    }
+    @media (min-width: 540px) { .gate-btn-grid { grid-template-columns: 1fr 1fr; } }
 
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 14.5px;
-      margin-bottom: 5px;
-      color: var(--text-main);
-    }
-    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
+    label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; color: var(--text-main); }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="password"], select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -498,17 +448,12 @@
       border-color: var(--primary-mid);
       box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) {
       .form-grid { grid-template-columns: 1fr 1fr; }
       .form-span-2 { grid-column: span 2; }
     }
 
-    /* 簡填打勾區 */
     .quick-check-box {
       background: var(--bg-subtle);
       border: 1.5px solid #CBD5CF;
@@ -544,19 +489,12 @@
       color: #7F1D1D;
     }
     .check-label input[type="checkbox"], .risk-label input[type="checkbox"] {
-      width: 21px;
-      height: 21px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--primary);
+      width: 21px; height: 21px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary);
     }
 
-    /* 底部懸浮導航條 */
     .sticky-footer {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1.5px solid var(--border);
@@ -581,7 +519,6 @@
     .selected-counter { font-size: 15.5px; font-weight: 800; color: var(--primary); }
     .selected-counter span { color: var(--accent); font-size: 20px; }
 
-    /* 幹部模式 */
     .cadre-only { display: none; }
     body.cadre-mode .cadre-only { display: block; }
     body.cadre-mode .cadre-banner { display: block; }
@@ -593,8 +530,27 @@
       padding: 14px;
       margin-top: 12px;
     }
+    .code-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-badge {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .status-ok { background: var(--primary-soft); color: var(--primary-mid); }
+    .status-cancel { background: var(--danger-soft); color: var(--danger); }
 
-    /* 全屏感謝收據頁 */
     .receipt-screen {
       display: none;
       background: #FFFFFF;
@@ -606,15 +562,9 @@
       text-align: center;
     }
     .check-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--primary); color: #FFFFFF; font-size: 32px;
+      display: flex; align-items: center; justify-content: center;
       margin: 0 auto 14px auto;
     }
     .receipt-card {
@@ -635,22 +585,33 @@
       margin-top: 10px;
     }
 
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 3000;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
     .toast {
       position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #2D5A43;
-      color: #FFFFFF;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14.5px;
-      z-index: 2000;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      display: none;
-      max-width: 90%;
-      text-align: center;
+      top: 20px; left: 50%; transform: translateX(-50%);
+      background: #2D5A43; color: #FFFFFF;
+      padding: 11px 20px; border-radius: 999px;
+      font-weight: 700; font-size: 14.5px;
+      z-index: 4000; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      display: none; max-width: 90%; text-align: center;
     }
 
     footer {
@@ -663,26 +624,12 @@
 </head>
 <body>
 
-  <!-- 單一標準隱藏表單通道（嚴禁混用 fetch 造成重複寫入） -->
   <iframe name="hidden_reg_target" id="hidden_reg_target" style="display:none;"></iframe>
-  <form id="hiddenRegForm"
-        action="YOUR_GOOGLE_FORM_ACTION_URL"
-        method="POST"
-        target="hidden_reg_target"
-        style="display:none;">
-    <input type="hidden" name="entry.111111111" id="gf_name" />
-    <input type="hidden" name="entry.222222222" id="gf_phone" />
-    <input type="hidden" name="entry.333333333" id="gf_email" />
-    <input type="hidden" name="entry.444444444" id="gf_id_birth" />
-    <input type="hidden" name="entry.555555555" id="gf_pickup_meal" />
-    <input type="hidden" name="entry.666666666" id="gf_emergency" />
-    <input type="hidden" name="entry.777777777" id="gf_trips" />
-  </form>
 
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span>🛡️ 幹部狀態與正取名額管理模式（已驗證解鎖）</span>
+      <span id="cadreBannerLabel">🛡️ 幹部狀態與正取名額管理模式</span>
       <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友報名畫面</button>
     </div>
   </div>
@@ -709,26 +656,40 @@
     <!-- ==================== 主工作區 ==================== -->
     <div id="mainWorkspace">
 
-      <!-- 1. 精緻手冊標頭卡（連點主標題 5 下輸入驗證碼 2701 解鎖） -->
+      <!-- 1. 精緻手冊標頭卡（連點主標題 5 下輸入幹部驗證碼解鎖） -->
       <header class="surface-card org-hero-card">
         <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
         <h1 id="mainTitle">台南市永青山岳協會</h1>
         <div class="hero-subtitle">116年1-4月行程報名與狀態看板</div>
       </header>
 
-
-
       <!-- ==================== 幹部專屬控制台 ==================== -->
       <section class="surface-card cadre-only" id="cadreConsole">
         <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態與正取人數控制台</h2>
         <p style="margin-top:0;color:var(--text-sub);font-size:14.5px;">
-          可在此設定每個行程的<strong>報名狀態</strong>、<strong>正取人數上限（超過正取人數即自動轉為候補）</strong>、即時進度短語與 LINE 小群連結，修改後會自動同步至試算表。
+          可在此設定每個行程的<strong>報名狀態</strong>、<strong>正取人數上限（超過自動轉為候補）</strong>、即時進度短語與 LINE 臨時小群連結，修改後會自動同步至試算表。
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn btn-accent" onclick="copyTripsDataCode()">📋 一鍵複製最新 TRIPS_DATA 設定碼</button>
-          <button class="btn btn-primary" onclick="copyLinePromoText()">📢 複製 LINE 群組招生造勢公告</button>
+          <button class="btn btn-accent btn-sm" onclick="copyTripsDataCode()">📋 複製最新 TRIPS_DATA 設定碼</button>
+          <button class="btn btn-primary btn-sm" onclick="copyLinePromoText()">📢 複製 LINE 招生公告</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleCadreCodesPanel()">🔑 幹部驗證碼管理</button>
           <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
         </div>
+
+        <!-- 多筆幹部驗證碼管理區（同步 AdminCodes 分頁） -->
+        <div id="cadreCodesPanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
+          <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理（多組設定）</h3>
+          <p style="margin:0 0 10px 0;font-size:13.5px;color:var(--text-sub);">
+            同步寫入試算表 <code>AdminCodes</code> 分頁（預設含「莊志乾／Address@1149」與「幹部共用／2701」），可隨時新增、啟用／停用或刪除。
+          </p>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <input type="text" id="newCodeLabel" placeholder="幹部姓名／名稱（例：莊志乾）" />
+            <input type="text" id="newCodeValue" placeholder="驗證碼（例：Address@1149）" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
+          <div id="adminCodesList" style="margin-top:10px;"></div>
+        </div>
+
         <div id="codeExportBox" style="display:none;margin-top:12px;">
           <label>已複製到剪貼簿（覆蓋 HTML 內的 let TRIPS_DATA = ... 即可）：</label>
           <textarea id="codeExportText" style="min-height:110px;" readonly></textarea>
@@ -769,7 +730,6 @@
       <section class="surface-card member-only" id="memberProfileSection">
         <h2 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">📝 確認報名與送出</h2>
 
-        <!-- 第一步：提示是否已填過個人基本資料 -->
         <div class="profile-gate-box">
           <div class="profile-gate-title">🔍 送出前請確認：您是否填寫過協會【個人基本資料】？</div>
           <div style="font-size:14px;color:var(--text-main);">
@@ -786,7 +746,6 @@
           </div>
         </div>
 
-        <!-- 第二步：已填過個資 → 僅簡填確認勾選＋一個備註欄位（搭配隱形記憶之身分核對） -->
         <div id="quickSubmitArea" style="display:none;">
           <div class="form-grid" style="margin-bottom:12px;">
             <div>
@@ -837,12 +796,25 @@
       </div>
 
       <footer>
-        © 台南市永青山岳協會｜南市府社字第558號立案證書<br>
+        © 台南市永青山岳協會<br>
         116年1-4月行程報名與狀態看板
       </footer>
 
     </div>
 
+  </div>
+
+  <!-- 幹部驗證碼 Modal -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以解鎖管理模式。</p>
+      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="32" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adminAuthBtn" onclick="confirmAdminAuth()">驗證解鎖</button>
+      </div>
+    </div>
   </div>
 
   <!-- 底部懸浮導航列 -->
@@ -853,27 +825,16 @@
     </div>
   </div>
 
-  <!-- 輕量提示氣泡 -->
   <div class="toast" id="toastMsg"></div>
 
   <script>
     const CONFIG = {
-      CADRE_PASSCODE: "2701",
       PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/",
       STATUS_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
       L2_1_PROFILE_URL: "https://yongqing-tainan.github.io/yongqing-2027/member-profile.html",
-      ENABLE_GOOGLE_FORM: false,
-      GOOGLE_FORM_ACTION: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
-      ENTRY_NAME: "entry.111111111",
-      ENTRY_PHONE: "entry.222222222",
-      ENTRY_EMAIL: "entry.333333333",
-      ENTRY_ID_BIRTH: "entry.444444444",
-      ENTRY_PICKUP_MEAL: "entry.555555555",
-      ENTRY_EMERGENCY: "entry.666666666",
-      ENTRY_TRIPS: "entry.777777777",
-      STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v12",
-      STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v12",
-      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v12"
+      STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v13",
+      STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v13",
+      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v13"
     };
 
     const STATUS_MAP = {
@@ -887,6 +848,7 @@
       draft:      { label: "⏳ 籌備中暫不開放", css: "st-draft", lockSelect: true }
     };
 
+    // 嚮導欄位已比照 trip-guidebook.html 與行程表左下角「嚮導」格校正
     let TRIPS_DATA = [
       {
         id: "R01",
@@ -926,7 +888,7 @@
         elevationGain: "約 +520m / -520m",
         maxAltitude: "1,170 公尺",
         duration: "約 3.5–4 小時",
-        guideName: "郭靜儒、許淑芳",
+        guideName: "許昆山",
         guidePhone: "0938-090-600",
         feeShort: "大巴 550 元",
         fee: "大巴 550 元（均含 200 萬元活動意外險）",
@@ -952,7 +914,7 @@
         elevationGain: "約 +780m / -780m",
         maxAltitude: "1,367 公尺",
         duration: "約 5–6 小時",
-        guideName: "許淑芳、湯盛驊",
+        guideName: "黃培馨",
         guidePhone: "0915-981-077",
         feeShort: "大巴 550 元",
         fee: "大巴 550 元（均含 200 萬元活動意外險）",
@@ -978,7 +940,7 @@
         elevationGain: "約 +850m / -820m",
         maxAltitude: "730 公尺",
         duration: "約 5.5–6.5 小時",
-        guideName: "黃淑珠、莊志乾",
+        guideName: "沈良世",
         guidePhone: "0919-115-009",
         feeShort: "大巴 500 元",
         fee: "大巴 500 元（均含 200 萬元活動意外險）",
@@ -1004,7 +966,7 @@
         elevationGain: "約 +1,350m / -1,350m",
         maxAltitude: "1,490 公尺",
         duration: "約 7.5–8.5 小時",
-        guideName: "黃培馨、湯盛驊",
+        guideName: "莊志乾",
         guidePhone: "0939-938-955",
         feeShort: "大巴 550 元",
         fee: "大巴 550 元（均含 200 萬元活動意外險）",
@@ -1056,7 +1018,7 @@
         elevationGain: "約 +630m / -630m",
         maxAltitude: "3,239 公尺",
         duration: "約 5–6 小時",
-        guideName: "郭靜儒、湯盛驊",
+        guideName: "黃培馨",
         guidePhone: "0915-981-077",
         feeShort: "大巴 750 元",
         fee: "大巴 750 元（均含 200 萬元活動意外險）",
@@ -1285,10 +1247,11 @@
     let selectedTripIds = [];
     let titleClickCount = 0;
     let titleClickTimer = null;
+    let adminCodeVerified = "";
+    let adminCodesList = [];
     let isSubmitting = false;
     let isReceiptShowing = false;
 
-    // 判斷某行程是否已超過正取名額（自動轉候補）
     function isTripFullToWaitlist(trip) {
       const max = Number(trip.maxSeats) || 0;
       const cur = Number(trip.currentCount) || 0;
@@ -1300,6 +1263,21 @@
       if (["full", "closed", "cancelled", "draft"].includes(rawKey)) return rawKey;
       if (isTripFullToWaitlist(trip)) return "waitlist";
       return STATUS_MAP[rawKey] ? rawKey : "recruiting";
+    }
+
+    // 防呆清理：避免試算表欄位錯位時把狀態代碼 (recruiting) 塞進 liveNote，或把中文短語塞進 lineGroupUrl
+    function sanitizeRemoteLiveNote(val) {
+      const s = String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+      if (!s) return "";
+      if (STATUS_MAP[s.toLowerCase()]) return "";
+      return s;
+    }
+
+    function sanitizeRemoteLineUrl(val) {
+      const s = String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+      if (!s) return "";
+      if (!/^https?:\/\//i.test(s)) return "";
+      return s;
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1326,11 +1304,21 @@
                 changed = true;
               }
               if (r.liveNote !== undefined) {
-                t.liveNote = String(r.liveNote || "");
+                const cleanNote = sanitizeRemoteLiveNote(r.liveNote);
+                if (cleanNote !== "") {
+                  t.liveNote = cleanNote;
+                } else if (STATUS_MAP[String(r.liveNote || "").trim().toLowerCase()]) {
+                  t.liveNote = "";
+                }
                 changed = true;
               }
               if (r.lineGroupUrl !== undefined) {
-                t.lineGroupUrl = String(r.lineGroupUrl || "");
+                const cleanUrl = sanitizeRemoteLineUrl(r.lineGroupUrl);
+                if (cleanUrl !== "") {
+                  t.lineGroupUrl = cleanUrl;
+                } else {
+                  t.lineGroupUrl = "";
+                }
                 changed = true;
               }
               if (r.maxSeats !== undefined && r.maxSeats !== "") {
@@ -1343,9 +1331,7 @@
               }
             }
           });
-          if (changed) {
-            localStorage.removeItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
-          }
+          if (changed) localStorage.removeItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
           selectedTripIds = selectedTripIds.filter(id => {
             const t = TRIPS_DATA.find(item => item.id === id);
             return t && !STATUS_MAP[getEffectiveStatusKey(t)]?.lockSelect;
@@ -1429,12 +1415,7 @@
 
     function goToL2Profile() {
       saveSelectedTrips();
-      const targetUrl = CONFIG.L2_1_PROFILE_URL;
-      if (!targetUrl || targetUrl.includes("YOUR_L2_1_MEMBER_PROFILE_FORM")) {
-        showToast("ℹ️ 尚未綁定山友基本資料表單網址，請幹部於 CONFIG 區填入！");
-        return;
-      }
-      window.open(targetUrl, "_blank", "noopener");
+      window.open(CONFIG.L2_1_PROFILE_URL, "_blank", "noopener");
       showToast("↗ 已開啟【山友基本資料新增與維護】，填寫完成後請回來點「✅ 已填過」送出！");
     }
 
@@ -1457,14 +1438,10 @@
       const target = document.getElementById("memberProfileSection");
       const footer = document.getElementById("stickyFooter");
       if (!target || !footer || !("IntersectionObserver" in window)) return;
-
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting || isReceiptShowing) {
-            footer.classList.add("hidden-by-scroll");
-          } else {
-            footer.classList.remove("hidden-by-scroll");
-          }
+          if (entry.isIntersecting || isReceiptShowing) footer.classList.add("hidden-by-scroll");
+          else footer.classList.remove("hidden-by-scroll");
         });
       }, { threshold: 0.1 });
       observer.observe(target);
@@ -1507,13 +1484,9 @@
         const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
         let regBtnText = "🤍 勾選報名";
-        if (isClosed) {
-          regBtnText = getClosedBtnText(stKey);
-        } else if (stKey === "waitlist") {
-          regBtnText = isSelected ? "🟡 已選候補" : "🟡 登記候補";
-        } else if (isSelected) {
-          regBtnText = "✅ 已選報名";
-        }
+        if (isClosed) regBtnText = getClosedBtnText(stKey);
+        else if (stKey === "waitlist") regBtnText = isSelected ? "🟡 已選候補" : "🟡 登記候補";
+        else if (isSelected) regBtnText = "✅ 已選報名";
 
         const quotaBadge = trip.maxSeats > 0
           ? `<span class="quota-chip">👥 正取 ${Number(trip.maxSeats)} 人</span>`
@@ -1571,15 +1544,15 @@
                 </div>
                 <div>
                   <label>正取人數上限（超過自動轉候補）</label>
-                  <input type="number" min="1" max="200" value="${Number(trip.maxSeats) || 43}" oninput="updateTripField('${trip.id}', 'maxSeats', this.value)" />
+                  <input type="number" min="1" max="200" value="${Number(trip.maxSeats) || 43}" onchange="updateTripField('${trip.id}', 'maxSeats', this.value)" />
                 </div>
                 <div class="form-span-2">
                   <label>即時進度短語</label>
-                  <input type="text" value="${escapeHTML(trip.liveNote)}" placeholder="例：目前24人，再6人車上退差額！" oninput="updateTripField('${trip.id}', 'liveNote', this.value)" />
+                  <input type="text" value="${escapeHTML(trip.liveNote)}" placeholder="例：目前24人，再6人車上退差額！" onchange="updateTripField('${trip.id}', 'liveNote', this.value)" />
                 </div>
                 <div class="form-span-2">
                   <label>LINE 臨時小群邀請連結</label>
-                  <input type="text" value="${escapeHTML(trip.lineGroupUrl)}" placeholder="貼上 https://line.me/ti/g/... 網址" oninput="updateTripField('${trip.id}', 'lineGroupUrl', this.value)" />
+                  <input type="text" value="${escapeHTML(trip.lineGroupUrl)}" placeholder="貼上 https://line.me/ti/g/... 網址" onchange="updateTripField('${trip.id}', 'lineGroupUrl', this.value)" />
                 </div>
               </div>
             </div>
@@ -1723,7 +1696,6 @@
     function toggleSelectTrip(tripId) {
       const trip = TRIPS_DATA.find(t => t.id === tripId);
       if (!trip || STATUS_MAP[getEffectiveStatusKey(trip)]?.lockSelect) return;
-
       const idx = selectedTripIds.indexOf(tripId);
       if (idx > -1) {
         selectedTripIds.splice(idx, 1);
@@ -1737,11 +1709,8 @@
       }
       saveSelectedTrips();
       updateSelectedCounter();
-      if (document.getElementById("detailView").style.display === "block") {
-        renderDetailPage();
-      } else {
-        renderTocList();
-      }
+      if (document.getElementById("detailView").style.display === "block") renderDetailPage();
+      else renderTocList();
     }
 
     function updateSelectedCounter() {
@@ -1798,9 +1767,7 @@
       submitBtn.textContent = "⏳ 正在傳送報名資料並觸發確認信...";
 
       const lineLinksText = chosenTrips.map(t => {
-        if (t.lineGroupUrl) {
-          return `• [${t.id}] ${t.title}：${t.lineGroupUrl}`;
-        }
+        if (t.lineGroupUrl) return `• [${t.id}] ${t.title}：${t.lineGroupUrl}`;
         return `• [${t.id}] ${t.title}：（LINE 臨時小群建群後將於大群通知）`;
       }).join("\n");
 
@@ -1844,27 +1811,19 @@
         showToast("🎉 報名已送出，確認信將寄至您的信箱！");
       };
 
-      if (CONFIG.STATUS_API_URL && CONFIG.STATUS_API_URL.startsWith("http")) {
-        fetch(CONFIG.STATUS_API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "register",
-            name: name,
-            phone: phone,
-            email: email,
-            profileConfirmed: profileConfirmed,
-            note: note,
-            tripsSummary: tripSummaryForSheet,
-            lineLinksText: lineLinksText
-          })
+      fetch(CONFIG.STATUS_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "register",
+          name, phone, email, profileConfirmed, note,
+          tripsSummary: tripSummaryForSheet,
+          lineLinksText
         })
-        .then(() => finishReceipt(true))
-        .catch(() => finishReceipt(false));
-      } else {
-        setTimeout(() => finishReceipt(false), 600);
-      }
+      })
+      .then(() => finishReceipt(true))
+      .catch(() => finishReceipt(false));
     }
 
     function returnToEditForm() {
@@ -1875,6 +1834,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // ==================== 幹部驗證（支援多筆驗證碼，比照 registration-history） ====================
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
@@ -1882,15 +1842,53 @@
       titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
       if (titleClickCount >= 5) {
         titleClickCount = 0;
-        const code = prompt("🔒 請輸入幹部管理驗證碼：");
-        if (code === null) return;
-        if (code.trim() === CONFIG.CADRE_PASSCODE) {
-          enterCadreMode();
-        } else {
-          showToast("❌ 驗證碼錯誤，無法進入幹部管理模式");
-        }
+        openAdminAuthModal();
       }
     });
+
+    function openAdminAuthModal() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminAuthModal").style.display = "flex";
+      setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById("adminAuthModal").style.display = "none";
+    }
+
+    async function confirmAdminAuth() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (!code) { showToast("⚠️ 請輸入驗證碼！"); return; }
+
+      const btn = document.getElementById("adminAuthBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 驗證中...";
+
+      try {
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: code })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "驗證碼錯誤"));
+          return;
+        }
+        adminCodeVerified = code;
+        adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        const matched = adminCodesList.find(c => c.active && c.code === code);
+        document.getElementById("cadreBannerLabel").textContent =
+          `🛡️ 幹部管理模式（${matched ? matched.label : "已驗證"}）`;
+        closeAdminAuthModal();
+        enterCadreMode();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請確認 GAS 後端已更新並重新部署");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "驗證解鎖";
+      }
+    }
 
     function enterCadreMode() {
       document.body.classList.add("cadre-mode");
@@ -1898,14 +1896,125 @@
       document.getElementById("receiptScreen").style.display = "none";
       document.getElementById("mainWorkspace").style.display = "block";
       showTocView();
+      renderAdminCodes();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("🛡️ 驗證通過！已進入幹部狀態與正取人數管理模式");
+      showToast("🛡️ 驗證通過！已進入幹部管理模式");
     }
 
     function exitCadreMode() {
       document.body.classList.remove("cadre-mode");
+      adminCodeVerified = "";
+      document.getElementById("cadreCodesPanel").style.display = "none";
       renderTocList();
       showToast("已切換回山友報名畫面");
+    }
+
+    function toggleCadreCodesPanel() {
+      const panel = document.getElementById("cadreCodesPanel");
+      const open = panel.style.display === "none";
+      panel.style.display = open ? "block" : "none";
+      if (open) loadAdminCodes();
+    }
+
+    async function loadAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">載入驗證碼中...</div>`;
+      try {
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          box.innerHTML = `<div style="font-size:13px;color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`;
+          return;
+        }
+        adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        renderAdminCodes();
+      } catch (err) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請確認 GAS 已更新並部署</div>`;
+      }
+    }
+
+    function renderAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      if (!box) return;
+      if (adminCodesList.length === 0) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
+        return;
+      }
+      box.innerHTML = adminCodesList.map(c => `
+        <div class="code-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
+          <div>
+            <strong>${escapeHTML(c.label)}</strong>
+            <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}" style="margin-left:6px;">${c.active ? '啟用中' : '已停用'}</span>
+            <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">驗證碼：<code>${escapeHTML(c.code)}</code></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">
+              ${c.active ? '⏸ 停用' : '▶ 啟用'}
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
+              🗑️ 刪除
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function addAdminCode() {
+      const label = document.getElementById("newCodeLabel").value.trim();
+      const code = document.getElementById("newCodeValue").value.trim();
+      if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
+      try {
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "新增失敗")); return; }
+        document.getElementById("newCodeLabel").value = "";
+        document.getElementById("newCodeValue").value = "";
+        showToast("✅ 已新增幹部驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function toggleAdminCode(rowIndex, nextActive) {
+      try {
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active: nextActive })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "更新失敗")); return; }
+        showToast(nextActive ? "✅ 已啟用該驗證碼" : "⏸ 已停用該驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function deleteAdminCode(rowIndex, label) {
+      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
+      try {
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
+        showToast("🗑️ 已刪除驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
     }
 
     function updateTripField(tripId, field, value) {
@@ -1923,25 +2032,24 @@
       saveCadreStatusOverrides();
       if (field === "status") renderTocList();
 
-      if (CONFIG.STATUS_API_URL && CONFIG.STATUS_API_URL.startsWith("http")) {
-        fetch(CONFIG.STATUS_API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            passcode: CONFIG.CADRE_PASSCODE,
-            id: tripId,
-            field: field,
-            value: String(cleanValue)
-          })
+      fetch(CONFIG.STATUS_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          passcode: adminCodeVerified,
+          adminCode: adminCodeVerified,
+          id: tripId,
+          field,
+          value: String(cleanValue)
         })
-        .then(() => {
-          showToast(`☁️ 已送出更新至試算表（${tripId} ${field === "maxSeats" ? "正取 " + cleanValue + " 人" : ""}）`);
-        })
-        .catch(() => {
-          showToast("⚠️ 無法連線至試算表 API，請確認網路與部署狀態");
-        });
-      }
+      })
+      .then(() => {
+        showToast(`☁️ 已送出更新至試算表（${tripId}）`);
+      })
+      .catch(() => {
+        showToast("⚠️ 無法連線至試算表 API，請確認網路與部署狀態");
+      });
     }
 
     function copyTripsDataCode() {
@@ -1980,9 +2088,7 @@
     function copyToClipboard(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
+      } else fallbackCopy(text, successMsg);
     }
 
     function fallbackCopy(text, successMsg) {
