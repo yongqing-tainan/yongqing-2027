@@ -171,6 +171,8 @@
     }
 
     /* 後台編修面板 */
+    .admin-only { display: none; }
+    body.admin-mode .admin-only { display: inline-flex; }
     .admin-banner {
       display: none;
       background: linear-gradient(90deg, #7C2D12, #9A3412);
@@ -370,7 +372,7 @@
     .news-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
     .news-desc { font-size: 14px; color: var(--text-sub); margin-top: 3px; white-space: pre-line; }
 
-    /* 活動回顧（年份篩選 + 縮圖） */
+    /* 活動回顧（比照安全宣導精簡縮圖卡片） */
     .year-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -395,10 +397,10 @@
     }
     .review-card {
       background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      border: 1.5px solid #D1DDD6;
       border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
     .review-header {
       display: flex;
@@ -408,9 +410,9 @@
       flex-wrap: wrap;
       margin-bottom: 6px;
     }
-    .review-title { font-size: 16.5px; font-weight: 900; color: var(--primary); }
+    .review-title { font-size: 15.5px; font-weight: 900; color: var(--primary); }
     .review-date {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       background: #FFFFFF;
       color: var(--text-sub);
@@ -418,11 +420,11 @@
       border-radius: 999px;
       border: 1px solid var(--border);
     }
-    .review-desc { font-size: 14px; color: var(--text-sub); margin: 0 0 10px 0; white-space: pre-line; }
+    .review-desc { font-size: 13.5px; color: var(--text-sub); margin: 0 0 8px 0; white-space: pre-line; }
     .thumb-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     .thumb-box {
       position: relative;
@@ -583,8 +585,9 @@
     <div class="admin-banner" id="adminBanner">
       <div class="admin-banner-inner">
         <span id="adminBannerLabel">🛡️ 幹部內容編修模式（已驗證解鎖）</span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-sm btn-outline" onclick="exportPortalConfigJSON()">📋 匯出設定 JSON</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline" onclick="syncPortalFromCloud()">🔄 同步雲端</button>
+          <button class="btn btn-sm btn-outline" onclick="exportPortalConfigJSON()">📋 匯出 JSON</button>
           <button class="btn btn-sm btn-outline" onclick="exitAdminMode()">退出後台</button>
         </div>
       </div>
@@ -605,31 +608,31 @@
         <div class="form-grid cols-2">
           <div>
             <label for="revYear">年份</label>
-            <input type="text" id="revYear" value="2026" placeholder="例：2026" />
+            <input type="text" id="revYear" value="2027" placeholder="例：2027" />
           </div>
           <div>
             <label for="revDate">日期區間</label>
-            <input type="text" id="revDate" placeholder="例：2026/12/06" />
+            <input type="text" id="revDate" placeholder="例：2027/01/03" />
           </div>
           <div class="form-span-2">
-            <label for="revTitle">行程名稱 *</label>
-            <input type="text" id="revTitle" placeholder="例：南大武山縱走" />
+            <label for="revTitle">行程抬頭 *</label>
+            <input type="text" id="revTitle" placeholder="例：郡大山單攻" />
           </div>
           <div class="form-span-2">
-            <label for="revDesc">文字說明區（留白則不呈現）</label>
-            <textarea id="revDesc" placeholder="輸入回顧文字說明..."></textarea>
+            <label for="revDesc">行程說明（留白則不呈現）</label>
+            <textarea id="revDesc" placeholder="輸入行程回顧說明..."></textarea>
           </div>
           <div class="form-span-2">
-            <label for="revPhotos">照片檔案 ID 或網址（每行一筆，留白則不呈現；LINE 皆轉為 lh3 直連）</label>
-            <textarea id="revPhotos" placeholder="1kX0b7r-oqCZpimkSRy78qjaTum4KaNwm"></textarea>
+            <label for="revPhotos">照片檔案 ID 或網址（每行一筆，留白則不呈現）</label>
+            <textarea id="revPhotos" placeholder="每行貼上一筆 Google Drive 圖片 ID 或網址"></textarea>
           </div>
           <div class="form-span-2">
             <label for="revAlbumUrl">雲端資料夾／相簿連結（選填）</label>
-            <input type="text" id="revAlbumUrl" placeholder="https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV" />
+            <input type="text" id="revAlbumUrl" placeholder="https://drive.google.com/drive/folders/..." />
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button class="btn btn-accent btn-sm" onclick="saveReviewItem()">💾 儲存行程回顧</button>
+          <button class="btn btn-accent btn-sm" onclick="saveReviewItem()">💾 儲存並寫入雲端試算表</button>
           <button class="btn btn-outline btn-sm" onclick="resetReviewForm()">清空表單</button>
         </div>
         <div id="adminReviewsList" style="margin-top:12px;"></div>
@@ -656,16 +659,16 @@
           <div><label for="stat3Num">數據 3 數值</label><input type="text" id="stat3Num" /></div>
           <div><label for="stat3Label">數據 3 標題</label><input type="text" id="stat3Label" /></div>
         </div>
-        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveAboutData()">💾 儲存介紹內容</button>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveAboutData()">💾 儲存並寫入雲端試算表</button>
       </div>
 
       <!-- 編修：公告 -->
       <div id="adminSub-news" style="display:none;">
-        <h3 style="margin:0 0 10px;color:var(--primary);">📢 新增／修改公告</h3>
+        <h3 style="margin:0 0 10px;color:var(--primary);" id="newsFormTitle">📢 新增／修改公告</h3>
         <div class="form-grid cols-2">
           <div><label for="newsDate">日期</label><input type="text" id="newsDate" placeholder="2026/12/20" /></div>
           <div>
-            <label for="newsTag">標籤樣式</label>
+            <label for="newsTagStyle">標籤樣式</label>
             <select id="newsTagStyle">
               <option value="">暖橘標籤</option>
               <option value="green">深森綠標籤</option>
@@ -676,7 +679,7 @@
           <div class="form-span-2"><label for="newsDesc">公告說明</label><textarea id="newsDesc"></textarea></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-accent btn-sm" onclick="saveNewsItem()">💾 儲存公告</button>
+          <button class="btn btn-accent btn-sm" onclick="saveNewsItem()">💾 儲存並寫入雲端試算表</button>
           <button class="btn btn-outline btn-sm" onclick="resetNewsForm()">清空</button>
         </div>
         <div id="adminNewsList" style="margin-top:12px;"></div>
@@ -684,14 +687,14 @@
 
       <!-- 編修：安全 -->
       <div id="adminSub-safety" style="display:none;">
-        <h3 style="margin:0 0 10px;color:var(--primary);">🛡️ 新增／修改安全宣導圖卡</h3>
+        <h3 style="margin:0 0 10px;color:var(--primary);" id="safetyFormTitle">🛡️ 新增／修改安全宣導圖卡</h3>
         <div class="form-grid cols-2">
           <div><label for="safeTitle">宣導抬頭 *</label><input type="text" id="safeTitle" /></div>
           <div><label for="safeFileId">Google 圖片 ID 或網址</label><input type="text" id="safeFileId" /></div>
           <div class="form-span-2"><label for="safeDesc">文字說明區</label><textarea id="safeDesc"></textarea></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-accent btn-sm" onclick="saveSafetyItem()">💾 儲存安全宣導</button>
+          <button class="btn btn-accent btn-sm" onclick="saveSafetyItem()">💾 儲存並寫入雲端試算表</button>
           <button class="btn btn-outline btn-sm" onclick="resetSafetyForm()">清空</button>
         </div>
         <div id="adminSafetyList" style="margin-top:12px;"></div>
@@ -775,28 +778,40 @@
 
     <!-- 分頁 2：基本介紹 -->
     <section class="surface-card tab-panel" id="tab-about">
-      <h2 class="section-title">🏛️ 協會基本介紹</h2>
+      <h2 class="section-title">
+        <span>🏛️ 協會基本介紹</span>
+        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('about')">✏️ 管理介紹</button>
+      </h2>
       <div id="aboutContainer"></div>
     </section>
 
     <!-- 分頁 3：即時活動與訊息公告 -->
     <section class="surface-card tab-panel" id="tab-news">
-      <h2 class="section-title">📢 即時活動與訊息公告</h2>
+      <h2 class="section-title">
+        <span>📢 即時活動與訊息公告</span>
+        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('news')">➕ 管理公告</button>
+      </h2>
       <div id="newsContainer"></div>
     </section>
 
     <!-- 分頁 4：活動回顧（依年份分類 + Google 雲端縮圖） -->
     <section class="surface-card tab-panel" id="tab-reviews">
-      <h2 class="section-title">📸 活動回顧（歷年精選）</h2>
+      <h2 class="section-title">
+        <span>📸 活動回顧（歷年精選）</span>
+        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('reviews')">➕ 管理回顧</button>
+      </h2>
       <div class="year-tabs" id="yearTabs"></div>
       <div id="reviewsContainer"></div>
     </section>
 
     <!-- 分頁 5：登山活動安全宣導（精簡縮圖＋抬頭＋文字說明） -->
     <section class="surface-card tab-panel" id="tab-safety">
-      <h2 class="section-title">🛡️ 登山活動安全宣導</h2>
+      <h2 class="section-title">
+        <span>🛡️ 登山活動安全宣導</span>
+        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('safety')">➕ 管理安全宣導</button>
+      </h2>
       <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
-        點擊任一宣導圖卡即可放大檢視完整內容（LINE 內建瀏覽器可順暢開啟）。
+        點擊任一宣導圖卡即可放大檢視完整內容。
       </p>
       <div class="safety-grid" id="safetyContainer"></div>
     </section>
@@ -811,7 +826,7 @@
   <div class="modal-overlay" id="adminAuthModal">
     <div class="modal-box">
       <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
-      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以解鎖首頁內容編修模式。</p>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以解鎖首頁內容管理模式。</p>
       <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="32" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
@@ -831,17 +846,20 @@
 
   <script>
     const PORTAL_CONFIG = {
+      // 請將「首頁內容管理 Google 試算表（portal-api.gs）」部署完成的 Web App 網址貼於下方
+      NEWS_API_URL: "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec",
+      // 幹部驗證碼共用 116年1-4月行程狀態控管表 API（AdminCodes 分頁）
       AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
       DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV",
-      STORAGE_KEY: "yq_portal_home_v2"
+      STORAGE_KEY: "yq_portal_home_v3"
     };
 
     const DEFAULT_ABOUT = {
-      p1: "台南市永青山岳協會成立於中華民國 88 年 1 月 3 日（南市府社字第 558 號立案證書），是一群熱愛山林、重視安全與團隊互助的山友所組成的在地非營利登山社團。",
+      p1: "台南市永青山岳協會成立於中華民國 88 年 1 月 3 日，是一群熱愛山林、重視安全與團隊互助的山友所組成的在地非營利登山社團。",
       p2: "協會行程涵蓋入門郊山／聯誼、台灣小百岳集章、中級山健腳縱走至百岳與多日高山縱走，每團皆由具備經驗之嚮導帶隊，並落實行前評估與活動意外／高山保險制度，陪伴山友安全走進台灣山林。",
       stats: [
         { num: "1999年", label: "創會成立" },
-        { num: "第558號", label: "立案證書" },
+        { num: "在地社團", label: "團隊互助" },
         { num: "200萬", label: "意外/高山險" }
       ]
     };
@@ -870,24 +888,225 @@
       }
     ];
 
+    // 已完整匯入 Google Drive 資料夾內的 18 筆真實行程與照片（LINE 直連格式）
     const DEFAULT_REVIEWS = [
       {
-        year: "2026",
-        date: "2026/12/20",
-        title: "2026 雲端行程精選資料夾",
-        desc: "已同步匯入協會 Google 雲端資料夾行程紀錄，點擊下方縮圖或資料夾連結即可查看。",
-        photos: ["1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV"],
-        albumUrl: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV"
+            "year": "2026",
+            "date": "2026/01/04",
+            "title": "鳴海四山",
+            "desc": "",
+            "photos": [
+                  "1nC6VeYYKBJYkSdqQ8kqJGzyTyhrs0ZuT",
+                  "1pPrpdT_E0AefkeVPH2wYKIu881nKiheV",
+                  "1yQ1hL5_VupCa4MbU4KIlpB9UziK80siU"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/13Os0EJqmcsn1fG_y_vm3qjechUIFfy8b"
       },
       {
-        year: "2026",
-        date: "2026/12",
-        title: "2026 年度山域精選回顧",
-        desc: "完成多場百岳、中級山與小百岳路線，感謝幹部與嚮導群陪伴山友平安登頂。",
-        photos: [],
-        albumUrl: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV"
+            "year": "2026",
+            "date": "2026/02/01",
+            "title": "三寶山走鳳凰瀑布",
+            "desc": "",
+            "photos": [
+                  "1aYl_0OttMH2ZNWCitB0307Hx954rSdtj",
+                  "16h79NPir5PUJl4ZBY3KcxufT7O8DbvPW",
+                  "1iHcuODfb-Adto_6F8VwZImYCMIVit9Zd"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/175InFafyeQ1mz59NV9bV7ASmk7Bpb1SU"
+      },
+      {
+            "year": "2026",
+            "date": "2026/02/08",
+            "title": "里龍山",
+            "desc": "",
+            "photos": [
+                  "14G2mVE9lXiSzwMAxPzquGc-b2iXp6UBg",
+                  "1SwwsvzQMnI-QS28Y70142MJRbCmnrgMH",
+                  "1QMd26fNMIcCu2vG6kQIQ35gRCiy5u6OO"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1nHW9hz-IyEMs1twp3RTRAjsHIE2w_Qb1"
+      },
+      {
+            "year": "2026",
+            "date": "2026/02/22",
+            "title": "三竹縱走",
+            "desc": "",
+            "photos": [
+                  "1BdRl0zPLr3aiOYMW70VQ3EnqC_kukYd5",
+                  "1NUhEom8QeI0z8FaVavsHgUx2pE31wgaF",
+                  "11X3-b9CIdLtKWEaCCllHhSDTvU6LsDmH"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1znoWdM0zjv4W7IlDYY4K4DSKVtisLOcz"
+      },
+      {
+            "year": "2026",
+            "date": "2026/02/28",
+            "title": "屯子山",
+            "desc": "",
+            "photos": [
+                  "1v1E53b1wTtM5a8KJAgMeGBLMLXRwipet",
+                  "1J6arof92_DKn3hZyWw-RXNokNENR-_1t",
+                  "1FmYq1FaqFaaHSasENvs2vhgKhiyEAhlt"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1jw7aAcX7xY7Nt6KfkzeuuqwHMiq4SPD8"
+      },
+      {
+            "year": "2026",
+            "date": "2026/03/08",
+            "title": "仙神縱走",
+            "desc": "",
+            "photos": [
+                  "1HjsKjoCxZ7rc_3ca5eo1kFYhmra00_Dl",
+                  "1LvKM-MQUyqxJh3lJVhSUmzkFrezVIjxV",
+                  "1tPqHPTaoC3ujzuN9TMf5ZzAnCFqBMQ8q"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1ei_gzLhe1jMVSXByLQ09XVYmQdqGqwWQ"
+      },
+      {
+            "year": "2026",
+            "date": "2026/03/22",
+            "title": "烏東縱走",
+            "desc": "",
+            "photos": [
+                  "1EkAG8I6D2f0lgben5sX3cbadgxi2XIjf",
+                  "1C3v-CLtUIo5qV1pjHQJ_Su69IKrwx4yu",
+                  "1rOqhqdhH4w8nArljbLQ0uPe5Evlhc4uu"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1oCiaUCzs_vOjsE6LrOwvrpOzyHsWphXw"
+      },
+      {
+            "year": "2026",
+            "date": "2026/03/29",
+            "title": "松鶴上八仙",
+            "desc": "",
+            "photos": [
+                  "1ZDTaMOAGIIwBheJ5HI4qzmE5r0nMEHq0",
+                  "1mR8mtoeRIq55DKo8AHJ8XaTfpmLOioA5",
+                  "19FkCqnThxy-_QNqqsIijdi0F0w4eK1Uu"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/10tx0OTa6W092dfwWMU31SZTpTKunOXtF"
+      },
+      {
+            "year": "2026",
+            "date": "2026/04/26",
+            "title": "三員縱走",
+            "desc": "",
+            "photos": [
+                  "17cMARUrctLdjmzMoPKxgETN-FTqONeQE",
+                  "1I84qTkuHvk_NgupZYwj5fv2Zqcd7XrhY",
+                  "1yqRUZHqNeqHgn4fPPcI7j8sdcTTM0RYO"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1sB76_3lrNrmIwdD06e5od0U82C3njxhZ"
+      },
+      {
+            "year": "2026",
+            "date": "2026/05/17",
+            "title": "上坪山縱走五指山",
+            "desc": "",
+            "photos": [
+                  "1g_lkPmNS0Nb0dY4u0nE0Y26Iki-6tT2_",
+                  "1qB7Kb-XLijS-tu-YhliTqKwR4ygA-zWL",
+                  "1t1JAzB9R11fiz8qGN1q_JlKSmc0ZTVVR"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1S_C6B52xz6CUGjAJy0NzdbL2Av1YQU6l"
+      },
+      {
+            "year": "2026",
+            "date": "2026/05/23",
+            "title": "馬崙山",
+            "desc": "",
+            "photos": [
+                  "1hYG9mRkU4P_v1-n7jvmpEPzdTYQNi6Zg",
+                  "1l6igUU0Tcr01bZSCeg5Sy85facdHkHTW",
+                  "1Jy8KUOLZGTbA1nzJ8dwwJUQjsk_WKPsD"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1UQl6skAsT_CSEjwlWmPP9uu7TK5Ker7m"
+      },
+      {
+            "year": "2026",
+            "date": "2026/07/22",
+            "title": "李棟山 泰平山 馬望曾呂山",
+            "desc": "",
+            "photos": [
+                  "1sTNeDiVzjXR8suMKNYMZIcWvbOr3g_20",
+                  "1zVZ5Mlk93bakIf97tRyPXUyjh_5QBruk",
+                  "1HjDTl8t97oSfBCY1CfUmS6WyJ-jEGwaC"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1kG-b9GNciHTcPXuvxENebsoXQ0kA62Zj"
+      },
+      {
+            "year": "2026",
+            "date": "2026/08/02",
+            "title": "八五山莊走北得拉曼",
+            "desc": "",
+            "photos": [
+                  "16BW2ARG-mry3_u55y0T4GxqBOXpMFS0X",
+                  "12PENdeIE9a8S4MS76qTPwN19kcUa0XuK",
+                  "1cNRyz4PBJjf-xr2DlshC7-bA_5G_uOmD"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1w3LcFoKraYp6cV9zNmcA3Jg7aRCNJQeQ"
+      },
+      {
+            "year": "2026",
+            "date": "2026/09/13",
+            "title": "八唐縱走",
+            "desc": "",
+            "photos": [
+                  "16TA0YI_EDegZ9vJYnuJkOiJfWWiNy1CG",
+                  "1kMeEfx2noAuULByAkWXkNXRoW5UCn1vc",
+                  "1n0h2VdG3gjAtfANTH_1opJNzNxKdkDPP"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/19BgFTsUctOaKg-hGAPc9pO7hYoxE5Pma"
+      },
+      {
+            "year": "2026",
+            "date": "2026/11/22",
+            "title": "高島東魯",
+            "desc": "",
+            "photos": [
+                  "1jvs2r84XMPAyC7cEusON8rZjl6gsWQ_T",
+                  "1oYn03RDIv5TEQN3p2S69LBDFk-AfzOyG",
+                  "1hhJI1ugh4dADRaUFR0EVSrxRlJLJsGp-"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1Rqvk1s90tNs2BQGDuFH1zlqtZE5WNSmv"
+      },
+      {
+            "year": "2026",
+            "date": "2026/11/29",
+            "title": "波津加",
+            "desc": "",
+            "photos": [
+                  "1PRwGLcVGWguCY6iym8sYJ2j7KW8g1Ljm",
+                  "12CUZWw3UgeblUGzrSOPuiATyx6Ur_sKx",
+                  "1Png2XgybIKWs9-D468JOqgjiMwNpZy7J"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1KLp-Ee3NTNnYlycJGEnoF06RxxpQbwSO"
+      },
+      {
+            "year": "2026",
+            "date": "2026/12/06",
+            "title": "雙流三花",
+            "desc": "",
+            "photos": [
+                  "1bkPqKXhZtcyTaCnPIscXD9m8xssOob6w",
+                  "1EuOOIlRFFpEBnHgUAMz3pxbAvRUf_QFd",
+                  "1UguqiGWric1CiLjuCd_kVDxoXOzWwdeQ"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1fsgy4btUBcEGcGCTDaZu-L5wqmsIR6ul"
+      },
+      {
+            "year": "2026",
+            "date": "2026/12/13",
+            "title": "笠頂山",
+            "desc": "",
+            "photos": [
+                  "1BiGW9JSWirkJqDj4cb0q9lOb-bw8UomQ",
+                  "1y-UB6dwbyos4SfxN4Hl92oDMflzly22C",
+                  "1OwHBeAI8Q8TqL9E86hpEGaE8w3CVKcWV"
+            ],
+            "albumUrl": "https://drive.google.com/drive/folders/1XG5OpHHjtlYv9J9aLhu4NucJC3-hcmvC"
       }
-    ];
+];
 
     const DEFAULT_SAFETY = [
       {
@@ -919,7 +1138,7 @@
       safety: JSON.parse(JSON.stringify(DEFAULT_SAFETY))
     };
 
-    let activeYear = "2026";
+    let activeYear = "ALL";
     let editingReviewIdx = -1;
     let editingNewsIdx = -1;
     let editingSafetyIdx = -1;
@@ -951,15 +1170,65 @@
         const parsed = JSON.parse(raw);
         if (parsed.about) state.about = parsed.about;
         if (Array.isArray(parsed.news)) state.news = parsed.news;
-        if (Array.isArray(parsed.reviews)) {
-          state.reviews = parsed.reviews.filter(r => String(r.year || "") !== "2025");
-        }
+        if (Array.isArray(parsed.reviews)) state.reviews = parsed.reviews;
         if (Array.isArray(parsed.safety)) state.safety = parsed.safety;
       } catch (e) {}
     }
 
-    function savePortalState() {
+    function savePortalStateLocal() {
       localStorage.setItem(PORTAL_CONFIG.STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function syncPortalFromCloud(silent) {
+      if (!PORTAL_CONFIG.NEWS_API_URL || !PORTAL_CONFIG.NEWS_API_URL.startsWith("http")) {
+        if (!silent) showToast("ℹ️ 尚未填入 NEWS_API_URL，目前顯示網頁預設與本機資料");
+        return;
+      }
+      try {
+        const res = await fetch(PORTAL_CONFIG.NEWS_API_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.about && (data.about.p1 || data.about.p2)) state.about = data.about;
+          if (Array.isArray(data.news) && data.news.length) state.news = data.news;
+          if (Array.isArray(data.reviews) && data.reviews.length) state.reviews = data.reviews;
+          if (Array.isArray(data.safety) && data.safety.length) state.safety = data.safety;
+          savePortalStateLocal();
+          renderAll();
+          syncAdminForms();
+          if (!silent) showToast("☁️ 已從 Google 試算表同步最新首頁資料");
+        }
+      } catch (e) {
+        if (!silent) showToast("⚠️ 雲端同步失敗，請檢查 NEWS_API_URL 與部署狀態");
+      }
+    }
+
+    async function pushSectionToCloud(section, payload) {
+      if (!PORTAL_CONFIG.NEWS_API_URL || !PORTAL_CONFIG.NEWS_API_URL.startsWith("http")) {
+        showToast("💾 已暫存本機（填入 NEWS_API_URL 後即跨裝置同步至試算表）");
+        return false;
+      }
+      try {
+        const res = await fetch(PORTAL_CONFIG.NEWS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "savePortalSection",
+            adminCode: adminCodeVerified,
+            section: section,
+            data: payload
+          })
+        });
+        const result = await res.json();
+        if (result && result.ok) {
+          showToast("☁️ 已同步寫入 Google 試算表！");
+          return true;
+        }
+        showToast("❌ 雲端寫入失敗：" + (result?.error || "請檢查 Apps Script"));
+        return false;
+      } catch (e) {
+        showToast("⚠️ 無法寫入雲端試算表，已先暫存本機");
+        return false;
+      }
     }
 
     function switchTab(tabId, btn) {
@@ -979,10 +1248,18 @@
       });
     }
 
+    function jumpToAdmin(subId) {
+      const panel = document.getElementById("adminPanel");
+      const btn = Array.from(document.querySelectorAll(".admin-subtab")).find(b => b.getAttribute("onclick")?.includes(`'${subId}'`));
+      switchAdminSubtab(subId, btn);
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       loadPortalState();
       renderAll();
       syncAdminForms();
+      syncPortalFromCloud(true);
     });
 
     function renderAll() {
@@ -1038,7 +1315,7 @@
         if (b === "ALL") return 1;
         return Number(b) - Number(a);
       });
-      if (!years.includes(activeYear)) activeYear = years.includes("2026") ? "2026" : "ALL";
+      if (!years.includes(activeYear)) activeYear = "ALL";
       const box = document.getElementById("yearTabs");
       box.innerHTML = years.map(y => `
         <button class="year-tab ${y === activeYear ? "active" : ""}" onclick="setYear('${y}')">
@@ -1076,7 +1353,7 @@
           </div>
         ` : "";
         const albumHtml = r.albumUrl
-          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端資料夾 →</a></div>`
+          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端相簿 →</a></div>`
           : "";
         return `
           <div class="review-card">
@@ -1114,7 +1391,7 @@
       }).join("");
     }
 
-    /* 後台認證（比照 2027年 5–8月行程心動票選與許願池，無莊志乾隱藏保護限制） */
+    /* 後台認證（比照 2027年 5–8月行程心動票選與許願池，無隱藏保護限制） */
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("admin-mode")) return;
       titleClickCount++;
@@ -1173,7 +1450,7 @@
       showToast("已退出編修後台");
     }
 
-    /* 後台編修操作 */
+    /* 後台編修操作（本機即時更新＋同步 Google 試算表） */
     function syncAdminForms() {
       document.getElementById("aboutP1").value = state.about.p1 || "";
       document.getElementById("aboutP2").value = state.about.p2 || "";
@@ -1186,7 +1463,7 @@
       document.getElementById("stat3Label").value = st[2]?.label || "";
     }
 
-    function saveAboutData() {
+    async function saveAboutData() {
       state.about = {
         p1: document.getElementById("aboutP1").value.trim(),
         p2: document.getElementById("aboutP2").value.trim(),
@@ -1196,18 +1473,18 @@
           { num: document.getElementById("stat3Num").value.trim(), label: document.getElementById("stat3Label").value.trim() }
         ]
       };
-      savePortalState();
+      savePortalStateLocal();
       renderAbout();
-      showToast("✅ 已更新協會介紹");
+      await pushSectionToCloud("about", state.about);
     }
 
-    function saveReviewItem() {
+    async function saveReviewItem() {
       const title = document.getElementById("revTitle").value.trim();
-      if (!title) { showToast("⚠️ 請輸入行程名稱！"); return; }
+      if (!title) { showToast("⚠️ 請輸入行程抬頭！"); return; }
       const photos = document.getElementById("revPhotos").value
         .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       const item = {
-        year: document.getElementById("revYear").value.trim() || "2026",
+        year: document.getElementById("revYear").value.trim() || "2027",
         date: document.getElementById("revDate").value.trim(),
         title,
         desc: document.getElementById("revDesc").value.trim(),
@@ -1216,37 +1493,39 @@
       };
       if (editingReviewIdx >= 0) state.reviews[editingReviewIdx] = item;
       else state.reviews.unshift(item);
-      savePortalState();
+      savePortalStateLocal();
       resetReviewForm();
       renderYearTabs();
       renderReviews();
       renderAdminLists();
-      showToast("✅ 已儲存行程回顧");
+      await pushSectionToCloud("reviews", state.reviews);
     }
     function editReviewItem(idx) {
       editingReviewIdx = idx;
       const r = state.reviews[idx];
       document.getElementById("reviewFormTitle").textContent = "✏️ 修改行程回顧";
-      document.getElementById("revYear").value = r.year || "2026";
+      document.getElementById("revYear").value = r.year || "2027";
       document.getElementById("revDate").value = r.date || "";
       document.getElementById("revTitle").value = r.title || "";
       document.getElementById("revDesc").value = r.desc || "";
       document.getElementById("revPhotos").value = (r.photos || []).join("\n");
       document.getElementById("revAlbumUrl").value = r.albumUrl || "";
+      jumpToAdmin("reviews");
     }
-    function deleteReviewItem(idx) {
+    async function deleteReviewItem(idx) {
       if (!confirm("確定刪除此筆行程回顧？")) return;
       state.reviews.splice(idx, 1);
       if (editingReviewIdx === idx) resetReviewForm();
-      savePortalState();
+      savePortalStateLocal();
       renderYearTabs();
       renderReviews();
       renderAdminLists();
-      showToast("🗑️ 已刪除行程回顧");
+      await pushSectionToCloud("reviews", state.reviews);
     }
     function resetReviewForm() {
       editingReviewIdx = -1;
       document.getElementById("reviewFormTitle").textContent = "➕ 新增／修改行程回顧";
+      document.getElementById("revYear").value = "2027";
       document.getElementById("revDate").value = "";
       document.getElementById("revTitle").value = "";
       document.getElementById("revDesc").value = "";
@@ -1254,7 +1533,7 @@
       document.getElementById("revAlbumUrl").value = PORTAL_CONFIG.DRIVE_FOLDER_URL;
     }
 
-    function saveNewsItem() {
+    async function saveNewsItem() {
       const title = document.getElementById("newsTitle").value.trim();
       if (!title) { showToast("⚠️ 請輸入公告抬頭！"); return; }
       const item = {
@@ -1266,33 +1545,38 @@
       };
       if (editingNewsIdx >= 0) state.news[editingNewsIdx] = item;
       else state.news.unshift(item);
-      savePortalState();
+      savePortalStateLocal();
       resetNewsForm();
       renderNews();
       renderAdminLists();
-      showToast("✅ 已儲存公告");
+      await pushSectionToCloud("news", state.news);
     }
     function editNewsItem(idx) {
       editingNewsIdx = idx;
       const n = state.news[idx];
+      document.getElementById("newsFormTitle").textContent = "✏️ 修改公告";
       document.getElementById("newsDate").value = n.date || "";
       document.getElementById("newsTagText").value = n.tag || "";
       document.getElementById("newsTagStyle").value = n.tagClass || "";
       document.getElementById("newsTitle").value = n.title || "";
       document.getElementById("newsDesc").value = n.desc || "";
+      jumpToAdmin("news");
     }
-    function deleteNewsItem(idx) {
+    async function deleteNewsItem(idx) {
+      if (!confirm("確定刪除此筆公告？")) return;
       state.news.splice(idx, 1);
-      savePortalState();
+      savePortalStateLocal();
       renderNews();
       renderAdminLists();
+      await pushSectionToCloud("news", state.news);
     }
     function resetNewsForm() {
       editingNewsIdx = -1;
+      document.getElementById("newsFormTitle").textContent = "📢 新增／修改公告";
       ["newsDate", "newsTagText", "newsTitle", "newsDesc"].forEach(id => document.getElementById(id).value = "");
     }
 
-    function saveSafetyItem() {
+    async function saveSafetyItem() {
       const title = document.getElementById("safeTitle").value.trim();
       if (!title) { showToast("⚠️ 請輸入安全宣導抬頭！"); return; }
       const item = {
@@ -1302,27 +1586,32 @@
       };
       if (editingSafetyIdx >= 0) state.safety[editingSafetyIdx] = item;
       else state.safety.push(item);
-      savePortalState();
+      savePortalStateLocal();
       resetSafetyForm();
       renderSafety();
       renderAdminLists();
-      showToast("✅ 已儲存安全宣導");
+      await pushSectionToCloud("safety", state.safety);
     }
     function editSafetyItem(idx) {
       editingSafetyIdx = idx;
       const s = state.safety[idx];
+      document.getElementById("safetyFormTitle").textContent = "✏️ 修改安全宣導圖卡";
       document.getElementById("safeTitle").value = s.title || "";
       document.getElementById("safeFileId").value = s.fileId || "";
       document.getElementById("safeDesc").value = s.desc || "";
+      jumpToAdmin("safety");
     }
-    function deleteSafetyItem(idx) {
+    async function deleteSafetyItem(idx) {
+      if (!confirm("確定刪除此張安全宣導圖卡？")) return;
       state.safety.splice(idx, 1);
-      savePortalState();
+      savePortalStateLocal();
       renderSafety();
       renderAdminLists();
+      await pushSectionToCloud("safety", state.safety);
     }
     function resetSafetyForm() {
       editingSafetyIdx = -1;
+      document.getElementById("safetyFormTitle").textContent = "🛡️ 新增／修改安全宣導圖卡";
       ["safeTitle", "safeFileId", "safeDesc"].forEach(id => document.getElementById(id).value = "");
     }
 
