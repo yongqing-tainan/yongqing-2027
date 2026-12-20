@@ -18,6 +18,7 @@
       --text-sub: #5A6872;
       --border: #E2E8E4;
       --danger: #C53030;
+      --danger-soft: #FEF2F2;
       --shadow-sm: 0 2px 8px rgba(20, 54, 42, 0.04);
       --shadow-md: 0 8px 24px rgba(20, 54, 42, 0.07);
       --radius-xl: 20px;
@@ -79,7 +80,7 @@
       border: 1px solid rgba(20, 54, 42, 0.06);
     }
 
-    /* 1. 精緻手冊標頭卡（無齒輪手機單行自適應，連點主標題5下解鎖幹部模式） */
+    /* 1. 精緻手冊標頭卡（連點主標題5下解鎖幹部模式） */
     .org-hero-card {
       text-align: center;
       padding: 24px 14px 22px;
@@ -140,7 +141,7 @@
       margin-bottom: 5px;
       color: var(--text-main);
     }
-    input[type="text"], select, textarea {
+    input[type="text"], input[type="password"], select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -151,7 +152,7 @@
       color: var(--text-main);
       font-family: inherit;
     }
-    input[type="text"]:focus, select:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary-mid);
       box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
@@ -246,6 +247,16 @@
     .heat-ok   { background: #FFF8F1; color: #9A3412; border: 1px solid #FED7AA; }
     .heat-cold { background: #F4F5F6; color: #475569; border: 1px solid #CBD5E1; }
 
+    .status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .status-ok { background: var(--primary-soft); color: var(--primary-mid); }
+    .status-cancel { background: var(--danger-soft); color: var(--danger); }
+
     .trip-title {
       font-size: 19px;
       font-weight: 900;
@@ -317,6 +328,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
@@ -421,6 +433,46 @@
       font-size: 12.5px;
       font-weight: 700;
     }
+    .code-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 540px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* 驗證碼 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 3000;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
 
     /* 完成收據頁 */
     .receipt-screen {
@@ -466,7 +518,7 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 14.5px;
-      z-index: 2000;
+      z-index: 4000;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
       display: none;
       max-width: 90%;
@@ -479,19 +531,19 @@
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span>🛡️ 幹部／嚮導認領模式（已驗證解鎖）</span>
+      <span id="cadreBannerLabel">🛡️ 幹部／嚮導認領模式（已驗證解鎖）</span>
       <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友票選模式</button>
     </div>
   </div>
 
   <div class="container">
 
-    <!-- 1. 精緻手冊標頭卡（連點主標題 5 下輸入通行碼 2027 解鎖幹部模式） -->
+    <!-- 1. 精緻手冊標頭卡（連點主標題 5 下輸入幹部驗證碼解鎖） -->
     <section class="surface-card org-hero-card">
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
       <div class="hero-subtitle">2027年 5–8月行程心動票選與許願池</div>
-      <p class="hero-note">全台均衡錯峰版｜每人限投 4 票＋最多 2 個許願・按送出即完成登記</p>
+      <p class="hero-note">全台均衡錯峰版｜每人限投 6 票＋最多 2 個許願・按送出即完成登記</p>
     </section>
 
     <!-- 2. 完成感謝收據畫面 -->
@@ -503,16 +555,19 @@
         <strong>無需回 LINE 群組貼文</strong>，現在即可關閉此網頁。
       </p>
       <div class="receipt-card" id="receiptDetailBox"></div>
-      <button class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">
-        ✏️ 若需修改或重送，點此返回畫面
-      </button>
+      <div style="display:grid;gap:10px;">
+        <button class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">
+          ✏️ 若需修改或重送，點此返回畫面
+        </button>
+        <a class="btn btn-primary" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+      </div>
     </section>
 
     <!-- 3. 幹部專屬控制台 -->
     <section class="surface-card cadre-only" id="cadreConsole">
       <h2 class="section-title">📊 幹部認領與排程總控制台</h2>
       <div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14.5px;">
-        💡 <strong>操作流程</strong>：輸入幹部姓名後，在下方各行程點選「認領領隊 / 主嚮導」或填寫「建議改帶」，最後按下<strong>「✅ 一次全部確認送出」</strong>即可寫入 Google 試算表 `Claims` 分頁。
+        💡 <strong>操作流程</strong>：輸入幹部姓名後，在下方各行程點選「認領領隊 / 主嚮導」或填寫「建議改帶」，最後按下<strong>「✅ 一次全部確認送出」</strong>即可完成登記。
       </div>
 
       <label for="cadreNameInput">🧑‍✈️ 幹部／嚮導姓名（必填）</label>
@@ -529,11 +584,26 @@
 
       <div id="parseSummary" style="margin-top:12px;font-weight:700;font-size:14.5px;color:var(--primary);"></div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border);">
         <button class="btn btn-outline btn-sm" onclick="copyLineConfirmList()">📋 複製 LINE 確認清單</button>
         <button class="btn btn-outline btn-sm" onclick="exportCSV()">📑 匯出 CSV 總表</button>
         <button class="btn btn-outline btn-sm" onclick="exportJSONForHandbook()">📘 匯出數位手冊 JSON</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleCadreCodesPanel()">🔑 幹部驗證碼管理</button>
         <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="resetAllCadreData()">重置本機暫存</button>
+      </div>
+
+      <!-- 多組幹部驗證碼管理區（同步 116年1-4月報名看板共用之 AdminCodes 分頁） -->
+      <div id="cadreCodesPanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
+        <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理（支援多筆與修改密碼）</h3>
+        <p style="margin:0 0 10px 0;font-size:13.5px;color:var(--text-sub);">
+          與「116年1-4月行程報名與狀態看板」共用同一份驗證碼表，可隨時新增、修改密碼、啟用／停用或刪除。<strong>莊志乾帳號密碼已隱藏保護，不可被其他幹部查看、停用或刪除。</strong>
+        </p>
+        <div class="form-grid-2" style="margin-bottom:8px;">
+          <input type="text" id="newCodeLabel" placeholder="幹部姓名／名稱（例：黃淑珠）" />
+          <input type="text" id="newCodeValue" placeholder="驗證碼（例：Yq@2027）" />
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
+        <div id="adminCodesList" style="margin-top:10px;"></div>
       </div>
     </section>
 
@@ -552,7 +622,7 @@
         <label for="memberName">您的姓名或 LINE 暱稱 <span style="color:var(--danger);">*</span></label>
         <input type="text" id="memberName" placeholder="請輸入姓名或 LINE 暱稱（方便協會統計）" oninput="saveMemberDraft()" />
         <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-sub);">
-          💡 每人最多可勾選 <strong>4 趟</strong>最想參加的行程；全部選好後滑至最下方按「確認送出投票」即可。
+          💡 每人最多可勾選 <strong>6 趟</strong>最想參加的行程；全部選好後滑至最下方按「確認送出投票」即可。
         </p>
       </section>
 
@@ -589,23 +659,13 @@
             <h4>許願 1</h4>
             <label for="wish1Name">山岳或路線名稱</label>
             <input type="text" id="wish1Name" placeholder="例：北大武山、奇萊東稜" oninput="saveMemberDraft()" />
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-              <div>
-                <label for="wish1Days">希望天數</label>
-                <select id="wish1Days" onchange="saveMemberDraft()">
-                  <option value="1日">1日單攻/郊山</option>
-                  <option value="2日" selected>2天1夜</option>
-                  <option value="3日以上">3日以上縱走</option>
-                </select>
-              </div>
-              <div>
-                <label for="wish1Diff">難度偏好</label>
-                <select id="wish1Diff" onchange="saveMemberDraft()">
-                  <option value="初階休閒">初階休閒</option>
-                  <option value="中階健腳" selected>中階健腳</option>
-                  <option value="高階百岳">高階百岳</option>
-                </select>
-              </div>
+            <div style="margin-top:8px;">
+              <label for="wish1Days">希望天數</label>
+              <select id="wish1Days" onchange="saveMemberDraft()">
+                <option value="1日">1日單攻/郊山</option>
+                <option value="2日" selected>2天1夜</option>
+                <option value="3日以上">3日以上縱走</option>
+              </select>
             </div>
             <label for="wish1Note" style="margin-top:8px;">備註（希望月份或交通）</label>
             <input type="text" id="wish1Note" placeholder="例：希望10-11月開團" oninput="saveMemberDraft()" />
@@ -615,23 +675,13 @@
             <h4>許願 2</h4>
             <label for="wish2Name">山岳或路線名稱</label>
             <input type="text" id="wish2Name" placeholder="選填，若無可留白" oninput="saveMemberDraft()" />
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-              <div>
-                <label for="wish2Days">希望天數</label>
-                <select id="wish2Days" onchange="saveMemberDraft()">
-                  <option value="1日" selected>1日單攻/郊山</option>
-                  <option value="2日">2天1夜</option>
-                  <option value="3日以上">3日以上縱走</option>
-                </select>
-              </div>
-              <div>
-                <label for="wish2Diff">難度偏好</label>
-                <select id="wish2Diff" onchange="saveMemberDraft()">
-                  <option value="初階休閒" selected>初階休閒</option>
-                  <option value="中階健腳">中階健腳</option>
-                  <option value="高階百岳">高階百岳</option>
-                </select>
-              </div>
+            <div style="margin-top:8px;">
+              <label for="wish2Days">希望天數</label>
+              <select id="wish2Days" onchange="saveMemberDraft()">
+                <option value="1日" selected>1日單攻/郊山</option>
+                <option value="2日">2天1夜</option>
+                <option value="3日以上">3日以上縱走</option>
+              </select>
             </div>
             <label for="wish2Note" style="margin-top:8px;">備註（希望月份或交通）</label>
             <input type="text" id="wish2Note" placeholder="例：大巴A/B線" oninput="saveMemberDraft()" />
@@ -645,13 +695,31 @@
         </div>
       </section>
 
+      <!-- 最下方返回入口網站按鍵 -->
+      <div style="margin-top:8px;margin-bottom:16px;text-align:center;">
+        <a class="btn btn-outline" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 幹部驗證碼登入 Modal（比照 116年1-4月行程報名與狀態看板） -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以解鎖認領管理模式。</p>
+      <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="32" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adminAuthBtn" onclick="confirmAdminAuth()">驗證解鎖</button>
+      </div>
     </div>
   </div>
 
   <!-- 山友底部懸浮導航列 -->
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
-      <div class="vote-counter">已心動勾選：<span id="selectedCount">0</span> / 4 票</div>
+      <div class="vote-counter">已心動勾選：<span id="selectedCount">0</span> / 6 票</div>
       <button class="btn btn-outline btn-sm" onclick="scrollToSubmitArea()">🌠 許願 / 送出 ↓</button>
     </div>
   </div>
@@ -667,44 +735,46 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    // 請將上方「步驟二」部署完成的 Google Apps Script 網址貼進下方引號內
     const CONFIG = {
       VOTE_API_URL: "https://script.google.com/macros/s/AKfycbznr_y4Ux1-vCMsy4EkDOw3VmRNYxEEeCGliajsZm6Se5DTV3fwneA9aMJ3W4f-3PPneA/exec",
-      MAX_VOTES: 4,
-      CADRE_PASSCODE: "2027",
+      AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
+      PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/",
+      MAX_VOTES: 6,
       HOT_THRESHOLD: 8,
       OK_THRESHOLD: 4,
-      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v7",
-      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v7"
+      STORAGE_MEMBER_KEY: "yq_2027_q2_member_v8",
+      STORAGE_CADRE_KEY: "yq_2027_q2_cadre_v8"
     };
 
     const TRIPS_DATA = [
-      { id: "T01", month: "5月", date: "2027/05/09 (日)", title: "【南投魚池】日月潭線：澀水親水步道（錯峰首發）", days: "1日", category: "綜合主題", difficulty: "初階休閒（暫定）", bus: "43人座大巴（暫定）", desc: "避暑親水森林浴，與6/27日月潭雙岳完美錯開7週不扎堆；12:30前撤離溪谷防午後雷雨。" },
-      { id: "T02", month: "5月", date: "2027/05/15 (六)", title: "【嘉義阿里山】阿里山線：水漾森林秘境健行", days: "1日", category: "中級山單日", difficulty: "中階健腳（暫定）", bus: "9人座小巴×2（暫定）", desc: "阿里山線首發，與5/30特富野、7/4阿豐嚴格錯開逾5週；清晨出發避開午後雲霧。" },
-      { id: "T03", month: "5月", date: "2027/05/30 (日)", title: "【嘉義阿里山】阿里山線：特富野古道柳杉林避暑", days: "1日", category: "綜合主題", difficulty: "初階休閒（暫定）", bus: "43人座大巴（暫定）", desc: "高海拔舊鐵道濃蔭避暑，12:30前完成精華段輕鬆下山。" },
-      { id: "T04", month: "5月", date: "2027/05 連假旗艦", title: "【台中/宜蘭】南湖群峰（5天7百岳旗艦縱走）", days: "5日", category: "百岳旗艦", difficulty: "高階百岳（暫定）", bus: "9人座小巴接駁（暫定）", desc: "帝王之山7座百岳大進補！綁定同級備案（南橫三星/嘉明湖/武陵四秀），確保出團零流團。" },
-      { id: "T05", month: "6月", date: "2027/06 旗艦團", title: "【高雄/南投】玉山後四峰（3天4百岳旗艦團）", days: "3日", category: "百岳旗艦", difficulty: "高階百岳（暫定）", bus: "9人座小巴接駁（暫定）", desc: "圓峰山屋3天4座百岳進階挑戰；未中籤無痛轉同級百岳或霞喀羅神木備案團。" },
-      { id: "T06", month: "6月", date: "2027/06/27 (日)", title: "【南投魚池】日月潭雙岳小百岳集章（貓囒山＋後尖山）", days: "1日", category: "小百岳集章", difficulty: "初階休閒（暫定）", bus: "43人座大巴（暫定）", desc: "一趟順收日月潭雙小百岳！與5/9澀水間隔7週，茶園步道展望極佳。" },
-      { id: "T07", month: "7月", date: "2027/07/04 (日)", title: "【嘉義/雲林】阿豐縱走（阿里山接豐山秘境）", days: "1日", category: "中級山單日", difficulty: "中階健腳（暫定）", bus: "9人座小巴×2", desc: "阿里山線夏季壓軸，雙小巴精準打擊深山秘境，12:30前撤出稜線溪谷。" },
-      { id: "T08", month: "8月", date: "2027/08/01 (日)", title: "【雲林古坑】草嶺竹林秘境O型：嘉南雲峰＋石壁山(#055)＋好望角", days: "1日", category: "小百岳集章", difficulty: "初階休閒（A/B雙線）", bus: "9人座小巴×2", desc: "海拔1,700m孟宗竹林海約4.5~5小時，12:30前下山。A線嘉南雲峰+石壁山+好望角；B線木馬古道+萬年峽谷。" },
-      { id: "T09", month: "8月", date: "2027/08/07 (六)–08/08 (日)", title: "【宜蘭大同】松蘿湖（十七歲少女之湖）免背公糧帳篷秘境團", days: "2日", category: "中級山縱走", difficulty: "中階健腳", bus: "9人座小巴×2（玉蘭茶園進出）", desc: "父親節高山湖泊秘境！協作免背公糧帳篷，夜宿1,300m湖畔賞晨霧倒影，下山順遊玉蘭茶園與礁溪溫泉。" },
-      { id: "T10", month: "8月", date: "2027/08/15 (日)", title: "【苗栗南庄】加哈縱走：加里山(#034小百岳之王)＋哈堪尼山O型", days: "1日", category: "中級山單日", difficulty: "中階健腳（A/B雙線）", bus: "9人座小巴×2（台南05:00發車）", desc: "鹿場原地進出O型不走回頭路！海拔2,000m柳杉紅檜林避暑。A線完整加哈O型（設11:30哈堪尼關門點）；B線單攻加里山。" },
-      { id: "T11", month: "8月", date: "2027/08/21 (六)–08/22 (日)", title: "【台東/花蓮】花東雙金針花海（太麻里山#097＋六十石山）＆萬人山(#095)＋瓦拉米吊橋", days: "2日", category: "綜合主題", difficulty: "初階休閒", bus: "9人座小巴×2（宿池上或富里）", desc: "沿台9線順向不折返！一次包辦兩大金針花海、兩座小百岳（太麻里山、萬人山）、南安瀑布與瓦拉米山風一/二號吊橋。" },
-      { id: "T12", month: "8月", date: "2027/08/29 (日)", title: "【台中和平】大雪山・鳶嘴稍來山縱走（9月谷關八雄暖身戰）", days: "1日", category: "中級山縱走", difficulty: "中階健腳（岩稜攀爬）", bus: "9人座小巴×2（27K進、35K出）", desc: "夏季收官之戰！07:30起登、12:30前完成岩稜抵達稍來山避開午後雲霧，兩台小巴雙向接駁。" }
+      { id: "T01", month: "5月", date: "2027/05/09 (日)", title: "【南投魚池】日月潭線：澀水親水步道", days: "1日", category: "綜合主題", difficulty: "初階休閒", bus: "43人座大巴", desc: "漫步水上平台與竹林瀑布，聽著潺潺溪水森呼吸，夏日最療癒的清涼親子路線！" },
+      { id: "T02", month: "5月", date: "2027/05/15 (六)", title: "【嘉義阿里山】阿里山線：水漾森林秘境健行", days: "1日", category: "中級山單日", difficulty: "中階健腳", bus: "9人座小巴×2", desc: "枯木倒映碧綠湖水的夢幻仙境！穿過蒼鬱杉林，親眼見證台灣最迷人的高山堰塞湖。" },
+      { id: "T03", month: "5月", date: "2027/05/30 (日)", title: "【嘉義阿里山】阿里山線：特富野古道柳杉林避暑", days: "1日", category: "綜合主題", difficulty: "初階休閒", bus: "43人座大巴", desc: "踏著歷史舊鐵道與木橋，沉浸在高海拔参天柳杉霧林中，吹著天然冷氣輕鬆健行。" },
+      { id: "T04", month: "5月", date: "2027/05 連假旗艦", title: "【台中/宜蘭】南湖群峰（5天7百岳旗艦縱走）", days: "5日", category: "百岳旗艦", difficulty: "高階百岳", bus: "9人座小巴接駁", desc: "走進帝王之山的冰河圈谷與壯麗稜線！一次完登 7 座百岳，寫下最震撼的高山史詩。" },
+      { id: "T05", month: "6月", date: "2027/06 旗艦團", title: "【高雄/南投】玉山後四峰（4天4百岳旗艦團）", days: "4日", category: "百岳旗艦", difficulty: "高階百岳", bus: "9人座小巴接駁", desc: "夜宿全台最高圓峰山屋，從容用 4 天探訪南玉山、鹿山、東小南山與玉山南峰的蒼茫雲海。" },
+      { id: "T06", month: "6月", date: "2027/06/27 (日)", title: "【南投魚池】日月潭雙岳小百岳集章（貓囒山＋後尖山）", days: "1日", category: "小百岳集章", difficulty: "初階休閒", bus: "43人座大巴", desc: "一次打包兩座小百岳！漫遊紅檜紅茶園、俯瞰日月潭碧波絕景，輕鬆集章超有成就感。" },
+      { id: "T07", month: "7月", date: "2027/07/04 (日)", title: "【嘉義/雲林】阿豐縱走（阿里山接豐山秘境）", days: "1日", category: "中級山單日", difficulty: "中階健腳", bus: "9人座小巴×2", desc: "從阿里山一路縱走下切豐山，沿途盡覽原始溪谷、巨木與飛瀑，專為熱愛探秘的健腳打造。" },
+      { id: "T08", month: "8月", date: "2027/08/01 (日)", title: "【雲林古坑】草嶺竹林秘境O型：嘉南雲峰＋石壁山(#055)＋好望角", days: "1日", category: "小百岳集章", difficulty: "初階休閒（A/B雙線）", bus: "9人座小巴×2", desc: "穿梭翠綠如海的孟宗竹林與峽谷奇景，A 線挑戰竹海O型、B 線悠遊木馬古道與萬年峽谷。" },
+      { id: "T09", month: "8月", date: "2027/08/07 (六)–08/08 (日)", title: "【宜蘭大同】松蘿湖（十七歲少女之湖）免背公糧帳篷秘境團", days: "2日", category: "中級山縱走", difficulty: "中階健腳", bus: "9人座小巴×2（玉蘭茶園進出）", desc: "一睹薄霧輕籠的高山湖泊倒影！免背公糧帳篷輕鬆住湖畔，下山還能順泡礁溪溫泉。" },
+      { id: "T10", month: "8月", date: "2027/08/15 (日)", title: "【苗栗南庄】加哈縱走：加里山(#034小百岳之王)＋哈堪尼山O型", days: "1日", category: "中級山單日", difficulty: "中階健腳（A/B雙線）", bus: "9人座小巴×2（台南05:00發車）", desc: "在台版富士山巨木森林中穿梭攀爬！A 線完走加哈 O 型大滿足，B 線經典單攻小百岳之王。" },
+      { id: "T11", month: "8月", date: "2027/08/21 (六)–08/22 (日)", title: "【台東/花蓮】花東雙金針花海（太麻里山#097＋六十石山）＆萬人山(#095)＋瓦拉米吊橋", days: "2日", category: "綜合主題", difficulty: "初階休閒", bus: "9人座小巴×2（宿池上或富里）", desc: "季節限定金黃色花毯！一次走遍兩大金針花海、兩座小百岳與壯觀的瓦拉米山風吊橋。" },
+      { id: "T12", month: "8月", date: "2027/08/29 (日)", title: "【台中和平】大雪山・鳶嘴稍來山縱走", days: "1日", category: "中級山縱走", difficulty: "中階健腳（岩稜攀爬）", bus: "9人座小巴×2（27K進、35K出）", desc: "心跳加速的鳶嘴尖聳岩稜攀爬，接續稍來山雲端紅檜步道，風景與刺激感滿點的經典名稜！" }
     ];
 
     let currentMonthFilter = "ALL";
     let currentCatFilter = "ALL";
     let titleClickCount = 0;
     let titleClickTimer = null;
+    let adminCodeVerified = "";
+    let adminCodesList = [];
     let isSubmitting = false;
     let isReceiptShowing = false;
 
     let memberState = {
       name: "",
       selectedIds: [],
-      wish1: { name: "", days: "2日", diff: "中階健腳", note: "" },
-      wish2: { name: "", days: "1日", diff: "初階休閒", note: "" }
+      wish1: { name: "", days: "2日", note: "" },
+      wish2: { name: "", days: "1日", note: "" }
     };
 
     let cadreState = {
@@ -785,13 +855,11 @@
       memberState.wish1 = {
         name: document.getElementById("wish1Name").value.trim(),
         days: document.getElementById("wish1Days").value,
-        diff: document.getElementById("wish1Diff").value,
         note: document.getElementById("wish1Note").value.trim()
       };
       memberState.wish2 = {
         name: document.getElementById("wish2Name").value.trim(),
         days: document.getElementById("wish2Days").value,
-        diff: document.getElementById("wish2Diff").value,
         note: document.getElementById("wish2Note").value.trim()
       };
       localStorage.setItem(CONFIG.STORAGE_MEMBER_KEY, JSON.stringify(memberState));
@@ -801,11 +869,9 @@
       document.getElementById("memberName").value = memberState.name || "";
       document.getElementById("wish1Name").value = memberState.wish1?.name || "";
       document.getElementById("wish1Days").value = memberState.wish1?.days || "2日";
-      document.getElementById("wish1Diff").value = memberState.wish1?.diff || "中階健腳";
       document.getElementById("wish1Note").value = memberState.wish1?.note || "";
       document.getElementById("wish2Name").value = memberState.wish2?.name || "";
       document.getElementById("wish2Days").value = memberState.wish2?.days || "1日";
-      document.getElementById("wish2Diff").value = memberState.wish2?.diff || "初階休閒";
       document.getElementById("wish2Note").value = memberState.wish2?.note || "";
     }
 
@@ -907,7 +973,7 @@
 
             <div class="member-only">
               <button class="vote-btn" onclick="toggleVote('${trip.id}')">
-                ${isSelected ? "❤️ 已心動勾選（點擊取消）" : (isLocked ? "🔒 已達 4 票上限" : "🤍 我想參加（心動投票）")}
+                ${isSelected ? "❤️ 已心動勾選（點擊取消）" : (isLocked ? `🔒 已達 ${CONFIG.MAX_VOTES} 票上限` : "🤍 我想參加（心動投票）")}
               </button>
             </div>
 
@@ -978,7 +1044,7 @@
 
       const sortedVotes = [...memberState.selectedIds].sort();
       const voteStr = sortedVotes.length > 0 ? sortedVotes.join(",") : "無";
-      const formatWish = (w) => (!w || !w.name) ? "無" : `${w.name}(${w.days}/${w.diff}${w.note ? "/" + w.note : ""})`;
+      const formatWish = (w) => (!w || !w.name) ? "無" : `${w.name}(${w.days}${w.note ? "/" + w.note : ""})`;
       const w1Str = formatWish(memberState.wish1);
       const w2Str = formatWish(memberState.wish2);
 
@@ -1047,6 +1113,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    // ==================== 幹部驗證（比照 116年1-4月行程報名與狀態看板：多組驗證碼＋莊志乾隱藏保護） ====================
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
@@ -1054,11 +1121,58 @@
       titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
       if (titleClickCount >= 5) {
         titleClickCount = 0;
-        const pwd = prompt("🔒 請輸入永青幹部通行碼（2027）：");
-        if (pwd === CONFIG.CADRE_PASSCODE) enterCadreMode();
-        else if (pwd !== null) showToast("❌ 通行碼錯誤");
+        openAdminAuthModal();
       }
     });
+
+    function openAdminAuthModal() {
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminAuthModal").style.display = "flex";
+      setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById("adminAuthModal").style.display = "none";
+    }
+
+    async function confirmAdminAuth() {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (!code) { showToast("⚠️ 請輸入驗證碼！"); return; }
+
+      const btn = document.getElementById("adminAuthBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 驗證中...";
+
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: code })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          showToast("❌ " + (result.error || "驗證碼錯誤"));
+          return;
+        }
+        adminCodeVerified = code;
+        adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        const matched = adminCodesList.find(c => c.active && c.code === code);
+        document.getElementById("cadreBannerLabel").textContent =
+          `🛡️ 幹部／嚮導認領模式（${matched ? matched.label : "已驗證"}）`;
+        if (matched && !cadreState.cadreName) {
+          cadreState.cadreName = matched.label;
+          document.getElementById("cadreNameInput").value = matched.label;
+          saveCadreStorage();
+        }
+        closeAdminAuthModal();
+        enterCadreMode();
+      } catch (err) {
+        showToast("⚠️ 驗證連線失敗，請確認網路與後端已部署");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "驗證解鎖";
+      }
+    }
 
     function enterCadreMode() {
       document.body.classList.add("cadre-mode");
@@ -1067,6 +1181,7 @@
       document.getElementById("memberVotingWorkspace").style.display = "block";
       renderTrips();
       renderAggregatedWishes();
+      renderAdminCodes();
       updateCadrePendingBadge();
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast("🛡️ 已進入幹部認領模式");
@@ -1074,8 +1189,164 @@
 
     function exitCadreMode() {
       document.body.classList.remove("cadre-mode");
+      adminCodeVerified = "";
+      document.getElementById("cadreCodesPanel").style.display = "none";
       renderTrips();
       showToast("已切換回山友票選模式");
+    }
+
+    function toggleCadreCodesPanel() {
+      const panel = document.getElementById("cadreCodesPanel");
+      const open = panel.style.display === "none";
+      panel.style.display = open ? "block" : "none";
+      if (open) loadAdminCodes();
+    }
+
+    function isProtectedAdminAccount(c) {
+      const label = String(c && c.label || "").trim();
+      const code = String(c && c.code || "").trim();
+      return label === "莊志乾" || code === "Address@1149";
+    }
+
+    async function loadAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">載入驗證碼中...</div>`;
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          box.innerHTML = `<div style="font-size:13px;color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`;
+          return;
+        }
+        adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        renderAdminCodes();
+      } catch (err) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請稍後再試</div>`;
+      }
+    }
+
+    function renderAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      if (!box) return;
+      if (adminCodesList.length === 0) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
+        return;
+      }
+      const isOwnerLoggedIn = adminCodeVerified === "Address@1149";
+
+      box.innerHTML = adminCodesList.map(c => {
+        const protectedAcct = isProtectedAdminAccount(c);
+        const displayCode = (protectedAcct && !isOwnerLoggedIn) ? "••••••••••••（已隱藏）" : escapeHTML(c.code);
+        return `
+        <div class="code-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
+          <div>
+            <strong>${escapeHTML(c.label)}</strong>
+            <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}" style="margin-left:6px;">${c.active ? '啟用中' : '已停用'}</span>
+            ${protectedAcct ? '<span class="status-badge status-ok" style="margin-left:4px;">🛡️ 系統保護</span>' : ''}
+            <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">驗證碼：<code>${displayCode}</code></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${(protectedAcct && !isOwnerLoggedIn) ? `
+              <span style="font-size:12.5px;color:var(--text-sub);font-weight:700;">不可查看／停用／刪除</span>
+            ` : `
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
+                ✏️ 修改密碼
+              </button>
+              ${protectedAcct ? '' : `
+                <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">
+                  ${c.active ? '⏸ 停用' : '▶ 啟用'}
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
+                  🗑️ 刪除
+                </button>
+              `}
+            `}
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    async function addAdminCode() {
+      const label = document.getElementById("newCodeLabel").value.trim();
+      const code = document.getElementById("newCodeValue").value.trim();
+      if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "新增失敗")); return; }
+        document.getElementById("newCodeLabel").value = "";
+        document.getElementById("newCodeValue").value = "";
+        showToast("✅ 已新增幹部驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function editAdminCode(rowIndex, label) {
+      const newCode = prompt(`請輸入「${label}」的新驗證碼：`);
+      if (newCode === null) return;
+      const trimmed = newCode.trim();
+      if (!trimmed) { showToast("⚠️ 驗證碼不可空白！"); return; }
+
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: trimmed })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "修改失敗，請確認後端已支援 adminUpdateCode")); return; }
+        if (label === "莊志乾" || adminCodesList.find(c => c.rowIndex === rowIndex && c.code === adminCodeVerified)) {
+          adminCodeVerified = trimmed;
+        }
+        showToast("✅ 已更新驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function toggleAdminCode(rowIndex, nextActive) {
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active: nextActive })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "更新失敗")); return; }
+        showToast(nextActive ? "✅ 已啟用該驗證碼" : "⏸ 已停用該驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function deleteAdminCode(rowIndex, label) {
+      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
+        showToast("🗑️ 已刪除驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
     }
 
     function ensureCadreName() {
@@ -1180,7 +1451,6 @@
       if (!cadreName) return;
 
       const rows = [];
-      const summaryLines = [];
       TRIPS_DATA.forEach(t => {
         const c = cadreState.claims[t.id];
         if (!c || !c.dirty) return;
@@ -1189,17 +1459,14 @@
         if (c.guide) roles.push(`主嚮導:${c.guide}`);
         if (c.reroute && c.reroute.active) {
           rows.push({ type: "建議改帶", target: t.id, detail: `${c.reroute.route}(${c.reroute.days})`, note: c.reroute.reason });
-          summaryLines.push(`• [${t.id}] 改帶「${c.reroute.route}」(${c.reroute.days})`);
         }
         if (roles.length > 0) {
           rows.push({ type: "帶隊認領", target: t.id, detail: roles.join("、"), note: t.title });
-          summaryLines.push(`• [${t.id}] ${roles.join("、")}`);
         }
       });
       Object.values(cadreState.wishClaims || {}).forEach(wc => {
         if (!wc || !wc.dirty) return;
         rows.push({ type: "許願認領", target: wc.detail, detail: `排入${wc.month}`, note: "" });
-        summaryLines.push(`• [許願認領] ${wc.detail} → ${wc.month}`);
       });
 
       if (rows.length === 0) {
@@ -1229,7 +1496,7 @@
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "claim", passcode: CONFIG.CADRE_PASSCODE, cadreName, rows })
+          body: JSON.stringify({ action: "claim", passcode: adminCodeVerified, cadreName, rows })
         })
         .then(() => done(true))
         .catch(() => done(false));
