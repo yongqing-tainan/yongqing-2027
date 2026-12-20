@@ -586,6 +586,7 @@
       <div class="admin-banner-inner">
         <span id="adminBannerLabel">🛡️ 幹部內容編修模式（已驗證解鎖）</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline" onclick="jumpToAdmin('codes')">🔑 幹部驗證碼管理</button>
           <button class="btn btn-sm btn-outline" onclick="syncPortalFromCloud()">🔄 同步雲端</button>
           <button class="btn btn-sm btn-outline" onclick="exportPortalConfigJSON()">📋 匯出 JSON</button>
           <button class="btn btn-sm btn-outline" onclick="exitAdminMode()">退出後台</button>
@@ -600,6 +601,7 @@
         <button class="admin-subtab" onclick="switchAdminSubtab('about', this)">🏛️ 介紹</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('news', this)">📢 公告</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('safety', this)">🛡️ 安全</button>
+        <button class="admin-subtab" onclick="switchAdminSubtab('codes', this)">🔑 驗證碼</button>
       </div>
 
       <!-- 編修：行程回顧 -->
@@ -699,6 +701,26 @@
         </div>
         <div id="adminSafetyList" style="margin-top:12px;"></div>
       </div>
+
+      <!-- 編修：幹部驗證碼管理 -->
+      <div id="adminSub-codes" style="display:none;">
+        <h3 style="margin:0 0 10px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
+        <div class="form-grid cols-2">
+          <div>
+            <label for="newCodeLabel">幹部姓名／名稱 *</label>
+            <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
+          </div>
+          <div>
+            <label for="newCodeValue">驗證碼 *</label>
+            <input type="text" id="newCodeValue" placeholder="例：Yq@2027" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
+          <button class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理</button>
+        </div>
+        <div id="adminCodesList" style="margin-top:12px;"></div>
+      </div>
     </section>
 
     <!-- 獨立分頁導覽列 -->
@@ -778,38 +800,26 @@
 
     <!-- 分頁 2：基本介紹 -->
     <section class="surface-card tab-panel" id="tab-about">
-      <h2 class="section-title">
-        <span>🏛️ 協會基本介紹</span>
-        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('about')">✏️ 管理介紹</button>
-      </h2>
+      <h2 class="section-title">🏛️ 協會基本介紹</h2>
       <div id="aboutContainer"></div>
     </section>
 
     <!-- 分頁 3：即時活動與訊息公告 -->
     <section class="surface-card tab-panel" id="tab-news">
-      <h2 class="section-title">
-        <span>📢 即時活動與訊息公告</span>
-        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('news')">➕ 管理公告</button>
-      </h2>
+      <h2 class="section-title">📢 即時活動與訊息公告</h2>
       <div id="newsContainer"></div>
     </section>
 
     <!-- 分頁 4：活動回顧（依年份分類 + Google 雲端縮圖） -->
     <section class="surface-card tab-panel" id="tab-reviews">
-      <h2 class="section-title">
-        <span>📸 活動回顧（歷年精選）</span>
-        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('reviews')">➕ 管理回顧</button>
-      </h2>
+      <h2 class="section-title">📸 活動回顧（歷年精選）</h2>
       <div class="year-tabs" id="yearTabs"></div>
       <div id="reviewsContainer"></div>
     </section>
 
     <!-- 分頁 5：登山活動安全宣導（精簡縮圖＋抬頭＋文字說明） -->
     <section class="surface-card tab-panel" id="tab-safety">
-      <h2 class="section-title">
-        <span>🛡️ 登山活動安全宣導</span>
-        <button class="btn btn-outline btn-sm admin-only" onclick="jumpToAdmin('safety')">➕ 管理安全宣導</button>
-      </h2>
+      <h2 class="section-title">🛡️ 登山活動安全宣導</h2>
       <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
         點擊任一宣導圖卡即可放大檢視完整內容。
       </p>
@@ -1243,9 +1253,11 @@
     function switchAdminSubtab(subId, btn) {
       document.querySelectorAll(".admin-subtab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["reviews", "about", "news", "safety"].forEach(k => {
-        document.getElementById("adminSub-" + k).style.display = (k === subId) ? "block" : "none";
+      ["reviews", "about", "news", "safety", "codes"].forEach(k => {
+        const el = document.getElementById("adminSub-" + k);
+        if (el) el.style.display = (k === subId) ? "block" : "none";
       });
+      if (subId === "codes" && adminCodeVerified) loadAdminCodes();
     }
 
     function jumpToAdmin(subId) {
@@ -1448,6 +1460,129 @@
       adminCodeVerified = "";
       document.body.classList.remove("admin-mode");
       showToast("已退出編修後台");
+    }
+
+    let adminCodesList = [];
+    async function loadAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      if (!box) return;
+      box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">載入驗證碼中...</div>`;
+      try {
+        const res = await fetch(PORTAL_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          box.innerHTML = `<div style="font-size:13px;color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`;
+          return;
+        }
+        adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        renderAdminCodes();
+      } catch (err) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請稍後再試</div>`;
+      }
+    }
+
+    function renderAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      if (!box) return;
+      if (adminCodesList.length === 0) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
+        return;
+      }
+      box.innerHTML = adminCodesList.map(c => `
+        <div class="admin-item-row" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
+          <div>
+            <strong>${escapeHTML(c.label)}</strong>
+            <span style="margin-left:6px;font-size:12px;font-weight:800;color:${c.active ? 'var(--primary-mid)' : 'var(--danger)'};">${c.active ? '啟用中' : '已停用'}</span>
+            <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">驗證碼：<code>${escapeHTML(c.code)}</code></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function addAdminCode() {
+      const label = document.getElementById("newCodeLabel").value.trim();
+      const code = document.getElementById("newCodeValue").value.trim();
+      if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
+      try {
+        const res = await fetch(PORTAL_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "新增失敗")); return; }
+        document.getElementById("newCodeLabel").value = "";
+        document.getElementById("newCodeValue").value = "";
+        showToast("✅ 已新增幹部驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function editAdminCode(rowIndex, label) {
+      const newCode = prompt(`請輸入「${label}」的新驗證碼：`);
+      if (newCode === null) return;
+      const trimmed = newCode.trim();
+      if (!trimmed) { showToast("⚠️ 驗證碼不可空白！"); return; }
+      try {
+        const res = await fetch(PORTAL_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: trimmed })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "修改失敗")); return; }
+        if (adminCodesList.find(c => c.rowIndex === rowIndex && c.code === adminCodeVerified)) {
+          adminCodeVerified = trimmed;
+        }
+        showToast("✅ 已更新驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function toggleAdminCode(rowIndex, nextActive) {
+      try {
+        const res = await fetch(PORTAL_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active: nextActive })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "更新失敗")); return; }
+        showToast(nextActive ? "✅ 已啟用該驗證碼" : "⏸ 已停用該驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
+    async function deleteAdminCode(rowIndex, label) {
+      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
+      try {
+        const res = await fetch(PORTAL_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
+        showToast("🗑️ 已刪除驗證碼");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
     }
 
     /* 後台編修操作（本機即時更新＋同步 Google 試算表） */
