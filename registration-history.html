@@ -672,6 +672,7 @@
   <script>
     const SYSTEM_CONFIG = {
       HISTORY_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
+      HISTORY_API_ADMIN_KEY: "2701",
       PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
       AUTH_API_URL: "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec",
       SUPER_ADMIN_NAME: "莊志乾",
@@ -974,7 +975,7 @@
         const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListRegistrations", adminCode: code })
+          body: JSON.stringify({ action: "adminListRegistrations", adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY })
         });
         const result = await res.json();
         if (result.ok) {
@@ -1007,7 +1008,7 @@
         const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListRegistrations", adminCode: adminCodeVerified })
+          body: JSON.stringify({ action: "adminListRegistrations", adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY })
         });
         const result = await res.json();
         if (result.ok) {
@@ -1030,7 +1031,7 @@
         const res = await fetch(SYSTEM_CONFIG.PROFILE_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListProfiles", adminCode: adminCodeVerified })
+          body: JSON.stringify({ action: "adminListProfiles", adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY })
         });
         const result = await res.json();
         if (result.ok && Array.isArray(result.profiles)) {
@@ -1262,7 +1263,7 @@
     async function saveAdminRecord() {
       const payload = {
         action: editingRowIndex > 0 ? "adminUpdateRegistration" : "adminCreateRegistration",
-        adminCode: adminCodeVerified,
+        adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY,
         rowIndex: editingRowIndex,
         name: document.getElementById("recName").value.trim(),
         phone: document.getElementById("recPhone").value.trim(),
@@ -1312,7 +1313,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "adminDeleteRegistration",
-            adminCode: adminCodeVerified,
+            adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY,
             rowIndex: rowIndex
           })
         });
@@ -1389,7 +1390,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "adminPromoteWaitlist",
-            adminCode: adminCodeVerified,
+            adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY,
             rowIndex: target.rowIndex,
             itemIndex: target.itemIndex,
             name: target.name,
@@ -1458,7 +1459,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "adminUpdateRegistration",
-            adminCode: adminCodeVerified,
+            adminCode: SYSTEM_CONFIG.HISTORY_API_ADMIN_KEY,
             rowIndex: row.rowIndex,
             name: row.name,
             phone: row.phone,
