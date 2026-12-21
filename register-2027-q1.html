@@ -73,10 +73,10 @@
 
     .org-hero-card {
       text-align: center;
-      padding: 24px 14px 18px;
+      padding: 16px 12px 12px;
       background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%);
-      border-top: 5px solid var(--primary);
-      margin-bottom: 12px;
+      border-top: 4px solid var(--primary);
+      margin-bottom: 10px;
     }
     .cert-pill {
       display: inline-block;
@@ -110,21 +110,21 @@
       letter-spacing: 0.4px;
     }
 
-    .filter-card { padding: 16px; }
+    .filter-card { padding: 10px 12px; margin-bottom: 12px; }
     .pill-grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
     .filter-pill {
-      min-height: 40px;
-      padding: 7px 8px;
+      min-height: 34px;
+      padding: 4px 6px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text-sub);
-      font-size: clamp(13px, 3.4vw, 14.5px);
+      font-size: clamp(12px, 3.2vw, 13.5px);
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -140,12 +140,12 @@
     .search-input-wrap { position: relative; }
     .search-input-wrap input {
       width: 100%;
-      min-height: 44px;
-      padding: 9px 14px 9px 38px;
+      min-height: 38px;
+      padding: 6px 12px 6px 34px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border);
       background: var(--bg-subtle);
-      font-size: 15px;
+      font-size: 14px;
       color: var(--text-main);
       font-family: inherit;
     }
@@ -641,29 +641,36 @@
 
     .cancel-notice-red {
       background: #FEF2F2;
-      border: 1.5px solid #FCA5A5;
-      border-left: 5px solid #C53030;
-      border-radius: var(--radius-lg);
-      padding: 11px 14px;
-      margin-bottom: 12px;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid #C53030;
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      margin-top: 8px;
       color: #B91C1C;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.55;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     .my-check-bar {
       background: #F4FAF7;
-      border: 1.5px solid #B7CCC1;
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border: 1px solid #B7CCC1;
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      margin-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 14px;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .my-check-bar .btn-sm {
+      min-height: 30px;
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 8px;
     }
     .my-check-bar strong { color: var(--primary); }
 
@@ -763,19 +770,19 @@
             <span class="search-icon">🔍</span>
             <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（如：郡大山）" oninput="renderTocList()" />
           </div>
-        </section>
 
-        <div class="cancel-notice-red member-only">
-          ⚠️ 取消行程說明：本系統無法直接取消報名，若需取消或異動，請至<strong>永青官方 LINE</strong> 提出申請。
-        </div>
-
-        <div class="my-check-bar member-only" id="myStatusBar">
-          <div id="myStatusBarText">💡 輸入姓名與手機／Email，可即時核對您已報名的行程（防重複報名）。</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="checkMyHistoryStatus(false)">🔍 核對我已報名的行程</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnClearMyStatus" style="display:none;" onclick="clearMyHistoryStatus()">清除</button>
+          <div class="cancel-notice-red member-only">
+            ⚠️ 取消／異動請至<strong>永青官方 LINE</strong> 提出申請（本系統無法直接取消）。
           </div>
-        </div>
+
+          <div class="my-check-bar member-only" id="myStatusBar">
+            <div id="myStatusBarText" style="flex:1;min-width:140px;">💡 核對已報行程（防重複）</div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkMyHistoryStatus(false)">🔍 核對</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearMyStatus" style="display:none;" onclick="clearMyHistoryStatus()">清除</button>
+            </div>
+          </div>
+        </section>
 
         <div id="tocListContainer"></div>
       </div>
