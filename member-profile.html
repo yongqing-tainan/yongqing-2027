@@ -777,9 +777,10 @@
         const result = await res.json();
         if (result && result.ok && Array.isArray(result.profiles)) {
           adminProfilesCache = result.profiles;
+          showToast(`✅ 已解鎖幹部後台（載入 ${adminProfilesCache.length} 筆）`);
         } else {
           adminProfilesCache = [];
-          showToast("⚠️ 無法讀取個資庫（" + ((result && result.error) || "請確認後端已更新並重新部署") + "）");
+          showToast("❌ 幹部清單讀取失敗：" + ((result && result.error) || "驗證未通過或回傳空陣列"));
         }
 
         closeAdminModal();
@@ -788,7 +789,6 @@
         renderAdminList();
         renderAdminCodes();
         showOnly("adminScreen");
-        showToast("✅ 已解鎖幹部後台");
       } catch (err) {
         showToast("⚠️ 驗證連線失敗，請稍後再試");
       } finally {
