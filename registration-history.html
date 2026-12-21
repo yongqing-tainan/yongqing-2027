@@ -164,12 +164,7 @@
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
     .btn-sm { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
 
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
       min-height: 36px;
       padding: 5px 14px;
@@ -181,18 +176,9 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-    }
+    .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
     .stat-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
@@ -216,28 +202,9 @@
     }
     .record-card.canceled { border-left-color: var(--danger); background: #FFFCFC; }
     .record-card.waitlist { border-left-color: var(--accent); background: #FFFDF9; }
-    .record-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .trip-date-pill {
-      background: var(--primary-soft);
-      color: var(--primary);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .status-badge {
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
+    .record-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .trip-date-pill { background: var(--primary-soft); color: var(--primary); padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+    .status-badge { padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
     .status-ok { background: var(--primary-soft); color: var(--primary-mid); }
     .status-wait { background: var(--accent-soft); color: var(--accent); }
     .status-cancel { background: var(--danger-soft); color: var(--danger); }
@@ -254,155 +221,33 @@
     }
     .timeline-cancel { color: var(--danger); font-weight: 700; }
     .record-note { margin-top: 8px; font-size: 13.5px; color: var(--text-sub); }
+    .empty-box { text-align: center; padding: 28px 16px; color: var(--text-sub); background: var(--bg-subtle); border-radius: var(--radius-lg); border: 1px dashed var(--border); }
 
-    .empty-box {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--text-sub);
-      background: var(--bg-subtle);
-      border-radius: var(--radius-lg);
-      border: 1px dashed var(--border);
-    }
+    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .admin-tab-btn { min-height: 44px; padding: 8px 4px; border-radius: 10px; border: 1.5px solid #D1DDD6; background: #FFFFFF; color: var(--text-sub); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .admin-tab-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .admin-card { background: var(--bg-subtle); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px; }
+    .admin-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .admin-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-    .admin-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .admin-tab-btn {
-      min-height: 44px;
-      padding: 8px 4px;
-      border-radius: 10px;
-      border: 1.5px solid #D1DDD6;
-      background: #FFFFFF;
-      color: var(--text-sub);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .admin-tab-btn.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-    }
-
-    .admin-card {
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .admin-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .admin-card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      background: #FFFFFF;
-    }
-    table.export-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 560px;
-    }
-    table.export-table th {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 800;
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1.5px solid var(--border);
-      white-space: nowrap;
-    }
-    table.export-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #EDF2EE;
-      vertical-align: top;
-      color: var(--text-main);
-    }
+    .table-wrap { overflow-x: auto; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: #FFFFFF; }
+    table.export-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+    table.export-table th { background: var(--primary-soft); color: var(--primary); font-weight: 800; text-align: left; padding: 9px 10px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
+    table.export-table td { padding: 8px 10px; border-bottom: 1px solid #EDF2EE; vertical-align: top; color: var(--text-main); }
     table.export-table tr:last-child td { border-bottom: none; }
 
-    .report-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0 12px;
-    }
-    .report-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1.5px solid #CBD5CF;
-      background: #FFFFFF;
-      color: var(--text-main);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .report-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
+    .report-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .report-pill { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #CBD5CF; background: #FFFFFF; color: var(--text-main); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .report-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
 
-    .bottom-logout-wrap {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1.5px dashed var(--border);
-    }
+    .bottom-logout-wrap { margin-top: 20px; padding-top: 14px; border-top: 1.5px dashed var(--border); }
 
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 34, 28, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 3000;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border-radius: var(--radius-xl);
-      padding: 20px 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(20, 34, 28, 0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 3000; }
+    .modal-box { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: var(--radius-xl); padding: 20px 18px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); }
 
-    .toast {
-      position: fixed;
-      top: 20px; left: 50%; transform: translateX(-50%);
-      background: #2D5A43; color: #FFFFFF;
-      padding: 11px 20px; border-radius: 999px;
-      font-weight: 700; font-size: 14.5px;
-      z-index: 4000; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
-      display: none; max-width: 90%; text-align: center;
-    }
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #2D5A43; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14.5px; z-index: 4000; box-shadow: 0 6px 18px rgba(0,0,0,0.22); display: none; max-width: 90%; text-align: center; }
 
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-sub);
-      padding: 10px 14px 20px;
-    }
+    footer { text-align: center; font-size: 13px; color: var(--text-sub); padding: 10px 14px 20px; }
   </style>
 </head>
 <body>
@@ -490,9 +335,7 @@
 
       <div id="adminTab-manage">
         <div class="form-grid" style="margin-bottom:12px;">
-          <div>
-            <input type="text" id="adminSearch" placeholder="搜尋姓名、電話、Email 或行程..." oninput="renderAdminRecords()" />
-          </div>
+          <div><input type="text" id="adminSearch" placeholder="搜尋姓名、電話、Email 或行程..." oninput="renderAdminRecords()" /></div>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn btn-primary btn-sm" style="flex:1;min-height:44px;" onclick="openRecordModal(-1)">➕ 新增報名紀錄</button>
             <button type="button" class="btn btn-outline btn-sm" style="min-height:44px;" onclick="refreshAdminData()">🔄 重整</button>
@@ -528,9 +371,7 @@
           </div>
         </div>
 
-        <div class="hint" id="profileMergeHint" style="margin-bottom:6px;">
-          正在檢查基本資料庫連線狀態...
-        </div>
+        <div class="hint" id="profileMergeHint" style="margin-bottom:6px;">正在檢查基本資料庫連線狀態...</div>
 
         <label style="margin-top:8px;">選擇要查詢／匯出的清冊類別：</label>
         <div class="report-pills" id="reportPills">
@@ -556,14 +397,8 @@
         <h3 style="margin:0 0 10px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
         <div class="admin-card" id="adminAddCodeForm" style="background:#FFFFFF;">
           <div class="form-grid">
-            <div>
-              <label for="newCodeLabel">幹部姓名／名稱 *</label>
-              <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
-            </div>
-            <div>
-              <label for="newCodeValue">驗證碼 *</label>
-              <input type="text" id="newCodeValue" placeholder="例：Yq@2027" />
-            </div>
+            <div><label for="newCodeLabel">幹部姓名／名稱 *</label><input type="text" id="newCodeLabel" placeholder="例：莊志乾" /></div>
+            <div><label for="newCodeValue">驗證碼 *</label><input type="text" id="newCodeValue" placeholder="例：Yq@2027" /></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
             <button type="button" class="btn btn-primary btn-sm" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
@@ -578,10 +413,7 @@
       </div>
     </section>
 
-    <footer>
-      © 台南市永青山岳協會<br>
-      個人報名紀錄查詢系統
-    </footer>
+    <footer>© 台南市永青山岳協會<br>個人報名紀錄查詢系統</footer>
   </div>
 
   <div class="modal-overlay" id="adminAuthModal">
@@ -600,18 +432,9 @@
     <div class="modal-box">
       <h3 style="margin:0 0 12px 0;font-size:18.5px;font-weight:900;color:var(--primary);" id="recordModalTitle">新增報名紀錄</h3>
       <div class="form-grid">
-        <div>
-          <label for="recName">姓名<span class="req">*</span></label>
-          <input type="text" id="recName" placeholder="請輸入姓名" />
-        </div>
-        <div>
-          <label for="recPhone">行動電話<span class="req">*</span></label>
-          <input type="tel" id="recPhone" placeholder="例：0912345678" />
-        </div>
-        <div class="form-span-2">
-          <label for="recEmail">Email</label>
-          <input type="email" id="recEmail" placeholder="例：example@gmail.com" />
-        </div>
+        <div><label for="recName">姓名<span class="req">*</span></label><input type="text" id="recName" /></div>
+        <div><label for="recPhone">行動電話<span class="req">*</span></label><input type="tel" id="recPhone" /></div>
+        <div class="form-span-2"><label for="recEmail">Email</label><input type="email" id="recEmail" /></div>
         <div class="form-span-2">
           <label for="recProfileDone">已確認山友基本資料建檔</label>
           <select id="recProfileDone">
@@ -619,19 +442,9 @@
             <option value="否（待補件）">否（待補件）</option>
           </select>
         </div>
-        <div class="form-span-2">
-          <label for="recNote">備註（上車點/素食/取消原因等）</label>
-          <textarea id="recNote" placeholder="無特殊需求可填「無」"></textarea>
-        </div>
-        <div class="form-span-2">
-          <label for="recTrips">報名行程明細<span class="req">*</span></label>
-          <textarea id="recTrips" placeholder="例：R02 116年1月17日 (日) 力里山[正取登記]；R06 116年2月24日 (三) 白馬亭【春酒】[正取登記]"></textarea>
-          <span class="hint">多筆行程請以全形或半形分號（；）分隔，狀態標記可使用 [正取登記]、[候補登記]、[已取消]</span>
-        </div>
-        <div class="form-span-2">
-          <label for="recCancelTime">取消時間／紀錄（選填）</label>
-          <input type="text" id="recCancelTime" placeholder="例：2026/12/20 14:30（LINE 通知取消）" />
-        </div>
+        <div class="form-span-2"><label for="recNote">備註</label><textarea id="recNote"></textarea></div>
+        <div class="form-span-2"><label for="recTrips">報名行程明細<span class="req">*</span></label><textarea id="recTrips"></textarea></div>
+        <div class="form-span-2"><label for="recCancelTime">取消時間／紀錄（選填）</label><input type="text" id="recCancelTime" /></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:16px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeRecordModal()">取消</button>
@@ -646,8 +459,8 @@
       <div id="cancelTargetInfo" style="font-size:14px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;"></div>
       <label for="cancelTimeInput">取消時間</label>
       <input type="text" id="cancelTimeInput" style="margin-bottom:10px;" />
-      <label for="cancelReasonInput">取消原因／備註（如：LINE通知、個人因素、出發前10日內）</label>
-      <textarea id="cancelReasonInput" placeholder="例：山友於 LINE 通知臨時有事取消"></textarea>
+      <label for="cancelReasonInput">取消原因／備註</label>
+      <textarea id="cancelReasonInput"></textarea>
       <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeCancelModal()">返回</button>
         <button type="button" class="btn btn-danger btn-sm" id="confirmCancelBtn" onclick="confirmTripCancel()">確認登記取消</button>
@@ -668,7 +481,6 @@
 
     let allRecords = [];
     let currentFilter = "ALL";
-
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
@@ -687,10 +499,7 @@
       titleClickCount++;
       clearTimeout(titleClickTimer);
       titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
-      if (titleClickCount >= 5) {
-        titleClickCount = 0;
-        openAdminAuthModal();
-      }
+      if (titleClickCount >= 5) { titleClickCount = 0; openAdminAuthModal(); }
     });
 
     function showOnly(id) {
@@ -717,41 +526,32 @@
     async function queryRegistrationHistory() {
       const name = document.getElementById("loginName").value.trim();
       const contact = document.getElementById("loginContact").value.trim();
-
-      if (!name) { showToast("⚠️ 請輸入報名時的姓名！"); document.getElementById("loginName").focus(); return; }
-      if (!contact) { showToast("⚠️ 請輸入行動電話或 Email！"); document.getElementById("loginContact").focus(); return; }
+      if (!name) { showToast("⚠️ 請輸入報名時的姓名！"); return; }
+      if (!contact) { showToast("⚠️ 請輸入行動電話或 Email！"); return; }
 
       const btn = document.getElementById("loginBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ 驗證身分並查詢紀錄中...";
-
+      btn.disabled = true; btn.textContent = "⏳ 驗證身分並查詢紀錄中...";
       try {
         const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "queryHistory", name: name, contact: contact })
+          body: JSON.stringify({ action: "queryHistory", name, contact })
         });
         const result = await res.json();
-        if (!result.ok) {
-          showToast("❌ " + (result.error || "查無符合的報名資料"));
-          return;
-        }
+        if (!result.ok) { showToast("❌ " + (result.error || "查無符合的報名資料")); return; }
 
         document.getElementById("welcomeLabel").textContent = `👤 ${result.name || name}`;
-        const rawRecords = Array.isArray(result.records) ? result.records : [];
-        allRecords = consolidateTripRecords(rawRecords);
+        allRecords = consolidateTripRecords(Array.isArray(result.records) ? result.records : []);
         currentFilter = "ALL";
         document.querySelectorAll("#statusFilters .chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
-
         updateStats();
         renderRecords();
         showOnly("resultScreen");
         showToast(`✅ 查詢成功，共 ${allRecords.length} 筆紀錄`);
       } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試或確認後端已部署");
+        showToast("⚠️ 連線失敗，請稍後再試");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "🔍 驗證並查詢我的報名紀錄";
+        btn.disabled = false; btn.textContent = "🔍 驗證並查詢我的報名紀錄";
       }
     }
 
@@ -759,9 +559,9 @@
     function isWaitlistStatus(status) { return String(status || "").includes("候補"); }
 
     function extractTripGroupKey(r) {
-      const dateStr = String(r.tripDate || "").trim();
-      const titleStr = String(r.tripTitle || "").trim();
-      const m = (r.tripId || dateStr + " " + titleStr).match(/\b(R\d+)\b/i);
+      const dateStr = String((r && r.tripDate) || "").trim();
+      const titleStr = String((r && r.tripTitle) || "").trim();
+      const m = (String((r && r.tripId) || "") + " " + dateStr + " " + titleStr).match(/\b(R\d+)\b/i);
       if (m) return m[1].toUpperCase();
       return (dateStr + "|" + titleStr).replace(/\s+/g, " ").trim();
     }
@@ -776,10 +576,13 @@
       const groups = new Map();
       rawList.forEach((r, idx) => {
         const key = extractTripGroupKey(r);
+        const rawStatus = String((r && r.status) || "已報名").trim();
+        const isReEnroll = rawStatus.includes("再報") || rawStatus.includes("重新報名");
         const hasCancelTime = !!String((r && r.cancelTime) || "").trim();
-        const evStatus = hasCancelTime && !String((r && r.status) || "").includes("再報")
+        const evStatus = (!isReEnroll && (isCanceledStatus(rawStatus) || (hasCancelTime && !rawStatus.includes("已報名"))))
           ? "已取消"
-          : ((r && r.status) || "已報名");
+          : rawStatus;
+
         const safeTitle = (r && r.tripTitle && r.tripTitle !== "未命名行程")
           ? r.tripTitle
           : String((r && r.tripDate) || "").replace(/\[正取登記\]|\[候補登記\]|\[已取消\]|\[重新報名\]/g, "").trim() || "未命名行程";
@@ -801,13 +604,14 @@
         if (g.tripTitle === "未命名行程" && safeTitle !== "未命名行程") g.tripTitle = safeTitle;
 
         const regTs = parseRecordTimestamp(r && r.registerTime);
-        const eventTs = hasCancelTime ? Math.max(regTs, parseRecordTimestamp(r.cancelTime)) : regTs;
+        const cancelTs = parseRecordTimestamp(r && r.cancelTime);
+        const eventTs = (isCanceledStatus(evStatus) && cancelTs > 0) ? Math.max(regTs, cancelTs) : regTs;
 
         g.events.push({
           type: isCanceledStatus(evStatus) ? "cancel" : (isWaitlistStatus(evStatus) ? "waitlist" : "register"),
           status: evStatus,
           registerTime: (r && r.registerTime) || "",
-          cancelTime: (r && r.cancelTime) || "",
+          cancelTime: isCanceledStatus(evStatus) ? ((r && r.cancelTime) || "") : "",
           ts: eventTs,
           seq: idx
         });
@@ -828,12 +632,19 @@
         .map(g => {
           g.events.sort((a, b) => (a.ts - b.ts) || (a.seq - b.seq));
           const latestEv = g.events[g.events.length - 1] || {};
-          const finalStatus = latestEv.status || g.latestStatus || "已報名";
+          const latestIsCancel = isCanceledStatus(latestEv.status);
           const hasCanceledHistory = g.events.some(e => isCanceledStatus(e.status) || !!e.cancelTime);
+
+          let finalStatus = latestEv.status || g.latestStatus || "已報名";
+          if (!latestIsCancel && hasCanceledHistory && !finalStatus.includes("再報")) {
+            finalStatus = `${finalStatus}（曾取消後再報）`;
+          }
+
           return {
             tripDate: g.tripDate,
             tripTitle: g.tripTitle,
             status: finalStatus,
+            isCurrentlyCanceled: latestIsCancel,
             hasCanceledHistory,
             events: g.events,
             note: g.notes.join("；"),
@@ -846,7 +657,7 @@
 
     function updateStats() {
       const total = allRecords.length;
-      const canceled = allRecords.filter(r => isCanceledStatus(r.status)).length;
+      const canceled = allRecords.filter(r => r.isCurrentlyCanceled).length;
       document.getElementById("statTotal").textContent = total;
       document.getElementById("statActive").textContent = total - canceled;
       document.getElementById("statCanceled").textContent = canceled;
@@ -855,9 +666,8 @@
     function renderRecords() {
       const box = document.getElementById("recordsContainer");
       const filtered = allRecords.filter(r => {
-        const canceled = isCanceledStatus(r.status);
-        if (currentFilter === "ACTIVE") return !canceled;
-        if (currentFilter === "CANCELED") return canceled || r.hasCanceledHistory;
+        if (currentFilter === "ACTIVE") return !r.isCurrentlyCanceled;
+        if (currentFilter === "CANCELED") return r.isCurrentlyCanceled || r.hasCanceledHistory;
         return true;
       });
 
@@ -867,7 +677,7 @@
       }
 
       box.innerHTML = filtered.map(r => {
-        const canceled = isCanceledStatus(r.status);
+        const canceled = r.isCurrentlyCanceled;
         const waitlist = !canceled && isWaitlistStatus(r.status);
         const cardClass = canceled ? "canceled" : (waitlist ? "waitlist" : "");
         const badgeClass = canceled ? "status-cancel" : (waitlist ? "status-wait" : "status-ok");
@@ -882,17 +692,13 @@
           return `<div>✔ ${prefix}・${tag}：${escapeHTML(ev.registerTime || "未紀錄")}</div>`;
         }).join("");
 
-        const historyTag = (!canceled && r.hasCanceledHistory) ? `<span class="status-badge status-wait" style="margin-left:4px;">曾取消後再報</span>` : "";
         const noteLine = r.note ? `<div class="record-note">📝 備註：${escapeHTML(r.note)}</div>` : "";
 
         return `
           <article class="record-card ${cardClass}">
             <div class="record-top">
               <span class="trip-date-pill">${escapeHTML(r.tripDate || "日期未註記")}</span>
-              <div>
-                <span class="status-badge ${badgeClass}">${escapeHTML(r.status || "已報名")}</span>
-                ${historyTag}
-              </div>
+              <span class="status-badge ${badgeClass}">${escapeHTML(r.status || "已報名")}</span>
             </div>
             <h3 class="record-title">${escapeHTML(r.tripTitle || "未命名行程")}</h3>
             <div class="timeline-box">${eventsHtml}</div>
@@ -907,10 +713,7 @@
       document.getElementById("adminAuthModal").style.display = "flex";
       setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
     }
-
-    function closeAdminAuthModal() {
-      document.getElementById("adminAuthModal").style.display = "none";
-    }
+    function closeAdminAuthModal() { document.getElementById("adminAuthModal").style.display = "none"; }
 
     async function fetchAdminRegistrations_() {
       const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
@@ -919,21 +722,14 @@
         body: JSON.stringify({ action: "adminListRegistrations", adminCode: adminCodeVerified })
       });
       const result = await res.json();
-      if (!result.ok) {
-        showToast("❌ 讀取報名紀錄失敗：" + (result.error || "驗證未通過"));
-        return [];
-      }
+      if (!result.ok) { showToast("❌ 讀取報名紀錄失敗：" + (result.error || "驗證未通過")); return []; }
       return Array.isArray(result.rows) ? result.rows : [];
     }
 
     async function confirmAdminAuth() {
       const code = document.getElementById("adminCodeInput").value.trim();
       if (!code) { showToast("⚠️ 請輸入幹部驗證碼！"); return; }
-
-      const btn = document.getElementById("adminAuthBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ 驗證中...";
-
+      const btn = document.getElementById("adminAuthBtn"); btn.disabled = true; btn.textContent = "⏳ 驗證中...";
       try {
         const authRes = await fetch(SYSTEM_CONFIG.AUTH_API_URL, {
           method: "POST",
@@ -941,59 +737,36 @@
           body: JSON.stringify({ action: "adminListCodes", adminCode: code })
         });
         const authResult = await authRes.json();
-        if (!authResult.ok) {
-          showToast("❌ " + (authResult.error || "驗證碼錯誤"));
-          return;
-        }
-
+        if (!authResult.ok) { showToast("❌ " + (authResult.error || "驗證碼錯誤")); return; }
         adminCodeVerified = code;
         const matched = (authResult.codes || []).find(c => c.active && c.code === code);
         currentAdminLabel = authResult.currentUser || (matched ? matched.label : "");
-        isSuperAdmin = (typeof authResult.isSuperAdmin === "boolean")
-          ? authResult.isSuperAdmin
-          : (currentAdminLabel === SYSTEM_CONFIG.SUPER_ADMIN_NAME);
+        isSuperAdmin = (typeof authResult.isSuperAdmin === "boolean") ? authResult.isSuperAdmin : (currentAdminLabel === SYSTEM_CONFIG.SUPER_ADMIN_NAME);
         revealedCodeRows = {};
         adminCodesList = Array.isArray(authResult.codes) ? authResult.codes : [];
-        if (!isSuperAdmin && currentAdminLabel) {
-          adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
-        }
-
-        document.getElementById("adminHeaderTitle").textContent =
-          `🛠️ 幹部後台（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
-
+        if (!isSuperAdmin && currentAdminLabel) adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
+        document.getElementById("adminHeaderTitle").textContent = `🛠️ 幹部後台（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
         adminRawRows = await fetchAdminRegistrations_();
-
         closeAdminAuthModal();
         await loadAdminProfiles();
         rebuildMergedItems();
-        renderAdminRecords();
-        renderCancelList();
-        renderExportReport();
-        renderAdminCodes();
+        renderAdminRecords(); renderCancelList(); renderExportReport(); renderAdminCodes();
         showOnly("adminScreen");
         showToast("✅ 已進入幹部後台！");
       } catch (err) {
         showToast("⚠️ 驗證連線失敗，請稍後再試");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "驗證解鎖";
+        btn.disabled = false; btn.textContent = "驗證解鎖";
       }
     }
 
     async function refreshAdminData() {
       if (!adminCodeVerified) return;
-      showToast("🔄 正在同步最新報名與基本資料...");
-      try {
-        adminRawRows = await fetchAdminRegistrations_();
-        await loadAdminProfiles();
-        rebuildMergedItems();
-        renderAdminRecords();
-        renderCancelList();
-        renderExportReport();
-        showToast("✅ 資料已更新");
-      } catch (err) {
-        showToast("⚠️ 更新失敗，請稍後再試");
-      }
+      adminRawRows = await fetchAdminRegistrations_();
+      await loadAdminProfiles();
+      rebuildMergedItems();
+      renderAdminRecords(); renderCancelList(); renderExportReport();
+      showToast("✅ 資料已更新");
     }
 
     function normalizeProfileRow_(p) {
@@ -1001,25 +774,23 @@
       const pick = (keys) => {
         for (let i = 0; i < keys.length; i++) {
           const k = keys[i];
-          if (p[k] !== undefined && p[k] !== null && String(p[k]).trim() !== "") {
-            return String(p[k]).trim();
-          }
+          if (p[k] !== undefined && p[k] !== null && String(p[k]).trim() !== "") return String(p[k]).trim();
         }
         return "";
       };
       return {
-        name: pick(["name", "姓名", "fullName"]),
-        phone: pick(["phone", "行動電話", "電話", "mobile", "tel"]),
-        email: pick(["email", "Email", "電子信箱", "mail"]),
-        idNo: pick(["idNo", "idNumber", "idno", "身分證字號", "身分證", "id_no"]),
-        birth: pick(["birth", "birthDate", "birthday", "出生年月日", "生日", "dob"]),
-        address: pick(["address", "通訊地址", "地址", "addr"]),
-        emergencyName: pick(["emergencyName", "emergencyContact", "緊急聯絡人", "緊急連絡人"]),
-        emergencyPhone: pick(["emergencyPhone", "emergencyTel", "緊急聯絡電話", "緊急連絡電話"]),
-        pickup: pick(["pickup", "搭車地點", "慣用搭車地點", "boarding"]),
-        diet: pick(["diet", "葷素食", "飲食習慣", "meal"]),
-        memberStatus: pick(["memberStatus", "會員身分", "身分", "role"]) || "非會員",
-        other: pick(["other", "note", "備註", "其他備註", "remark"])
+        name: pick(["name", "姓名"]),
+        phone: pick(["phone", "電話", "行動電話"]),
+        email: pick(["email", "Email"]),
+        idNo: pick(["idNo", "身分證號碼", "身分證字號"]),
+        birth: pick(["birth", "出生年月日"]),
+        address: pick(["address", "通訊地址", "地址"]),
+        emergencyName: pick(["emergencyName", "緊急聯絡人"]),
+        emergencyPhone: pick(["emergencyPhone", "緊急聯絡人電話"]),
+        pickup: pick(["pickup", "慣用搭車地點", "搭車地點"]),
+        diet: pick(["diet", "葷素食"]),
+        memberStatus: pick(["memberStatus", "會員身分"]) || "非會員",
+        other: pick(["other", "其他備註", "備註"])
       };
     }
 
@@ -1029,154 +800,76 @@
         const res = await fetch(SYSTEM_CONFIG.PROFILE_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "adminListProfiles",
-            adminCode: adminCodeVerified
-          })
+          body: JSON.stringify({ action: "adminListProfiles", adminCode: adminCodeVerified })
         });
         const result = await res.json();
-        const rawList = Array.isArray(result.profiles)
-          ? result.profiles
-          : (Array.isArray(result.rows) ? result.rows : (Array.isArray(result.data) ? result.data : []));
-
+        const rawList = Array.isArray(result.profiles) ? result.profiles : (Array.isArray(result.rows) ? result.rows : []);
         if (result.ok && rawList.length > 0) {
           adminProfiles = rawList.map(normalizeProfileRow_).filter(Boolean);
-          hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆），匯出清冊將自動帶入身分證、生日、地址、緊急聯絡人與葷素食。`;
+          hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆）`;
         } else {
           adminProfiles = [];
-          hint.textContent = `⚠️ 無法讀取山友基本資料庫（${result.error || "回傳空資料或驗證碼不符"}），清冊暫僅顯示報名表欄位。`;
+          hint.textContent = `⚠️ 無法讀取山友基本資料庫（${result.error || "回傳空資料"}）`;
         }
       } catch (e) {
         adminProfiles = [];
-        hint.textContent = "⚠️ 山友基本資料庫連線異常，清冊暫僅顯示報名表欄位。";
+        hint.textContent = "⚠️ 山友基本資料庫連線異常";
       }
     }
 
     function exitAdminMode() {
-      adminCodeVerified = "";
-      currentAdminLabel = "";
-      isSuperAdmin = false;
-      revealedCodeRows = {};
-      adminRawRows = [];
-      adminProfiles = [];
-      adminMergedItems = [];
-      adminCodesList = [];
+      adminCodeVerified = ""; currentAdminLabel = ""; isSuperAdmin = false; revealedCodeRows = {};
+      adminRawRows = []; adminProfiles = []; adminMergedItems = []; adminCodesList = [];
       showOnly("loginScreen");
     }
 
     function switchAdminTab(tabName, btn) {
       document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      ["manage", "cancel", "export", "codes"].forEach(t => {
-        document.getElementById("adminTab-" + t).style.display = (t === tabName) ? "block" : "none";
-      });
+      ["manage", "cancel", "export", "codes"].forEach(t => { document.getElementById("adminTab-" + t).style.display = (t === tabName) ? "block" : "none"; });
       if (tabName === "codes") loadAdminCodes();
     }
 
-    function getPersonKey(name, phone, email) {
-      const n = String(name || "").trim();
-      const p = String(phone || "").replace(/\D/g, "");
-      const e = String(email || "").trim().toLowerCase();
-      return n + "|" + (p || e);
-    }
-
+    function getPersonKey(name, phone, email) { return String(name || "").trim() + "|" + (String(phone || "").replace(/\D/g, "") || String(email || "").trim().toLowerCase()); }
     function findProfile(name, phone, email) {
-      const nClean = String(name || "").trim();
-      const pDigits = String(phone || "").replace(/\D/g, "");
-      const eClean = String(email || "").trim().toLowerCase();
-
-      return adminProfiles.find(p => {
-        const pn = String(p.name || "").trim();
-        const pp = String(p.phone || "").replace(/\D/g, "");
-        const pe = String(p.email || "").trim().toLowerCase();
-        if (pn !== nClean) return false;
-        if (pDigits.length >= 7 && pp === pDigits) return true;
-        if (eClean && pe === eClean) return true;
-        return false;
-      }) || adminProfiles.find(p => String(p.name || "").trim() === nClean) || null;
+      const nClean = String(name || "").trim(), pDigits = String(phone || "").replace(/\D/g, ""), eClean = String(email || "").trim().toLowerCase();
+      return adminProfiles.find(p => String(p.name || "").trim() === nClean && ((pDigits.length >= 7 && String(p.phone || "").replace(/\D/g, "") === pDigits) || (eClean && String(p.email || "").trim().toLowerCase() === eClean))) || adminProfiles.find(p => String(p.name || "").trim() === nClean) || null;
     }
-
     function parseTripLabel(item) {
       const clean = String(item || "").trim();
       let status = "已報名";
-      if (clean.includes("取消")) status = "已取消";
-      else if (clean.includes("候補")) status = "候補登記";
-      else if (clean.includes("正取")) status = "正取登記";
-
+      if (clean.includes("取消")) status = "已取消"; else if (clean.includes("候補")) status = "候補登記"; else if (clean.includes("正取")) status = "正取登記";
       const m = clean.match(/^(R\d+)\s*(.*)$/);
-      const tripKey = m ? m[1].toUpperCase() : clean.split(/\s+/)[0] || clean;
-      const tripTitle = clean.replace(/\[正取登記\]|\[候補登記\]|\[已取消\]/g, "").trim();
-      return { raw: clean, tripKey, tripTitle, status };
+      return { raw: clean, tripKey: m ? m[1].toUpperCase() : clean.split(/\s+/)[0] || clean, tripTitle: clean.replace(/\[正取登記\]|\[候補登記\]|\[已取消\]/g, "").trim(), status };
     }
 
     function rebuildMergedItems() {
-      const rawExpanded = [];
-      const tripSet = new Map();
-
-      const sortedRows = adminRawRows.slice().sort((a, b) => {
-        const ta = new Date(String(a.registerTime || "").replace(/-/g, "/")).getTime() || 0;
-        const tb = new Date(String(b.registerTime || "").replace(/-/g, "/")).getTime() || 0;
-        if (ta !== tb) return ta - tb;
-        return (a.rowIndex || 0) - (b.rowIndex || 0);
-      });
-
+      const rawExpanded = [], tripSet = new Map();
+      const sortedRows = adminRawRows.slice().sort((a, b) => (parseRecordTimestamp(a.registerTime) - parseRecordTimestamp(b.registerTime)) || ((a.rowIndex || 0) - (b.rowIndex || 0)));
       sortedRows.forEach(row => {
         const items = String(row.tripsSummary || "").split(/[;；]+/).map(s => s.trim()).filter(Boolean);
         const prof = findProfile(row.name, row.phone, row.email);
-
         items.forEach((rawItem, idx) => {
           const parsed = parseTripLabel(rawItem);
           tripSet.set(parsed.tripKey, parsed.tripTitle);
           rawExpanded.push({
-            rowIndex: row.rowIndex,
-            itemIndex: idx,
-            registerTime: row.registerTime || "",
-            cancelTime: row.cancelTime || "",
-            name: row.name || "",
-            phone: row.phone || (prof ? prof.phone : ""),
-            email: row.email || (prof ? prof.email : ""),
-            regNote: row.note || "",
-            profileNote: prof ? (prof.other || "") : "",
-            tripsRaw: row.tripsSummary || "",
-            tripKey: parsed.tripKey,
-            tripTitle: parsed.tripTitle,
-            status: parsed.status,
-            hasProfile: !!prof,
-            idNo: prof ? (prof.idNo || "") : "",
-            birth: prof ? (prof.birth || "") : "",
-            address: prof ? (prof.address || "") : "",
-            emergencyName: prof ? (prof.emergencyName || "") : "",
-            emergencyPhone: prof ? (prof.emergencyPhone || "") : "",
-            pickup: prof ? (prof.pickup || "") : "",
-            diet: prof ? (prof.diet || "") : "",
-            memberStatus: prof ? (prof.memberStatus || "非會員") : "未建檔"
+            rowIndex: row.rowIndex, itemIndex: idx, registerTime: row.registerTime || "", cancelTime: row.cancelTime || "",
+            name: row.name || "", phone: row.phone || (prof ? prof.phone : ""), email: row.email || (prof ? prof.email : ""),
+            regNote: row.note || "", profileNote: prof ? (prof.other || "") : "", tripsRaw: row.tripsSummary || "",
+            tripKey: parsed.tripKey, tripTitle: parsed.tripTitle, status: parsed.status, hasProfile: !!prof,
+            idNo: prof ? (prof.idNo || "") : "", birth: prof ? (prof.birth || "") : "", address: prof ? (prof.address || "") : "",
+            emergencyName: prof ? (prof.emergencyName || "") : "", emergencyPhone: prof ? (prof.emergencyPhone || "") : "",
+            pickup: prof ? (prof.pickup || "") : "", diet: prof ? (prof.diet || "") : "", memberStatus: prof ? (prof.memberStatus || "非會員") : "未建檔"
           });
         });
       });
-
       const dedupMap = new Map();
-      rawExpanded.forEach(item => {
-        const key = item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email);
-        const prev = dedupMap.get(key);
-        const isCanceled = isCanceledStatus(item.status);
-        if (!prev) {
-          dedupMap.set(key, item);
-        } else {
-          const prevCanceled = isCanceledStatus(prev.status);
-          if ((prevCanceled && !isCanceled) || (!prevCanceled && isCanceled)) {
-            dedupMap.set(key, item);
-          }
-        }
-      });
-
+      rawExpanded.forEach(item => dedupMap.set(item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email), item));
       adminMergedItems = Array.from(dedupMap.values());
-
       const sel = document.getElementById("exportTripSelect");
       const prevVal = sel.value;
       const options = [`<option value="ALL">全部行程</option>`];
-      Array.from(tripSet.entries()).sort((a, b) => a[0].localeCompare(b[0])).forEach(([k, title]) => {
-        options.push(`<option value="${escapeHTML(k)}">${escapeHTML(title)}</option>`);
-      });
+      Array.from(tripSet.entries()).sort((a, b) => a[0].localeCompare(b[0])).forEach(([k, title]) => options.push(`<option value="${escapeHTML(k)}">${escapeHTML(title)}</option>`));
       sel.innerHTML = options.join("");
       if (prevVal && (prevVal === "ALL" || tripSet.has(prevVal))) sel.value = prevVal;
     }
@@ -1184,48 +877,15 @@
     function renderAdminRecords() {
       const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
       const box = document.getElementById("adminRecordsList");
-      const filtered = adminRawRows.filter(r => {
-        if (!q) return true;
-        return [r.name, r.phone, r.email, r.tripsSummary, r.note].some(v => String(v || "").toLowerCase().includes(q));
-      });
-
+      const filtered = adminRawRows.filter(r => !q || [r.name, r.phone, r.email, r.tripsSummary, r.note].some(v => String(v || "").toLowerCase().includes(q)));
       document.getElementById("adminRecordCount").textContent = `共 ${filtered.length} / ${adminRawRows.length} 筆原始報名紀錄`;
-
-      if (filtered.length === 0) {
-        box.innerHTML = `<div class="empty-box">查無符合條件的報名紀錄。</div>`;
-        return;
-      }
-
-      box.innerHTML = filtered.slice().reverse().map(r => {
-        const cancelBadge = r.cancelTime ? `<span class="status-badge status-cancel">有取消紀錄</span>` : "";
-        return `
-          <div class="admin-card">
-            <div class="admin-card-head">
-              <strong>${escapeHTML(r.name || "未填姓名")}｜${escapeHTML(r.phone || "")}</strong>
-              ${cancelBadge}
-            </div>
-            <div style="font-size:13px;color:var(--text-sub);margin-bottom:6px;">
-              報名時間：${escapeHTML(r.registerTime || "無")} ｜ Email：${escapeHTML(r.email || "無")}
-              ${r.cancelTime ? `<br><span style="color:var(--danger);font-weight:700;">取消紀錄：${escapeHTML(r.cancelTime)}</span>` : ""}
-            </div>
-            <div style="font-size:14px;background:#fff;border:1px dashed #CFDAD3;border-radius:8px;padding:8px 10px;">
-              ${escapeHTML(r.tripsSummary || "")}
-              ${r.note && r.note !== "無" ? `<div style="margin-top:4px;font-size:13px;color:var(--text-sub);">📝 備註：${escapeHTML(r.note)}</div>` : ""}
-            </div>
-            <div class="admin-card-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="openRecordModal(${r.rowIndex})">✏️ 修改</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminRecord(${r.rowIndex}, '${escapeHTML(r.name)}')">🗑️ 刪除</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      box.innerHTML = filtered.length ? filtered.slice().reverse().map(r => `<div class="admin-card"><div class="admin-card-head"><strong>${escapeHTML(r.name || "")}｜${escapeHTML(r.phone || "")}</strong>${r.cancelTime ? `<span class="status-badge status-cancel">有取消紀錄</span>` : ""}</div><div style="font-size:13px;color:var(--text-sub);margin-bottom:6px;">報名時間：${escapeHTML(r.registerTime || "")}</div><div style="font-size:14px;background:#fff;border:1px dashed #CFDAD3;border-radius:8px;padding:8px 10px;">${escapeHTML(r.tripsSummary || "")}</div><div class="admin-card-actions"><button type="button" class="btn btn-outline btn-sm" onclick="openRecordModal(${r.rowIndex})">✏️ 修改</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminRecord(${r.rowIndex}, '${escapeHTML(r.name)}')">🗑️ 刪除</button></div></div>`).join("") : `<div class="empty-box">查無符合條件的報名紀錄。</div>`;
     }
 
     function openRecordModal(rowIndex) {
       editingRowIndex = rowIndex;
-      const isEdit = rowIndex > 0;
-      document.getElementById("recordModalTitle").textContent = isEdit ? `✏️ 修改報名紀錄（第 ${rowIndex} 列）` : "➕ 新增報名紀錄";
-      const row = isEdit ? adminRawRows.find(r => r.rowIndex === rowIndex) : null;
+      const row = rowIndex > 0 ? adminRawRows.find(r => r.rowIndex === rowIndex) : null;
+      document.getElementById("recordModalTitle").textContent = rowIndex > 0 ? `✏️ 修改報名紀錄（第 ${rowIndex} 列）` : "➕ 新增報名紀錄";
       document.getElementById("recName").value = row ? (row.name || "") : "";
       document.getElementById("recPhone").value = row ? (row.phone || "") : "";
       document.getElementById("recEmail").value = row ? (row.email || "") : "";
@@ -1235,135 +895,48 @@
       document.getElementById("recCancelTime").value = row ? (row.cancelTime || "") : "";
       document.getElementById("recordEditModal").style.display = "flex";
     }
-
     function closeRecordModal() { document.getElementById("recordEditModal").style.display = "none"; }
 
     async function saveAdminRecord() {
       const payload = {
         action: editingRowIndex > 0 ? "adminUpdateRegistration" : "adminCreateRegistration",
-        adminCode: adminCodeVerified,
-        rowIndex: editingRowIndex,
-        name: document.getElementById("recName").value.trim(),
-        phone: document.getElementById("recPhone").value.trim(),
-        email: document.getElementById("recEmail").value.trim(),
-        profileDone: document.getElementById("recProfileDone").value,
-        note: document.getElementById("recNote").value.trim() || "無",
-        tripsSummary: document.getElementById("recTrips").value.trim(),
+        adminCode: adminCodeVerified, rowIndex: editingRowIndex,
+        name: document.getElementById("recName").value.trim(), phone: document.getElementById("recPhone").value.trim(),
+        email: document.getElementById("recEmail").value.trim(), profileDone: document.getElementById("recProfileDone").value,
+        note: document.getElementById("recNote").value.trim() || "無", tripsSummary: document.getElementById("recTrips").value.trim(),
         cancelTime: document.getElementById("recCancelTime").value.trim()
       };
-
-      if (!payload.name || !payload.phone || !payload.tripsSummary) {
-        showToast("⚠️ 姓名、電話與報名行程明細為必填！");
-        return;
-      }
-
-      const btn = document.getElementById("saveRecordBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ 儲存中...";
-      try {
-        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "儲存失敗")); return; }
-        closeRecordModal();
-        showToast(editingRowIndex > 0 ? "✅ 已修改報名紀錄！" : "✅ 已新增報名紀錄！");
-        await refreshAdminData();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "💾 儲存紀錄";
-      }
+      if (!payload.name || !payload.phone || !payload.tripsSummary) { showToast("⚠️ 姓名、電話與報名行程明細為必填！"); return; }
+      const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      const result = await res.json();
+      if (!result.ok) { showToast("❌ " + (result.error || "儲存失敗")); return; }
+      closeRecordModal(); showToast("✅ 已儲存紀錄"); await refreshAdminData();
     }
 
     async function deleteAdminRecord(rowIndex, name) {
-      if (!confirm(`確定要刪除「${name}」（第 ${rowIndex} 列）的這筆報名紀錄嗎？此動作無法復原。`)) return;
-      try {
-        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminDeleteRegistration", adminCode: adminCodeVerified, rowIndex })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
-        showToast("🗑️ 已刪除該筆紀錄");
-        await refreshAdminData();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      }
+      if (!confirm(`確定刪除「${name}」第 ${rowIndex} 列？`)) return;
+      const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminDeleteRegistration", adminCode: adminCodeVerified, rowIndex }) });
+      const result = await res.json();
+      if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
+      showToast("🗑️ 已刪除"); await refreshAdminData();
     }
 
     function renderCancelList() {
       const q = (document.getElementById("cancelSearch").value || "").trim().toLowerCase();
-      const box = document.getElementById("cancelRecordsList");
       const list = adminMergedItems.filter(it => !q || [it.name, it.phone, it.tripTitle].some(v => v.toLowerCase().includes(q)));
-
-      if (list.length === 0) {
-        box.innerHTML = `<div class="empty-box">找不到符合的行程報名項目。</div>`;
-        return;
-      }
-
-      box.innerHTML = list.slice().reverse().map(it => {
-        const canceled = isCanceledStatus(it.status);
-        const isWait = !canceled && isWaitlistStatus(it.status);
-        const borderCol = canceled ? "var(--danger)" : (isWait ? "var(--accent)" : "var(--primary)");
-        const badgeCls = canceled ? "status-cancel" : (isWait ? "status-wait" : "status-ok");
-
-        return `
-          <div class="admin-card" style="border-left:4px solid ${borderCol};">
-            <div class="admin-card-head">
-              <strong>${escapeHTML(it.name)}（${escapeHTML(it.phone)}）</strong>
-              <span class="status-badge ${badgeCls}">${escapeHTML(it.status)}</span>
-            </div>
-            <div style="font-size:14.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">${escapeHTML(it.tripTitle)}</div>
-            <div style="font-size:13px;color:var(--text-sub);">
-              報名時間：${escapeHTML(it.registerTime)}
-              ${it.cancelTime ? ` ｜ <span style="color:var(--danger);font-weight:700;">取消：${escapeHTML(it.cancelTime)}</span>` : ""}
-            </div>
-            ${!canceled ? `
-              <div class="admin-card-actions">
-                ${isWait ? `<button type="button" class="btn btn-primary btn-sm" onclick="promoteWaitlist(${it.rowIndex}, ${it.itemIndex})">⬆ 升為正取並寄 Email 通知</button>` : ""}
-                <button type="button" class="btn btn-danger btn-sm" onclick="openCancelModal(${it.rowIndex}, ${it.itemIndex})">✖ 登記山友取消此行程</button>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
+      document.getElementById("cancelRecordsList").innerHTML = list.length ? list.slice().reverse().map(it => {
+        const canceled = isCanceledStatus(it.status), isWait = !canceled && isWaitlistStatus(it.status);
+        return `<div class="admin-card" style="border-left:4px solid ${canceled ? "var(--danger)" : (isWait ? "var(--accent)" : "var(--primary)")};"><div class="admin-card-head"><strong>${escapeHTML(it.name)}（${escapeHTML(it.phone)}）</strong><span class="status-badge ${canceled ? "status-cancel" : (isWait ? "status-wait" : "status-ok")}">${escapeHTML(it.status)}</span></div><div style="font-size:14.5px;font-weight:800;color:var(--primary);">${escapeHTML(it.tripTitle)}</div>${!canceled ? `<div class="admin-card-actions">${isWait ? `<button type="button" class="btn btn-primary btn-sm" onclick="promoteWaitlist(${it.rowIndex},${it.itemIndex})">⬆ 升為正取並寄 Email 通知</button>` : ""}<button type="button" class="btn btn-danger btn-sm" onclick="openCancelModal(${it.rowIndex},${it.itemIndex})">✖ 登記山友取消此行程</button></div>` : ""}</div>`;
+      }).join("") : `<div class="empty-box">找不到符合的行程報名項目。</div>`;
     }
 
     async function promoteWaitlist(rowIndex, itemIndex) {
       const target = adminMergedItems.find(it => it.rowIndex === rowIndex && it.itemIndex === itemIndex);
-      if (!target) return;
-      if (!confirm(`確定要將「${target.name}」的「${target.tripTitle}」由候補升為正取，並寄送 Email 遞補通知信嗎？`)) return;
-      const promoteNote = prompt("遞補備註（選填，可直接按確定）：", "幹部確認遞補為正取");
-      if (promoteNote === null) return;
-
-      showToast("⏳ 正在升為正取並寄發 Email 通知...");
-      try {
-        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "adminPromoteWaitlist",
-            adminCode: adminCodeVerified,
-            rowIndex: target.rowIndex,
-            itemIndex: target.itemIndex,
-            name: target.name,
-            email: target.email,
-            tripTitle: target.tripTitle,
-            promoteNote: promoteNote.trim()
-          })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "遞補失敗")); return; }
-        showToast(result.emailSent ? "✅ 已升為正取並寄出 Email 通知！" : "✅ 已升為正取！（該筆無 Email 未寄信）");
-        await refreshAdminData();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請確認 GAS 後端已更新並重新部署");
-      }
+      if (!target || !confirm(`將「${target.name}」的「${target.tripTitle}」升為正取？`)) return;
+      const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminPromoteWaitlist", adminCode: adminCodeVerified, rowIndex: target.rowIndex, itemIndex: target.itemIndex, name: target.name, email: target.email, tripTitle: target.tripTitle }) });
+      const result = await res.json();
+      if (!result.ok) { showToast("❌ " + (result.error || "遞補失敗")); return; }
+      showToast("✅ 已升為正取"); await refreshAdminData();
     }
 
     function openCancelModal(rowIndex, itemIndex) {
@@ -1371,65 +944,24 @@
       if (!target) return;
       cancelTarget = target;
       const now = new Date();
-      const nowStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
-      document.getElementById("cancelTargetInfo").innerHTML = `<strong>山友：</strong>${escapeHTML(target.name)}（${escapeHTML(target.phone)}）<br><strong>行程：</strong>${escapeHTML(target.tripTitle)}`;
-      document.getElementById("cancelTimeInput").value = nowStr;
+      document.getElementById("cancelTargetInfo").innerHTML = `<strong>山友：</strong>${escapeHTML(target.name)}<br><strong>行程：</strong>${escapeHTML(target.tripTitle)}`;
+      document.getElementById("cancelTimeInput").value = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
       document.getElementById("cancelReasonInput").value = "";
       document.getElementById("cancelActionModal").style.display = "flex";
     }
-
     function closeCancelModal() { document.getElementById("cancelActionModal").style.display = "none"; cancelTarget = null; }
 
     async function confirmTripCancel() {
       if (!cancelTarget) return;
-      const cancelTime = document.getElementById("cancelTimeInput").value.trim();
-      const reason = document.getElementById("cancelReasonInput").value.trim();
+      const cancelTime = document.getElementById("cancelTimeInput").value.trim(), reason = document.getElementById("cancelReasonInput").value.trim();
       const row = adminRawRows.find(r => r.rowIndex === cancelTarget.rowIndex);
       if (!row) return;
-
       const items = String(row.tripsSummary || "").split(/[;；]+/).map(s => s.trim()).filter(Boolean);
-      if (items[cancelTarget.itemIndex]) {
-        items[cancelTarget.itemIndex] = items[cancelTarget.itemIndex].replace(/\[正取登記\]|\[候補登記\]|\[已取消\]/g, "").trim() + "[已取消]";
-      }
-      const cancelStamp = `${cancelTime}${reason ? `（${reason}）` : ""}`;
-      const newCancelField = row.cancelTime ? `${row.cancelTime}；${cancelStamp}` : `${cancelTarget.tripKey} ${cancelStamp}`;
-      const newNote = reason ? (row.note && row.note !== "無" ? `${row.note}；[取消] ${reason}` : `[取消] ${reason}`) : row.note;
-
-      const btn = document.getElementById("confirmCancelBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ 登記並寄信通知中...";
-      try {
-        const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "adminUpdateRegistration",
-            adminCode: adminCodeVerified,
-            rowIndex: row.rowIndex,
-            name: row.name,
-            phone: row.phone,
-            email: row.email,
-            profileDone: row.profileDone || "是（已確認）",
-            note: newNote || "無",
-            tripsSummary: items.join("；"),
-            cancelTime: newCancelField,
-            sendCancelEmail: true,
-            canceledTripTitle: cancelTarget.tripTitle,
-            cancelTimeDisplay: cancelTime,
-            cancelReason: reason
-          })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "取消登記失敗")); return; }
-        closeCancelModal();
-        showToast(result.emailSent ? "✅ 已登記取消，並寄出 Email 通知！" : "✅ 已登記取消！（該筆無 Email 未寄信）");
-        await refreshAdminData();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "確認登記取消";
-      }
+      if (items[cancelTarget.itemIndex]) items[cancelTarget.itemIndex] = items[cancelTarget.itemIndex].replace(/\[正取登記\]|\[候補登記\]|\[已取消\]/g, "").trim() + "[已取消]";
+      const res = await fetch(SYSTEM_CONFIG.HISTORY_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminUpdateRegistration", adminCode: adminCodeVerified, rowIndex: row.rowIndex, name: row.name, phone: row.phone, email: row.email, profileDone: row.profileDone || "是（已確認）", note: row.note || "無", tripsSummary: items.join("；"), cancelTime: row.cancelTime ? `${row.cancelTime}；${cancelTime}` : `${cancelTarget.tripKey} ${cancelTime}`, sendCancelEmail: true, canceledTripTitle: cancelTarget.tripTitle, cancelTimeDisplay: cancelTime, cancelReason: reason }) });
+      const result = await res.json();
+      if (!result.ok) { showToast("❌ " + (result.error || "取消登記失敗")); return; }
+      closeCancelModal(); showToast("✅ 已登記取消"); await refreshAdminData();
     }
 
     const REPORT_DEFS = {
@@ -1442,162 +974,73 @@
       note: { title: "山友註記事項", headers: ["行程", "姓名", "電話", "報名備註", "個資其他備註", "取消紀錄"], mapRow: r => [r.tripTitle, r.name, r.phone, r.regNote, r.profileNote, r.cancelTime] }
     };
 
-    function selectReportType(type, btn) {
-      activeReportType = type;
-      document.querySelectorAll("#reportPills .report-pill").forEach(p => p.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderExportReport();
-    }
-
+    function selectReportType(type, btn) { activeReportType = type; document.querySelectorAll("#reportPills .report-pill").forEach(p => p.classList.remove("active")); if (btn) btn.classList.add("active"); renderExportReport(); }
     function getFilteredExportItems() {
-      const tripVal = document.getElementById("exportTripSelect").value;
-      const scope = document.getElementById("exportIncludeCanceled").value;
-      return adminMergedItems.filter(it => {
-        if (tripVal !== "ALL" && it.tripKey !== tripVal) return false;
-        if (scope === "OFFICIAL") return !isCanceledStatus(it.status) && !isWaitlistStatus(it.status);
-        if (scope === "ACTIVE") return !isCanceledStatus(it.status);
-        return true;
-      });
+      const tripVal = document.getElementById("exportTripSelect").value, scope = document.getElementById("exportIncludeCanceled").value;
+      return adminMergedItems.filter(it => (tripVal === "ALL" || it.tripKey === tripVal) && (scope === "ALL" || (scope === "ACTIVE" ? !isCanceledStatus(it.status) : (!isCanceledStatus(it.status) && !isWaitlistStatus(it.status)))));
     }
-
     function renderExportReport() {
-      const def = REPORT_DEFS[activeReportType];
-      const items = getFilteredExportItems();
-      const wrap = document.getElementById("exportTableWrap");
+      const def = REPORT_DEFS[activeReportType], items = getFilteredExportItems(), wrap = document.getElementById("exportTableWrap");
       document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料（已去重）`;
-      if (items.length === 0) { wrap.innerHTML = `<div class="empty-box" style="border:none;">目前篩選條件下無資料。</div>`; return; }
-      const thead = `<tr>${def.headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
-      const tbody = items.map(r => `<tr>${def.mapRow(r).map(v => `<td>${escapeHTML(v || "")}</td>`).join("")}</tr>`).join("");
-      wrap.innerHTML = `<table class="export-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+      wrap.innerHTML = items.length ? `<table class="export-table"><thead><tr>${def.headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${items.map(r => `<tr>${def.mapRow(r).map(v => `<td>${escapeHTML(v || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<div class="empty-box" style="border:none;">目前篩選條件下無資料。</div>`;
     }
-
     function csvCell(val) { return `"${String(val || "").replace(/"/g, '""')}"`; }
-
     function downloadCurrentReportCSV() {
-      const def = REPORT_DEFS[activeReportType];
-      const items = getFilteredExportItems();
-      if (items.length === 0) { showToast("⚠️ 無資料可匯出"); return; }
-      const lines = [def.headers.map(csvCell).join(",")];
-      items.forEach(r => lines.push(def.mapRow(r).map(csvCell).join(",")));
-      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `永青_${def.title}_${document.getElementById("exportTripSelect").value}_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`📥 已匯出 ${def.title} CSV！`);
+      const def = REPORT_DEFS[activeReportType], items = getFilteredExportItems();
+      if (!items.length) { showToast("⚠️ 無資料可匯出"); return; }
+      const blob = new Blob(["\uFEFF" + [def.headers.map(csvCell).join(","), ...items.map(r => def.mapRow(r).map(csvCell).join(","))].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `永青_${def.title}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }
-
     function copyCurrentReportText() {
-      const def = REPORT_DEFS[activeReportType];
-      const items = getFilteredExportItems();
-      if (items.length === 0) { showToast("⚠️ 無資料可複製"); return; }
-      const lines = [`【永青｜${def.title}（共 ${items.length} 人）】`];
-      items.forEach((r, idx) => lines.push(`${idx + 1}. ${def.mapRow(r).filter(v => v && v !== "無").join(" / ")}`));
-      const text = lines.join("\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("📋 已複製純文字，可直接貼到 LINE！"));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("📋 已複製純文字，可直接貼到 LINE！");
-      }
+      const def = REPORT_DEFS[activeReportType], items = getFilteredExportItems();
+      if (!items.length) { showToast("⚠️ 無資料可複製"); return; }
+      navigator.clipboard?.writeText([`【永青｜${def.title}（共 ${items.length} 人）】`, ...items.map((r, i) => `${i + 1}. ${def.mapRow(r).filter(v => v && v !== "無").join(" / ")}`)].join("\n"));
+      showToast("📋 已複製純文字");
     }
 
     async function loadAdminCodes() {
-      const box = document.getElementById("adminCodesList");
-      if (!box) return;
-      box.innerHTML = `<div class="hint">載入驗證碼中...</div>`;
-      try {
-        const res = await fetch(SYSTEM_CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
-        });
-        const result = await res.json();
-        if (!result.ok) { box.innerHTML = `<div class="hint" style="color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`; return; }
+      const res = await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified }) });
+      const result = await res.json();
+      if (result.ok) {
         if (result.currentUser) currentAdminLabel = result.currentUser;
         isSuperAdmin = (typeof result.isSuperAdmin === "boolean") ? result.isSuperAdmin : (currentAdminLabel === SYSTEM_CONFIG.SUPER_ADMIN_NAME);
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
         if (!isSuperAdmin && currentAdminLabel) adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
         renderAdminCodes();
-      } catch (err) {
-        box.innerHTML = `<div class="hint" style="color:var(--danger);">連線失敗，請稍後再試</div>`;
       }
     }
-
     function toggleRevealCode(rowIndex) { revealedCodeRows[rowIndex] = !revealedCodeRows[rowIndex]; renderAdminCodes(); }
-
     function renderAdminCodes() {
-      const box = document.getElementById("adminCodesList");
-      const addForm = document.getElementById("adminAddCodeForm");
-      if (addForm) addForm.style.display = isSuperAdmin ? "block" : "none";
-      if (!box) return;
-      if (adminCodesList.length === 0) { box.innerHTML = `<div class="empty-box">目前尚無驗證碼資料</div>`; return; }
-      box.innerHTML = adminCodesList.map(c => {
-        const isRevealed = !!revealedCodeRows[c.rowIndex];
-        const maskedText = "•".repeat(Math.max(6, String(c.code || "").length));
-        const displayCode = (isSuperAdmin || isRevealed) ? escapeHTML(c.code) : maskedText;
-        const eyeBtn = !isSuperAdmin ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleRevealCode(${c.rowIndex})">${isRevealed ? '🙈 隱藏' : '👁️ 顯示'}</button>` : "";
-        const superBtns = isSuperAdmin ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>` : "";
-        return `<div class="admin-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};"><div class="admin-card-head"><strong>${escapeHTML(c.label)}</strong><span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}">${c.active ? '啟用中' : '已停用'}</span></div><div style="font-size:13.5px;color:var(--text-sub);margin-bottom:8px;">驗證碼：<code>${displayCode}</code></div><div class="admin-card-actions">${eyeBtn}<button type="button" class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>${superBtns}</div></div>`;
-      }).join("");
+      document.getElementById("adminAddCodeForm").style.display = isSuperAdmin ? "block" : "none";
+      document.getElementById("adminCodesList").innerHTML = adminCodesList.length ? adminCodesList.map(c => {
+        const show = isSuperAdmin || revealedCodeRows[c.rowIndex];
+        return `<div class="admin-card"><div class="admin-card-head"><strong>${escapeHTML(c.label)}</strong><span class="status-badge ${c.active ? "status-ok" : "status-cancel"}">${c.active ? "啟用中" : "已停用"}</span></div><div style="font-size:13.5px;margin-bottom:8px;">驗證碼：<code>${show ? escapeHTML(c.code) : "••••••"}</code></div><div class="admin-card-actions">${!isSuperAdmin ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleRevealCode(${c.rowIndex})">${show ? "隱藏" : "顯示"}</button>` : ""}<button type="button" class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex},'${escapeHTML(c.label)}')">修改</button>${isSuperAdmin ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex},${!c.active})">${c.active ? "停用" : "啟用"}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex},'${escapeHTML(c.label)}')">刪除</button>` : ""}</div></div>`;
+      }).join("") : `<div class="empty-box">目前尚無驗證碼資料</div>`;
     }
-
     async function addAdminCode() {
-      const label = document.getElementById("newCodeLabel").value.trim();
-      const code = document.getElementById("newCodeValue").value.trim();
-      if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
-      const res = await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code }) });
-      const result = await res.json();
-      if (!result.ok) { showToast("❌ " + (result.error || "新增失敗")); return; }
-      document.getElementById("newCodeLabel").value = ""; document.getElementById("newCodeValue").value = "";
-      showToast("✅ 已新增幹部驗證碼！"); await loadAdminCodes();
+      const label = document.getElementById("newCodeLabel").value.trim(), code = document.getElementById("newCodeValue").value.trim();
+      if (!label || !code) return;
+      await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code }) });
+      document.getElementById("newCodeLabel").value = ""; document.getElementById("newCodeValue").value = ""; await loadAdminCodes();
     }
-
     async function editAdminCode(rowIndex, label) {
-      const newCode = prompt(`請輸入「${label}」的新驗證碼：`);
-      if (newCode === null || !newCode.trim()) return;
-      const res = await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: newCode.trim() }) });
-      const result = await res.json();
-      if (!result.ok) { showToast("❌ " + (result.error || "修改失敗")); return; }
-      if (adminCodesList.find(c => c.rowIndex === rowIndex && c.code === adminCodeVerified)) adminCodeVerified = newCode.trim();
-      showToast("✅ 已更新驗證碼！"); await loadAdminCodes();
+      const next = prompt(`請輸入「${label}」新驗證碼：`);
+      if (!next || !next.trim()) return;
+      await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: next.trim() }) });
+      await loadAdminCodes();
     }
-
-    async function toggleAdminCode(rowIndex, nextActive) {
-      const res = await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active: nextActive }) });
-      const result = await res.json();
-      if (!result.ok) { showToast("❌ " + (result.error || "更新失敗")); return; }
-      showToast(nextActive ? "✅ 已啟用該驗證碼" : "⏸ 已停用該驗證碼"); await loadAdminCodes();
-    }
-
-    async function deleteAdminCode(rowIndex, label) {
-      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
-      const res = await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex }) });
-      const result = await res.json();
-      if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
-      showToast("🗑️ 已刪除驗證碼"); await loadAdminCodes();
-    }
+    async function toggleAdminCode(rowIndex, active) { await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active }) }); await loadAdminCodes(); }
+    async function deleteAdminCode(rowIndex, label) { if (!confirm(`確定刪除「${label}」？`)) return; await fetch(SYSTEM_CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex }) }); await loadAdminCodes(); }
 
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
-      el.textContent = msg;
-      el.style.display = "block";
+      el.textContent = msg; el.style.display = "block";
       clearTimeout(el._timer);
       el._timer = setTimeout(() => { el.style.display = "none"; }, 3200);
     }
-
-    function escapeHTML(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
+    function escapeHTML(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
   </script>
 </body>
 </html>
