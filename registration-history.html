@@ -776,35 +776,43 @@
       const groups = new Map();
       rawList.forEach((r, idx) => {
         const key = extractTripGroupKey(r);
+        const hasCancelTime = !!String((r && r.cancelTime) || "").trim();
+        const evStatus = hasCancelTime && !String((r && r.status) || "").includes("再報")
+          ? "已取消"
+          : ((r && r.status) || "已報名");
+        const safeTitle = (r && r.tripTitle && r.tripTitle !== "未命名行程")
+          ? r.tripTitle
+          : String((r && r.tripDate) || "").replace(/\[正取登記\]|\[候補登記\]|\[已取消\]|\[重新報名\]/g, "").trim() || "未命名行程";
+
         if (!groups.has(key)) {
           groups.set(key, {
             key,
-            tripDate: r.tripDate || "日期未註記",
-            tripTitle: r.tripTitle || "未命名行程",
+            tripDate: (r && r.tripDate) || "日期未註記",
+            tripTitle: safeTitle,
             events: [],
             notes: [],
-            latestStatus: r.status || "已報名",
+            latestStatus: evStatus,
             latestTs: -1,
             order: idx
           });
         }
         const g = groups.get(key);
-        if (r.tripDate && g.tripDate === "日期未註記") g.tripDate = r.tripDate;
-        if (r.tripTitle && g.tripTitle === "未命名行程") g.tripTitle = r.tripTitle;
+        if (r && r.tripDate && g.tripDate === "日期未註記") g.tripDate = r.tripDate;
+        if (g.tripTitle === "未命名行程" && safeTitle !== "未命名行程") g.tripTitle = safeTitle;
 
-        const regTs = parseRecordTimestamp(r.registerTime);
-        const eventTs = r.cancelTime ? Math.max(regTs, parseRecordTimestamp(r.cancelTime)) : regTs;
+        const regTs = parseRecordTimestamp(r && r.registerTime);
+        const eventTs = hasCancelTime ? Math.max(regTs, parseRecordTimestamp(r.cancelTime)) : regTs;
 
         g.events.push({
-          type: isCanceledStatus(r.status) ? "cancel" : (isWaitlistStatus(r.status) ? "waitlist" : "register"),
-          status: r.status || "已報名",
-          registerTime: r.registerTime || "",
-          cancelTime: r.cancelTime || "",
+          type: isCanceledStatus(evStatus) ? "cancel" : (isWaitlistStatus(evStatus) ? "waitlist" : "register"),
+          status: evStatus,
+          registerTime: (r && r.registerTime) || "",
+          cancelTime: (r && r.cancelTime) || "",
           ts: eventTs,
           seq: idx
         });
 
-        if (r.note && r.note !== "無") {
+        if (r && r.note && r.note !== "無") {
           r.note.split(/[;；]+/).map(s => s.trim()).filter(Boolean).forEach(n => {
             if (!g.notes.includes(n)) g.notes.push(n);
           });
@@ -812,7 +820,7 @@
 
         if (eventTs >= g.latestTs) {
           g.latestTs = eventTs;
-          g.latestStatus = r.status || "已報名";
+          g.latestStatus = evStatus;
         }
       });
 
@@ -988,21 +996,55 @@
       }
     }
 
+    function normalizeProfileRow_(p) {
+      if (!p || typeof p !== "object") return null;
+      const pick = (keys) => {
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (p[k] !== undefined && p[k] !== null && String(p[k]).trim() !== "") {
+            return String(p[k]).trim();
+          }
+        }
+        return "";
+      };
+      return {
+        name: pick(["name", "姓名", "fullName"]),
+        phone: pick(["phone", "行動電話", "電話", "mobile", "tel"]),
+        email: pick(["email", "Email", "電子信箱", "mail"]),
+        idNo: pick(["idNo", "idNumber", "idno", "身分證字號", "身分證", "id_no"]),
+        birth: pick(["birth", "birthDate", "birthday", "出生年月日", "生日", "dob"]),
+        address: pick(["address", "通訊地址", "地址", "addr"]),
+        emergencyName: pick(["emergencyName", "emergencyContact", "緊急聯絡人", "緊急連絡人"]),
+        emergencyPhone: pick(["emergencyPhone", "emergencyTel", "緊急聯絡電話", "緊急連絡電話"]),
+        pickup: pick(["pickup", "搭車地點", "慣用搭車地點", "boarding"]),
+        diet: pick(["diet", "葷素食", "飲食習慣", "meal"]),
+        memberStatus: pick(["memberStatus", "會員身分", "身分", "role"]) || "非會員",
+        other: pick(["other", "note", "備註", "其他備註", "remark"])
+      };
+    }
+
     async function loadAdminProfiles() {
       const hint = document.getElementById("profileMergeHint");
       try {
         const res = await fetch(SYSTEM_CONFIG.PROFILE_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListProfiles", adminCode: adminCodeVerified })
+          body: JSON.stringify({
+            action: "adminListProfiles",
+            adminCode: adminCodeVerified
+          })
         });
         const result = await res.json();
-        if (result.ok && Array.isArray(result.profiles)) {
-          adminProfiles = result.profiles;
+        const rawList = Array.isArray(result.profiles)
+          ? result.profiles
+          : (Array.isArray(result.rows) ? result.rows : (Array.isArray(result.data) ? result.data : []));
+
+        if (result.ok && rawList.length > 0) {
+          adminProfiles = rawList.map(normalizeProfileRow_).filter(Boolean);
           hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆），匯出清冊將自動帶入身分證、生日、地址、緊急聯絡人與葷素食。`;
         } else {
           adminProfiles = [];
-          hint.textContent = "⚠️ 無法讀取山友基本資料庫（請確認驗證碼一致），清冊暫僅顯示報名表欄位。";
+          hint.textContent = `⚠️ 無法讀取山友基本資料庫（${result.error || "回傳空資料或驗證碼不符"}），清冊暫僅顯示報名表欄位。`;
         }
       } catch (e) {
         adminProfiles = [];
