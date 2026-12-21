@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="referrer" content="no-referrer">
   <title>台南市永青山岳協會｜116年1月至4月登山活動數位手冊</title>
   <style>
     :root {
@@ -1725,7 +1726,216 @@
     "photos": []
   }
 ];
-  </script>
+  
+
+    const GUIDEBOOK_AUTH_CONFIG = {
+      AUTH_API_URL: "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec",
+      AUTH_SHEET_NAME: "AdminCodes",
+      SUPER_ADMIN_NAME: "莊志乾"
+    };
+    let guidebookAdminCodeVerified = "";
+    let guidebookAdminLabel = "";
+    let guidebookIsSuperAdmin = false;
+    let guidebookCodesList = [];
+    let guidebookRevealedRows = {};
+
+    function sanitizeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (/^(https?:\/\/|data:image\/(png|jpeg|jpg|gif|webp);base64,)/i.test(s)) return s;
+      return "";
+    }
+
+    function openAdminAuthModal() {
+      const inp = document.getElementById("adminCodeInput");
+      const modal = document.getElementById("adminAuthModal");
+      if (inp) inp.value = "";
+      if (modal) modal.style.display = "flex";
+      setTimeout(() => { if (inp) inp.focus(); }, 80);
+    }
+
+    function closeAdminAuthModal() {
+      const modal = document.getElementById("adminAuthModal");
+      if (modal) modal.style.display = "none";
+    }
+
+    async function confirmAdminAuth() {
+      const inp = document.getElementById("adminCodeInput");
+      const btn = document.getElementById("adminAuthBtn");
+      const code = (inp ? inp.value : "").trim();
+      if (!code) { showToast("⚠️ 請輸入幹部驗證碼！"); return; }
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ 驗證中..."; }
+      try {
+        const res = await fetch(GUIDEBOOK_AUTH_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: code })
+        });
+        const result = await res.json();
+        if (!result || !result.ok) {
+          showToast("❌ " + ((result && result.error) || "驗證碼錯誤或已停用"));
+          return;
+        }
+        guidebookAdminCodeVerified = code;
+        const matched = (result.codes || []).find(c => c.active && c.code === code);
+        guidebookAdminLabel = result.currentUser || (matched ? matched.label : "");
+        guidebookIsSuperAdmin = (typeof result.isSuperAdmin === "boolean")
+          ? result.isSuperAdmin
+          : (guidebookAdminLabel === GUIDEBOOK_AUTH_CONFIG.SUPER_ADMIN_NAME);
+        guidebookRevealedRows = {};
+
+        const bannerLabel = document.getElementById("adminBannerLabel");
+        if (bannerLabel) {
+          bannerLabel.innerHTML = `🛡️ <strong>幹部編輯模式（${escapeHtml(guidebookAdminLabel || "已驗證")}${guidebookIsSuperAdmin ? "・最高管理員" : ""}）</strong>：請點進各行程按「📷 放照片」加入海報或風景照，完成後按下方匯出純閱讀版網頁上傳。`;
+        }
+        closeAdminAuthModal();
+        document.body.classList.add("admin-mode");
+        renderGuidebookAdminCodes();
+        if (typeof renderDetail === "function") renderDetail();
+        showToast("✅ 已解鎖手冊編輯模式");
+      } catch (err) {
+        showToast("⚠️ 驗證連線失敗，請稍後再試");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "驗證解鎖"; }
+      }
+    }
+
+    function toggleAdminCodesPanel() {
+      const panel = document.getElementById("adminCodesPanel");
+      if (!panel) return;
+      const nextOpen = !panel.classList.contains("open");
+      panel.classList.toggle("open", nextOpen);
+      if (nextOpen && guidebookAdminCodeVerified) loadAdminCodes();
+    }
+
+    async function loadAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      if (!box || !guidebookAdminCodeVerified) return;
+      box.innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);">載入驗證碼中...</div>`;
+      try {
+        const res = await fetch(GUIDEBOOK_AUTH_CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminListCodes", adminCode: guidebookAdminCodeVerified })
+        });
+        const result = await res.json();
+        if (!result || !result.ok) {
+          box.innerHTML = `<div style="font-size:0.82rem;color:#C53030;">讀取失敗：${escapeHtml((result && result.error) || "")}</div>`;
+          return;
+        }
+        if (result.currentUser) guidebookAdminLabel = result.currentUser;
+        if (typeof result.isSuperAdmin === "boolean") guidebookIsSuperAdmin = result.isSuperAdmin;
+        guidebookCodesList = Array.isArray(result.codes) ? result.codes : [];
+        if (!guidebookIsSuperAdmin && guidebookAdminLabel) {
+          guidebookCodesList = guidebookCodesList.filter(c => c.label === guidebookAdminLabel);
+        }
+        renderGuidebookAdminCodes();
+      } catch (err) {
+        box.innerHTML = `<div style="font-size:0.82rem;color:#C53030;">連線失敗，請稍後再試</div>`;
+      }
+    }
+
+    function toggleRevealGuidebookCode(rowIndex) {
+      guidebookRevealedRows[rowIndex] = !guidebookRevealedRows[rowIndex];
+      renderGuidebookAdminCodes();
+    }
+
+    function renderGuidebookAdminCodes() {
+      const box = document.getElementById("adminCodesList");
+      const addForm = document.getElementById("adminAddCodeForm");
+      if (addForm) addForm.style.display = guidebookIsSuperAdmin ? "block" : "none";
+      if (!box) return;
+      if (!guidebookCodesList.length) {
+        box.innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);">目前尚無驗證碼資料</div>`;
+        return;
+      }
+      box.innerHTML = guidebookCodesList.map(c => {
+        const isRevealed = !!guidebookRevealedRows[c.rowIndex];
+        const masked = "•".repeat(Math.max(6, String(c.code || "").length));
+        const shownCode = (guidebookIsSuperAdmin || isRevealed) ? escapeHtml(c.code) : masked;
+        const eyeBtn = !guidebookIsSuperAdmin
+          ? `<button type="button" class="btn-sm-act" onclick="toggleRevealGuidebookCode(${Number(c.rowIndex)})">${isRevealed ? "🙈 隱藏" : "👁️ 顯示"}</button>`
+          : "";
+        const superBtns = guidebookIsSuperAdmin
+          ? `<button type="button" class="btn-sm-act" onclick="toggleGuidebookCode(${Number(c.rowIndex)}, ${!c.active})">${c.active ? "⏸ 停用" : "▶ 啟用"}</button>
+             <button type="button" class="btn-sm-act danger" onclick="deleteGuidebookCode(${Number(c.rowIndex)}, '${escapeHtml(c.label)}')">🗑️</button>`
+          : "";
+        return `
+          <div class="admin-item-row">
+            <div>
+              <strong>${escapeHtml(c.label)}</strong>
+              <span style="margin-left:6px;font-weight:700;color:${c.active ? "var(--primary)" : "#C53030"};">${c.active ? "啟用中" : "已停用"}</span>
+              <div style="color:var(--text-muted);margin-top:2px;">驗證碼：<code>${shownCode}</code></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${eyeBtn}
+              <button type="button" class="btn-sm-act" onclick="editGuidebookCode(${Number(c.rowIndex)}, '${escapeHtml(c.label)}')">✏️ 修改</button>
+              ${superBtns}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function addAdminCode() {
+      const label = (document.getElementById("newCodeLabel").value || "").trim();
+      const code = (document.getElementById("newCodeValue").value || "").trim();
+      if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
+      const res = await fetch(GUIDEBOOK_AUTH_CONFIG.AUTH_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "adminSaveCode", adminCode: guidebookAdminCodeVerified, label, code })
+      });
+      const result = await res.json();
+      if (!result || !result.ok) { showToast("❌ " + ((result && result.error) || "新增失敗")); return; }
+      document.getElementById("newCodeLabel").value = "";
+      document.getElementById("newCodeValue").value = "";
+      showToast("✅ 已新增幹部驗證碼！");
+      await loadAdminCodes();
+    }
+
+    async function editGuidebookCode(rowIndex, label) {
+      const nextCode = prompt(`請輸入「${label}」的新驗證碼：`);
+      if (nextCode === null) return;
+      const trimmed = nextCode.trim();
+      if (!trimmed) { showToast("⚠️ 驗證碼不可空白！"); return; }
+      const res = await fetch(GUIDEBOOK_AUTH_CONFIG.AUTH_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "adminUpdateCode", adminCode: guidebookAdminCodeVerified, rowIndex, newCode: trimmed })
+      });
+      const result = await res.json();
+      if (!result || !result.ok) { showToast("❌ " + ((result && result.error) || "修改失敗")); return; }
+      guidebookAdminCodeVerified = trimmed;
+      showToast("✅ 已更新驗證碼！");
+      await loadAdminCodes();
+    }
+
+    async function toggleGuidebookCode(rowIndex, nextActive) {
+      const res = await fetch(GUIDEBOOK_AUTH_CONFIG.AUTH_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "adminToggleCode", adminCode: guidebookAdminCodeVerified, rowIndex, active: nextActive })
+      });
+      const result = await res.json();
+      if (!result || !result.ok) { showToast("❌ " + ((result && result.error) || "更新失敗")); return; }
+      showToast(nextActive ? "✅ 已啟用驗證碼" : "⏸ 已停用驗證碼");
+      await loadAdminCodes();
+    }
+
+    async function deleteGuidebookCode(rowIndex, label) {
+      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
+      const res = await fetch(GUIDEBOOK_AUTH_CONFIG.AUTH_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "adminDeleteCode", adminCode: guidebookAdminCodeVerified, rowIndex })
+      });
+      const result = await res.json();
+      if (!result || !result.ok) { showToast("❌ " + ((result && result.error) || "刪除失敗")); return; }
+      showToast("🗑️ 已刪除驗證碼");
+      await loadAdminCodes();
+    }
+</script>
 
   <script>
     const STORAGE_KEY = "yongqing_116_1_4_photos_v1";
