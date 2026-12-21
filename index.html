@@ -601,7 +601,6 @@
         <button class="admin-subtab" onclick="switchAdminSubtab('news', this)">📢 公告</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('reviews', this)">📸 行程回顧</button>
         <button class="admin-subtab" onclick="switchAdminSubtab('safety', this)">🛡️ 安全</button>
-        <button class="admin-subtab" onclick="switchAdminSubtab('codes', this)">🔑 驗證碼</button>
       </div>
 
       <!-- 編修：行程回顧 -->
@@ -702,7 +701,7 @@
         <div id="adminSafetyList" style="margin-top:12px;"></div>
       </div>
 
-      <!-- 編修：幹部驗證碼管理 -->
+      <!-- 編修：幹部驗證碼管理（由上方橫幅按鈕切入） -->
       <div id="adminSub-codes" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
         <div id="adminAddCodeForm">
@@ -1270,7 +1269,7 @@
 
     function jumpToAdmin(subId) {
       const panel = document.getElementById("adminPanel");
-      const btn = Array.from(document.querySelectorAll(".admin-subtab")).find(b => b.getAttribute("onclick")?.includes(`'${subId}'`));
+      const btn = Array.from(document.querySelectorAll(".admin-subtab")).find(b => b.getAttribute("onclick")?.includes(`'${subId}'`)) || null;
       switchAdminSubtab(subId, btn);
       if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
