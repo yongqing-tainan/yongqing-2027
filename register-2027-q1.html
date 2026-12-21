@@ -737,17 +737,25 @@
           <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
         </div>
 
-        <!-- 多筆幹部驗證碼管理區（同步 AdminCodes 分頁） -->
+        <!-- 多筆幹部驗證碼管理區（比照 index.html 統一使用首頁 AdminCodes API 與權限分級） -->
         <div id="cadreCodesPanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
-          <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理（多組設定）</h3>
-          <p style="margin:0 0 10px 0;font-size:13.5px;color:var(--text-sub);">
-            同步寫入試算表 <code>AdminCodes</code> 分頁（預設含「莊志乾／Address@1149」與「幹部共用／2701」），可隨時新增、啟用／停用或刪除。
-          </p>
-          <div class="form-grid" style="margin-bottom:8px;">
-            <input type="text" id="newCodeLabel" placeholder="幹部姓名／名稱（例：莊志乾）" />
-            <input type="text" id="newCodeValue" placeholder="驗證碼（例：Address@1149）" />
+          <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
+          <div id="adminAddCodeForm">
+            <div class="form-grid" style="margin-bottom:8px;">
+              <div>
+                <label for="newCodeLabel">幹部姓名／名稱 *</label>
+                <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
+              </div>
+              <div>
+                <label for="newCodeValue">驗證碼 *</label>
+                <input type="text" id="newCodeValue" placeholder="例：Yq@2027" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
           <div id="adminCodesList" style="margin-top:10px;"></div>
         </div>
 
@@ -904,6 +912,8 @@
     const CONFIG = {
       PORTAL_URL: "https://yongqing-tainan.github.io/yongqing-2027/",
       STATUS_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
+      AUTH_API_URL: "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec",
+      SUPER_ADMIN_NAME: "莊志乾",
       L2_1_PROFILE_URL: "https://yongqing-tainan.github.io/yongqing-2027/member-profile.html",
       STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v13",
       STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v13",
@@ -1321,6 +1331,9 @@
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
+    let currentAdminLabel = "";
+    let isSuperAdmin = false;
+    let revealedCodeRows = {};
     let adminCodesList = [];
     let isSubmitting = false;
     let isReceiptShowing = false;
@@ -2077,14 +2090,14 @@
 
     async function confirmAdminAuth() {
       const code = document.getElementById("adminCodeInput").value.trim();
-      if (!code) { showToast("⚠️ 請輸入驗證碼！"); return; }
+      if (!code) { showToast("⚠️ 請輸入幹部驗證碼！"); return; }
 
       const btn = document.getElementById("adminAuthBtn");
       btn.disabled = true;
       btn.textContent = "⏳ 驗證中...";
 
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "adminListCodes", adminCode: code })
@@ -2095,14 +2108,23 @@
           return;
         }
         adminCodeVerified = code;
+        const matched = (result.codes || []).find(c => c.active && c.code === code);
+        currentAdminLabel = result.currentUser || (matched ? matched.label : "");
+        isSuperAdmin = (typeof result.isSuperAdmin === "boolean")
+          ? result.isSuperAdmin
+          : (currentAdminLabel === CONFIG.SUPER_ADMIN_NAME);
+        revealedCodeRows = {};
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
-        const matched = adminCodesList.find(c => c.active && c.code === code);
+        if (!isSuperAdmin && currentAdminLabel) {
+          adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
+        }
+
         document.getElementById("cadreBannerLabel").textContent =
-          `🛡️ 幹部管理模式（${matched ? matched.label : "已驗證"}）`;
+          `🛡️ 幹部管理模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
         closeAdminAuthModal();
         enterCadreMode();
       } catch (err) {
-        showToast("⚠️ 連線失敗，請確認 GAS 後端已更新並重新部署");
+        showToast("⚠️ 驗證連線失敗，請稍後再試");
       } finally {
         btn.disabled = false;
         btn.textContent = "驗證解鎖";
@@ -2117,12 +2139,15 @@
       showTocView();
       renderAdminCodes();
       window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("🛡️ 驗證通過！已進入幹部管理模式");
+      showToast("✅ 驗證通過！已進入幹部管理模式");
     }
 
     function exitCadreMode() {
       document.body.classList.remove("cadre-mode");
       adminCodeVerified = "";
+      currentAdminLabel = "";
+      isSuperAdmin = false;
+      revealedCodeRows = {};
       document.getElementById("cadreCodesPanel").style.display = "none";
       renderTocList();
       showToast("已切換回山友報名畫面");
@@ -2132,14 +2157,15 @@
       const panel = document.getElementById("cadreCodesPanel");
       const open = panel.style.display === "none";
       panel.style.display = open ? "block" : "none";
-      if (open) loadAdminCodes();
+      if (open && adminCodeVerified) loadAdminCodes();
     }
 
     async function loadAdminCodes() {
       const box = document.getElementById("adminCodesList");
+      if (!box) return;
       box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">載入驗證碼中...</div>`;
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
@@ -2149,50 +2175,65 @@
           box.innerHTML = `<div style="font-size:13px;color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`;
           return;
         }
+        if (result.currentUser) currentAdminLabel = result.currentUser;
+        if (typeof result.isSuperAdmin === "boolean") isSuperAdmin = result.isSuperAdmin;
+        else isSuperAdmin = (currentAdminLabel === CONFIG.SUPER_ADMIN_NAME);
+
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        if (!isSuperAdmin && currentAdminLabel) {
+          adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
+        }
         renderAdminCodes();
       } catch (err) {
-        box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請確認 GAS 已更新並部署</div>`;
+        box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請稍後再試</div>`;
       }
     }
 
-    function isProtectedAdminAccount(c) {
-      const label = String(c && c.label || "").trim();
-      const code = String(c && c.code || "").trim();
-      return label === "莊志乾" || code === "Address@1149";
+    function toggleRevealCode(rowIndex) {
+      revealedCodeRows[rowIndex] = !revealedCodeRows[rowIndex];
+      renderAdminCodes();
     }
 
     function renderAdminCodes() {
       const box = document.getElementById("adminCodesList");
+      const addForm = document.getElementById("adminAddCodeForm");
+      if (addForm) addForm.style.display = isSuperAdmin ? "block" : "none";
+
       if (!box) return;
       if (adminCodesList.length === 0) {
         box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
         return;
       }
+
       box.innerHTML = adminCodesList.map(c => {
-        const protectedAcct = isProtectedAdminAccount(c);
+        const isRevealed = !!revealedCodeRows[c.rowIndex];
+        const maskedText = "•".repeat(Math.max(6, String(c.code || "").length));
+        const displayCode = (isSuperAdmin || isRevealed) ? escapeHTML(c.code) : maskedText;
+
+        const eyeBtn = !isSuperAdmin
+          ? `<button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleRevealCode(${c.rowIndex})">${isRevealed ? '🙈 隱藏' : '👁️ 顯示'}</button>`
+          : "";
+        const superBtns = isSuperAdmin
+          ? `<button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
+             <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>`
+          : "";
+
         return `
-        <div class="code-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
-          <div>
-            <strong>${escapeHTML(c.label)}</strong>
-            <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}" style="margin-left:6px;">${c.active ? '啟用中' : '已停用'}</span>
-            ${protectedAcct ? '<span class="status-badge status-ok" style="margin-left:4px;">🛡️ 系統保護</span>' : ''}
-            <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">驗證碼：<code>${escapeHTML(c.code)}</code></div>
+          <div class="code-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
+            <div>
+              <strong>${escapeHTML(c.label)}</strong>
+              <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}" style="margin-left:6px;">${c.active ? '啟用中' : '已停用'}</span>
+              <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">
+                驗證碼：<code>${displayCode}</code>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${eyeBtn}
+              <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>
+              ${superBtns}
+            </div>
           </div>
-          <div style="display:flex;gap:6px;">
-            ${protectedAcct ? `
-              <span style="font-size:12.5px;color:var(--text-sub);font-weight:700;">不可停用／刪除</span>
-            ` : `
-              <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">
-                ${c.active ? '⏸ 停用' : '▶ 啟用'}
-              </button>
-              <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">
-                🗑️ 刪除
-              </button>
-            `}
-          </div>
-        </div>
-      `;
+        `;
       }).join("");
     }
 
@@ -2201,7 +2242,7 @@
       const code = document.getElementById("newCodeValue").value.trim();
       if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code })
@@ -2217,9 +2258,32 @@
       }
     }
 
+    async function editAdminCode(rowIndex, label) {
+      const newCode = prompt(`請輸入「${label}」的新驗證碼：`);
+      if (newCode === null) return;
+      const trimmed = newCode.trim();
+      if (!trimmed) { showToast("⚠️ 驗證碼不可空白！"); return; }
+      try {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: trimmed })
+        });
+        const result = await res.json();
+        if (!result.ok) { showToast("❌ " + (result.error || "修改失敗")); return; }
+        if (adminCodesList.find(c => c.rowIndex === rowIndex && c.code === adminCodeVerified)) {
+          adminCodeVerified = trimmed;
+        }
+        showToast("✅ 已更新驗證碼！");
+        await loadAdminCodes();
+      } catch (err) {
+        showToast("⚠️ 連線失敗，請稍後再試");
+      }
+    }
+
     async function toggleAdminCode(rowIndex, nextActive) {
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active: nextActive })
@@ -2236,7 +2300,7 @@
     async function deleteAdminCode(rowIndex, label) {
       if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, {
+        const res = await fetch(CONFIG.AUTH_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex })
