@@ -208,7 +208,6 @@
     .btn-accent { background: var(--accent); color: #FFFFFF; }
     .btn-danger { background: var(--danger); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
-    .btn-line { background: #06C755; color: #FFFFFF; }
     .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 14px; }
 
     .profile-gate-box { background: var(--primary-soft); border: 1.5px solid #B7CCC1; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; }
@@ -248,10 +247,9 @@
     .receipt-screen { display: none; background: #FFFFFF; border: 2px solid var(--primary); border-radius: var(--radius-xl); padding: 28px 20px; margin: 12px 0 24px 0; text-align: center; }
     .check-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: #FFFFFF; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; }
     .receipt-card { background: var(--bg-subtle); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; text-align: left; font-size: 15px; margin: 16px 0 20px 0; }
-    .line-group-item { background: #FFFFFF; border: 1px solid #D1DDD6; border-radius: var(--radius-md); padding: 12px; margin-top: 10px; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(20, 34, 28, 0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 3000; }
-    .modal-box { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: var(--radius-xl); padding: 20px 18px; }
+    .modal-box { width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: var(--radius-xl); padding: 20px 18px; }
 
     .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #2D5A43; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14.5px; z-index: 4000; display: none; max-width: 90%; text-align: center; }
 
@@ -259,7 +257,8 @@
     .my-st-cancel { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
     .my-st-locked { background: #E2E8F0; color: #334155; border: 1px solid #94A3B8; }
     .cancel-notice-red { background: #FEF2F2; border: 1px solid #FCA5A5; border-left: 4px solid #C53030; border-radius: var(--radius-md); padding: 6px 10px; margin-top: 8px; color: #B91C1C; font-size: 12.5px; font-weight: 700; }
-    .my-check-bar { background: #F4FAF7; border: 1px solid #B7CCC1; border-radius: var(--radius-md); padding: 7px 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+    .my-check-bar { background: #F4FAF7; border: 1px solid #B7CCC1; border-radius: var(--radius-md); padding: 8px 10px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .my-check-bar .btn-sm { min-height: 34px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
     footer { text-align: center; font-size: 13px; color: var(--text-sub); padding: 10px 14px 20px; }
   </style>
 </head>
@@ -298,12 +297,7 @@
 
       <section class="surface-card cadre-only" id="cadreConsole">
         <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態與正取人數控制台</h2>
-        <p style="margin-top:0;color:var(--text-sub);font-size:14.5px;">
-          原地新增／編輯／刪除行程、更新狀態與正取上限並同步至試算表；驗證碼管理改走官網後端（不跳轉、不碰控管表 AdminCodes）。
-        </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openTripEditor(null)">➕ 新增行程（原地）</button>
-          <button type="button" class="btn btn-accent btn-sm" onclick="copyTripsDataCode()">📋 複製最新 TRIPS_DATA 設定碼</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="copyLinePromoText()">📢 複製 LINE 招生公告</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleCadreCodesPanel()">🔑 幹部驗證碼管理</button>
           <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
@@ -323,11 +317,6 @@
           </div>
           <div id="adminCodesList" style="margin-top:10px;"></div>
         </div>
-
-        <div id="codeExportBox" style="display:none;margin-top:12px;">
-          <label>已複製到剪貼簿：</label>
-          <textarea id="codeExportText" style="min-height:110px;" readonly></textarea>
-        </div>
       </section>
 
       <div id="tocView">
@@ -341,10 +330,24 @@
             ⚠️ 取消／異動請至<strong>永青官方 LINE</strong> 提出申請（本系統無法直接取消）。
           </div>
           <div class="my-check-bar member-only" id="myStatusBar">
-            <div id="myStatusBarText" style="flex:1;min-width:140px;">💡 核對已報行程（防重複）</div>
-            <div style="display:flex;gap:6px;flex-shrink:0;">
+            <div id="myStatusBarText" style="width:100%;font-weight:700;">💡 核對已報行程（防重複）</div>
+            <div style="display:flex;gap:6px;width:100%;flex-wrap:wrap;">
+              <input
+                type="text"
+                id="quickCheckName"
+                placeholder="輸入姓名（代報請先按清除）"
+                style="flex:1;min-width:140px;min-height:36px;padding:6px 10px;font-size:14px;"
+                onkeydown="if(event.key==='Enter') checkMyHistoryStatus(false);"
+              />
+              <input
+                type="text"
+                id="quickCheckContact"
+                placeholder="手機或 Email"
+                style="flex:1;min-width:140px;min-height:36px;padding:6px 10px;font-size:14px;"
+                onkeydown="if(event.key==='Enter') checkMyHistoryStatus(false);"
+              />
               <button type="button" class="btn btn-primary btn-sm" onclick="checkMyHistoryStatus(false)">🔍 核對</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnClearMyStatus" style="display:none;" onclick="clearMyHistoryStatus()">清除</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearMyStatus" onclick="clearMyHistoryStatus(true)">代報／清除</button>
             </div>
           </div>
         </section>
@@ -409,31 +412,6 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="tripEditorModal">
-    <div class="modal-box">
-      <h3 id="tripEditorTitle" style="margin:0 0 12px 0;color:var(--primary);">編輯行程</h3>
-      <div class="form-grid">
-        <div><label>日期顯示</label><input type="text" id="edDateFull" placeholder="116年5月2日 (日)｜單日行程" /></div>
-        <div><label>分類</label><select id="edCategory"><option value="入門郊山／聯誼">入門郊山／聯誼</option><option value="中級山／健腳縱走">中級山／健腳縱走</option><option value="百岳／高山縱走">百岳／高山縱走</option></select></div>
-        <div><label>山名／標題</label><input type="text" id="edTitle" /></div>
-        <div><label>短標籤</label><input type="text" id="edTagLabel" /></div>
-        <div class="form-span-2"><label>一句話特色</label><input type="text" id="edTagline" /></div>
-        <div><label>狀態</label><select id="edStatus"><option value="recruiting">recruiting 招募中</option><option value="sprint30">sprint30 衝刺30人</option><option value="hot">hot 火熱搶位</option><option value="waitlist">waitlist 候補登記</option><option value="full">full 已額滿</option><option value="closed">closed 截止報名</option><option value="cancelled">cancelled 本團停辦</option><option value="draft">draft 籌備中</option></select></div>
-        <div><label>正取上限</label><input type="number" id="edMaxSeats" min="1" value="43" /></div>
-        <div><label>團費簡稱</label><input type="text" id="edFeeShort" /></div>
-        <div><label>嚮導</label><input type="text" id="edGuideName" /></div>
-        <div><label>嚮導電話</label><input type="text" id="edGuidePhone" /></div>
-        <div><label>LINE 小群連結</label><input type="text" id="edLineUrl" /></div>
-        <div class="form-span-2"><label>即時公告</label><input type="text" id="edLiveNote" /></div>
-        <div class="form-span-2"><label>路線說明</label><textarea id="edDesc"></textarea></div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeTripEditor()">取消</button>
-        <button type="button" class="btn btn-accent btn-sm" onclick="saveTripEditor()">儲存至看板</button>
-      </div>
-    </div>
-  </div>
-
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="selected-counter">已勾選：<span id="selectedCount">0</span> 趟行程</div>
@@ -489,7 +467,6 @@
     let currentCatFilter = "ALL";
     let currentDetailIndex = 0;
     let selectedTripIds = [];
-    let editingTripId = null;
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
@@ -600,6 +577,10 @@
         document.getElementById("regPhone").value = p.phone || "";
         document.getElementById("regEmail").value = p.email || "";
         document.getElementById("regNote").value = p.note || "";
+        const quickNameEl = document.getElementById("quickCheckName");
+        const quickContactEl = document.getElementById("quickCheckContact");
+        if (quickNameEl) quickNameEl.value = p.name || "";
+        if (quickContactEl) quickContactEl.value = p.phone || p.email || "";
         selectedTripIds = JSON.parse(localStorage.getItem(CONFIG.STORAGE_SELECTED_KEY) || "[]");
       } catch (e) {}
     }
@@ -661,13 +642,6 @@
               <button type="button" class="btn ${isSelected ? "btn-accent" : "btn-primary"}" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${escapeHTML(trip.id)}')">${isAlreadyEnrolled ? "🔒 您已報名" : (st.lockSelect ? st.label : (isSelected ? "✅ 已選報名" : "🤍 勾選報名"))}</button>
             </div>
             <div class="cadre-editor-box cadre-only">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <div style="font-weight:800;color:#92400E;">🎛️ 幹部原地管理（${escapeHTML(trip.id)} ${escapeHTML(trip.title)}）</div>
-                <div style="display:flex;gap:6px;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="openTripEditor('${escapeHTML(trip.id)}')">✏️ 編輯完整資料</button>
-                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteTrip('${escapeHTML(trip.id)}')">🗑️ 刪除</button>
-                </div>
-              </div>
               <div class="form-grid">
                 <div><label>報名狀態標籤</label><select onchange="updateTripField('${escapeHTML(trip.id)}','status',this.value)">${Object.keys(STATUS_MAP).map(k => `<option value="${k}" ${trip.status === k ? "selected" : ""}>${STATUS_MAP[k].label}</option>`).join("")}</select></div>
                 <div><label>正取人數上限</label><input type="number" min="1" max="200" value="${Number(trip.maxSeats) || 43}" onchange="updateTripField('${escapeHTML(trip.id)}','maxSeats',this.value)" /></div>
@@ -677,64 +651,6 @@
             </div>
           </article>`;
       }).join("") || `<div class="surface-card" style="text-align:center;">查無符合條件的行程。</div>`;
-    }
-
-    function openTripEditor(tripId) {
-      editingTripId = tripId;
-      const t = tripId ? TRIPS_DATA.find(x => x.id === tripId) : { dateFull: "", category: "中級山／健腳縱走", title: "", tagLabel: "單日行程", tagline: "", status: "recruiting", maxSeats: 43, feeShort: "大巴 600 元", guideName: "", guidePhone: "", lineGroupUrl: "", liveNote: "", desc: "" };
-      document.getElementById("tripEditorTitle").textContent = tripId ? `原地編輯：${t.title}` : "原地新增行程";
-      ["edDateFull","edCategory","edTitle","edTagLabel","edTagline","edStatus","edMaxSeats","edFeeShort","edGuideName","edGuidePhone","edLineUrl","edLiveNote","edDesc"].forEach(id => {
-        const key = id.slice(2).replace(/^./, c => c.toLowerCase());
-        document.getElementById(id).value = t[key] ?? "";
-      });
-      document.getElementById("tripEditorModal").style.display = "flex";
-    }
-    function closeTripEditor() { document.getElementById("tripEditorModal").style.display = "none"; }
-
-    function saveTripEditor() {
-      const title = document.getElementById("edTitle").value.trim();
-      const dateFull = document.getElementById("edDateFull").value.trim();
-      if (!title || !dateFull) return showToast("⚠️ 請填寫日期顯示與山名！");
-      const payload = {
-        id: editingTripId || ("R" + String(TRIPS_DATA.length + 1).padStart(2, "0")),
-        dateFull, month: (dateFull.match(/(\d+月)/) || ["1月"])[1],
-        category: document.getElementById("edCategory").value,
-        tagLabel: document.getElementById("edTagLabel").value.trim() || "行程",
-        title, tagline: document.getElementById("edTagline").value.trim() || title,
-        distance: "依行前通知", elevationGain: "依行前通知", maxAltitude: "依行前通知", duration: "依行前通知",
-        guideName: document.getElementById("edGuideName").value.trim() || "待定",
-        guidePhone: document.getElementById("edGuidePhone").value.trim() || "",
-        feeShort: document.getElementById("edFeeShort").value.trim() || "均攤",
-        fee: document.getElementById("edFeeShort").value.trim() || "均攤",
-        departTime: "依行前通知", dropoff: "依行前通知",
-        status: document.getElementById("edStatus").value,
-        maxSeats: Math.max(1, Number(document.getElementById("edMaxSeats").value) || 43),
-        currentCount: 0,
-        liveNote: document.getElementById("edLiveNote").value.trim(),
-        lineGroupUrl: sanitizeRemoteLineUrl(document.getElementById("edLineUrl").value),
-        desc: document.getElementById("edDesc").value.trim(),
-        terrainTip: "請備妥頭燈、雨具與保暖層。"
-      };
-      const idx = TRIPS_DATA.findIndex(x => x.id === editingTripId);
-      if (idx >= 0) TRIPS_DATA[idx] = { ...TRIPS_DATA[idx], ...payload };
-      else TRIPS_DATA.push(payload);
-      saveCadreStatusOverrides();
-      closeTripEditor();
-      renderCategoryFilters();
-      renderTocList();
-      showToast(`✅ 已原地儲存「${title}」`);
-    }
-
-    function deleteTrip(tripId) {
-      const t = TRIPS_DATA.find(x => x.id === tripId);
-      if (!t || !confirm(`確定刪除「${t.id} ${t.title}」？`)) return;
-      TRIPS_DATA = TRIPS_DATA.filter(x => x.id !== tripId);
-      selectedTripIds = selectedTripIds.filter(id => id !== tripId);
-      saveCadreStatusOverrides();
-      saveSelectedTrips();
-      updateSelectedCounter();
-      renderCategoryFilters();
-      renderTocList();
     }
 
     function openTripDetail(tripId) {
@@ -776,33 +692,95 @@
     function updateSelectedCounter() { document.getElementById("selectedCount").textContent = selectedTripIds.length; }
 
     async function checkMyHistoryStatus(silent) {
-      const name = document.getElementById("regName").value.trim() || (silent ? "" : prompt("請輸入報名姓名：") || "");
-      const contact = document.getElementById("regPhone").value.trim() || (silent ? "" : prompt("請輸入手機或 Email：") || "");
-      if (!name || !contact) return;
+      const quickNameEl = document.getElementById("quickCheckName");
+      const quickContactEl = document.getElementById("quickCheckContact");
+      const regNameEl = document.getElementById("regName");
+      const regPhoneEl = document.getElementById("regPhone");
+      const regEmailEl = document.getElementById("regEmail");
+
+      const name = (quickNameEl && quickNameEl.value.trim()) || (regNameEl && regNameEl.value.trim()) || "";
+      const contact = (quickContactEl && quickContactEl.value.trim())
+        || (regPhoneEl && regPhoneEl.value.trim())
+        || (regEmailEl && regEmailEl.value.trim())
+        || "";
+
+      if (!name || !contact) {
+        if (silent) return;
+        showToast("⚠️ 請先輸入姓名與手機或 Email 再核對！");
+        (quickNameEl && !name ? quickNameEl : quickContactEl)?.focus();
+        return;
+      }
+
+      if (regNameEl) regNameEl.value = name;
+      if (contact.includes("@")) {
+        if (regEmailEl) regEmailEl.value = contact;
+      } else if (regPhoneEl) {
+        regPhoneEl.value = contact;
+      }
+      saveProfileDraft();
+
+      const barText = document.getElementById("myStatusBarText");
+      if (barText && !silent) barText.textContent = "⏳ 正在核對既有報名狀態...";
+
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "queryHistory", name, contact }) });
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "queryHistory", name, contact })
+        });
         const result = await res.json();
-        if (!result.ok) return showToast("ℹ️ 查無既有報名紀錄");
+        if (!result.ok) {
+          myTripStatusMap = {};
+          myStatusCheckedName = "";
+          if (barText) barText.innerHTML = `ℹ️ <strong>${escapeHTML(name)}</strong> 查無既有報名紀錄，可直接勾選報名。`;
+          renderTocList();
+          return;
+        }
         myTripStatusMap = {};
         (result.records || []).forEach(r => {
           const m = (String(r.tripDate || "") + " " + String(r.tripTitle || "")).match(/\b(R\d+)\b/i);
           if (m) myTripStatusMap[m[1].toUpperCase()] = { status: String(r.status || "已報名") };
         });
         myStatusCheckedName = result.name || name;
-        document.getElementById("btnClearMyStatus").style.display = "inline-flex";
-        document.getElementById("myStatusBarText").innerHTML = `✅ 已核對 <strong>${escapeHTML(myStatusCheckedName)}</strong>`;
+        selectedTripIds = selectedTripIds.filter(id => {
+          const rec = myTripStatusMap[id];
+          return !(rec && !rec.status.includes("取消"));
+        });
+        saveSelectedTrips();
+        updateSelectedCounter();
+        const activeCount = Object.values(myTripStatusMap).filter(v => !v.status.includes("取消")).length;
+        if (barText) barText.innerHTML = `✅ 已核對 <strong>${escapeHTML(myStatusCheckedName)}</strong>（有效報名 ${activeCount} 趟）`;
         renderTocList();
-      } catch (e) { showToast("⚠️ 無法連線核對紀錄"); }
+        if (document.getElementById("detailView").style.display === "block") renderDetailPage();
+        if (!silent) showToast(`✅ 已核對 ${myStatusCheckedName}`);
+      } catch (e) {
+        if (barText && !silent) barText.textContent = "⚠️ 無法連線核對紀錄，請稍後再試。";
+      }
     }
 
-    function clearMyHistoryStatus() {
+    function clearMyHistoryStatus(focusNameForProxy) {
       myTripStatusMap = {};
+      myStatusCheckedName = "";
       selectedTripIds = [];
-      saveSelectedTrips();
+      localStorage.removeItem(CONFIG.STORAGE_PROFILE_KEY);
+      localStorage.removeItem(CONFIG.STORAGE_SELECTED_KEY);
+      ["quickCheckName", "quickCheckContact", "regName", "regPhone", "regEmail", "regNote"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const pCheck = document.getElementById("profileConfirmedCheck");
+      const rCheck = document.getElementById("riskAgreeCheck");
+      if (pCheck) pCheck.checked = false;
+      if (rCheck) rCheck.checked = false;
       updateSelectedCounter();
-      document.getElementById("btnClearMyStatus").style.display = "none";
-      document.getElementById("myStatusBarText").textContent = "💡 核對已報行程（防重複）";
+      const barText = document.getElementById("myStatusBarText");
+      if (barText) barText.textContent = "💡 已清除快取，請輸入要代報的姓名與手機／Email";
       renderTocList();
+      if (document.getElementById("detailView").style.display === "block") renderDetailPage();
+      if (focusNameForProxy) {
+        setTimeout(() => document.getElementById("quickCheckName")?.focus(), 60);
+        showToast("🧹 已清除現行快取，可輸入代報姓名");
+      }
     }
 
     function submitRegistration() {
@@ -943,14 +921,6 @@
       })
       .then(() => showToast(`☁️ 已送出更新至試算表（${tripId}・${field}）`))
       .catch(() => showToast("⚠️ 無法連線至試算表 API"));
-    }
-
-    function copyTripsDataCode() {
-      const codeStr = `let TRIPS_DATA = ${JSON.stringify(TRIPS_DATA, null, 2)};`;
-      document.getElementById("codeExportBox").style.display = "block";
-      document.getElementById("codeExportText").value = codeStr;
-      navigator.clipboard?.writeText(codeStr);
-      showToast("📋 已複製最新 TRIPS_DATA");
     }
 
     function copyLinePromoText() {
