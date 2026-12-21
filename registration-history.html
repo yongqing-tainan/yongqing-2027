@@ -753,7 +753,8 @@
         }
 
         document.getElementById("welcomeLabel").textContent = `👤 ${result.name || name}`;
-        allRecords = Array.isArray(result.records) ? result.records : [];
+        const rawRecords = Array.isArray(result.records) ? result.records : [];
+        allRecords = consolidateTripRecords(rawRecords);
         currentFilter = "ALL";
         document.querySelectorAll("#statusFilters .chip").forEach((c, idx) => {
           c.classList.toggle("active", idx === 0);
@@ -774,6 +775,85 @@
     function isCanceledStatus(status) { return String(status || "").includes("取消"); }
     function isWaitlistStatus(status) { return String(status || "").includes("候補"); }
 
+    function extractTripGroupKey(r) {
+      const dateStr = String(r.tripDate || "").trim();
+      const titleStr = String(r.tripTitle || "").trim();
+      const m = (dateStr + " " + titleStr).match(/\b(R\d+)\b/i);
+      if (m) return m[1].toUpperCase();
+      return (dateStr + "|" + titleStr).replace(/\s+/g, " ").trim();
+    }
+
+    function parseRecordTimestamp(val) {
+      const s = String(val || "").replace(/-/g, "/").trim();
+      const t = new Date(s).getTime();
+      return isNaN(t) ? 0 : t;
+    }
+
+    function consolidateTripRecords(rawList) {
+      const groups = new Map();
+
+      rawList.forEach((r, idx) => {
+        const key = extractTripGroupKey(r);
+        if (!groups.has(key)) {
+          groups.set(key, {
+            key,
+            tripDate: r.tripDate || "日期未註記",
+            tripTitle: r.tripTitle || "未命名行程",
+            events: [],
+            notes: [],
+            latestStatus: r.status || "已報名",
+            latestTs: -1,
+            order: idx
+          });
+        }
+        const g = groups.get(key);
+        if (r.tripDate && g.tripDate === "日期未註記") g.tripDate = r.tripDate;
+        if (r.tripTitle && g.tripTitle === "未命名行程") g.tripTitle = r.tripTitle;
+
+        const regTs = parseRecordTimestamp(r.registerTime);
+        const eventTs = r.cancelTime ? Math.max(regTs, parseRecordTimestamp(r.cancelTime)) : regTs;
+
+        g.events.push({
+          type: isCanceledStatus(r.status) ? "cancel" : (isWaitlistStatus(r.status) ? "waitlist" : "register"),
+          status: r.status || "已報名",
+          registerTime: r.registerTime || "",
+          cancelTime: r.cancelTime || "",
+          ts: eventTs,
+          seq: idx
+        });
+
+        if (r.note && r.note !== "無") {
+          r.note.split(/[;；]+/).map(s => s.trim()).filter(Boolean).forEach(n => {
+            if (!g.notes.includes(n)) g.notes.push(n);
+          });
+        }
+
+        if (eventTs >= g.latestTs) {
+          g.latestTs = eventTs;
+          g.latestStatus = r.status || "已報名";
+        }
+      });
+
+      return Array.from(groups.values())
+        .map(g => {
+          g.events.sort((a, b) => (a.ts - b.ts) || (a.seq - b.seq));
+          const latestEv = g.events[g.events.length - 1] || {};
+          const finalStatus = latestEv.status || g.latestStatus || "已報名";
+          const hasCanceledHistory = g.events.some(e => isCanceledStatus(e.status) || !!e.cancelTime);
+          return {
+            tripDate: g.tripDate,
+            tripTitle: g.tripTitle,
+            status: finalStatus,
+            hasCanceledHistory,
+            events: g.events,
+            note: g.notes.join("；"),
+            sortTs: g.latestTs,
+            order: g.order
+          };
+        })
+        .sort((a, b) => (b.sortTs - a.sortTs) || (b.order - a.order));
+    }
+
     function updateStats() {
       const total = allRecords.length;
       const canceled = allRecords.filter(r => isCanceledStatus(r.status)).length;
@@ -787,7 +867,7 @@
       const filtered = allRecords.filter(r => {
         const canceled = isCanceledStatus(r.status);
         if (currentFilter === "ACTIVE") return !canceled;
-        if (currentFilter === "CANCELED") return canceled;
+        if (currentFilter === "CANCELED") return canceled || r.hasCanceledHistory;
         return true;
       });
 
@@ -801,23 +881,38 @@
         const waitlist = !canceled && isWaitlistStatus(r.status);
         const cardClass = canceled ? "canceled" : (waitlist ? "waitlist" : "");
         const badgeClass = canceled ? "status-cancel" : (waitlist ? "status-wait" : "status-ok");
-        const cancelLine = r.cancelTime
-          ? `<div class="timeline-cancel">✖ 取消時間：${escapeHTML(r.cancelTime)}</div>`
+
+        const eventsHtml = (r.events || []).map((ev, i) => {
+          const prefix = `第 ${i + 1} 筆`;
+          if (isCanceledStatus(ev.status)) {
+            const detail = ev.cancelTime
+              ? `${ev.cancelTime}（原報名：${ev.registerTime || "未紀錄"}）`
+              : (ev.registerTime || "未紀錄");
+            return `<div class="timeline-cancel">✖ ${prefix}・已取消：${escapeHTML(detail)}</div>`;
+          }
+          const tag = isWaitlistStatus(ev.status) ? "候補登記" : "報名時間";
+          return `<div>✔ ${prefix}・${tag}：${escapeHTML(ev.registerTime || "未紀錄")}</div>`;
+        }).join("");
+
+        const historyTag = (!canceled && r.hasCanceledHistory)
+          ? `<span class="status-badge status-wait" style="margin-left:4px;">曾取消後再報</span>`
           : "";
+
         const noteLine = r.note
           ? `<div class="record-note">📝 備註：${escapeHTML(r.note)}</div>`
           : "";
+
         return `
           <article class="record-card ${cardClass}">
             <div class="record-top">
               <span class="trip-date-pill">${escapeHTML(r.tripDate || "日期未註記")}</span>
-              <span class="status-badge ${badgeClass}">${escapeHTML(r.status || "已報名")}</span>
+              <div>
+                <span class="status-badge ${badgeClass}">${escapeHTML(r.status || "已報名")}</span>
+                ${historyTag}
+              </div>
             </div>
             <h3 class="record-title">${escapeHTML(r.tripTitle || "未命名行程")}</h3>
-            <div class="timeline-box">
-              <div>✔ 報名時間：${escapeHTML(r.registerTime || "未紀錄")}</div>
-              ${cancelLine}
-            </div>
+            <div class="timeline-box">${eventsHtml}</div>
             ${noteLine}
           </article>
         `;
