@@ -677,13 +677,18 @@
       }
 
       box.innerHTML = filtered.map(r => {
-        const canceled = r.isCurrentlyCanceled;
+        const isReEnrolledActive = String(r.status || "").includes("曾取消後再報") && !String(r.status || "").startsWith("已取消");
+        const canceled = !isReEnrolledActive && r.isCurrentlyCanceled;
         const waitlist = !canceled && isWaitlistStatus(r.status);
         const cardClass = canceled ? "canceled" : (waitlist ? "waitlist" : "");
         const badgeClass = canceled ? "status-cancel" : (waitlist ? "status-wait" : "status-ok");
 
         const eventsHtml = (r.events || []).map((ev, i) => {
           const prefix = `第 ${i + 1} 筆`;
+          const isLast = i === (r.events.length - 1);
+          if (isReEnrolledActive && isLast) {
+            return `<div>✔ ${prefix}・重新報名：${escapeHTML(ev.registerTime || "未紀錄")}</div>`;
+          }
           if (isCanceledStatus(ev.status)) {
             const detail = ev.cancelTime ? `${ev.cancelTime}（原報名：${ev.registerTime || "未紀錄"}）` : (ev.registerTime || "未紀錄");
             return `<div class="timeline-cancel">✖ ${prefix}・已取消：${escapeHTML(detail)}</div>`;
