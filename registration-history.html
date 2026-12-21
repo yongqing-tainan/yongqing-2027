@@ -632,12 +632,16 @@
         .map(g => {
           g.events.sort((a, b) => (a.ts - b.ts) || (a.seq - b.seq));
           const latestEv = g.events[g.events.length - 1] || {};
-          const latestIsCancel = isCanceledStatus(latestEv.status);
           const hasCanceledHistory = g.events.some(e => isCanceledStatus(e.status) || !!e.cancelTime);
 
           let finalStatus = latestEv.status || g.latestStatus || "已報名";
-          if (!latestIsCancel && hasCanceledHistory && !finalStatus.includes("再報")) {
-            finalStatus = `${finalStatus}（曾取消後再報）`;
+          const rawIsCancel = isCanceledStatus(latestEv.status);
+          const isReEnrolledActive = (!rawIsCancel && hasCanceledHistory)
+            || (String(finalStatus).includes("曾取消後再報") && !String(finalStatus).startsWith("已取消"));
+          const latestIsCancel = !isReEnrolledActive && rawIsCancel;
+
+          if (isReEnrolledActive && !finalStatus.includes("再報")) {
+            finalStatus = `${finalStatus.replace(/（曾取消後再報）/g, "")}（曾取消後再報）`;
           }
 
           return {
@@ -645,6 +649,7 @@
             tripTitle: g.tripTitle,
             status: finalStatus,
             isCurrentlyCanceled: latestIsCancel,
+            isReEnrolledActive,
             hasCanceledHistory,
             events: g.events,
             note: g.notes.join("；"),
@@ -677,7 +682,7 @@
       }
 
       box.innerHTML = filtered.map(r => {
-        const isReEnrolledActive = String(r.status || "").includes("曾取消後再報") && !String(r.status || "").startsWith("已取消");
+        const isReEnrolledActive = !!r.isReEnrolledActive || (String(r.status || "").includes("曾取消後再報") && !String(r.status || "").startsWith("已取消"));
         const canceled = !isReEnrolledActive && r.isCurrentlyCanceled;
         const waitlist = !canceled && isWaitlistStatus(r.status);
         const cardClass = canceled ? "canceled" : (waitlist ? "waitlist" : "");
