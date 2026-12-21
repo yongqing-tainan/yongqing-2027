@@ -720,9 +720,6 @@
             <button class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理</button>
           </div>
         </div>
-        <div id="adminCodesRefreshOnly" style="display:none;margin-bottom:10px;">
-          <button class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理我的驗證碼</button>
-        </div>
         <div id="adminCodesList" style="margin-top:12px;"></div>
       </div>
     </section>
@@ -1531,9 +1528,7 @@
     function renderAdminCodes() {
       const box = document.getElementById("adminCodesList");
       const addForm = document.getElementById("adminAddCodeForm");
-      const refreshOnly = document.getElementById("adminCodesRefreshOnly");
       if (addForm) addForm.style.display = isSuperAdmin ? "block" : "none";
-      if (refreshOnly) refreshOnly.style.display = isSuperAdmin ? "none" : "block";
 
       if (!box) return;
       if (adminCodesList.length === 0) {
