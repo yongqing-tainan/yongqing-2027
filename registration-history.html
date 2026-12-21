@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://yongqing-tainan.github.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; frame-ancestors 'none';">
   <title>台南市永青山岳協會｜個人報名紀錄查詢</title>
   <style>
     :root {
@@ -1784,6 +1786,14 @@
       el.style.display = "block";
       clearTimeout(el._timer);
       el._timer = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    
+    function sanitizeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
     }
 
     function escapeHTML(str) {
