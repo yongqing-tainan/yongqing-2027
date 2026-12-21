@@ -638,6 +638,20 @@
       border: 1px solid #94A3B8;
     }
 
+
+    .cancel-notice-red {
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      border-left: 5px solid #C53030;
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      color: #B91C1C;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
     .my-check-bar {
       background: #F4FAF7;
       border: 1.5px solid #B7CCC1;
@@ -750,6 +764,10 @@
             <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（如：郡大山）" oninput="renderTocList()" />
           </div>
         </section>
+
+        <div class="cancel-notice-red member-only">
+          ⚠️ 取消行程說明：本系統無法直接取消報名，若需取消或異動，請至<strong>永青官方 LINE</strong> 提出申請。
+        </div>
 
         <div class="my-check-bar member-only" id="myStatusBar">
           <div id="myStatusBarText">💡 輸入姓名與手機／Email，可即時核對您已報名的行程（防重複報名）。</div>
@@ -1337,9 +1355,7 @@
       updateSelectedCounter();
       setupFooterScrollObserver();
       syncRemoteStatus();
-      if (document.getElementById("regName").value.trim() && (document.getElementById("regPhone").value.trim() || document.getElementById("regEmail").value.trim())) {
-        checkMyHistoryStatus(true);
-      }
+
     });
 
     function syncRemoteStatus() {
@@ -1886,10 +1902,27 @@
     function clearMyHistoryStatus() {
       myTripStatusMap = {};
       myStatusCheckedName = "";
+      selectedTripIds = [];
+      localStorage.removeItem(CONFIG.STORAGE_PROFILE_KEY);
+      localStorage.removeItem(CONFIG.STORAGE_SELECTED_KEY);
+      const nameEl = document.getElementById("regName");
+      const phoneEl = document.getElementById("regPhone");
+      const emailEl = document.getElementById("regEmail");
+      const noteEl = document.getElementById("regNote");
+      if (nameEl) nameEl.value = "";
+      if (phoneEl) phoneEl.value = "";
+      if (emailEl) emailEl.value = "";
+      if (noteEl) noteEl.value = "";
+      const pCheck = document.getElementById("profileConfirmedCheck");
+      const rCheck = document.getElementById("riskAgreeCheck");
+      if (pCheck) pCheck.checked = false;
+      if (rCheck) rCheck.checked = false;
+      updateSelectedCounter();
       document.getElementById("myStatusBarText").textContent = "💡 輸入姓名與手機／Email，可即時核對您已報名的行程（防重複報名）。";
       document.getElementById("btnClearMyStatus").style.display = "none";
       renderTocList();
       if (document.getElementById("detailView").style.display === "block") renderDetailPage();
+      showToast("已恢復初始狀態，可為其他山友查詢或報名");
     }
 
     function updateSelectedCounter() {
