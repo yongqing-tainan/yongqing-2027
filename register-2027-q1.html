@@ -112,12 +112,7 @@
     }
 
     .filter-card { padding: 10px 12px; margin-bottom: 12px; }
-    .pill-grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
+    .pill-grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .filter-pill {
       min-height: 34px;
       padding: 4px 6px;
@@ -128,16 +123,11 @@
       font-size: clamp(12px, 3.2vw, 13.5px);
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
       white-space: nowrap;
       text-align: center;
     }
-    .filter-pill.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(45, 90, 67, 0.16);
-    }
+    .filter-pill.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
     .search-input-wrap { position: relative; }
     .search-input-wrap input {
       width: 100%;
@@ -150,21 +140,7 @@
       color: var(--text-main);
       font-family: inherit;
     }
-    .search-input-wrap input:focus {
-      outline: none;
-      border-color: var(--primary-mid);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.1);
-    }
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      color: var(--text-sub);
-      pointer-events: none;
-    }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--text-sub); pointer-events: none; }
 
     .toc-card {
       background: var(--bg-card);
@@ -173,22 +149,12 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
       border: 1.5px solid var(--border);
-      transition: all 0.2s ease;
     }
-    .toc-card.selected-trip {
-      border-color: var(--accent);
-      background: #FFFDFB;
-      box-shadow: 0 8px 22px rgba(200, 109, 31, 0.12);
-    }
+    .toc-card.selected-trip { border-color: var(--accent); background: #FFFDFB; }
     .toc-card.closed-trip { opacity: 0.68; background: #FAFBFB; }
+    .toc-card.already-enrolled { opacity: 0.62; background: #F3F5F4; border-color: #CBD5CF; }
 
-    .toc-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .toc-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .date-pill-dark {
       background: var(--primary);
       color: #FFFFFF;
@@ -200,87 +166,18 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .trip-code-tag {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-sub);
-      background: #F1F5F3;
-      padding: 3px 9px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
+    .trip-code-tag { font-size: 12px; font-weight: 800; color: var(--text-sub); background: #F1F5F3; padding: 3px 9px; border-radius: 6px; }
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .cat-tag-subtle { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(200, 109, 31, 0.25); padding: 2px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+    .quota-chip { display: inline-block; background: var(--primary-soft); color: var(--primary-mid); padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+    .toc-title { font-size: 22px; font-weight: 900; color: var(--primary); margin: 0; line-height: 1.3; }
+    .toc-tagline { font-size: 14.5px; color: var(--text-sub); margin: 0 0 12px 0; }
 
-    .title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .cat-tag-subtle {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(200, 109, 31, 0.25);
-      padding: 2px 10px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-    .quota-chip {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary-mid);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-    .toc-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--primary);
-      margin: 0;
-      line-height: 1.3;
-    }
-    .toc-tagline {
-      font-size: 14.5px;
-      color: var(--text-sub);
-      margin: 0 0 12px 0;
-      line-height: 1.55;
-    }
-
-    .status-strip {
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      border-left: 4px solid #10B981;
-      background: #F6FBF8;
-    }
-    .status-strip-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .status-strip { border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 12px; border-left: 4px solid #10B981; background: #F6FBF8; }
+    .status-strip-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .status-label-text { font-size: 14.5px; font-weight: 800; }
-    .fee-chip {
-      font-size: 13px;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      color: var(--text-main);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-    .status-note-text {
-      margin-top: 5px;
-      padding-top: 5px;
-      border-top: 1px dashed rgba(0, 0, 0, 0.08);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
+    .fee-chip { font-size: 13px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #FFFFFF; color: var(--text-main); border: 1px solid rgba(0, 0, 0, 0.08); }
+    .status-note-text { margin-top: 5px; padding-top: 5px; border-top: 1px dashed rgba(0, 0, 0, 0.08); font-size: 13.5px; font-weight: 600; }
     .st-recruiting { background: #F4FAF7; color: #166534; border-left-color: #16A34A; }
     .st-sprint30   { background: #FFF8F1; color: #9A3412; border-left-color: #EA580C; }
     .st-hot        { background: #FEF5F5; color: #991B1B; border-left-color: #DC2626; }
@@ -290,118 +187,22 @@
     .st-cancelled  { background: #FEF2F2; color: #991B1B; border-left-color: #991B1B; }
     .st-draft      { background: #F4F8FE; color: #1E40AF; border-left-color: #3B82F6; }
 
-    .guide-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--bg-subtle);
-      padding: 8px 12px;
-      border-radius: var(--radius-md);
-      margin-bottom: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      border: 1px solid #EDF2EE;
-    }
-    .phone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #FFFFFF;
-      color: var(--primary-mid);
-      border: 1px solid #D1DDD6;
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-    }
+    .guide-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--bg-subtle); padding: 8px 12px; border-radius: var(--radius-md); margin-bottom: 12px; font-size: 14.5px; font-weight: 700; border: 1px solid #EDF2EE; }
+    .phone-pill { display: inline-flex; align-items: center; gap: 4px; background: #FFFFFF; color: var(--primary-mid); border: 1px solid #D1DDD6; padding: 3px 11px; border-radius: 999px; font-size: 13.5px; font-weight: 800; text-decoration: none; }
+    .toc-btn-row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; }
 
-    .toc-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 10px;
-    }
-    .toc-btn-row .btn { white-space: nowrap; padding: 9px 10px; font-size: 15px; }
-
-    .detail-nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .nav-pill-btn {
-      min-height: 40px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid #D1DDD6;
-      background: #FFFFFF;
-      color: var(--primary);
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      white-space: nowrap;
-    }
-    .nav-pill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .metric-box {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 14px 10px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-    }
-    .metric-label { font-size: 12.5px; color: var(--text-sub); font-weight: 700; margin-bottom: 3px; }
+    .detail-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .nav-pill-btn { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid #D1DDD6; background: #FFFFFF; color: var(--primary); font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .metric-box { background: var(--bg-card); border-radius: var(--radius-lg); padding: 14px 10px; text-align: center; border: 1px solid var(--border); }
+    .metric-label { font-size: 12.5px; color: var(--text-sub); font-weight: 700; }
     .metric-value { font-size: 18px; font-weight: 900; color: var(--primary); }
-
-    .info-table-row {
-      display: grid;
-      grid-template-columns: 98px 1fr;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      align-items: start;
-    }
-    .info-table-row:last-child { border-bottom: none; }
+    .info-table-row { display: grid; grid-template-columns: 98px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
     .info-th { color: var(--text-sub); font-weight: 700; font-size: 14.5px; }
-    .info-td { color: var(--text-main); font-weight: 800; font-size: 15.5px; }
-    .terrain-alert-box {
-      background: var(--bg-subtle);
-      border-left: 4px solid var(--primary-mid);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-top: 12px;
-      font-size: 14.5px;
-      color: var(--text-main);
-    }
+    .info-td { font-weight: 800; font-size: 15.5px; }
+    .terrain-alert-box { background: var(--bg-subtle); border-left: 4px solid var(--primary-mid); border-radius: var(--radius-md); padding: 12px 14px; margin-top: 12px; font-size: 14.5px; }
 
-    .btn {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      border: none;
-      font-size: 15.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
+    .btn { min-height: 44px; padding: 10px 16px; border-radius: var(--radius-md); border: none; font-size: 15.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
@@ -410,113 +211,27 @@
     .btn-line { background: #06C755; color: #FFFFFF; }
     .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 14px; }
 
-    .profile-gate-box {
-      background: var(--primary-soft);
-      border: 1.5px solid #B7CCC1;
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .profile-gate-title {
-      font-size: 16.5px;
-      font-weight: 900;
-      color: var(--primary);
-      margin: 0 0 8px 0;
-    }
-    .gate-btn-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .profile-gate-box { background: var(--primary-soft); border: 1.5px solid #B7CCC1; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; }
+    .profile-gate-title { font-size: 16.5px; font-weight: 900; color: var(--primary); margin: 0 0 8px 0; }
+    .gate-btn-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
     @media (min-width: 540px) { .gate-btn-grid { grid-template-columns: 1fr 1fr; } }
 
-    label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; color: var(--text-main); }
+    label { display: block; font-weight: 700; font-size: 14.5px; margin-bottom: 5px; }
     input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="password"], select, textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      font-size: 16px;
-      border: 1.5px solid #CBD5CF;
-      border-radius: var(--radius-md);
-      background: #FFFFFF;
-      color: var(--text-main);
-      font-family: inherit;
+      width: 100%; min-height: 46px; padding: 10px 12px; font-size: 16px; border: 1.5px solid #CBD5CF; border-radius: var(--radius-md); background: #FFFFFF; font-family: inherit;
     }
     textarea { min-height: 90px; resize: vertical; }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary-mid);
-      box-shadow: 0 0 0 3px rgba(44, 94, 76, 0.12);
-    }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 640px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .form-span-2 { grid-column: span 2; }
-    }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } .form-span-2 { grid-column: span 2; } }
 
-    .quick-check-box {
-      background: var(--bg-subtle);
-      border: 1.5px solid #CBD5CF;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .risk-box {
-      background: #FFF8F6;
-      border: 1.5px solid #F5C6CB;
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 14px;
-    }
-    .check-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
-      margin: 0;
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--text-main);
-    }
-    .risk-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: pointer;
-      margin: 0;
-      font-weight: 600;
-      font-size: 14.5px;
-      color: #7F1D1D;
-    }
-    .check-label input[type="checkbox"], .risk-label input[type="checkbox"] {
-      width: 21px; height: 21px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary);
-    }
+    .quick-check-box { background: var(--bg-subtle); border: 1.5px solid #CBD5CF; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 12px; }
+    .risk-box { background: #FFF8F6; border: 1.5px solid #F5C6CB; border-radius: var(--radius-md); padding: 14px; margin-top: 14px; }
+    .check-label, .risk-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0; font-size: 14.5px; }
+    .check-label input, .risk-label input { width: 21px; height: 21px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary); }
 
-    .sticky-footer {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1.5px solid var(--border);
-      padding: 10px 16px;
-      box-shadow: 0 -4px 16px rgba(45, 90, 67, 0.06);
-      z-index: 900;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-    }
-    .sticky-footer.hidden-by-scroll {
-      transform: translateY(110%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .sticky-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    .sticky-footer { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.96); border-top: 1.5px solid var(--border); padding: 10px 16px; z-index: 900; }
+    .sticky-footer.hidden-by-scroll { transform: translateY(110%); opacity: 0; pointer-events: none; }
+    .sticky-inner { max-width: 780px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .selected-counter { font-size: 15.5px; font-weight: 800; color: var(--primary); }
     .selected-counter span { color: var(--accent); font-size: 20px; }
 
@@ -524,233 +239,82 @@
     body.cadre-mode .cadre-only { display: block; }
     body.cadre-mode .cadre-banner { display: block; }
     body.cadre-mode .member-only { display: none; }
-    .cadre-editor-box {
-      background: #FFFBEB;
-      border: 1.5px solid #F59E0B;
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .code-card {
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .status-badge {
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-    }
+    .cadre-editor-box { background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: var(--radius-md); padding: 14px; margin-top: 12px; }
+    .code-card { background: var(--bg-subtle); border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-badge { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .status-ok { background: var(--primary-soft); color: var(--primary-mid); }
     .status-cancel { background: var(--danger-soft); color: var(--danger); }
 
-    .receipt-screen {
-      display: none;
-      background: #FFFFFF;
-      border: 2px solid var(--primary);
-      border-radius: var(--radius-xl);
-      padding: 28px 20px;
-      margin: 12px 0 24px 0;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-    }
-    .check-circle {
-      width: 64px; height: 64px; border-radius: 50%;
-      background: var(--primary); color: #FFFFFF; font-size: 32px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 14px auto;
-    }
-    .receipt-card {
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      text-align: left;
-      font-size: 15px;
-      line-height: 1.7;
-      margin: 16px 0 20px 0;
-    }
-    .line-group-item {
-      background: #FFFFFF;
-      border: 1px solid #D1DDD6;
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-top: 10px;
-    }
+    .receipt-screen { display: none; background: #FFFFFF; border: 2px solid var(--primary); border-radius: var(--radius-xl); padding: 28px 20px; margin: 12px 0 24px 0; text-align: center; }
+    .check-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: #FFFFFF; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; }
+    .receipt-card { background: var(--bg-subtle); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; text-align: left; font-size: 15px; margin: 16px 0 20px 0; }
+    .line-group-item { background: #FFFFFF; border: 1px solid #D1DDD6; border-radius: var(--radius-md); padding: 12px; margin-top: 10px; }
 
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 34, 28, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 3000;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 380px;
-      background: #FFFFFF;
-      border-radius: var(--radius-xl);
-      padding: 20px 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(20, 34, 28, 0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 3000; }
+    .modal-box { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: var(--radius-xl); padding: 20px 18px; }
 
-    .toast {
-      position: fixed;
-      top: 20px; left: 50%; transform: translateX(-50%);
-      background: #2D5A43; color: #FFFFFF;
-      padding: 11px 20px; border-radius: 999px;
-      font-weight: 700; font-size: 14.5px;
-      z-index: 4000; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      display: none; max-width: 90%; text-align: center;
-    }
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #2D5A43; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14.5px; z-index: 4000; display: none; max-width: 90%; text-align: center; }
 
-
-    .my-status-badge {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .my-st-ok { background: #E8F5E9; color: #166534; border: 1px solid #86EFAC; }
-    .my-st-wait { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .my-status-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .my-st-cancel { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
-
-
-    .toc-card.already-enrolled {
-      opacity: 0.62;
-      background: #F3F5F4;
-      border-color: #CBD5CF;
-    }
-    .my-st-locked {
-      background: #E2E8F0;
-      color: #334155;
-      border: 1px solid #94A3B8;
-    }
-
-
-    .cancel-notice-red {
-      background: #FEF2F2;
-      border: 1px solid #FCA5A5;
-      border-left: 4px solid #C53030;
-      border-radius: var(--radius-md);
-      padding: 6px 10px;
-      margin-top: 8px;
-      color: #B91C1C;
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .my-check-bar {
-      background: #F4FAF7;
-      border: 1px solid #B7CCC1;
-      border-radius: var(--radius-md);
-      padding: 7px 10px;
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      line-height: 1.35;
-    }
-    .my-check-bar .btn-sm {
-      min-height: 30px;
-      padding: 3px 9px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-    .my-check-bar strong { color: var(--primary); }
-
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-sub);
-      padding: 10px 14px 20px;
-    }
+    .my-st-locked { background: #E2E8F0; color: #334155; border: 1px solid #94A3B8; }
+    .cancel-notice-red { background: #FEF2F2; border: 1px solid #FCA5A5; border-left: 4px solid #C53030; border-radius: var(--radius-md); padding: 6px 10px; margin-top: 8px; color: #B91C1C; font-size: 12.5px; font-weight: 700; }
+    .my-check-bar { background: #F4FAF7; border: 1px solid #B7CCC1; border-radius: var(--radius-md); padding: 7px 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+    footer { text-align: center; font-size: 13px; color: var(--text-sub); padding: 10px 14px 20px; }
   </style>
 </head>
 <body>
 
-  <iframe name="hidden_reg_target" id="hidden_reg_target" style="display:none;"></iframe>
-
-  <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
       <span id="cadreBannerLabel">🛡️ 幹部狀態與正取名額管理模式</span>
-      <button class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友報名畫面</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="exitCadreMode()">返回山友報名畫面</button>
     </div>
   </div>
 
   <div class="container">
 
-    <!-- ==================== 全屏式「報名完成感謝收據頁」 ==================== -->
     <section class="receipt-screen" id="receiptScreen">
       <div class="check-circle">✓</div>
       <h2 style="margin:0 0 8px 0;font-size:23px;font-weight:900;color:var(--primary);">報名資料已成功送出！</h2>
       <p style="margin:0;color:var(--text-main);font-size:15.5px;">
-        系統已同步寫入協會試算表，並將<strong>報名確認信寄發至您的 Email 信箱</strong>。<br>
-        也請點擊下方按鈕加入各行程「LINE 臨時小群」，以接收行前通知與車輛分組！
+        系統已同步寫入協會試算表，並將<strong>報名確認信寄發至您的 Email 信箱</strong>。
       </p>
       <div class="receipt-card" id="receiptDetailBox"></div>
       <div style="display:grid;gap:10px;">
         <a class="btn btn-primary" href="https://yongqing-tainan.github.io/yongqing-2027/registration-history.html">🔍 查看我的報名紀錄</a>
         <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回入口網站</a>
-        <button class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">
-          ✏️ 若需加報其他行程或修改資料，點此返回
-        </button>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">✏️ 返回修改或加報</button>
       </div>
     </section>
 
-    <!-- ==================== 主工作區 ==================== -->
     <div id="mainWorkspace">
 
-      <!-- 1. 精緻手冊標頭卡（連點主標題 5 下輸入幹部驗證碼解鎖） -->
       <header class="surface-card org-hero-card">
         <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
         <h1 id="mainTitle">台南市永青山岳協會</h1>
         <div class="hero-subtitle">116年1-4月行程報名與狀態看板</div>
       </header>
 
-      <!-- ==================== 幹部專屬控制台 ==================== -->
       <section class="surface-card cadre-only" id="cadreConsole">
         <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態與正取人數控制台</h2>
         <p style="margin-top:0;color:var(--text-sub);font-size:14.5px;">
-          可在此設定每個行程的<strong>報名狀態</strong>、<strong>正取人數上限（超過自動轉為候補）</strong>、即時進度短語與 LINE 臨時小群連結，修改後會自動同步至試算表。
+          原地新增／編輯／刪除行程、更新狀態與正取上限並同步至試算表；驗證碼管理改走官網後端（不跳轉、不碰控管表 AdminCodes）。
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn btn-accent btn-sm" onclick="copyTripsDataCode()">📋 複製最新 TRIPS_DATA 設定碼</button>
-          <button class="btn btn-primary btn-sm" onclick="copyLinePromoText()">📢 複製 LINE 招生公告</button>
-          <button class="btn btn-outline btn-sm" onclick="toggleCadreCodesPanel()">🔑 幹部驗證碼管理</button>
-          <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openTripEditor(null)">➕ 新增行程（原地）</button>
+          <button type="button" class="btn btn-accent btn-sm" onclick="copyTripsDataCode()">📋 複製最新 TRIPS_DATA 設定碼</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyLinePromoText()">📢 複製 LINE 招生公告</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleCadreCodesPanel()">🔑 幹部驗證碼管理</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="resetCadreStatusDraft()">重置本機修改</button>
         </div>
 
-        <!-- 多筆幹部驗證碼管理區（比照 index.html 統一使用首頁 AdminCodes API 與權限分級） -->
         <div id="cadreCodesPanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
-          <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
+          <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">🔑 幹部驗證碼管理（官網後端）</h3>
           <div id="adminAddCodeForm">
             <div class="form-grid" style="margin-bottom:8px;">
-              <div>
-                <label for="newCodeLabel">幹部姓名／名稱 *</label>
-                <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
-              </div>
-              <div>
-                <label for="newCodeValue">驗證碼 *</label>
-                <input type="text" id="newCodeValue" placeholder="例：Yq@2027" />
-              </div>
+              <div><label for="newCodeLabel">幹部姓名／名稱 *</label><input type="text" id="newCodeLabel" placeholder="例：莊志乾" /></div>
+              <div><label for="newCodeValue">驗證碼 *</label><input type="text" id="newCodeValue" placeholder="例：Yq@2027" /></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <button type="button" class="btn btn-primary btn-sm" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
@@ -761,29 +325,21 @@
         </div>
 
         <div id="codeExportBox" style="display:none;margin-top:12px;">
-          <label>已複製到剪貼簿（覆蓋 HTML 內的 let TRIPS_DATA = ... 即可）：</label>
+          <label>已複製到剪貼簿：</label>
           <textarea id="codeExportText" style="min-height:110px;" readonly></textarea>
         </div>
       </section>
 
-      <!-- ==================== 檢視 1：雜誌手冊風格總目錄檢視 ==================== -->
       <div id="tocView">
         <section class="surface-card filter-card">
-          <div class="pill-grid-2col" id="catFilters">
-            <button class="filter-pill active" data-cat="ALL" onclick="setCatFilter('ALL', this)">全部活動 (15)</button>
-            <button class="filter-pill" data-cat="入門郊山／聯誼" onclick="setCatFilter('入門郊山／聯誼', this)">入門郊山／聯誼 (1)</button>
-            <button class="filter-pill" data-cat="中級山／健腳縱走" onclick="setCatFilter('中級山／健腳縱走', this)">中級山／健腳縱走 (6)</button>
-            <button class="filter-pill" data-cat="百岳／高山縱走" onclick="setCatFilter('百岳／高山縱走', this)">百岳／高山縱走 (8)</button>
-          </div>
+          <div class="pill-grid-2col" id="catFilters"></div>
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
             <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（如：郡大山）" oninput="renderTocList()" />
           </div>
-
           <div class="cancel-notice-red member-only">
             ⚠️ 取消／異動請至<strong>永青官方 LINE</strong> 提出申請（本系統無法直接取消）。
           </div>
-
           <div class="my-check-bar member-only" id="myStatusBar">
             <div id="myStatusBarText" style="flex:1;min-width:140px;">💡 核對已報行程（防重複）</div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -792,83 +348,44 @@
             </div>
           </div>
         </section>
-
         <div id="tocListContainer"></div>
       </div>
 
-      <!-- ==================== 檢視 2：獨立行程內頁檢視 ==================== -->
       <div id="detailView" style="display:none;">
         <div class="detail-nav-bar">
-          <button class="nav-pill-btn" onclick="showTocView()">← 返回總目錄</button>
+          <button type="button" class="nav-pill-btn" onclick="showTocView()">← 返回總目錄</button>
           <div style="display:flex;gap:8px;">
-            <button class="nav-pill-btn" id="prevTripBtn" onclick="navigateTrip(-1)">‹ 上一行程</button>
-            <button class="nav-pill-btn" id="nextTripBtn" onclick="navigateTrip(1)">下一行程 ›</button>
+            <button type="button" class="nav-pill-btn" id="prevTripBtn" onclick="navigateTrip(-1)">‹ 上一行程</button>
+            <button type="button" class="nav-pill-btn" id="nextTripBtn" onclick="navigateTrip(1)">下一行程 ›</button>
           </div>
         </div>
         <div id="detailContentContainer"></div>
       </div>
 
-      <!-- ==================== L2-1 分流與快速報名區 ==================== -->
       <section class="surface-card member-only" id="memberProfileSection">
         <h2 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">📝 確認報名與送出</h2>
-
         <div class="profile-gate-box">
           <div class="profile-gate-title">🔍 送出前請確認：您是否填寫過協會【個人基本資料】？</div>
-          <div style="font-size:14px;color:var(--text-main);">
-            • 若您是<strong>首次參加或個資／緊急聯絡人有異動</strong>，請先前往「山友基本資料新增與維護」完成建檔再回來送出。<br>
-            • 若您<strong>已填過且資料無異動</strong>，只需勾選下方確認項目並填寫備註即可快速送出！
-          </div>
           <div class="gate-btn-grid">
-            <button type="button" class="btn btn-outline" id="btnNeedProfile" onclick="goToL2Profile()">
-              ❌ 尚未填過（轉基本資料建檔）
-            </button>
-            <button type="button" class="btn btn-primary" id="btnHasProfile" onclick="showQuickSubmitArea()">
-              ✅ 已填過（快速簡填送出）
-            </button>
+            <button type="button" class="btn btn-outline" id="btnNeedProfile" onclick="goToL2Profile()">❌ 尚未填過（轉基本資料建檔）</button>
+            <button type="button" class="btn btn-primary" id="btnHasProfile" onclick="showQuickSubmitArea()">✅ 已填過（快速簡填送出）</button>
           </div>
         </div>
-
         <div id="quickSubmitArea" style="display:none;">
           <div class="form-grid" style="margin-bottom:12px;">
-            <div>
-              <label for="regName">姓名（本名，供核對建檔資料） <span style="color:var(--danger);">*</span></label>
-              <input type="text" id="regName" placeholder="請輸入本名" oninput="saveProfileDraft()" />
-            </div>
-            <div>
-              <label for="regPhone">行動電話 <span style="color:var(--danger);">*</span></label>
-              <input type="tel" id="regPhone" placeholder="例：0912345678" oninput="saveProfileDraft()" />
-            </div>
-            <div class="form-span-2">
-              <label for="regEmail">電子信箱 Email（接收報名確認信） <span style="color:var(--danger);">*</span></label>
-              <input type="email" id="regEmail" placeholder="例：example@gmail.com" oninput="saveProfileDraft()" />
-            </div>
+            <div><label for="regName">姓名（本名）*</label><input type="text" id="regName" oninput="saveProfileDraft()" /></div>
+            <div><label for="regPhone">行動電話 *</label><input type="tel" id="regPhone" oninput="saveProfileDraft()" /></div>
+            <div class="form-span-2"><label for="regEmail">電子信箱 Email *</label><input type="email" id="regEmail" oninput="saveProfileDraft()" /></div>
           </div>
-
           <div class="quick-check-box">
-            <label class="check-label" for="profileConfirmedCheck">
-              <input type="checkbox" id="profileConfirmedCheck" />
-              <span>本人確認已完成【山友基本資料建檔】（含身分證、生日、緊急聯絡人），且目前資料無須異動。</span>
-            </label>
+            <label class="check-label" for="profileConfirmedCheck"><input type="checkbox" id="profileConfirmedCheck" /><span>本人確認已完成【山友基本資料建檔】。</span></label>
           </div>
-
-          <div>
-            <label for="regNote">備註欄位（選填：如上車點異動、素食需求、匯款後五碼等）</label>
-            <textarea id="regNote" placeholder="例：永康交流道上車／全素／匯款後五碼 12345（無特殊需求可留白）" oninput="saveProfileDraft()"></textarea>
-          </div>
-
+          <div><label for="regNote">備註欄位（選填）</label><textarea id="regNote" oninput="saveProfileDraft()"></textarea></div>
           <div class="risk-box">
-            <label class="risk-label" for="riskAgreeCheck">
-              <input type="checkbox" id="riskAgreeCheck" />
-              <span>
-                我已詳閱行程簡介與地形提醒，確認自身體能健康狀況適合參與，並自備頭燈、雨具、保暖層等安全裝備；同時知悉並同意永青山岳協會規範：<strong>「若因故未能參加，須於活動出發前的星期一晚上九時前通知本會方可退費；出發前 10 日內（含當日）臨時取消者，需負擔全額活動費用。」</strong>
-              </span>
-            </label>
+            <label class="risk-label" for="riskAgreeCheck"><input type="checkbox" id="riskAgreeCheck" /><span>我已詳閱行程簡介與地形提醒，並同意出發前 10 日內取消需負擔全額費用。</span></label>
           </div>
-
-          <div style="margin-top:18px;" id="finalSubmitWrapper">
-            <button class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitRegistration()">
-              ✅ 確認送出報名（同步寄發 Email 確認信）
-            </button>
+          <div style="margin-top:18px;">
+            <button type="button" class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" onclick="submitRegistration()">✅ 確認送出報名</button>
           </div>
         </div>
       </section>
@@ -876,21 +393,14 @@
       <div class="member-only" style="margin-top:8px;margin-bottom:16px;text-align:center;">
         <a class="btn btn-outline" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
       </div>
-
-      <footer>
-        © 台南市永青山岳協會<br>
-        116年1-4月行程報名與狀態看板
-      </footer>
-
+      <footer>© 台南市永青山岳協會｜116年1-4月行程報名與狀態看板</footer>
     </div>
-
   </div>
 
-  <!-- 幹部驗證碼 Modal -->
   <div class="modal-overlay" id="adminAuthModal">
     <div class="modal-box">
       <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
-      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以解鎖管理模式。</p>
+      <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">請輸入幹部驗證碼以原地解鎖管理模式。</p>
       <input type="password" id="adminCodeInput" placeholder="請輸入驗證碼" maxlength="32" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') confirmAdminAuth();" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminAuthModal()">取消</button>
@@ -899,11 +409,35 @@
     </div>
   </div>
 
-  <!-- 底部懸浮導航列 -->
+  <div class="modal-overlay" id="tripEditorModal">
+    <div class="modal-box">
+      <h3 id="tripEditorTitle" style="margin:0 0 12px 0;color:var(--primary);">編輯行程</h3>
+      <div class="form-grid">
+        <div><label>日期顯示</label><input type="text" id="edDateFull" placeholder="116年5月2日 (日)｜單日行程" /></div>
+        <div><label>分類</label><select id="edCategory"><option value="入門郊山／聯誼">入門郊山／聯誼</option><option value="中級山／健腳縱走">中級山／健腳縱走</option><option value="百岳／高山縱走">百岳／高山縱走</option></select></div>
+        <div><label>山名／標題</label><input type="text" id="edTitle" /></div>
+        <div><label>短標籤</label><input type="text" id="edTagLabel" /></div>
+        <div class="form-span-2"><label>一句話特色</label><input type="text" id="edTagline" /></div>
+        <div><label>狀態</label><select id="edStatus"><option value="recruiting">recruiting 招募中</option><option value="sprint30">sprint30 衝刺30人</option><option value="hot">hot 火熱搶位</option><option value="waitlist">waitlist 候補登記</option><option value="full">full 已額滿</option><option value="closed">closed 截止報名</option><option value="cancelled">cancelled 本團停辦</option><option value="draft">draft 籌備中</option></select></div>
+        <div><label>正取上限</label><input type="number" id="edMaxSeats" min="1" value="43" /></div>
+        <div><label>團費簡稱</label><input type="text" id="edFeeShort" /></div>
+        <div><label>嚮導</label><input type="text" id="edGuideName" /></div>
+        <div><label>嚮導電話</label><input type="text" id="edGuidePhone" /></div>
+        <div><label>LINE 小群連結</label><input type="text" id="edLineUrl" /></div>
+        <div class="form-span-2"><label>即時公告</label><input type="text" id="edLiveNote" /></div>
+        <div class="form-span-2"><label>路線說明</label><textarea id="edDesc"></textarea></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeTripEditor()">取消</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="saveTripEditor()">儲存至看板</button>
+      </div>
+    </div>
+  </div>
+
   <div class="sticky-footer member-only" id="stickyFooter">
     <div class="sticky-inner">
       <div class="selected-counter">已勾選：<span id="selectedCount">0</span> 趟行程</div>
-      <button class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 確認 / 送出 ↓</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="scrollToProfileSection()">📝 確認 / 送出 ↓</button>
     </div>
   </div>
 
@@ -918,7 +452,8 @@
       L2_1_PROFILE_URL: "https://yongqing-tainan.github.io/yongqing-2027/member-profile.html",
       STORAGE_PROFILE_KEY: "yq_handbook_reg_profile_v13",
       STORAGE_SELECTED_KEY: "yq_handbook_reg_selected_v13",
-      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v13"
+      STORAGE_CADRE_STATUS_KEY: "yq_handbook_reg_cadre_v13",
+      STORAGE_TRIPS_KEY: "yq_handbook_trips_data_v14"
     };
 
     const STATUS_MAP = {
@@ -932,403 +467,29 @@
       draft:      { label: "⏳ 籌備中暫不開放", css: "st-draft", lockSelect: true }
     };
 
-    // 嚮導欄位已比照 trip-guidebook.html 與行程表左下角「嚮導」格校正
-    let TRIPS_DATA = [
-      {
-        id: "R01",
-        dateFull: "116年1月3日 (日)｜單日行程",
-        month: "1月",
-        category: "百岳／高山縱走",
-        tagLabel: "單日百岳",
-        title: "郡大山",
-        tagline: "台灣百岳排行 #54 號，登頂往返僅需 4–5 小時、落差不到 400 公尺的親民百岳",
-        distance: "約 7.2 公里（往返）",
-        elevationGain: "約 +395m / -395m",
-        maxAltitude: "3,265 公尺",
-        duration: "約 4–5 小時",
-        guideName: "湯盛驊",
-        guidePhone: "0919-635-826",
-        feeShort: "小車 2,200 元",
-        fee: "小車 2,200 元（均含 200 萬元活動意外險）",
-        departTime: "03:00（依各上車點順序發車）",
-        dropoff: "郡大林道 32K 登山口（小車接駁）",
-        status: "recruiting",
-        maxSeats: 8,
-        currentCount: 0,
-        liveNote: "9人座小車出團，名額有限欲報從速！",
-        lineGroupUrl: "",
-        desc: "郡大山標高 3,265m，單程 3.6 公里，位於南投縣信義鄉，山頂有顆編號 1694 號的二等三角點基石及一顆山字型三角點基石，位列台灣百岳排行 #54 號。登頂遠眺玉山群峰與阿里山山脈，雲海翻騰氣勢磅礴。",
-        terrainTip: "原路往返（箭竹林與陡坡路徑）。路徑雖短但部分路段需鑽行比人高的箭竹林，且有數段陡上坡，建議戴手套並留意腳下樹根與濕滑地面。"
-      },
-      {
-        id: "R02",
-        dateFull: "116年1月17日 (日)｜單日行程",
-        month: "1月",
-        category: "中級山／健腳縱走",
-        tagLabel: "南部小百岳",
-        title: "力里山",
-        tagline: "南台灣屏東春日鄉經典中級山，穿梭大漢林道濃密闊葉林的森呼吸之旅",
-        distance: "約 6.5 公里（往返）",
-        elevationGain: "約 +520m / -520m",
-        maxAltitude: "1,170 公尺",
-        duration: "約 3.5–4 小時",
-        guideName: "許昆山",
-        guidePhone: "0938-090-600",
-        feeShort: "大巴 550 元",
-        fee: "大巴 550 元（均含 200 萬元活動意外險）",
-        departTime: "06:00（依各上車點順序發車）",
-        dropoff: "力里部落／大漢林道登山口",
-        status: "sprint30",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "已達20人成團！衝刺30人車上再退差額！",
-        lineGroupUrl: "",
-        desc: "力里山位於屏東縣春日鄉力里部落，海拔 1,170 公尺，擁有一顆三等三角點。除了從力里國小森林登山口起登外，也可沿浸水營古道前段（大漢林道）切入，沿途林相原始涼爽，適合冬季暖身健行。",
-        terrainTip: "林道接原始山徑，部分拉繩陡上路段建議配戴防滑手套，下山時注意落葉覆蓋處防滑。"
-      },
-      {
-        id: "R03",
-        dateFull: "116年1月24日 (日)｜單日行程",
-        month: "1月",
-        category: "中級山／健腳縱走",
-        tagLabel: "排灣古道秘境",
-        title: "田良井山",
-        tagline: "走讀屏東三地門排灣族舊達來石板屋遺址與吊橋群的生態人文秘境",
-        distance: "約 9.5 公里（往返）",
-        elevationGain: "約 +780m / -780m",
-        maxAltitude: "1,367 公尺",
-        duration: "約 5–6 小時",
-        guideName: "黃培馨",
-        guidePhone: "0915-981-077",
-        feeShort: "大巴 550 元",
-        fee: "大巴 550 元（均含 200 萬元活動意外險）",
-        departTime: "05:00（依各上車點順序發車）",
-        dropoff: "三地門台24線舊達來部落入口",
-        status: "recruiting",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "",
-        lineGroupUrl: "",
-        desc: "田良井山位於屏東縣三地門鄉，海拔 1,367 公尺，屬於排灣族聖山領域。從台 24 線舊達來部落起登，沿途經過達來吊橋、靜觀坡與保存完整的百年石板屋聚落遺址，自然生態與原民人文底蘊極為豐富。",
-        terrainTip: "中級山中長程路線，前段經部落石板階梯，後段為原始森林山徑，請攜帶充足飲水與行動糧。"
-      },
-      {
-        id: "R04",
-        dateFull: "116年2月14日 (日)｜單日行程",
-        month: "2月",
-        category: "中級山／健腳縱走",
-        tagLabel: "經典稜線縱走",
-        title: "烏山大縱走",
-        tagline: "串聯高雄與台南界稜、飽覽刣牛湖梅園與龍麟奇岩的南台灣名稜縱走",
-        distance: "約 12.0 公里（A進B出）",
-        elevationGain: "約 +850m / -820m",
-        maxAltitude: "730 公尺",
-        duration: "約 5.5–6.5 小時",
-        guideName: "沈良世",
-        guidePhone: "0919-115-009",
-        feeShort: "大巴 500 元",
-        fee: "大巴 500 元（均含 200 萬元活動意外險）",
-        departTime: "06:00（依各上車點順序發車）",
-        dropoff: "南化登山口（天后宮上車）",
-        status: "recruiting",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "",
-        lineGroupUrl: "",
-        desc: "烏山登山步道是南台灣最具代表性的稜線縱走路線，沿途行經風空子山、噍吧哖抗日英雄紀念碑、烏山、刣牛湖山梅園、金光山、石松子山、王爺崙山、龍麟奇岩與長青嶺，360 度俯瞰嘉南平原與南化水庫。",
-        terrainTip: "全線沿稜起伏波浪較多，龍麟奇岩段需手腳並用攀爬巨石，請穿抓地力佳之登山鞋並戴手套。"
-      },
-      {
-        id: "R05",
-        dateFull: "116年2月21日 (日)｜單日行程",
-        month: "2月",
-        category: "中級山／健腳縱走",
-        tagLabel: "南台灣健腳經典",
-        title: "棚集、久保山（棚久久縱走）",
-        tagline: "屏東來義丹林至白鷺社經典大縱走，單日挑戰近 20 公里與 1,350 公尺爬升",
-        distance: "約 19.5 公里（A進B出）",
-        elevationGain: "約 +1,350m / -1,350m",
-        maxAltitude: "1,490 公尺",
-        duration: "約 7.5–8.5 小時",
-        guideName: "莊志乾",
-        guidePhone: "0939-938-955",
-        feeShort: "大巴 550 元",
-        fee: "大巴 550 元（均含 200 萬元活動意外險）",
-        departTime: "05:00（依各上車點順序發車）",
-        dropoff: "屏東來義丹林村登山口",
-        status: "hot",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "大巴席位火熱報名中！適合練腳力山友！",
-        lineGroupUrl: "",
-        desc: "棚久久縱走從屏東縣來義鄉丹林村一路連走下棚集山、棚集山、久集山至白鷺社的久保山，是南台灣山界極具指標性的中級山耐力路線，林蔭茂密、山勢連綿。",
-        terrainTip: "長距離高落差耐力路線，請務必攜帶頭燈（含備用電池）、雙杖與 2,000cc 以上飲水，配合嚮導設定之關門時間。"
-      },
-      {
-        id: "R06",
-        dateFull: "116年2月24日 (三)｜春酒團",
-        month: "2月",
-        category: "入門郊山／聯誼",
-        tagLabel: "新春春酒聯誼",
-        title: "白馬亭【春酒】",
-        tagline: "漫步嘉義大埔曾文水庫制高點白馬亭，中午歡聚喝春酒聯絡情誼",
-        distance: "約 3.2 公里（往返）",
-        elevationGain: "約 +210m / -210m",
-        maxAltitude: "750 公尺",
-        duration: "約 1–1.5 小時",
-        guideName: "沈良世",
-        guidePhone: "0919-115-009",
-        feeShort: "大巴 800 元（含春酒）",
-        fee: "大巴 800 元（含春酒餐費與 200 萬意外險）",
-        departTime: "06:00（依各上車點順序發車）",
-        dropoff: "嘉義大埔台3線 307K 登山口",
-        status: "sprint30",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "新春團拜春酒盛會，歡迎眷屬同樂衝刺30人！",
-        lineGroupUrl: "",
-        desc: "白馬亭位於嘉義縣大埔鄉曾文水庫東側大坑山山頂，海拔約 750 公尺，視野開闊可俯瞰整片曾文水庫湖光山色。全程輕鬆步行約 1 小時，下山後中午舉行協會新春春酒聚餐。",
-        terrainTip: "輕鬆級休閒賞景步道，適合全家大小及資深山友共襄盛舉。"
-      },
-      {
-        id: "R07",
-        dateFull: "116年3月7日 (日)｜單日百岳",
-        month: "3月",
-        category: "百岳／高山縱走",
-        tagLabel: "單日百岳挑戰",
-        title: "玉山前峰",
-        tagline: "攀越玉山經典石瀑與箭竹海，登頂眺望玉山主峰雄姿與鹿林山景",
-        distance: "約 7.0 公里（往返）",
-        elevationGain: "約 +630m / -630m",
-        maxAltitude: "3,239 公尺",
-        duration: "約 5–6 小時",
-        guideName: "黃培馨",
-        guidePhone: "0915-981-077",
-        feeShort: "大巴 750 元",
-        fee: "大巴 750 元（均含 200 萬元活動意外險）",
-        departTime: "04:30（依各上車點順序發車）",
-        dropoff: "塔塔加鞍部登山口",
-        status: "recruiting",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "須提前申請玉山國家公園入園證，欲報者請盡早填寫投保資料！",
-        lineGroupUrl: "",
-        desc: "玉山前峰海拔 3,239 公尺，登山口位於玉山步道 2.7 公里處。最後 0.8 公里為著名的巨石瀑陡上路段，登頂後南面山坡有完整的白木林景觀，可近距離仰望玉山主峰與北峰氣象站。",
-        terrainTip: "最後 800 公尺石瀑區需手腳並用攀爬，務必準備防滑手套、保暖防風外套與頭燈。"
-      },
-      {
-        id: "R08",
-        dateFull: "116年3月14日(六)–15日(日)｜2日",
-        month: "3月",
-        category: "百岳／高山縱走",
-        tagLabel: "五嶽百岳・免揹協作",
-        title: "北大武山",
-        tagline: "南台灣唯一超過三千公尺的排灣族聖山，享檜谷山莊雲海夕陽與免揹協作服務",
-        distance: "約 18.0 公里（兩日往返）",
-        elevationGain: "約 +1,540m / -1,540m",
-        maxAltitude: "3,092 公尺",
-        duration: "首日 4 小時／次日 8–9 小時",
-        guideName: "莊志乾",
-        guidePhone: "0939-938-955",
-        feeShort: "均攤（免揹公糧睡袋）",
-        fee: "均攤（免揹公糧、睡袋｜含 200 萬高山險）",
-        departTime: "（於該團 LINE 小群通知）",
-        dropoff: "屏東泰武新登山口",
-        status: "recruiting",
-        maxSeats: 16,
-        currentCount: 0,
-        liveNote: "提前報名須申請檜谷山屋或營地（已安排免揹公糧、睡袋）",
-        lineGroupUrl: "",
-        desc: "北大武山為台灣五嶽之一，海拔 3,092 公尺，擁有全台面積最大的原始鐵杉純林與壯闊的檜谷雲海。本團安排協作免揹公糧與睡袋，讓隊員輕裝專注享受高山稜線風光。",
-        terrainTip: "次日登頂路程較長（往返約 10K），過高砂義勇軍紀念碑後有數段岩稜拉繩，請備妥頭燈、保暖層與兩截式雨衣。"
-      },
-      {
-        id: "R09",
-        dateFull: "116年3月21日 (日)｜A/B雙線",
-        month: "3月",
-        category: "中級山／健腳縱走",
-        tagLabel: "三座小百岳集章",
-        title: "雲嘉 13 連峰（A/B雙線）",
-        tagline: "穿梭雲林古坑華山與嘉義梅山茶園竹林，A線挑戰13連峰、B線悠遊獨立山小百岳",
-        distance: "A線約 13.5 公里／B線約 6 公里",
-        elevationGain: "A線約 +920m／B線約 +400m",
-        maxAltitude: "1,305 公尺",
-        duration: "約 4–6.5 小時",
-        guideName: "沈良世",
-        guidePhone: "0919-115-009",
-        feeShort: "大巴 600 元",
-        fee: "大巴 600 元（均含 200 萬元活動意外險）",
-        departTime: "05:00（依各上車點順序發車）",
-        dropoff: "雲林古坑華山登山口",
-        status: "recruiting",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "雙線並行！健腳與休閒山友皆可報名！",
-        lineGroupUrl: "",
-        desc: "雲嘉連峰橫跨雲林華山與嘉義梅山太平、竹崎緞繻村，沿途茶園梯田與孟宗竹林交錯，一次順收大尖山、梨子腳山、獨立山三座台灣小百岳；B 線安排獨立山古道來回。",
-        terrainTip: "茶園階梯與竹林山徑交替，晴天日照較強請注意防曬與補水。"
-      },
-      {
-        id: "R10",
-        dateFull: "116年3月28日 (日)｜單日小車",
-        month: "3月",
-        category: "中級山／健腳縱走",
-        tagLabel: "北台灣魔幻森林",
-        title: "南插天山",
-        tagline: "探訪桃園復興插天山保留區魔幻苔原森林與千年巨木「南插之星」",
-        distance: "約 11.5 公里（往返）",
-        elevationGain: "約 +1,150m / -1,150m",
-        maxAltitude: "1,907 公尺",
-        duration: "約 7–8 小時",
-        guideName: "聶足銀",
-        guidePhone: "0980-336-200",
-        feeShort: "小車 1,500 元",
-        fee: "小車 1,500 元（均含 200 萬元活動意外險）",
-        departTime: "03:00（依各上車點順序發車）",
-        dropoff: "桃園復興小烏來登山口",
-        status: "recruiting",
-        maxSeats: 8,
-        currentCount: 0,
-        liveNote: "9人座小車限額團，須提前申請自然保留區進入許可！",
-        lineGroupUrl: "",
-        desc: "南插天山位於桃園市復興區，海拔 1,907 公尺，坐落於插天山自然保留區內，以雲霧繚繞的魔幻原始森林、高聳神木「南插之星」以及珍稀台灣水青岡（山毛櫸）聞名。",
-        terrainTip: "須過溪與長陡上樹根泥土路，建議穿雨鞋或高筒防水登山鞋，並攜帶頭燈與防滑手套。"
-      },
-      {
-        id: "R11",
-        dateFull: "116年4月2日(四)–6日(一)｜5天",
-        month: "4月",
-        category: "百岳／高山縱走",
-        tagLabel: "五座百岳・高山草原",
-        title: "能高安東軍縱走",
-        tagline: "清明連假 5 天穿越中央山脈最美高山草原與萬里池、屯鹿池，一次收下五座百岳",
-        distance: "約 46.0 公里（5天縱走）",
-        elevationGain: "約 +3,100m / -3,350m",
-        maxAltitude: "3,349 公尺",
-        duration: "5 天 4 夜",
-        guideName: "湯盛驊",
-        guidePhone: "0919-635-826",
-        feeShort: "均攤（5天全自理）",
-        fee: "均攤（5天全自理｜含 200 萬高山險）",
-        departTime: "（於該團 LINE 小群通知）",
-        dropoff: "屯原進、奧萬大出",
-        status: "recruiting",
-        maxSeats: 12,
-        currentCount: 0,
-        liveNote: "清明連假5天全自理百岳旗艦縱走！",
-        lineGroupUrl: "",
-        desc: "4 月 2 日至 4 月 6 日【全自理】5 天縱走，途經能高主山、能高山南峰、光頭山、白石山、安東軍山共五座百岳，沿途高山箭竹草坡如茵、高山湖泊星羅棋布，有機會近距離巧遇台灣水鹿群。",
-        terrainTip: "五天重裝全自理長程縱走，須具備多日百岳重裝經驗、完整禦寒露營裝備與雨衣褲。"
-      },
-      {
-        id: "R12",
-        dateFull: "116年4月9日(五)–11日(日)｜3天",
-        month: "4月",
-        category: "百岳／高山縱走",
-        tagLabel: "四座百岳・免揹協作",
-        title: "武陵四秀",
-        tagline: "一次完登品田山、池有山、桃山與喀拉業山四座百岳，免揹公糧睡袋輕鬆圓夢",
-        distance: "約 23.0 公里（3天縱走）",
-        elevationGain: "約 +2,150m / -2,150m",
-        maxAltitude: "3,524 公尺",
-        duration: "3 天 2 夜",
-        guideName: "聶足銀",
-        guidePhone: "0980-336-200",
-        feeShort: "均攤（免揹公糧睡袋）",
-        fee: "均攤（免揹公糧、睡袋｜含 200 萬高山險）",
-        departTime: "（於該團 LINE 小群通知）",
-        dropoff: "武陵農場登山口",
-        status: "recruiting",
-        maxSeats: 12,
-        currentCount: 0,
-        liveNote: "免揹公糧、睡袋！名額依山屋抽籤核定！",
-        lineGroupUrl: "",
-        desc: "品田山、池有山、桃山與喀拉業山環繞武陵農場北側，合稱「武陵四秀」。沿途飽覽聖稜線壯麗壁壘、品田斷崖與池有名樹，本團安排免揹公糧與睡袋減輕負擔。",
-        terrainTip: "品田山前V型斷崖需拉繩攀岩，請準備防滑手套並聽從嚮導確保指揮。"
-      },
-      {
-        id: "R13",
-        dateFull: "116年4月18日 (日)｜單日大巴",
-        month: "4月",
-        category: "中級山／健腳縱走",
-        tagLabel: "嘉義綠色長城",
-        title: "凍仔頂縱走崁頭山",
-        tagline: "從嘉義大埔由北往南縱走綠色長城，一路連走至台南東山仙公廟",
-        distance: "約 11.0 公里（A進B出）",
-        elevationGain: "約 +680m / -890m",
-        maxAltitude: "1,180 公尺",
-        duration: "約 5–6 小時",
-        guideName: "湯盛驊",
-        guidePhone: "0919-635-826",
-        feeShort: "大巴 550 元",
-        fee: "大巴 550 元（均含 200 萬元活動意外險）",
-        departTime: "05:00（依各上車點順序發車）",
-        dropoff: "嘉義大埔登山口（崁頭山仙公廟上車）",
-        status: "recruiting",
-        maxSeats: 43,
-        currentCount: 0,
-        liveNote: "",
-        lineGroupUrl: "",
-        desc: "凍子頂山（又稱凍仔頂山）位於嘉義縣中埔鄉與大埔鄉交界處，路線由大埔起登沿稜線向南縱走，接續台南東山小百岳崁頭山，下至孚佑宮仙公廟停車場上車，沿途林蔭蒼鬱、視野遼闊。",
-        terrainTip: "部分稜線為瘦稜與竹林路徑，請留意防滑與防蚊蟲。"
-      },
-      {
-        id: "R14",
-        dateFull: "116年4月24日(六)–26日(一)｜3天",
-        month: "4月",
-        category: "百岳／高山縱走",
-        tagLabel: "雙小百岳＋翠峰山莊",
-        title: "宜蘭小百岳＆太平山見晴古道三日遊",
-        tagline: "入住一位難求的太平山翠峰山莊！順登鵲子山、三星山雙小百岳並搭蹦蹦車賞日出",
-        distance: "每日約 4–6 公里（分日健行）",
-        elevationGain: "每日約 +300m~+500m",
-        maxAltitude: "2,352 公尺",
-        duration: "3 天 2 夜",
-        guideName: "聶足銀",
-        guidePhone: "0980-336-200",
-        feeShort: "均攤（宿翠峰山莊）",
-        fee: "均攤（宿翠峰山莊｜含 200 萬元活動意外險）",
-        departTime: "（於該團 LINE 小群通知）",
-        dropoff: "宜蘭礁溪／太平山國家森林遊樂區",
-        status: "hot",
-        maxSeats: 18,
-        currentCount: 0,
-        liveNote: "入住搶手翠峰山莊！賞日出、雲海與蹦蹦車！",
-        lineGroupUrl: "",
-        desc: "第 1 天走訪礁溪跑馬古道與小百岳「鵲子山」，下山礁溪溫泉泡腳；第 2 天漫步全球最美小徑「見晴懷古步道」、登頂小百岳「三星山」與翠峰湖環山步道，夜宿翠峰山莊；第 3 天望洋山迎日出、台灣山毛櫸步道、搭乘蹦蹦車並至鳩之澤溫泉煮玉米、溫泉蛋。",
-        terrainTip: "山區清晨氣溫低，賞日出請備妥羽絨外套與毛帽，步道木棧道偶有露水濕滑請慢行。"
-      },
-      {
-        id: "R15",
-        dateFull: "116年4月30日(五)–5月4日(二)｜5天",
-        month: "4月",
-        category: "百岳／高山縱走",
-        tagLabel: "雪霸經典縱走",
-        title: "雪山西稜",
-        tagline: "橫越火石山、頭鷹山、大雪山與中雪山，挑戰雪霸國家公園最經典原始長程縱走",
-        distance: "約 42.0 公里（5天縱走）",
-        elevationGain: "約 +3,200m / -3,400m",
-        maxAltitude: "3,886 公尺",
-        duration: "5 天 4 夜",
-        guideName: "湯盛驊",
-        guidePhone: "0919-635-826",
-        feeShort: "均攤（5天全自理）",
-        fee: "均攤（5天全自理｜含 200 萬高山險）",
-        departTime: "（於該團 LINE 小群通知）",
-        dropoff: "武陵進、大雪山230林道出",
-        status: "recruiting",
-        maxSeats: 12,
-        currentCount: 0,
-        liveNote: "4/30–5/4 五天全自理長程縱走，須提早報名申請入園！",
-        lineGroupUrl: "",
-        desc: "4 月 30 日至 5 月 4 日 5 天縱走全自理，從雪山主峰西稜一路延伸至大雪山林道，沿途高山冷杉林、碎石坡與原始箭竹海交織，是百岳進階山友必收的夢幻路線。",
-        terrainTip: "五天重裝全自理路線，地形原始且部分林道需高繞，須提前報名辦理入園證並備齊重裝露營裝備。"
-      }
+    const DEFAULT_TRIPS_DATA = [
+      { id: "R01", dateFull: "116年1月3日 (日)｜單日行程", month: "1月", category: "百岳／高山縱走", tagLabel: "單日百岳", title: "郡大山", tagline: "台灣百岳排行 #54 號，登頂往返僅需 4–5 小時、落差不到 400 公尺的親民百岳", distance: "約 7.2 公里（往返）", elevationGain: "約 +395m / -395m", maxAltitude: "3,265 公尺", duration: "約 4–5 小時", guideName: "湯盛驊", guidePhone: "0919-635-826", feeShort: "小車 2,200 元", fee: "小車 2,200 元（均含 200 萬元活動意外險）", departTime: "03:00", dropoff: "郡大林道 32K", status: "recruiting", maxSeats: 8, currentCount: 0, liveNote: "9人座小車出團，名額有限欲報從速！", lineGroupUrl: "", desc: "郡大山標高 3,265m。", terrainTip: "箭竹林與陡坡。" },
+      { id: "R02", dateFull: "116年1月17日 (日)｜單日行程", month: "1月", category: "中級山／健腳縱走", tagLabel: "南部小百岳", title: "力里山", tagline: "南台灣屏東春日鄉經典中級山", distance: "約 6.5 公里", elevationGain: "約 +520m", maxAltitude: "1,170 公尺", duration: "約 3.5–4 小時", guideName: "許昆山", guidePhone: "0938-090-600", feeShort: "大巴 550 元", fee: "大巴 550 元", departTime: "06:00", dropoff: "力里部落", status: "sprint30", maxSeats: 43, currentCount: 0, liveNote: "已達20人成團！衝刺30人車上再退差額！", lineGroupUrl: "", desc: "力里山海拔 1,170 公尺。", terrainTip: "林道接原始山徑。" },
+      { id: "R03", dateFull: "116年1月24日 (日)｜單日行程", month: "1月", category: "中級山／健腳縱走", tagLabel: "排灣古道秘境", title: "田良井山", tagline: "走讀屏東三地門排灣族舊達來遺址", distance: "約 9.5 公里", elevationGain: "約 +780m", maxAltitude: "1,367 公尺", duration: "約 5–6 小時", guideName: "黃培馨", guidePhone: "0915-981-077", feeShort: "大巴 550 元", fee: "大巴 550 元", departTime: "05:00", dropoff: "舊達來部落", status: "recruiting", maxSeats: 43, currentCount: 0, liveNote: "", lineGroupUrl: "", desc: "田良井山海拔 1,367 公尺。", terrainTip: "中級山中長程。" },
+      { id: "R04", dateFull: "116年2月14日 (日)｜單日行程", month: "2月", category: "中級山／健腳縱走", tagLabel: "經典稜線縱走", title: "烏山大縱走", tagline: "串聯高雄與台南界稜", distance: "約 12.0 公里", elevationGain: "約 +850m", maxAltitude: "730 公尺", duration: "約 5.5–6.5 小時", guideName: "沈良世", guidePhone: "0919-115-009", feeShort: "大巴 500 元", fee: "大巴 500 元", departTime: "06:00", dropoff: "南化登山口", status: "recruiting", maxSeats: 43, currentCount: 0, liveNote: "", lineGroupUrl: "", desc: "烏山稜線縱走。", terrainTip: "沿稜起伏較多。" },
+      { id: "R05", dateFull: "116年2月21日 (日)｜單日行程", month: "2月", category: "中級山／健腳縱走", tagLabel: "南台灣健腳經典", title: "棚集、久保山（棚久久縱走）", tagline: "屏東來義丹林至白鷺社經典大縱走", distance: "約 19.5 公里", elevationGain: "約 +1,350m", maxAltitude: "1,490 公尺", duration: "約 7.5–8.5 小時", guideName: "莊志乾", guidePhone: "0939-938-955", feeShort: "大巴 550 元", fee: "大巴 550 元", departTime: "05:00", dropoff: "丹林村登山口", status: "hot", maxSeats: 43, currentCount: 0, liveNote: "大巴席位火熱報名中！", lineGroupUrl: "", desc: "棚久久縱走。", terrainTip: "長距離高落差。" },
+      { id: "R06", dateFull: "116年2月24日 (三)｜春酒團", month: "2月", category: "入門郊山／聯誼", tagLabel: "新春春酒聯誼", title: "白馬亭【春酒】", tagline: "曾文水庫制高點白馬亭與春酒", distance: "約 3.2 公里", elevationGain: "約 +210m", maxAltitude: "750 公尺", duration: "約 1–1.5 小時", guideName: "沈良世", guidePhone: "0919-115-009", feeShort: "大巴 800 元", fee: "大巴 800 元", departTime: "06:00", dropoff: "大埔台3線", status: "sprint30", maxSeats: 43, currentCount: 0, liveNote: "新春團拜春酒盛會！", lineGroupUrl: "", desc: "白馬亭春酒團。", terrainTip: "輕鬆級。" },
+      { id: "R07", dateFull: "116年3月7日 (日)｜單日百岳", month: "3月", category: "百岳／高山縱走", tagLabel: "單日百岳挑戰", title: "玉山前峰", tagline: "攀越玉山經典石瀑", distance: "約 7.0 公里", elevationGain: "約 +630m", maxAltitude: "3,239 公尺", duration: "約 5–6 小時", guideName: "黃培馨", guidePhone: "0915-981-077", feeShort: "大巴 750 元", fee: "大巴 750 元", departTime: "04:30", dropoff: "塔塔加", status: "recruiting", maxSeats: 43, currentCount: 0, liveNote: "須提前申請入園證。", lineGroupUrl: "", desc: "玉山前峰海拔 3,239m。", terrainTip: "石瀑陡上。" },
+      { id: "R08", dateFull: "116年3月14日(六)–15日(日)｜2日", month: "3月", category: "百岳／高山縱走", tagLabel: "五嶽百岳・免揹協作", title: "北大武山", tagline: "南台灣五嶽百岳", distance: "約 18.0 公里", elevationGain: "約 +1,540m", maxAltitude: "3,092 公尺", duration: "2 日", guideName: "莊志乾", guidePhone: "0939-938-955", feeShort: "均攤", fee: "均攤", departTime: "小群通知", dropoff: "泰武新登山口", status: "recruiting", maxSeats: 16, currentCount: 0, liveNote: "免揹公糧睡袋。", lineGroupUrl: "", desc: "北大武山 3,092m。", terrainTip: "次日登頂路程長。" },
+      { id: "R09", dateFull: "116年3月21日 (日)｜A/B雙線", month: "3月", category: "中級山／健腳縱走", tagLabel: "三座小百岳集章", title: "雲嘉 13 連峰（A/B雙線）", tagline: "華山至梅山茶園竹林", distance: "A 13.5K / B 6K", elevationGain: "A +920m", maxAltitude: "1,305 公尺", duration: "約 4–6.5 小時", guideName: "沈良世", guidePhone: "0919-115-009", feeShort: "大巴 600 元", fee: "大巴 600 元", departTime: "05:00", dropoff: "華山登山口", status: "recruiting", maxSeats: 43, currentCount: 0, liveNote: "雙線並行！", lineGroupUrl: "", desc: "雲嘉連峰。", terrainTip: "茶園階梯與竹林。" },
+      { id: "R10", dateFull: "116年3月28日 (日)｜單日小車", month: "3月", category: "中級山／健腳縱走", tagLabel: "北台灣魔幻森林", title: "南插天山", tagline: "插天山保留區森林", distance: "約 11.5 公里", elevationGain: "約 +1,150m", maxAltitude: "1,907 公尺", duration: "約 7–8 小時", guideName: "聶足銀", guidePhone: "0980-336-200", feeShort: "小車 1,500 元", fee: "小車 1,500 元", departTime: "03:00", dropoff: "小烏來", status: "recruiting", maxSeats: 8, currentCount: 0, liveNote: "9人座小車限額。", lineGroupUrl: "", desc: "南插天山 1,907m。", terrainTip: "需過溪與陡上。" },
+      { id: "R11", dateFull: "116年4月2日(四)–6日(一)｜5天", month: "4月", category: "百岳／高山縱走", tagLabel: "五座百岳・高山草原", title: "能高安東軍縱走", tagline: "清明連假 5 天縱走", distance: "約 46.0 公里", elevationGain: "約 +3,100m", maxAltitude: "3,349 公尺", duration: "5 天 4 夜", guideName: "湯盛驊", guidePhone: "0919-635-826", feeShort: "均攤", fee: "均攤", departTime: "小群通知", dropoff: "屯原進奧萬大出", status: "recruiting", maxSeats: 12, currentCount: 0, liveNote: "全自理旗艦縱走。", lineGroupUrl: "", desc: "能高安東軍五百岳。", terrainTip: "重裝長程。" },
+      { id: "R12", dateFull: "116年4月9日(五)–11日(日)｜3天", month: "4月", category: "百岳／高山縱走", tagLabel: "四座百岳・免揹協作", title: "武陵四秀", tagline: "品田池有桃山喀拉業", distance: "約 23.0 公里", elevationGain: "約 +2,150m", maxAltitude: "3,524 公尺", duration: "3 天 2 夜", guideName: "聶足銀", guidePhone: "0980-336-200", feeShort: "均攤", fee: "均攤", departTime: "小群通知", dropoff: "武陵農場", status: "recruiting", maxSeats: 12, currentCount: 0, liveNote: "免揹公糧睡袋。", lineGroupUrl: "", desc: "武陵四秀。", terrainTip: "品田斷崖拉繩。" },
+      { id: "R13", dateFull: "116年4月18日 (日)｜單日大巴", month: "4月", category: "中級山／健腳縱走", tagLabel: "嘉義綠色長城", title: "凍仔頂縱走崁頭山", tagline: "大埔至東山仙公廟", distance: "約 11.0 公里", elevationGain: "約 +680m", maxAltitude: "1,180 公尺", duration: "約 5–6 小時", guideName: "湯盛驊", guidePhone: "0919-635-826", feeShort: "大巴 550 元", fee: "大巴 550 元", departTime: "05:00", dropoff: "大埔登山口", status: "recruiting", maxSeats: 43, currentCount: 0, liveNote: "", lineGroupUrl: "", desc: "凍仔頂縱走崁頭山。", terrainTip: "瘦稜與竹林。" },
+      { id: "R14", dateFull: "116年4月24日(六)–26日(一)｜3天", month: "4月", category: "百岳／高山縱走", tagLabel: "雙小百岳＋翠峰山莊", title: "宜蘭小百岳＆太平山見晴古道三日遊", tagline: "宿翠峰山莊賞日出", distance: "每日 4–6K", elevationGain: "每日 +300~500m", maxAltitude: "2,352 公尺", duration: "3 天 2 夜", guideName: "聶足銀", guidePhone: "0980-336-200", feeShort: "均攤", fee: "均攤", departTime: "小群通知", dropoff: "太平山", status: "hot", maxSeats: 18, currentCount: 0, liveNote: "入住翠峰山莊！", lineGroupUrl: "", desc: "太平山三日遊。", terrainTip: "清晨氣溫低。" },
+      { id: "R15", dateFull: "116年4月30日(五)–5月4日(二)｜5天", month: "4月", category: "百岳／高山縱走", tagLabel: "雪霸經典縱走", title: "雪山西稜", tagline: "雪霸經典長程縱走", distance: "約 42.0 公里", elevationGain: "約 +3,200m", maxAltitude: "3,886 公尺", duration: "5 天 4 夜", guideName: "湯盛驊", guidePhone: "0919-635-826", feeShort: "均攤", fee: "均攤", departTime: "小群通知", dropoff: "武陵進大雪山出", status: "recruiting", maxSeats: 12, currentCount: 0, liveNote: "須提早申請入園。", lineGroupUrl: "", desc: "雪山西稜。", terrainTip: "重裝長程。" }
     ];
 
+    let TRIPS_DATA = loadSavedTrips();
     let currentCatFilter = "ALL";
     let currentDetailIndex = 0;
     let selectedTripIds = [];
+    let editingTripId = null;
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
@@ -1338,236 +499,138 @@
     let adminCodesList = [];
     let isSubmitting = false;
     let isReceiptShowing = false;
-    let myTripStatusMap = {}; // { R01: { status: '正取登記'|'候補登記'|'已取消', hasCanceledHistory: bool, registerTime: '' } }
+    let myTripStatusMap = {};
     let myStatusCheckedName = "";
 
-    function isTripFullToWaitlist(trip) {
-      const max = Number(trip.maxSeats) || 0;
-      const cur = Number(trip.currentCount) || 0;
-      return trip.status === "waitlist" || (max > 0 && cur >= max);
+    function loadSavedTrips() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_TRIPS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_TRIPS_DATA));
+    }
+    function saveTripsData() { localStorage.setItem(CONFIG.STORAGE_TRIPS_KEY, JSON.stringify(TRIPS_DATA)); }
+
+    function renderCategoryFilters() {
+      const cats = ["ALL", "入門郊山／聯誼", "中級山／健腳縱走", "百岳／高山縱走"];
+      document.getElementById("catFilters").innerHTML = cats.map(c => {
+        const count = c === "ALL" ? TRIPS_DATA.length : TRIPS_DATA.filter(t => t.category === c).length;
+        const label = c === "ALL" ? `全部活動 (${count})` : `${c} (${count})`;
+        return `<button type="button" class="filter-pill ${currentCatFilter === c ? "active" : ""}" onclick="setCatFilter('${escapeHTML(c)}', this)">${escapeHTML(label)}</button>`;
+      }).join("");
     }
 
     function getEffectiveStatusKey(trip) {
       const rawKey = String(trip.status || "recruiting").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
       if (["full", "closed", "cancelled", "draft"].includes(rawKey)) return rawKey;
-      if (isTripFullToWaitlist(trip)) return "waitlist";
+      if (rawKey === "waitlist" || (Number(trip.maxSeats) > 0 && Number(trip.currentCount) >= Number(trip.maxSeats))) return "waitlist";
       return STATUS_MAP[rawKey] ? rawKey : "recruiting";
     }
 
-    // 防呆清理：避免試算表欄位錯位時把狀態代碼 (recruiting) 塞進 liveNote，或把中文短語塞進 lineGroupUrl
     function sanitizeRemoteLiveNote(val) {
-      const s = String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
-      if (!s) return "";
-      if (STATUS_MAP[s.toLowerCase()]) return "";
-      return s;
+      const s = String(val || "").trim();
+      return (!s || STATUS_MAP[s.toLowerCase()]) ? "" : s;
     }
 
     function sanitizeRemoteLineUrl(val) {
-      const s = String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
-      if (!s) return "";
-      if (!/^https?:\/\//i.test(s)) return "";
-      return s;
+      const s = String(val || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       loadCadreStatusOverrides();
       loadProfileDraft();
+      renderCategoryFilters();
       renderTocList();
       updateSelectedCounter();
       setupFooterScrollObserver();
       syncRemoteStatus();
-
     });
 
     function syncRemoteStatus() {
-      if (!CONFIG.STATUS_API_URL || !CONFIG.STATUS_API_URL.startsWith("http")) return;
+      if (!CONFIG.STATUS_API_URL) return;
       fetch(CONFIG.STATUS_API_URL + "?t=" + Date.now(), { cache: "no-store" })
         .then(res => res.json())
         .then(remoteMap => {
-          let changed = false;
           TRIPS_DATA.forEach(t => {
             const r = remoteMap[t.id];
-            if (r) {
-              const rawSt = String(r.status || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
-              if (rawSt && STATUS_MAP[rawSt]) {
-                t.status = rawSt;
-                changed = true;
-              }
-              if (r.liveNote !== undefined) {
-                const cleanNote = sanitizeRemoteLiveNote(r.liveNote);
-                if (cleanNote !== "") {
-                  t.liveNote = cleanNote;
-                } else if (STATUS_MAP[String(r.liveNote || "").trim().toLowerCase()]) {
-                  t.liveNote = "";
-                }
-                changed = true;
-              }
-              if (r.lineGroupUrl !== undefined) {
-                const cleanUrl = sanitizeRemoteLineUrl(r.lineGroupUrl);
-                if (cleanUrl !== "") {
-                  t.lineGroupUrl = cleanUrl;
-                } else {
-                  t.lineGroupUrl = "";
-                }
-                changed = true;
-              }
-              if (r.maxSeats !== undefined && r.maxSeats !== "") {
-                t.maxSeats = Math.max(1, Number(r.maxSeats) || t.maxSeats || 43);
-                changed = true;
-              }
-              if (r.currentCount !== undefined) {
-                t.currentCount = Math.max(0, Number(r.currentCount) || 0);
-                changed = true;
-              }
-            }
+            if (!r) return;
+            const rawSt = String(r.status || "").trim().toLowerCase();
+            if (rawSt && STATUS_MAP[rawSt]) t.status = rawSt;
+            if (r.liveNote !== undefined) t.liveNote = sanitizeRemoteLiveNote(r.liveNote);
+            if (r.lineGroupUrl !== undefined) t.lineGroupUrl = sanitizeRemoteLineUrl(r.lineGroupUrl);
+            if (r.maxSeats !== undefined && r.maxSeats !== "") t.maxSeats = Math.max(1, Number(r.maxSeats) || t.maxSeats || 43);
+            if (r.currentCount !== undefined) t.currentCount = Math.max(0, Number(r.currentCount) || 0);
           });
-          if (changed) localStorage.removeItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
-          selectedTripIds = selectedTripIds.filter(id => {
-            const t = TRIPS_DATA.find(item => item.id === id);
-            return t && !STATUS_MAP[getEffectiveStatusKey(t)]?.lockSelect;
-          });
-          saveSelectedTrips();
-          updateSelectedCounter();
-          if (document.getElementById("detailView").style.display === "block") {
-            renderDetailPage();
-          } else {
-            renderTocList();
-          }
+          saveTripsData();
+          renderCategoryFilters();
+          renderTocList();
         })
         .catch(() => {});
     }
 
     function loadCadreStatusOverrides() {
       try {
-        const raw = localStorage.getItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
-        if (!raw) return;
-        const overrides = JSON.parse(raw);
+        const overrides = JSON.parse(localStorage.getItem(CONFIG.STORAGE_CADRE_STATUS_KEY) || "{}");
         TRIPS_DATA.forEach(t => {
-          if (overrides[t.id]) {
-            t.status = overrides[t.id].status || t.status;
-            t.liveNote = overrides[t.id].liveNote !== undefined ? overrides[t.id].liveNote : t.liveNote;
-            t.lineGroupUrl = overrides[t.id].lineGroupUrl !== undefined ? overrides[t.id].lineGroupUrl : t.lineGroupUrl;
-            if (overrides[t.id].maxSeats !== undefined) {
-              t.maxSeats = Math.max(1, Number(overrides[t.id].maxSeats) || t.maxSeats || 43);
-            }
-          }
+          const o = overrides[t.id];
+          if (!o) return;
+          t.status = o.status || t.status;
+          if (o.liveNote !== undefined) t.liveNote = o.liveNote;
+          if (o.lineGroupUrl !== undefined) t.lineGroupUrl = o.lineGroupUrl;
+          if (o.maxSeats !== undefined) t.maxSeats = Math.max(1, Number(o.maxSeats) || t.maxSeats || 43);
         });
       } catch (e) {}
     }
 
     function saveCadreStatusOverrides() {
       const map = {};
-      TRIPS_DATA.forEach(t => {
-        map[t.id] = {
-          status: t.status,
-          maxSeats: t.maxSeats,
-          liveNote: t.liveNote,
-          lineGroupUrl: t.lineGroupUrl
-        };
-      });
+      TRIPS_DATA.forEach(t => { map[t.id] = { status: t.status, maxSeats: t.maxSeats, liveNote: t.liveNote, lineGroupUrl: t.lineGroupUrl }; });
       localStorage.setItem(CONFIG.STORAGE_CADRE_STATUS_KEY, JSON.stringify(map));
+      saveTripsData();
     }
 
     function loadProfileDraft() {
       try {
-        const pRaw = localStorage.getItem(CONFIG.STORAGE_PROFILE_KEY);
-        if (pRaw) {
-          const p = JSON.parse(pRaw);
-          document.getElementById("regName").value = p.name || "";
-          document.getElementById("regPhone").value = p.phone || "";
-          document.getElementById("regEmail").value = p.email || "";
-          document.getElementById("regNote").value = p.note || "";
-        }
-        const sRaw = localStorage.getItem(CONFIG.STORAGE_SELECTED_KEY);
-        if (sRaw) {
-          const arr = JSON.parse(sRaw);
-          selectedTripIds = arr.filter(id => {
-            const t = TRIPS_DATA.find(item => item.id === id);
-            return t && !STATUS_MAP[getEffectiveStatusKey(t)]?.lockSelect;
-          });
-        }
+        const p = JSON.parse(localStorage.getItem(CONFIG.STORAGE_PROFILE_KEY) || "{}");
+        document.getElementById("regName").value = p.name || "";
+        document.getElementById("regPhone").value = p.phone || "";
+        document.getElementById("regEmail").value = p.email || "";
+        document.getElementById("regNote").value = p.note || "";
+        selectedTripIds = JSON.parse(localStorage.getItem(CONFIG.STORAGE_SELECTED_KEY) || "[]");
       } catch (e) {}
     }
 
     function saveProfileDraft() {
-      const profile = {
+      localStorage.setItem(CONFIG.STORAGE_PROFILE_KEY, JSON.stringify({
         name: document.getElementById("regName").value.trim(),
         phone: document.getElementById("regPhone").value.trim(),
         email: document.getElementById("regEmail").value.trim(),
         note: document.getElementById("regNote").value.trim()
-      };
-      localStorage.setItem(CONFIG.STORAGE_PROFILE_KEY, JSON.stringify(profile));
+      }));
     }
 
-    function saveSelectedTrips() {
-      localStorage.setItem(CONFIG.STORAGE_SELECTED_KEY, JSON.stringify(selectedTripIds));
-    }
-
-    function goToL2Profile() {
-      saveSelectedTrips();
-      window.location.href = CONFIG.L2_1_PROFILE_URL;
-      showToast("↗ 已開啟【山友基本資料新增與維護】，填寫完成後請回來點「✅ 已填過」送出！");
-    }
-
-    function showQuickSubmitArea() {
-      const area = document.getElementById("quickSubmitArea");
-      area.style.display = "block";
-      document.getElementById("btnHasProfile").classList.add("btn-accent");
-      document.getElementById("btnHasProfile").classList.remove("btn-primary");
-      area.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function setCatFilter(cat, btn) {
-      currentCatFilter = cat;
-      document.querySelectorAll("#catFilters .filter-pill").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderTocList();
-    }
+    function saveSelectedTrips() { localStorage.setItem(CONFIG.STORAGE_SELECTED_KEY, JSON.stringify(selectedTripIds)); }
+    function goToL2Profile() { saveSelectedTrips(); window.location.href = CONFIG.L2_1_PROFILE_URL; }
+    function showQuickSubmitArea() { document.getElementById("quickSubmitArea").style.display = "block"; }
+    function setCatFilter(cat, btn) { currentCatFilter = cat; document.querySelectorAll("#catFilters .filter-pill").forEach(c => c.classList.remove("active")); btn.classList.add("active"); renderTocList(); }
 
     function setupFooterScrollObserver() {
       const target = document.getElementById("memberProfileSection");
       const footer = document.getElementById("stickyFooter");
       if (!target || !footer || !("IntersectionObserver" in window)) return;
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting || isReceiptShowing) footer.classList.add("hidden-by-scroll");
-          else footer.classList.remove("hidden-by-scroll");
-        });
-      }, { threshold: 0.1 });
-      observer.observe(target);
+      new IntersectionObserver(entries => entries.forEach(e => footer.classList.toggle("hidden-by-scroll", e.isIntersecting || isReceiptShowing)), { threshold: 0.1 }).observe(target);
     }
 
-    function scrollToProfileSection() {
-      const el = document.getElementById("memberProfileSection");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function getClosedBtnText(status) {
-      if (status === "cancelled") return "✖️ 已停辦";
-      if (status === "draft") return "⏳ 籌備中";
-      return "⛔ 已截止";
-    }
+    function scrollToProfileSection() { document.getElementById("memberProfileSection")?.scrollIntoView({ behavior: "smooth" }); }
 
     function renderTocList() {
-      const container = document.getElementById("tocListContainer");
       const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-
-      const filtered = TRIPS_DATA.filter(t => {
-        const catOk = currentCatFilter === "ALL" || t.category === currentCatFilter;
-        const kwOk = !kw ||
-          t.title.toLowerCase().includes(kw) ||
-          t.guideName.toLowerCase().includes(kw) ||
-          t.dateFull.toLowerCase().includes(kw) ||
-          t.tagline.toLowerCase().includes(kw);
-        return catOk && kwOk;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="surface-card" style="text-align:center;color:var(--text-sub);">找不到符合關鍵字的行程，請嘗試其他搜尋字詞。</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(trip => {
+      const filtered = TRIPS_DATA.filter(t => (currentCatFilter === "ALL" || t.category === currentCatFilter) && (!kw || [t.title, t.guideName, t.dateFull, t.tagline].some(v => String(v || "").toLowerCase().includes(kw))));
+      document.getElementById("tocListContainer").innerHTML = filtered.map(trip => {
         const stKey = getEffectiveStatusKey(trip);
         const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
         const myRec = myTripStatusMap[trip.id];
@@ -1575,758 +638,292 @@
         const isClosed = st.lockSelect || isAlreadyEnrolled;
         const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
-        let regBtnText = "🤍 勾選報名";
-        if (isAlreadyEnrolled) regBtnText = myRec.status.includes("候補") ? "🔒 您已候補（不可重報）" : "🔒 您已報名（不可重報）";
-        else if (st.lockSelect) regBtnText = getClosedBtnText(stKey);
-        else if (stKey === "waitlist") regBtnText = isSelected ? "🟡 已選候補" : "🟡 登記候補";
-        else if (isSelected) regBtnText = "✅ 已選報名";
-
-        const quotaBadge = trip.maxSeats > 0
-          ? `<span class="quota-chip">👥 正取 ${Number(trip.maxSeats)} 人</span>`
-          : "";
-        let myBadge = "";
-        if (myRec) {
-          if (myRec.status.includes("取消")) {
-            myBadge = `<span class="my-status-badge my-st-cancel">↩️ 曾取消・可重報</span>`;
-          } else if (myRec.status.includes("候補")) {
-            myBadge = `<span class="my-status-badge my-st-locked">🔒 您已候補</span>`;
-          } else {
-            myBadge = `<span class="my-status-badge my-st-locked">🔒 您已報名</span>`;
-          }
-        }
-
         return `
           <article class="toc-card ${isSelected ? "selected-trip" : ""} ${st.lockSelect ? "closed-trip" : ""} ${isAlreadyEnrolled ? "already-enrolled" : ""}">
-            <div class="toc-top-bar">
-              <span class="date-pill-dark">${trip.dateFull}</span>
-              <span class="trip-code-tag">${trip.id}</span>
-            </div>
-
+            <div class="toc-top-bar"><span class="date-pill-dark">${escapeHTML(trip.dateFull)}</span><span class="trip-code-tag">${escapeHTML(trip.id)}</span></div>
             <div class="title-row">
-              <h2 class="toc-title">${trip.title}</h2>
-              <span class="cat-tag-subtle">${trip.tagLabel}</span>
-              ${quotaBadge}
-              ${myBadge}
+              <h2 class="toc-title">${escapeHTML(trip.title)}</h2>
+              <span class="cat-tag-subtle">${escapeHTML(trip.tagLabel)}</span>
+              <span class="quota-chip">👥 正取 ${Number(trip.maxSeats) || 43} 人</span>
+              ${myRec ? `<span class="my-status-badge ${myRec.status.includes("取消") ? "my-st-cancel" : "my-st-locked"}">${myRec.status.includes("取消") ? "↩️ 曾取消・可重報" : "🔒 您已報名"}</span>` : ""}
             </div>
             <p class="toc-tagline">${escapeHTML(trip.tagline)}</p>
-
             <div class="status-strip ${st.css}">
-              <div class="status-strip-header">
-                <span class="status-label-text">${st.label}</span>
-                <span class="fee-chip">💰 ${escapeHTML(trip.feeShort)}</span>
-              </div>
+              <div class="status-strip-header"><span class="status-label-text">${st.label}</span><span class="fee-chip">💰 ${escapeHTML(trip.feeShort)}</span></div>
               ${trip.liveNote ? `<div class="status-note-text">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
             </div>
-
             <div class="guide-bar">
               <span>🧭 嚮導：<strong>${escapeHTML(trip.guideName)}</strong></span>
-              <a class="phone-pill" href="tel:${escapeHTML(String(trip.guidePhone || '').replace(/[^0-9+]/g, ''))}">📞 ${escapeHTML(trip.guidePhone)}</a>
+              <a class="phone-pill" href="tel:${escapeHTML(String(trip.guidePhone || "").replace(/[^0-9+]/g, ""))}">📞 ${escapeHTML(trip.guidePhone)}</a>
             </div>
-
             <div class="toc-btn-row member-only">
-              <button class="btn btn-outline" onclick="openTripDetail('${trip.id}')">📖 行程詳情</button>
-              <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
-                ${regBtnText}
-              </button>
+              <button type="button" class="btn btn-outline" onclick="openTripDetail('${escapeHTML(trip.id)}')">📖 行程詳情</button>
+              <button type="button" class="btn ${isSelected ? "btn-accent" : "btn-primary"}" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${escapeHTML(trip.id)}')">${isAlreadyEnrolled ? "🔒 您已報名" : (st.lockSelect ? st.label : (isSelected ? "✅ 已選報名" : "🤍 勾選報名"))}</button>
             </div>
-
             <div class="cadre-editor-box cadre-only">
-              <div style="font-weight:800;color:#92400E;margin-bottom:8px;">🎛️ 幹部設定（${trip.id} ${trip.title}）</div>
-              <div class="form-grid">
-                <div>
-                  <label>報名狀態標籤</label>
-                  <select onchange="updateTripField('${trip.id}', 'status', this.value)">
-                    <option value="recruiting" ${trip.status === "recruiting" ? "selected" : ""}>🟢 招募中・熱烈報名</option>
-                    <option value="sprint30" ${trip.status === "sprint30" ? "selected" : ""}>🔥 已成團！衝刺30人降團費</option>
-                    <option value="hot" ${trip.status === "hot" ? "selected" : ""}>🚀 火熱搶位中・席次有限</option>
-                    <option value="waitlist" ${trip.status === "waitlist" ? "selected" : ""}>🟡 正取已滿・開放候補登記</option>
-                    <option value="full" ${trip.status === "full" ? "selected" : ""}>⛔ 已額滿截止報名</option>
-                    <option value="closed" ${trip.status === "closed" ? "selected" : ""}>🛑 截止報名</option>
-                    <option value="cancelled" ${trip.status === "cancelled" ? "selected" : ""}>✖️ 本團停辦</option>
-                    <option value="draft" ${trip.status === "draft" ? "selected" : ""}>⏳ 籌備中暫不開放</option>
-                  </select>
-                </div>
-                <div>
-                  <label>正取人數上限（超過自動轉候補）</label>
-                  <input type="number" min="1" max="200" value="${Number(trip.maxSeats) || 43}" onchange="updateTripField('${trip.id}', 'maxSeats', this.value)" />
-                </div>
-                <div class="form-span-2">
-                  <label>即時進度短語</label>
-                  <input type="text" value="${escapeHTML(trip.liveNote)}" placeholder="例：目前24人，再6人車上退差額！" onchange="updateTripField('${trip.id}', 'liveNote', this.value)" />
-                </div>
-                <div class="form-span-2">
-                  <label>LINE 臨時小群邀請連結</label>
-                  <input type="text" value="${escapeHTML(trip.lineGroupUrl)}" placeholder="貼上 https://line.me/ti/g/... 網址" onchange="updateTripField('${trip.id}', 'lineGroupUrl', this.value)" />
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div style="font-weight:800;color:#92400E;">🎛️ 幹部原地管理（${escapeHTML(trip.id)} ${escapeHTML(trip.title)}）</div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openTripEditor('${escapeHTML(trip.id)}')">✏️ 編輯完整資料</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteTrip('${escapeHTML(trip.id)}')">🗑️ 刪除</button>
                 </div>
               </div>
+              <div class="form-grid">
+                <div><label>報名狀態標籤</label><select onchange="updateTripField('${escapeHTML(trip.id)}','status',this.value)">${Object.keys(STATUS_MAP).map(k => `<option value="${k}" ${trip.status === k ? "selected" : ""}>${STATUS_MAP[k].label}</option>`).join("")}</select></div>
+                <div><label>正取人數上限</label><input type="number" min="1" max="200" value="${Number(trip.maxSeats) || 43}" onchange="updateTripField('${escapeHTML(trip.id)}','maxSeats',this.value)" /></div>
+                <div class="form-span-2"><label>即時進度短語</label><input type="text" value="${escapeHTML(trip.liveNote)}" onchange="updateTripField('${escapeHTML(trip.id)}','liveNote',this.value)" /></div>
+                <div class="form-span-2"><label>LINE 臨時小群邀請連結</label><input type="text" value="${escapeHTML(trip.lineGroupUrl)}" onchange="updateTripField('${escapeHTML(trip.id)}','lineGroupUrl',this.value)" /></div>
+              </div>
             </div>
-          </article>
-        `;
-      }).join("");
+          </article>`;
+      }).join("") || `<div class="surface-card" style="text-align:center;">查無符合條件的行程。</div>`;
     }
 
-    function openTripDetail(tripId) {
-      const idx = TRIPS_DATA.findIndex(t => t.id === tripId);
-      if (idx === -1) return;
-      currentDetailIndex = idx;
-      document.getElementById("tocView").style.display = "none";
-      document.getElementById("detailView").style.display = "block";
-      renderDetailPage();
-      window.scrollTo({ top: 100, behavior: "smooth" });
+    function openTripEditor(tripId) {
+      editingTripId = tripId;
+      const t = tripId ? TRIPS_DATA.find(x => x.id === tripId) : { dateFull: "", category: "中級山／健腳縱走", title: "", tagLabel: "單日行程", tagline: "", status: "recruiting", maxSeats: 43, feeShort: "大巴 600 元", guideName: "", guidePhone: "", lineGroupUrl: "", liveNote: "", desc: "" };
+      document.getElementById("tripEditorTitle").textContent = tripId ? `原地編輯：${t.title}` : "原地新增行程";
+      ["edDateFull","edCategory","edTitle","edTagLabel","edTagline","edStatus","edMaxSeats","edFeeShort","edGuideName","edGuidePhone","edLineUrl","edLiveNote","edDesc"].forEach(id => {
+        const key = id.slice(2).replace(/^./, c => c.toLowerCase());
+        document.getElementById(id).value = t[key] ?? "";
+      });
+      document.getElementById("tripEditorModal").style.display = "flex";
+    }
+    function closeTripEditor() { document.getElementById("tripEditorModal").style.display = "none"; }
+
+    function saveTripEditor() {
+      const title = document.getElementById("edTitle").value.trim();
+      const dateFull = document.getElementById("edDateFull").value.trim();
+      if (!title || !dateFull) return showToast("⚠️ 請填寫日期顯示與山名！");
+      const payload = {
+        id: editingTripId || ("R" + String(TRIPS_DATA.length + 1).padStart(2, "0")),
+        dateFull, month: (dateFull.match(/(\d+月)/) || ["1月"])[1],
+        category: document.getElementById("edCategory").value,
+        tagLabel: document.getElementById("edTagLabel").value.trim() || "行程",
+        title, tagline: document.getElementById("edTagline").value.trim() || title,
+        distance: "依行前通知", elevationGain: "依行前通知", maxAltitude: "依行前通知", duration: "依行前通知",
+        guideName: document.getElementById("edGuideName").value.trim() || "待定",
+        guidePhone: document.getElementById("edGuidePhone").value.trim() || "",
+        feeShort: document.getElementById("edFeeShort").value.trim() || "均攤",
+        fee: document.getElementById("edFeeShort").value.trim() || "均攤",
+        departTime: "依行前通知", dropoff: "依行前通知",
+        status: document.getElementById("edStatus").value,
+        maxSeats: Math.max(1, Number(document.getElementById("edMaxSeats").value) || 43),
+        currentCount: 0,
+        liveNote: document.getElementById("edLiveNote").value.trim(),
+        lineGroupUrl: sanitizeRemoteLineUrl(document.getElementById("edLineUrl").value),
+        desc: document.getElementById("edDesc").value.trim(),
+        terrainTip: "請備妥頭燈、雨具與保暖層。"
+      };
+      const idx = TRIPS_DATA.findIndex(x => x.id === editingTripId);
+      if (idx >= 0) TRIPS_DATA[idx] = { ...TRIPS_DATA[idx], ...payload };
+      else TRIPS_DATA.push(payload);
+      saveCadreStatusOverrides();
+      closeTripEditor();
+      renderCategoryFilters();
+      renderTocList();
+      showToast(`✅ 已原地儲存「${title}」`);
     }
 
-    function showTocView() {
-      document.getElementById("detailView").style.display = "none";
-      document.getElementById("tocView").style.display = "block";
+    function deleteTrip(tripId) {
+      const t = TRIPS_DATA.find(x => x.id === tripId);
+      if (!t || !confirm(`確定刪除「${t.id} ${t.title}」？`)) return;
+      TRIPS_DATA = TRIPS_DATA.filter(x => x.id !== tripId);
+      selectedTripIds = selectedTripIds.filter(id => id !== tripId);
+      saveCadreStatusOverrides();
+      saveSelectedTrips();
+      updateSelectedCounter();
+      renderCategoryFilters();
       renderTocList();
     }
 
-    function navigateTrip(step) {
-      const nextIdx = currentDetailIndex + step;
-      if (nextIdx < 0 || nextIdx >= TRIPS_DATA.length) return;
-      currentDetailIndex = nextIdx;
+    function openTripDetail(tripId) {
+      currentDetailIndex = TRIPS_DATA.findIndex(t => t.id === tripId);
+      if (currentDetailIndex === -1) return;
+      document.getElementById("tocView").style.display = "none";
+      document.getElementById("detailView").style.display = "block";
       renderDetailPage();
-      window.scrollTo({ top: 100, behavior: "smooth" });
     }
+    function showTocView() { document.getElementById("detailView").style.display = "none"; document.getElementById("tocView").style.display = "block"; renderTocList(); }
+    function navigateTrip(step) { const n = currentDetailIndex + step; if (n >= 0 && n < TRIPS_DATA.length) { currentDetailIndex = n; renderDetailPage(); } }
 
     function renderDetailPage() {
       const trip = TRIPS_DATA[currentDetailIndex];
-      const stKey = getEffectiveStatusKey(trip);
-      const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
-      const myRec = myTripStatusMap[trip.id];
-      const isAlreadyEnrolled = !!(myRec && !myRec.status.includes("取消"));
-      const isClosed = st.lockSelect || isAlreadyEnrolled;
-      const isSelected = !isClosed && selectedTripIds.includes(trip.id);
-
+      const st = STATUS_MAP[getEffectiveStatusKey(trip)] || STATUS_MAP.recruiting;
       document.getElementById("prevTripBtn").disabled = currentDetailIndex === 0;
       document.getElementById("nextTripBtn").disabled = currentDetailIndex === TRIPS_DATA.length - 1;
-
-      let regBtnText = "🤍 點此勾選報名此行程";
-      if (isAlreadyEnrolled) regBtnText = myRec.status.includes("候補") ? "🔒 您已候補（無法重複報名）" : "🔒 您已報名（無法重複報名）";
-      else if (st.lockSelect) regBtnText = st.label;
-      else if (stKey === "waitlist") regBtnText = isSelected ? "🟡 已勾選候補（點擊取消）" : "🟡 正取已滿・登記候補";
-      else if (isSelected) regBtnText = "✅ 已加入報名清單（點擊取消）";
-
-      const quotaBadge = trip.maxSeats > 0
-        ? `<span class="quota-chip">👥 正取 ${Number(trip.maxSeats)} 人</span>`
-        : "";
-
       document.getElementById("detailContentContainer").innerHTML = `
         <section class="surface-card">
-          <div class="toc-top-bar">
-            <span class="date-pill-dark">${trip.dateFull}</span>
-            <span class="trip-code-tag">${trip.id}</span>
-          </div>
-          <div class="title-row">
-            <h2 style="font-size:25px;font-weight:900;color:var(--primary);margin:0;">${trip.title}</h2>
-            <span class="cat-tag-subtle">${trip.tagLabel}</span>
-            ${quotaBadge}
-          </div>
-          <p style="margin:0 0 14px 0;color:var(--text-sub);font-size:15.5px;">${escapeHTML(trip.tagline)}</p>
-
-          <div class="status-strip ${st.css}" style="margin-bottom:0;">
-            <div class="status-strip-header">
-              <span class="status-label-text">${st.label}</span>
-              <span class="fee-chip">💰 ${escapeHTML(trip.feeShort)}</span>
-            </div>
-            ${trip.liveNote ? `<div class="status-note-text">📢 ${escapeHTML(trip.liveNote)}</div>` : ""}
-          </div>
-        </section>
-
-        <div class="metrics-grid">
-          <div class="metric-box">
-            <div class="metric-label">預估總距離</div>
-            <div class="metric-value">${escapeHTML(trip.distance)}</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-label">總爬升／下降</div>
-            <div class="metric-value">${escapeHTML(trip.elevationGain)}</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-label">最高海拔</div>
-            <div class="metric-value">${escapeHTML(trip.maxAltitude)}</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-label">預估步程時間</div>
-            <div class="metric-value">${escapeHTML(trip.duration)}</div>
-          </div>
-        </div>
-
-        <section class="surface-card">
-          <h3 style="margin:0 0 10px 0;font-size:18.5px;font-weight:900;color:var(--primary);">📋 一、行程基本資料與嚮導窗口</h3>
-          <div class="info-table-row">
-            <div class="info-th">嚮導（主帶）</div>
-            <div class="info-td">
-              ${escapeHTML(trip.guideName)}
-              <div style="margin-top:4px;">
-                <a class="phone-pill" href="tel:${escapeHTML(String(trip.guidePhone || '').replace(/[^0-9+]/g, ''))}">📞 ${escapeHTML(trip.guidePhone)}</a>
-              </div>
-            </div>
-          </div>
-          <div class="info-table-row">
-            <div class="info-th">代辦費用</div>
-            <div class="info-td">${escapeHTML(trip.fee)}</div>
-          </div>
-          <div class="info-table-row">
-            <div class="info-th">發車／報到</div>
-            <div class="info-td">${escapeHTML(trip.departTime)}</div>
-          </div>
-          <div class="info-table-row">
-            <div class="info-th">下車地點</div>
-            <div class="info-td">${escapeHTML(trip.dropoff)}</div>
-          </div>
-          <div class="info-table-row">
-            <div class="info-th">名額說明</div>
-            <div class="info-td">正取 <strong>${Number(trip.maxSeats) || 43}</strong> 人（超過名額自動列為候補）</div>
-          </div>
-          <div class="info-table-row">
-            <div class="info-th">報名方式</div>
-            <div class="info-td"><span style="background:var(--primary-soft);color:var(--primary);padding:3px 10px;border-radius:6px;font-size:13.5px;">本系統線上隱密報名＋Email確認信</span></div>
-          </div>
-
-          <div class="terrain-alert-box">
-            <strong>⛰️ 路線特色介紹：</strong>${escapeHTML(trip.desc)}
-          </div>
-          <div class="terrain-alert-box" style="border-left-color:var(--accent);background:var(--accent-soft);">
-            <strong>⚠️ 地形與裝備提醒：</strong>${escapeHTML(trip.terrainTip)}
-          </div>
-
-          <div class="member-only" style="margin-top:16px;">
-            <button class="btn ${isSelected ? "btn-accent" : "btn-primary"}" style="width:100%;min-height:50px;font-size:16.5px;" ${isClosed ? "disabled" : ""} onclick="toggleSelectTrip('${trip.id}')">
-              ${regBtnText}
-            </button>
-          </div>
-        </section>
-      `;
+          <div class="toc-top-bar"><span class="date-pill-dark">${escapeHTML(trip.dateFull)}</span><span class="trip-code-tag">${escapeHTML(trip.id)}</span></div>
+          <h2 style="margin:0 0 8px;color:var(--primary);">${escapeHTML(trip.title)}</h2>
+          <p style="color:var(--text-sub);">${escapeHTML(trip.tagline)}</p>
+          <div class="status-strip ${st.css}"><strong>${st.label}</strong>｜💰 ${escapeHTML(trip.feeShort)}</div>
+          <div class="info-table-row"><div class="info-th">嚮導</div><div class="info-td">${escapeHTML(trip.guideName)}（${escapeHTML(trip.guidePhone)}）</div></div>
+          <div class="terrain-alert-box"><strong>⛰️ 路線說明：</strong>${escapeHTML(trip.desc)}</div>
+        </section>`;
     }
 
     function toggleSelectTrip(tripId) {
       const trip = TRIPS_DATA.find(t => t.id === tripId);
-      const myRecCheck = myTripStatusMap[tripId];
-      if (!trip || STATUS_MAP[getEffectiveStatusKey(trip)]?.lockSelect || (myRecCheck && !myRecCheck.status.includes("取消"))) {
-        if (myRecCheck && !myRecCheck.status.includes("取消")) showToast("🔒 您已報名或候補此行程，無法重複勾選！");
-        return;
-      }
-      const idx = selectedTripIds.indexOf(tripId);
-      if (idx > -1) {
-        selectedTripIds.splice(idx, 1);
-        showToast(`已從報名清單移除「${trip.title}」`);
-      } else {
-        const myRec = myTripStatusMap[tripId];
-        if (myRec && !myRec.status.includes("取消")) {
-          const ok = confirm(`⚠️ 系統顯示「${myStatusCheckedName}」已登記過【${trip.title}】（${myRec.status}）。\n\n確定還要再次勾選報名嗎？（若為幫親友代報請按「確定」）`);
-          if (!ok) return;
-        }
-        selectedTripIds.push(tripId);
-        const effKey = getEffectiveStatusKey(trip);
-        showToast(effKey === "waitlist"
-          ? `🟡 「${trip.title}」正取已滿，已加入候補登記！`
-          : `✅ 已加入「${trip.title}」（請滑至下方確認送出）`);
-      }
+      if (!trip || STATUS_MAP[getEffectiveStatusKey(trip)]?.lockSelect) return;
+      const i = selectedTripIds.indexOf(tripId);
+      if (i > -1) selectedTripIds.splice(i, 1); else selectedTripIds.push(tripId);
       saveSelectedTrips();
       updateSelectedCounter();
-      if (document.getElementById("detailView").style.display === "block") renderDetailPage();
-      else renderTocList();
+      renderTocList();
     }
 
-
-    function extractTripKeyFromRecord(r) {
-      const m = (String(r.tripDate || "") + " " + String(r.tripTitle || "")).match(/\b(R\d+)\b/i);
-      return m ? m[1].toUpperCase() : "";
-    }
-
-    function buildMyTripStatusMap(records) {
-      const grouped = {};
-      (records || []).forEach((r, idx) => {
-        const key = extractTripKeyFromRecord(r);
-        if (!key) return;
-        if (!grouped[key]) grouped[key] = [];
-        const tsReg = new Date(String(r.registerTime || "").replace(/-/g, "/")).getTime() || 0;
-        const tsCan = r.cancelTime ? (new Date(String(r.cancelTime).replace(/-/g, "/")).getTime() || 0) : 0;
-        grouped[key].push({
-          status: String(r.status || "已報名"),
-          registerTime: r.registerTime || "",
-          cancelTime: r.cancelTime || "",
-          ts: Math.max(tsReg, tsCan),
-          seq: idx
-        });
-      });
-
-      const map = {};
-      Object.keys(grouped).forEach(k => {
-        const arr = grouped[k].sort((a, b) => (a.ts - b.ts) || (a.seq - b.seq));
-        const latest = arr[arr.length - 1];
-        const hasCanceled = arr.some(e => e.status.includes("取消") || !!e.cancelTime);
-        map[k] = {
-          status: latest.status,
-          hasCanceledHistory: hasCanceled,
-          registerTime: latest.registerTime
-        };
-      });
-      return map;
-    }
+    function updateSelectedCounter() { document.getElementById("selectedCount").textContent = selectedTripIds.length; }
 
     async function checkMyHistoryStatus(silent) {
-      const nameEl = document.getElementById("regName");
-      const phoneEl = document.getElementById("regPhone");
-      const emailEl = document.getElementById("regEmail");
-      let name = (nameEl && nameEl.value.trim()) || "";
-      let contact = (phoneEl && phoneEl.value.trim()) || (emailEl && emailEl.value.trim()) || "";
-
-      if (!name || !contact) {
-        if (silent) return;
-        const inputName = prompt("請輸入報名時的【姓名】：", name);
-        if (!inputName || !inputName.trim()) return;
-        const inputContact = prompt("請輸入報名時的【行動電話 或 Email】：", contact);
-        if (!inputContact || !inputContact.trim()) return;
-        name = inputName.trim();
-        contact = inputContact.trim();
-      }
-
-      const barText = document.getElementById("myStatusBarText");
-      if (barText && !silent) barText.textContent = "⏳ 正在核對您的既有報名狀態...";
-
+      const name = document.getElementById("regName").value.trim() || (silent ? "" : prompt("請輸入報名姓名：") || "");
+      const contact = document.getElementById("regPhone").value.trim() || (silent ? "" : prompt("請輸入手機或 Email：") || "");
+      if (!name || !contact) return;
       try {
-        const res = await fetch(CONFIG.STATUS_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "queryHistory", name, contact })
-        });
+        const res = await fetch(CONFIG.STATUS_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "queryHistory", name, contact }) });
         const result = await res.json();
-        if (!result.ok) {
-          myTripStatusMap = {};
-          myStatusCheckedName = "";
-          if (barText) barText.textContent = "ℹ️ 查無既有報名紀錄，您可以直接勾選報名。";
-          document.getElementById("btnClearMyStatus").style.display = "none";
-          renderTocList();
-          return;
-        }
-        myTripStatusMap = buildMyTripStatusMap(result.records || []);
-        myStatusCheckedName = result.name || name;
-        selectedTripIds = selectedTripIds.filter(id => {
-          const rec = myTripStatusMap[id];
-          return !(rec && !rec.status.includes("取消"));
+        if (!result.ok) return showToast("ℹ️ 查無既有報名紀錄");
+        myTripStatusMap = {};
+        (result.records || []).forEach(r => {
+          const m = (String(r.tripDate || "") + " " + String(r.tripTitle || "")).match(/\b(R\d+)\b/i);
+          if (m) myTripStatusMap[m[1].toUpperCase()] = { status: String(r.status || "已報名") };
         });
-        saveSelectedTrips();
-        updateSelectedCounter();
-        const activeCount = Object.values(myTripStatusMap).filter(v => !v.status.includes("取消")).length;
-        if (barText) barText.innerHTML = `✅ 已核對 <strong>${escapeHTML(myStatusCheckedName)}</strong>：目前有 <strong>${activeCount}</strong> 趟有效報名（已標示於各卡片）。`;
+        myStatusCheckedName = result.name || name;
         document.getElementById("btnClearMyStatus").style.display = "inline-flex";
+        document.getElementById("myStatusBarText").innerHTML = `✅ 已核對 <strong>${escapeHTML(myStatusCheckedName)}</strong>`;
         renderTocList();
-        if (document.getElementById("detailView").style.display === "block") renderDetailPage();
-        if (!silent) showToast(`✅ 已核對完成，共 ${activeCount} 趟有效報名`);
-      } catch (e) {
-        if (barText && !silent) barText.textContent = "⚠️ 無法連線核對紀錄，請稍後再試。";
-      }
+      } catch (e) { showToast("⚠️ 無法連線核對紀錄"); }
     }
 
     function clearMyHistoryStatus() {
       myTripStatusMap = {};
-      myStatusCheckedName = "";
       selectedTripIds = [];
-      localStorage.removeItem(CONFIG.STORAGE_PROFILE_KEY);
-      localStorage.removeItem(CONFIG.STORAGE_SELECTED_KEY);
-      const nameEl = document.getElementById("regName");
-      const phoneEl = document.getElementById("regPhone");
-      const emailEl = document.getElementById("regEmail");
-      const noteEl = document.getElementById("regNote");
-      if (nameEl) nameEl.value = "";
-      if (phoneEl) phoneEl.value = "";
-      if (emailEl) emailEl.value = "";
-      if (noteEl) noteEl.value = "";
-      const pCheck = document.getElementById("profileConfirmedCheck");
-      const rCheck = document.getElementById("riskAgreeCheck");
-      if (pCheck) pCheck.checked = false;
-      if (rCheck) rCheck.checked = false;
+      saveSelectedTrips();
       updateSelectedCounter();
-      document.getElementById("myStatusBarText").textContent = "💡 輸入姓名與手機／Email，可即時核對您已報名的行程（防重複報名）。";
       document.getElementById("btnClearMyStatus").style.display = "none";
+      document.getElementById("myStatusBarText").textContent = "💡 核對已報行程（防重複）";
       renderTocList();
-      if (document.getElementById("detailView").style.display === "block") renderDetailPage();
-      showToast("已恢復初始狀態，可為其他山友查詢或報名");
-    }
-
-    function updateSelectedCounter() {
-      document.getElementById("selectedCount").textContent = selectedTripIds.length;
     }
 
     function submitRegistration() {
-      if (isSubmitting) return;
-      saveProfileDraft();
-
-      if (selectedTripIds.length === 0) {
-        showToast("⚠️ 請至少勾選 1 趟想參加的行程！");
-        window.scrollTo({ top: 150, behavior: "smooth" });
-        return;
-      }
-
+      if (isSubmitting || selectedTripIds.length === 0) return showToast("⚠️ 請先勾選行程");
       const name = document.getElementById("regName").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
       const email = document.getElementById("regEmail").value.trim();
-      const note = document.getElementById("regNote").value.trim();
-      const profileConfirmed = document.getElementById("profileConfirmedCheck").checked;
-      const riskChecked = document.getElementById("riskAgreeCheck").checked;
-
-      if (!name || !phone || !email) {
-        showToast("⚠️ 請填寫姓名、行動電話與 Email 以便核對並寄發確認信！");
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast("⚠️ 電子信箱 Email 格式有誤，請重新確認！");
-        document.getElementById("regEmail").focus();
-        return;
-      }
-      if (!profileConfirmed) {
-        showToast("⚠️ 請勾選確認已完成【山友基本資料建檔】！");
-        document.getElementById("profileConfirmedCheck").focus();
-        return;
-      }
-      if (!riskChecked) {
-        showToast("⚠️ 請勾選同意「山域活動風險與出發前 10 日取消全額條款」！");
-        document.getElementById("riskAgreeCheck").focus();
-        return;
-      }
-
-      const chosenTrips = TRIPS_DATA.filter(t => selectedTripIds.includes(t.id));
-      const tripSummaryForSheet = chosenTrips.map(t => {
-        const effKey = getEffectiveStatusKey(t);
-        const tag = effKey === "waitlist" ? "[候補登記]" : "[正取登記]";
-        return `${t.id} ${t.dateFull.split("｜")[0]} ${t.title}${tag}`;
-      }).join("；");
-
+      if (!name || !phone || !email) return showToast("⚠️ 請填寫姓名、手機與 Email");
+      if (!document.getElementById("profileConfirmedCheck").checked || !document.getElementById("riskAgreeCheck").checked) return showToast("⚠️ 請勾選建檔確認與風險條款");
       isSubmitting = true;
-      const submitBtn = document.getElementById("mainSubmitBtn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "⏳ 正在傳送報名資料並觸發確認信...";
-
-      const lineLinksText = chosenTrips.map(t => {
-        if (t.lineGroupUrl) return `• [${t.id}] ${t.title}：${t.lineGroupUrl}`;
-        return `• [${t.id}] ${t.title}：（LINE 臨時小群建群後將於大群通知）`;
-      }).join("\n");
-
-      const finishReceipt = (apiSentOk) => {
+      const chosenTrips = TRIPS_DATA.filter(t => selectedTripIds.includes(t.id));
+      fetch(CONFIG.STATUS_API_URL, {
+        method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "register", name, phone, email, note: document.getElementById("regNote").value.trim(), tripsSummary: chosenTrips.map(t => `${t.id} ${t.title}`).join("；") })
+      }).finally(() => {
         isSubmitting = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = "✅ 確認送出報名（同步寄發 Email 確認信）";
-
-        const now = new Date();
-        const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
-
-        const lineItemsHtml = chosenTrips.map(t => {
-          const isWait = getEffectiveStatusKey(t) === "waitlist";
-          const safeLineUrl = sanitizeHttpUrl(t.lineGroupUrl);
-          const lineBtn = safeLineUrl
-            ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(safeLineUrl)}" target="_blank" rel="noopener noreferrer">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
-            : `<div style="margin-top:6px;font-size:13px;color:var(--text-sub);">📌 該行程 LINE 臨時小群連結尚未開放，建群後將於大群通知。</div>`;
-          return `
-            <div class="line-group-item">
-              <div><strong>[${t.id}] ${escapeHTML(t.dateFull.split("｜")[0])} ${escapeHTML(t.title)}</strong> ${isWait ? '<span style="color:#B45309;">（候補登記）</span>' : '<span style="color:#166534;">（正取登記）</span>'}</div>
-              <div style="font-size:14px;color:var(--text-sub);">費用：${escapeHTML(t.fee)}｜嚮導：${escapeHTML(t.guideName)}</div>
-              ${lineBtn}
-            </div>
-          `;
-        }).join("");
-
-        document.getElementById("receiptDetailBox").innerHTML = `
-          <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">
-            報名送出時間：${timeStr} ${apiSentOk ? "（已送出寫入協會試算表並觸發 Email 確認信）" : "（已進入離線預覽模式，請確認網路連線）"}
-          </div>
-          <div><strong>👤 報名山友：</strong>${escapeHTML(name)}（${escapeHTML(phone)}）</div>
-          <div><strong>📧 確認信箱：</strong>${escapeHTML(email)}</div>
-          <div><strong>📝 備註事項：</strong>${escapeHTML(note || "無")}</div>
-          <div style="margin-top:10px;"><strong>🏔️ 本次報名行程與專屬 LINE 小群：</strong>${lineItemsHtml}</div>
-        `;
-
+        document.getElementById("receiptDetailBox").innerHTML = `<div><strong>姓名：</strong>${escapeHTML(name)}</div><div><strong>行程：</strong>${escapeHTML(chosenTrips.map(t => t.title).join("、"))}</div>`;
         isReceiptShowing = true;
         document.getElementById("mainWorkspace").style.display = "none";
-        document.getElementById("stickyFooter").classList.add("hidden-by-scroll");
         document.getElementById("receiptScreen").style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast("🎉 報名已送出，確認信將寄至您的信箱！");
-      };
-
-      fetch(CONFIG.STATUS_API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "register",
-          name, phone, email, profileConfirmed, note,
-          tripsSummary: tripSummaryForSheet,
-          lineLinksText
-        })
-      })
-      .then(() => finishReceipt(true))
-      .catch(() => finishReceipt(false));
+      });
     }
 
-    function returnToEditForm() {
-      isReceiptShowing = false;
-      document.getElementById("receiptScreen").style.display = "none";
-      document.getElementById("mainWorkspace").style.display = "block";
-      document.getElementById("stickyFooter").classList.remove("hidden-by-scroll");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    function returnToEditForm() { isReceiptShowing = false; document.getElementById("receiptScreen").style.display = "none"; document.getElementById("mainWorkspace").style.display = "block"; }
 
-    // ==================== 幹部驗證（支援多筆驗證碼，比照 registration-history） ====================
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("cadre-mode")) return;
       titleClickCount++;
       clearTimeout(titleClickTimer);
       titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
-      if (titleClickCount >= 5) {
-        titleClickCount = 0;
-        openAdminAuthModal();
-      }
+      if (titleClickCount >= 5) { titleClickCount = 0; document.getElementById("adminCodeInput").value = ""; document.getElementById("adminAuthModal").style.display = "flex"; }
     });
 
-    function openAdminAuthModal() {
-      document.getElementById("adminCodeInput").value = "";
-      document.getElementById("adminAuthModal").style.display = "flex";
-      setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
-    }
-
-    function closeAdminAuthModal() {
-      document.getElementById("adminAuthModal").style.display = "none";
-    }
+    function closeAdminAuthModal() { document.getElementById("adminAuthModal").style.display = "none"; }
 
     async function confirmAdminAuth() {
       const code = document.getElementById("adminCodeInput").value.trim();
-      if (!code) { showToast("⚠️ 請輸入幹部驗證碼！"); return; }
-
+      if (!code) return showToast("⚠️ 請輸入幹部驗證碼！");
       const btn = document.getElementById("adminAuthBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ 驗證中...";
-
       try {
-        const res = await fetch(CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListCodes", adminCode: code })
-        });
+        const res = await fetch(CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminListCodes", adminCode: code }) });
         const result = await res.json();
-        if (!result.ok) {
-          showToast("❌ " + (result.error || "驗證碼錯誤"));
-          return;
-        }
+        if (!result.ok) return showToast("❌ " + (result.error || "驗證碼錯誤"));
         adminCodeVerified = code;
         const matched = (result.codes || []).find(c => c.active && c.code === code);
         currentAdminLabel = result.currentUser || (matched ? matched.label : "");
-        isSuperAdmin = (typeof result.isSuperAdmin === "boolean")
-          ? result.isSuperAdmin
-          : (currentAdminLabel === CONFIG.SUPER_ADMIN_NAME);
+        isSuperAdmin = (typeof result.isSuperAdmin === "boolean") ? result.isSuperAdmin : (currentAdminLabel === CONFIG.SUPER_ADMIN_NAME);
         revealedCodeRows = {};
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
-        if (!isSuperAdmin && currentAdminLabel) {
-          adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
-        }
-
-        document.getElementById("cadreBannerLabel").textContent =
-          `🛡️ 幹部管理模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
+        if (!isSuperAdmin && currentAdminLabel) adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
+        document.getElementById("cadreBannerLabel").textContent = `🛡️ 幹部管理模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
         closeAdminAuthModal();
-        enterCadreMode();
-      } catch (err) {
-        showToast("⚠️ 驗證連線失敗，請稍後再試");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "驗證解鎖";
-      }
+        document.body.classList.add("cadre-mode");
+        showTocView();
+        renderAdminCodes();
+        showToast("✅ 已原地解鎖幹部管理模式");
+      } catch (e) { showToast("⚠️ 驗證連線失敗"); } finally { btn.disabled = false; }
     }
 
-    function enterCadreMode() {
-      document.body.classList.add("cadre-mode");
-      isReceiptShowing = false;
-      document.getElementById("receiptScreen").style.display = "none";
-      document.getElementById("mainWorkspace").style.display = "block";
-      showTocView();
-      renderAdminCodes();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("✅ 驗證通過！已進入幹部管理模式");
-    }
-
-    function exitCadreMode() {
-      document.body.classList.remove("cadre-mode");
-      adminCodeVerified = "";
-      currentAdminLabel = "";
-      isSuperAdmin = false;
-      revealedCodeRows = {};
-      document.getElementById("cadreCodesPanel").style.display = "none";
-      renderTocList();
-      showToast("已切換回山友報名畫面");
-    }
-
-    function toggleCadreCodesPanel() {
-      const panel = document.getElementById("cadreCodesPanel");
-      const open = panel.style.display === "none";
-      panel.style.display = open ? "block" : "none";
-      if (open && adminCodeVerified) loadAdminCodes();
-    }
+    function exitCadreMode() { document.body.classList.remove("cadre-mode"); adminCodeVerified = ""; currentAdminLabel = ""; isSuperAdmin = false; document.getElementById("cadreCodesPanel").style.display = "none"; renderTocList(); }
+    function toggleCadreCodesPanel() { const p = document.getElementById("cadreCodesPanel"); const open = p.style.display === "none"; p.style.display = open ? "block" : "none"; if (open && adminCodeVerified) loadAdminCodes(); }
 
     async function loadAdminCodes() {
-      const box = document.getElementById("adminCodesList");
-      if (!box) return;
-      box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">載入驗證碼中...</div>`;
-      try {
-        const res = await fetch(CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified })
-        });
-        const result = await res.json();
-        if (!result.ok) {
-          box.innerHTML = `<div style="font-size:13px;color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`;
-          return;
-        }
-        if (result.currentUser) currentAdminLabel = result.currentUser;
-        if (typeof result.isSuperAdmin === "boolean") isSuperAdmin = result.isSuperAdmin;
-        else isSuperAdmin = (currentAdminLabel === CONFIG.SUPER_ADMIN_NAME);
-
+      const res = await fetch(CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminListCodes", adminCode: adminCodeVerified }) });
+      const result = await res.json();
+      if (result.ok) {
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
-        if (!isSuperAdmin && currentAdminLabel) {
-          adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
-        }
+        if (!isSuperAdmin && currentAdminLabel) adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
         renderAdminCodes();
-      } catch (err) {
-        box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請稍後再試</div>`;
       }
-    }
-
-    function toggleRevealCode(rowIndex) {
-      revealedCodeRows[rowIndex] = !revealedCodeRows[rowIndex];
-      renderAdminCodes();
     }
 
     function renderAdminCodes() {
-      const box = document.getElementById("adminCodesList");
-      const addForm = document.getElementById("adminAddCodeForm");
-      if (addForm) addForm.style.display = isSuperAdmin ? "block" : "none";
-
-      if (!box) return;
-      if (adminCodesList.length === 0) {
-        box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
-        return;
-      }
-
-      box.innerHTML = adminCodesList.map(c => {
-        const isRevealed = !!revealedCodeRows[c.rowIndex];
-        const maskedText = "•".repeat(Math.max(6, String(c.code || "").length));
-        const displayCode = (isSuperAdmin || isRevealed) ? escapeHTML(c.code) : maskedText;
-
-        const eyeBtn = !isSuperAdmin
-          ? `<button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleRevealCode(${c.rowIndex})">${isRevealed ? '🙈 隱藏' : '👁️ 顯示'}</button>`
-          : "";
-        const superBtns = isSuperAdmin
-          ? `<button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
-             <button type="button" class="btn btn-danger btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>`
-          : "";
-
-        return `
-          <div class="code-card" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
-            <div>
-              <strong>${escapeHTML(c.label)}</strong>
-              <span class="status-badge ${c.active ? 'status-ok' : 'status-cancel'}" style="margin-left:6px;">${c.active ? '啟用中' : '已停用'}</span>
-              <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">
-                驗證碼：<code>${displayCode}</code>
-              </div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${eyeBtn}
-              <button type="button" class="btn btn-outline btn-sm" style="min-height:34px;padding:4px 10px;font-size:13px;" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>
-              ${superBtns}
-            </div>
-          </div>
-        `;
+      document.getElementById("adminAddCodeForm").style.display = isSuperAdmin ? "block" : "none";
+      document.getElementById("adminCodesList").innerHTML = adminCodesList.map(c => {
+        const show = isSuperAdmin || revealedCodeRows[c.rowIndex];
+        return `<div class="code-card"><div><strong>${escapeHTML(c.label)}</strong> <span class="status-badge ${c.active ? "status-ok" : "status-cancel"}">${c.active ? "啟用中" : "已停用"}</span><br><code>${show ? escapeHTML(c.code) : "••••••"}</code></div>
+          <div style="display:flex;gap:6px;">
+            ${!isSuperAdmin ? `<button type="button" class="btn btn-outline btn-sm" onclick="revealedCodeRows[${c.rowIndex}]=!revealedCodeRows[${c.rowIndex}];renderAdminCodes()">${show ? "隱藏" : "顯示"}</button>` : ""}
+            <button type="button" class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex},'${escapeHTML(c.label)}')">修改</button>
+            ${isSuperAdmin ? `<button type="button" class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex},${!c.active})">${c.active ? "停用" : "啟用"}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex},'${escapeHTML(c.label)}')">刪除</button>` : ""}
+          </div></div>`;
       }).join("");
     }
 
     async function addAdminCode() {
       const label = document.getElementById("newCodeLabel").value.trim();
       const code = document.getElementById("newCodeValue").value.trim();
-      if (!label || !code) { showToast("⚠️ 請輸入幹部名稱與驗證碼！"); return; }
-      try {
-        const res = await fetch(CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "新增失敗")); return; }
-        document.getElementById("newCodeLabel").value = "";
-        document.getElementById("newCodeValue").value = "";
-        showToast("✅ 已新增幹部驗證碼！");
-        await loadAdminCodes();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      }
+      if (!label || !code) return;
+      await fetch(CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminSaveCode", adminCode: adminCodeVerified, label, code }) });
+      document.getElementById("newCodeLabel").value = ""; document.getElementById("newCodeValue").value = "";
+      await loadAdminCodes();
     }
 
     async function editAdminCode(rowIndex, label) {
-      const newCode = prompt(`請輸入「${label}」的新驗證碼：`);
-      if (newCode === null) return;
-      const trimmed = newCode.trim();
-      if (!trimmed) { showToast("⚠️ 驗證碼不可空白！"); return; }
-      try {
-        const res = await fetch(CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: trimmed })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "修改失敗")); return; }
-        if (adminCodesList.find(c => c.rowIndex === rowIndex && c.code === adminCodeVerified)) {
-          adminCodeVerified = trimmed;
-        }
-        showToast("✅ 已更新驗證碼！");
-        await loadAdminCodes();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      }
+      const next = prompt(`請輸入「${label}」新驗證碼：`);
+      if (!next || !next.trim()) return;
+      await fetch(CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminUpdateCode", adminCode: adminCodeVerified, rowIndex, newCode: next.trim() }) });
+      await loadAdminCodes();
     }
 
-    async function toggleAdminCode(rowIndex, nextActive) {
-      try {
-        const res = await fetch(CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active: nextActive })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "更新失敗")); return; }
-        showToast(nextActive ? "✅ 已啟用該驗證碼" : "⏸ 已停用該驗證碼");
-        await loadAdminCodes();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      }
+    async function toggleAdminCode(rowIndex, active) {
+      await fetch(CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminToggleCode", adminCode: adminCodeVerified, rowIndex, active }) });
+      await loadAdminCodes();
     }
 
     async function deleteAdminCode(rowIndex, label) {
-      if (!confirm(`確定要刪除「${label}」的驗證碼嗎？`)) return;
-      try {
-        const res = await fetch(CONFIG.AUTH_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex })
-        });
-        const result = await res.json();
-        if (!result.ok) { showToast("❌ " + (result.error || "刪除失敗")); return; }
-        showToast("🗑️ 已刪除驗證碼");
-        await loadAdminCodes();
-      } catch (err) {
-        showToast("⚠️ 連線失敗，請稍後再試");
-      }
+      if (!confirm(`確定刪除「${label}」？`)) return;
+      await fetch(CONFIG.AUTH_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "adminDeleteCode", adminCode: adminCodeVerified, rowIndex }) });
+      await loadAdminCodes();
     }
 
     function updateTripField(tripId, field, value) {
       const trip = TRIPS_DATA.find(t => t.id === tripId);
       if (!trip) return;
       let cleanValue = value;
-      if (field === "status") {
-        cleanValue = String(value || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
-      } else if (field === "maxSeats") {
-        cleanValue = Math.max(1, Number(value) || 1);
-      } else {
-        cleanValue = String(value || "").trim();
-      }
+      if (field === "status") cleanValue = String(value || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toLowerCase();
+      else if (field === "maxSeats") cleanValue = Math.max(1, Number(value) || 1);
+      else cleanValue = String(value || "").trim();
+
       trip[field] = cleanValue;
       saveCadreStatusOverrides();
       if (field === "status") renderTocList();
@@ -2336,6 +933,7 @@
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
+          action: "updateStatusField",
           passcode: adminCodeVerified,
           adminCode: adminCodeVerified,
           id: tripId,
@@ -2343,83 +941,41 @@
           value: String(cleanValue)
         })
       })
-      .then(() => {
-        showToast(`☁️ 已送出更新至試算表（${tripId}）`);
-      })
-      .catch(() => {
-        showToast("⚠️ 無法連線至試算表 API，請確認網路與部署狀態");
-      });
+      .then(() => showToast(`☁️ 已送出更新至試算表（${tripId}・${field}）`))
+      .catch(() => showToast("⚠️ 無法連線至試算表 API"));
     }
 
     function copyTripsDataCode() {
       const codeStr = `let TRIPS_DATA = ${JSON.stringify(TRIPS_DATA, null, 2)};`;
-      const box = document.getElementById("codeExportBox");
-      const ta = document.getElementById("codeExportText");
-      box.style.display = "block";
-      ta.value = codeStr;
-      copyToClipboard(codeStr, "📋 已複製最新 TRIPS_DATA 設定碼！");
+      document.getElementById("codeExportBox").style.display = "block";
+      document.getElementById("codeExportText").value = codeStr;
+      navigator.clipboard?.writeText(codeStr);
+      showToast("📋 已複製最新 TRIPS_DATA");
     }
 
     function copyLinePromoText() {
-      const hotTrips = TRIPS_DATA.filter(t => ["sprint30", "hot", "waitlist"].includes(getEffectiveStatusKey(t)));
-      const list = hotTrips.length ? hotTrips : TRIPS_DATA.filter(t => t.status === "recruiting").slice(0, 4);
-      const lines = [
-        "🏔️【台南市永青山岳協會｜116年1-4月精選行程熱烈報名中！】",
-        "線上隱密登記（個資已建檔者勾選確認即可快速送出），立即收到 Email 報名確認信與專屬 LINE 小群連結！",
-        ""
-      ];
-      list.forEach(t => {
-        const st = STATUS_MAP[getEffectiveStatusKey(t)]?.label || "";
-        lines.push(`• ${t.dateFull.split("｜")[0]} ${t.title}【${st}｜正取${t.maxSeats}人】`);
-        lines.push(`  └ 嚮導：${t.guideName}（${t.guidePhone}）`);
-        if (t.liveNote) lines.push(`  └ ${t.liveNote}`);
-      });
-      lines.push("", "👉 線上報名系統網址：https://yongqing-tainan.github.io/yongqing-2027/register-2027-q1.html");
-      copyToClipboard(lines.join("\n"), "📢 已複製 LINE 群組招生造勢公告！");
+      const text = TRIPS_DATA.map(t => `• ${t.dateFull.split("｜")[0]} ${t.title}（${STATUS_MAP[getEffectiveStatusKey(t)].label}）`).join("\n");
+      navigator.clipboard?.writeText(text);
+      showToast("📢 已複製 LINE 招生公告");
     }
 
     function resetCadreStatusDraft() {
-      if (!confirm("⚠️ 確定要清除本機暫存的狀態修改，恢復為網頁原始預設值嗎？")) return;
+      if (!confirm("確定清除本機修改並還原預設 15 筆行程？")) return;
       localStorage.removeItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
+      localStorage.removeItem(CONFIG.STORAGE_TRIPS_KEY);
       location.reload();
-    }
-
-    function copyToClipboard(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else fallbackCopy(text, successMsg);
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast(successMsg);
     }
 
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
       el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
-    }
-
-    
-    function sanitizeHttpUrl(url) {
-      const s = String(url || "").trim();
-      if (!s) return "";
-      if (/^https?:\/\//i.test(s)) return s;
-      return "";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
 
     function escapeHTML(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
   </script>
 </body>
