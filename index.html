@@ -722,16 +722,7 @@
           </div>
         </div>
         <div id="adminCodesList" style="margin-top:12px;"></div>
-        <div style="margin-top:14px;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius-md);padding:12px;">
-          <div style="font-weight:800;color:var(--primary);margin-bottom:6px;">🛡️ 後端共用 AdminCodes 同步範本（PROFILE_API_URL / HISTORY_API_URL）</div>
-          <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:8px;">
-            將下方 <code>verifySharedAdminCode(code)</code> 貼入個資表與報名表 GAS 的 <code>doPost</code>，即可直接查核此表 <code>AdminCodes</code>，移除前端固定金鑰。
-          </div>
-          <textarea id="sharedGasSnippet" readonly style="min-height:110px;font-size:12.5px;font-family:monospace;"></textarea>
-          <div style="margin-top:8px;">
-            <button class="btn btn-outline btn-sm" onclick="copySharedGasSnippet()">📋 複製 GAS 驗證函式</button>
-          </div>
-        </div>
+      </div>
       </div>
     </section>
 
@@ -1184,11 +1175,35 @@
       return s;
     }
 
-    function lineSafeImageUrl(input) {
+    function buildImageCandidates(input) {
       const id = extractDriveIdOrUrl(input);
-      if (!id) return "";
-      if (/^https?:\/\//i.test(id)) return id;
-      return `https://lh3.googleusercontent.com/d/${id}=w1000`;
+      if (!id) return [];
+      if (/^https?:\/\//i.test(id)) return [id];
+      return [
+        `https://lh3.googleusercontent.com/d/${id}=w1000`,
+        `https://drive.google.com/thumbnail?id=${id}&sz=w1000`,
+        `https://drive.usercontent.google.com/download?id=${id}&export=view`
+      ];
+    }
+
+    function lineSafeImageUrl(input) {
+      const cands = buildImageCandidates(input);
+      return cands.length ? cands[0] : "";
+    }
+
+    function handleReviewImgError(imgEl) {
+      const raw = imgEl.getAttribute("data-raw") || "";
+      const cands = buildImageCandidates(raw);
+      let idx = Number(imgEl.getAttribute("data-fb-idx") || "0") + 1;
+      if (idx < cands.length) {
+        imgEl.setAttribute("data-fb-idx", String(idx));
+        imgEl.src = cands[idx];
+        return;
+      }
+      const box = imgEl.closest(".thumb-box");
+      if (box) {
+        box.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--text-sub);padding:6px;text-align:center;">照片暫無法載入</div>`;
+      }
     }
 
     function loadPortalState() {
@@ -1386,18 +1401,22 @@
       }
 
       box.innerHTML = list.map(r => {
-        const photos = (r.photos || []).map(lineSafeImageUrl).filter(Boolean);
-        const thumbsHtml = photos.length ? `
+        const rawPhotos = (r.photos || []).map(p => String(p || "").trim()).filter(Boolean);
+        const thumbsHtml = rawPhotos.length ? `
           <div class="thumb-grid">
-            ${photos.map((url, i) => `
-              <div class="thumb-box" onclick="openLightbox('${escapeHTML(url)}', '${escapeHTML(r.title)}（照片 ${i + 1}）')">
-                <img src="${escapeHTML(url)}" alt="${escapeHTML(r.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" />
+            ${rawPhotos.map((raw, i) => {
+              const cands = buildImageCandidates(raw);
+              const firstUrl = cands[0] || "";
+              return `
+              <div class="thumb-box" onclick="openLightbox('${escapeHTML(firstUrl)}', '${escapeHTML(r.title)}（照片 ${i + 1}）')">
+                <img src="${escapeHTML(firstUrl)}" data-raw="${escapeHTML(raw)}" data-fb-idx="0" alt="${escapeHTML(r.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleReviewImgError(this)" />
               </div>
-            `).join("")}
+            `;
+            }).join("")}
           </div>
         ` : "";
         const albumHtml = r.albumUrl
-          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" style="font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端相簿 →</a></div>`
+          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端相簿 →</a></div>`
           : "";
         return `
           <div class="review-card">
@@ -1486,7 +1505,7 @@
         document.body.classList.add("admin-mode");
         syncAdminForms();
         renderAdminLists();
-        renderAdminCodes(); const _sn = document.getElementById("sharedGasSnippet"); if (_sn) _sn.value = buildSharedGasSnippet();
+        renderAdminCodes();
         showToast("✅ 已解鎖首頁編修後台");
       } catch (err) {
         showToast("⚠️ 驗證連線失敗，請稍後再試");
@@ -1856,35 +1875,6 @@
       `).join("");
     }
 
-
-    function buildSharedGasSnippet() {
-      return `function verifySharedAdminCode(adminCode) {
-  const code = String(adminCode || "").trim();
-  if (!code) return { ok: false, error: "缺少幹部驗證碼" };
-  const authSs = SpreadsheetApp.openById("請填入_AdminCodes_所在試算表ID");
-  const sh = authSs.getSheetByName("${PORTAL_CONFIG.AUTH_SHEET_NAME}");
-  if (!sh) return { ok: false, error: "找不到 AdminCodes 分頁" };
-  const rows = sh.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    const label = String(rows[i][0] || "").trim();
-    const savedCode = String(rows[i][1] || "").trim();
-    const active = String(rows[i][2] || "TRUE").toUpperCase() !== "FALSE";
-    if (active && savedCode === code) return { ok: true, label };
-  }
-  return { ok: false, error: "驗證碼無效或已停用" };
-}`;
-    }
-
-    function copySharedGasSnippet() {
-      const ta = document.getElementById("sharedGasSnippet");
-      if (!ta) return;
-      const text = buildSharedGasSnippet();
-      ta.value = text;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("📋 已複製 GAS 共用驗證函式！"));
-      }
-    }
-
     function exportPortalConfigJSON() {
       const jsonStr = JSON.stringify(state, null, 2);
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1893,8 +1883,10 @@
     }
 
     function openLightbox(url, caption) {
-      document.getElementById("lightboxImg").src = url;
-      document.getElementById("lightboxCaption").textContent = caption;
+      const safeUrl = sanitizeHttpUrl(url);
+      if (!safeUrl) return;
+      document.getElementById("lightboxImg").src = safeUrl;
+      document.getElementById("lightboxCaption").textContent = String(caption || "");
       document.getElementById("lightbox").classList.add("open");
     }
     function closeLightbox() {
@@ -1908,6 +1900,14 @@
       clearTimeout(el._timer);
       el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
+
+    function sanitizeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
+    }
+
     function escapeHTML(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
