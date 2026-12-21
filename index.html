@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
   <title>台南市永青山岳協會｜官方數位入口網站</title>
   <style>
     :root {
@@ -722,16 +721,6 @@
           </div>
         </div>
         <div id="adminCodesList" style="margin-top:12px;"></div>
-        <div style="margin-top:14px;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius-md);padding:12px;">
-          <div style="font-weight:800;color:var(--primary);margin-bottom:6px;">🛡️ 後端共用 AdminCodes 同步範本（PROFILE_API_URL / HISTORY_API_URL）</div>
-          <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:8px;">
-            將下方 <code>verifySharedAdminCode(code)</code> 貼入個資表與報名表 GAS 的 <code>doPost</code>，即可直接查核此表 <code>AdminCodes</code>，移除前端固定金鑰。
-          </div>
-          <textarea id="sharedGasSnippet" readonly style="min-height:110px;font-size:12.5px;font-family:monospace;"></textarea>
-          <div style="margin-top:8px;">
-            <button class="btn btn-outline btn-sm" onclick="copySharedGasSnippet()">📋 複製 GAS 驗證函式</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -872,9 +861,6 @@
     const PORTAL_CONFIG = {
       NEWS_API_URL: PORTAL_API_URL,
       AUTH_API_URL: PORTAL_API_URL,
-      AUTH_SHEET_NAME: "AdminCodes",
-      PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
-      HISTORY_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
       SUPER_ADMIN_NAME: "莊志乾",
       DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV",
       STORAGE_KEY: "yq_portal_home_v3"
@@ -1486,7 +1472,7 @@
         document.body.classList.add("admin-mode");
         syncAdminForms();
         renderAdminLists();
-        renderAdminCodes(); const _sn = document.getElementById("sharedGasSnippet"); if (_sn) _sn.value = buildSharedGasSnippet();
+        renderAdminCodes();
         showToast("✅ 已解鎖首頁編修後台");
       } catch (err) {
         showToast("⚠️ 驗證連線失敗，請稍後再試");
@@ -1854,35 +1840,6 @@
           </div>
         </div>
       `).join("");
-    }
-
-
-    function buildSharedGasSnippet() {
-      return `function verifySharedAdminCode(adminCode) {
-  const code = String(adminCode || "").trim();
-  if (!code) return { ok: false, error: "缺少幹部驗證碼" };
-  const authSs = SpreadsheetApp.openById("請填入_AdminCodes_所在試算表ID");
-  const sh = authSs.getSheetByName("${PORTAL_CONFIG.AUTH_SHEET_NAME}");
-  if (!sh) return { ok: false, error: "找不到 AdminCodes 分頁" };
-  const rows = sh.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    const label = String(rows[i][0] || "").trim();
-    const savedCode = String(rows[i][1] || "").trim();
-    const active = String(rows[i][2] || "TRUE").toUpperCase() !== "FALSE";
-    if (active && savedCode === code) return { ok: true, label };
-  }
-  return { ok: false, error: "驗證碼無效或已停用" };
-}`;
-    }
-
-    function copySharedGasSnippet() {
-      const ta = document.getElementById("sharedGasSnippet");
-      if (!ta) return;
-      const text = buildSharedGasSnippet();
-      ta.value = text;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("📋 已複製 GAS 共用驗證函式！"));
-      }
     }
 
     function exportPortalConfigJSON() {
