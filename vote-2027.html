@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://yongqing-tainan.github.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; frame-ancestors 'none';">
   <title>台南市永青山岳協會｜2027年 5-8月夏季行程票選與許願池</title>
   <style>
     :root {
@@ -1251,7 +1253,7 @@
         box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
         return;
       }
-      const isOwnerLoggedIn = adminCodeVerified === "Address@1149";
+      const isOwnerLoggedIn = false;
 
       box.innerHTML = adminCodesList.map(c => {
         const protectedAcct = isProtectedAdminAccount(c);
@@ -1614,6 +1616,14 @@
       clearTimeout(el._timer);
       el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
+    
+    function sanitizeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
+    }
+
     function escapeHTML(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
