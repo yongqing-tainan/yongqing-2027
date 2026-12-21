@@ -372,7 +372,7 @@
     .news-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
     .news-desc { font-size: 14px; color: var(--text-sub); margin-top: 3px; white-space: pre-line; }
 
-    /* 活動回顧（比照安全宣導精簡縮圖卡片） */
+    /* 活動回顧 */
     .year-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -444,7 +444,7 @@
     }
     .thumb-box:hover img { transform: scale(1.05); }
 
-    /* 登山活動安全宣導（精簡縮圖＋抬頭＋文字說明區） */
+    /* 登山活動安全宣導 */
     .safety-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -705,19 +705,24 @@
       <!-- 編修：幹部驗證碼管理 -->
       <div id="adminSub-codes" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
-        <div class="form-grid cols-2">
-          <div>
-            <label for="newCodeLabel">幹部姓名／名稱 *</label>
-            <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
+        <div id="adminAddCodeForm">
+          <div class="form-grid cols-2">
+            <div>
+              <label for="newCodeLabel">幹部姓名／名稱 *</label>
+              <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
+            </div>
+            <div>
+              <label for="newCodeValue">驗證碼 *</label>
+              <input type="text" id="newCodeValue" placeholder="例：Yq@2027" />
+            </div>
           </div>
-          <div>
-            <label for="newCodeValue">驗證碼 *</label>
-            <input type="text" id="newCodeValue" placeholder="例：Yq@2027" />
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
+            <button class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理</button>
           </div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="addAdminCode()">➕ 新增幹部驗證碼</button>
-          <button class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理</button>
+        <div id="adminCodesRefreshOnly" style="display:none;margin-bottom:10px;">
+          <button class="btn btn-outline btn-sm" onclick="loadAdminCodes()">🔄 重新整理我的驗證碼</button>
         </div>
         <div id="adminCodesList" style="margin-top:12px;"></div>
       </div>
@@ -810,14 +815,14 @@
       <div id="newsContainer"></div>
     </section>
 
-    <!-- 分頁 4：活動回顧（依年份分類 + Google 雲端縮圖） -->
+    <!-- 分頁 4：活動回顧 -->
     <section class="surface-card tab-panel" id="tab-reviews">
       <h2 class="section-title">📸 活動回顧（歷年精選）</h2>
       <div class="year-tabs" id="yearTabs"></div>
       <div id="reviewsContainer"></div>
     </section>
 
-    <!-- 分頁 5：登山活動安全宣導（精簡縮圖＋抬頭＋文字說明） -->
+    <!-- 分頁 5：登山活動安全宣導 -->
     <section class="surface-card tab-panel" id="tab-safety">
       <h2 class="section-title">🛡️ 登山活動安全宣導</h2>
       <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
@@ -832,7 +837,7 @@
     </footer>
   </div>
 
-  <!-- 幹部驗證碼登入 Modal（比照 2027年 5–8月行程心動票選與許願池） -->
+  <!-- 幹部驗證碼登入 Modal -->
   <div class="modal-overlay" id="adminAuthModal">
     <div class="modal-box">
       <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
@@ -855,11 +860,12 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
+    const PORTAL_API_URL = "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec";
+
     const PORTAL_CONFIG = {
-      // 請將「首頁內容管理 Google 試算表（portal-api.gs）」部署完成的 Web App 網址貼於下方
-      NEWS_API_URL: "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec",
-      // 幹部驗證碼共用 116年1-4月行程狀態控管表 API（AdminCodes 分頁）
-      AUTH_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
+      NEWS_API_URL: PORTAL_API_URL,
+      AUTH_API_URL: PORTAL_API_URL,
+      SUPER_ADMIN_NAME: "莊志乾",
       DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV",
       STORAGE_KEY: "yq_portal_home_v3"
     };
@@ -898,225 +904,224 @@
       }
     ];
 
-    // 已完整匯入 Google Drive 資料夾內的 18 筆真實行程與照片（LINE 直連格式）
     const DEFAULT_REVIEWS = [
       {
-            "year": "2026",
-            "date": "2026/01/04",
-            "title": "鳴海四山",
-            "desc": "",
-            "photos": [
-                  "1nC6VeYYKBJYkSdqQ8kqJGzyTyhrs0ZuT",
-                  "1pPrpdT_E0AefkeVPH2wYKIu881nKiheV",
-                  "1yQ1hL5_VupCa4MbU4KIlpB9UziK80siU"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/13Os0EJqmcsn1fG_y_vm3qjechUIFfy8b"
+        "year": "2026",
+        "date": "2026/01/04",
+        "title": "鳴海四山",
+        "desc": "",
+        "photos": [
+          "1nC6VeYYKBJYkSdqQ8kqJGzyTyhrs0ZuT",
+          "1pPrpdT_E0AefkeVPH2wYKIu881nKiheV",
+          "1yQ1hL5_VupCa4MbU4KIlpB9UziK80siU"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/13Os0EJqmcsn1fG_y_vm3qjechUIFfy8b"
       },
       {
-            "year": "2026",
-            "date": "2026/02/01",
-            "title": "三寶山走鳳凰瀑布",
-            "desc": "",
-            "photos": [
-                  "1aYl_0OttMH2ZNWCitB0307Hx954rSdtj",
-                  "16h79NPir5PUJl4ZBY3KcxufT7O8DbvPW",
-                  "1iHcuODfb-Adto_6F8VwZImYCMIVit9Zd"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/175InFafyeQ1mz59NV9bV7ASmk7Bpb1SU"
+        "year": "2026",
+        "date": "2026/02/01",
+        "title": "三寶山走鳳凰瀑布",
+        "desc": "",
+        "photos": [
+          "1aYl_0OttMH2ZNWCitB0307Hx954rSdtj",
+          "16h79NPir5PUJl4ZBY3KcxufT7O8DbvPW",
+          "1iHcuODfb-Adto_6F8VwZImYCMIVit9Zd"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/175InFafyeQ1mz59NV9bV7ASmk7Bpb1SU"
       },
       {
-            "year": "2026",
-            "date": "2026/02/08",
-            "title": "里龍山",
-            "desc": "",
-            "photos": [
-                  "14G2mVE9lXiSzwMAxPzquGc-b2iXp6UBg",
-                  "1SwwsvzQMnI-QS28Y70142MJRbCmnrgMH",
-                  "1QMd26fNMIcCu2vG6kQIQ35gRCiy5u6OO"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1nHW9hz-IyEMs1twp3RTRAjsHIE2w_Qb1"
+        "year": "2026",
+        "date": "2026/02/08",
+        "title": "里龍山",
+        "desc": "",
+        "photos": [
+          "14G2mVE9lXiSzwMAxPzquGc-b2iXp6UBg",
+          "1SwwsvzQMnI-QS28Y70142MJRbCmnrgMH",
+          "1QMd26fNMIcCu2vG6kQIQ35gRCiy5u6OO"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1nHW9hz-IyEMs1twp3RTRAjsHIE2w_Qb1"
       },
       {
-            "year": "2026",
-            "date": "2026/02/22",
-            "title": "三竹縱走",
-            "desc": "",
-            "photos": [
-                  "1BdRl0zPLr3aiOYMW70VQ3EnqC_kukYd5",
-                  "1NUhEom8QeI0z8FaVavsHgUx2pE31wgaF",
-                  "11X3-b9CIdLtKWEaCCllHhSDTvU6LsDmH"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1znoWdM0zjv4W7IlDYY4K4DSKVtisLOcz"
+        "year": "2026",
+        "date": "2026/02/22",
+        "title": "三竹縱走",
+        "desc": "",
+        "photos": [
+          "1BdRl0zPLr3aiOYMW70VQ3EnqC_kukYd5",
+          "1NUhEom8QeI0z8FaVavsHgUx2pE31wgaF",
+          "11X3-b9CIdLtKWEaCCllHhSDTvU6LsDmH"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1znoWdM0zjv4W7IlDYY4K4DSKVtisLOcz"
       },
       {
-            "year": "2026",
-            "date": "2026/02/28",
-            "title": "屯子山",
-            "desc": "",
-            "photos": [
-                  "1v1E53b1wTtM5a8KJAgMeGBLMLXRwipet",
-                  "1J6arof92_DKn3hZyWw-RXNokNENR-_1t",
-                  "1FmYq1FaqFaaHSasENvs2vhgKhiyEAhlt"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1jw7aAcX7xY7Nt6KfkzeuuqwHMiq4SPD8"
+        "year": "2026",
+        "date": "2026/02/28",
+        "title": "屯子山",
+        "desc": "",
+        "photos": [
+          "1v1E53b1wTtM5a8KJAgMeGBLMLXRwipet",
+          "1J6arof92_DKn3hZyWw-RXNokNENR-_1t",
+          "1FmYq1FaqFaaHSasENvs2vhgKhiyEAhlt"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1jw7aAcX7xY7Nt6KfkzeuuqwHMiq4SPD8"
       },
       {
-            "year": "2026",
-            "date": "2026/03/08",
-            "title": "仙神縱走",
-            "desc": "",
-            "photos": [
-                  "1HjsKjoCxZ7rc_3ca5eo1kFYhmra00_Dl",
-                  "1LvKM-MQUyqxJh3lJVhSUmzkFrezVIjxV",
-                  "1tPqHPTaoC3ujzuN9TMf5ZzAnCFqBMQ8q"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1ei_gzLhe1jMVSXByLQ09XVYmQdqGqwWQ"
+        "year": "2026",
+        "date": "2026/03/08",
+        "title": "仙神縱走",
+        "desc": "",
+        "photos": [
+          "1HjsKjoCxZ7rc_3ca5eo1kFYhmra00_Dl",
+          "1LvKM-MQUyqxJh3lJVhSUmzkFrezVIjxV",
+          "1tPqHPTaoC3ujzuN9TMf5ZzAnCFqBMQ8q"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1ei_gzLhe1jMVSXByLQ09XVYmQdqGqwWQ"
       },
       {
-            "year": "2026",
-            "date": "2026/03/22",
-            "title": "烏東縱走",
-            "desc": "",
-            "photos": [
-                  "1EkAG8I6D2f0lgben5sX3cbadgxi2XIjf",
-                  "1C3v-CLtUIo5qV1pjHQJ_Su69IKrwx4yu",
-                  "1rOqhqdhH4w8nArljbLQ0uPe5Evlhc4uu"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1oCiaUCzs_vOjsE6LrOwvrpOzyHsWphXw"
+        "year": "2026",
+        "date": "2026/03/22",
+        "title": "烏東縱走",
+        "desc": "",
+        "photos": [
+          "1EkAG8I6D2f0lgben5sX3cbadgxi2XIjf",
+          "1C3v-CLtUIo5qV1pjHQJ_Su69IKrwx4yu",
+          "1rOqhqdhH4w8nArljbLQ0uPe5Evlhc4uu"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1oCiaUCzs_vOjsE6LrOwvrpOzyHsWphXw"
       },
       {
-            "year": "2026",
-            "date": "2026/03/29",
-            "title": "松鶴上八仙",
-            "desc": "",
-            "photos": [
-                  "1ZDTaMOAGIIwBheJ5HI4qzmE5r0nMEHq0",
-                  "1mR8mtoeRIq55DKo8AHJ8XaTfpmLOioA5",
-                  "19FkCqnThxy-_QNqqsIijdi0F0w4eK1Uu"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/10tx0OTa6W092dfwWMU31SZTpTKunOXtF"
+        "year": "2026",
+        "date": "2026/03/29",
+        "title": "松鶴上八仙",
+        "desc": "",
+        "photos": [
+          "1ZDTaMOAGIIwBheJ5HI4qzmE5r0nMEHq0",
+          "1mR8mtoeRIq55DKo8AHJ8XaTfpmLOioA5",
+          "19FkCqnThxy-_QNqqsIijdi0F0w4eK1Uu"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/10tx0OTa6W092dfwWMU31SZTpTKunOXtF"
       },
       {
-            "year": "2026",
-            "date": "2026/04/26",
-            "title": "三員縱走",
-            "desc": "",
-            "photos": [
-                  "17cMARUrctLdjmzMoPKxgETN-FTqONeQE",
-                  "1I84qTkuHvk_NgupZYwj5fv2Zqcd7XrhY",
-                  "1yqRUZHqNeqHgn4fPPcI7j8sdcTTM0RYO"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1sB76_3lrNrmIwdD06e5od0U82C3njxhZ"
+        "year": "2026",
+        "date": "2026/04/26",
+        "title": "三員縱走",
+        "desc": "",
+        "photos": [
+          "17cMARUrctLdjmzMoPKxgETN-FTqONeQE",
+          "1I84qTkuHvk_NgupZYwj5fv2Zqcd7XrhY",
+          "1yqRUZHqNeqHgn4fPPcI7j8sdcTTM0RYO"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1sB76_3lrNrmIwdD06e5od0U82C3njxhZ"
       },
       {
-            "year": "2026",
-            "date": "2026/05/17",
-            "title": "上坪山縱走五指山",
-            "desc": "",
-            "photos": [
-                  "1g_lkPmNS0Nb0dY4u0nE0Y26Iki-6tT2_",
-                  "1qB7Kb-XLijS-tu-YhliTqKwR4ygA-zWL",
-                  "1t1JAzB9R11fiz8qGN1q_JlKSmc0ZTVVR"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1S_C6B52xz6CUGjAJy0NzdbL2Av1YQU6l"
+        "year": "2026",
+        "date": "2026/05/17",
+        "title": "上坪山縱走五指山",
+        "desc": "",
+        "photos": [
+          "1g_lkPmNS0Nb0dY4u0nE0Y26Iki-6tT2_",
+          "1qB7Kb-XLijS-tu-YhliTqKwR4ygA-zWL",
+          "1t1JAzB9R11fiz8qGN1q_JlKSmc0ZTVVR"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1S_C6B52xz6CUGjAJy0NzdbL2Av1YQU6l"
       },
       {
-            "year": "2026",
-            "date": "2026/05/23",
-            "title": "馬崙山",
-            "desc": "",
-            "photos": [
-                  "1hYG9mRkU4P_v1-n7jvmpEPzdTYQNi6Zg",
-                  "1l6igUU0Tcr01bZSCeg5Sy85facdHkHTW",
-                  "1Jy8KUOLZGTbA1nzJ8dwwJUQjsk_WKPsD"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1UQl6skAsT_CSEjwlWmPP9uu7TK5Ker7m"
+        "year": "2026",
+        "date": "2026/05/23",
+        "title": "馬崙山",
+        "desc": "",
+        "photos": [
+          "1hYG9mRkU4P_v1-n7jvmpEPzdTYQNi6Zg",
+          "1l6igUU0Tcr01bZSCeg5Sy85facdHkHTW",
+          "1Jy8KUOLZGTbA1nzJ8dwwJUQjsk_WKPsD"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1UQl6skAsT_CSEjwlWmPP9uu7TK5Ker7m"
       },
       {
-            "year": "2026",
-            "date": "2026/07/22",
-            "title": "李棟山 泰平山 馬望曾呂山",
-            "desc": "",
-            "photos": [
-                  "1sTNeDiVzjXR8suMKNYMZIcWvbOr3g_20",
-                  "1zVZ5Mlk93bakIf97tRyPXUyjh_5QBruk",
-                  "1HjDTl8t97oSfBCY1CfUmS6WyJ-jEGwaC"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1kG-b9GNciHTcPXuvxENebsoXQ0kA62Zj"
+        "year": "2026",
+        "date": "2026/07/22",
+        "title": "李棟山 泰平山 馬望曾呂山",
+        "desc": "",
+        "photos": [
+          "1sTNeDiVzjXR8suMKNYMZIcWvbOr3g_20",
+          "1zVZ5Mlk93bakIf97tRyPXUyjh_5QBruk",
+          "1HjDTl8t97oSfBCY1CfUmS6WyJ-jEGwaC"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1kG-b9GNciHTcPXuvxENebsoXQ0kA62Zj"
       },
       {
-            "year": "2026",
-            "date": "2026/08/02",
-            "title": "八五山莊走北得拉曼",
-            "desc": "",
-            "photos": [
-                  "16BW2ARG-mry3_u55y0T4GxqBOXpMFS0X",
-                  "12PENdeIE9a8S4MS76qTPwN19kcUa0XuK",
-                  "1cNRyz4PBJjf-xr2DlshC7-bA_5G_uOmD"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1w3LcFoKraYp6cV9zNmcA3Jg7aRCNJQeQ"
+        "year": "2026",
+        "date": "2026/08/02",
+        "title": "八五山莊走北得拉曼",
+        "desc": "",
+        "photos": [
+          "16BW2ARG-mry3_u55y0T4GxqBOXpMFS0X",
+          "12PENdeIE9a8S4MS76qTPwN19kcUa0XuK",
+          "1cNRyz4PBJjf-xr2DlshC7-bA_5G_uOmD"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1w3LcFoKraYp6cV9zNmcA3Jg7aRCNJQeQ"
       },
       {
-            "year": "2026",
-            "date": "2026/09/13",
-            "title": "八唐縱走",
-            "desc": "",
-            "photos": [
-                  "16TA0YI_EDegZ9vJYnuJkOiJfWWiNy1CG",
-                  "1kMeEfx2noAuULByAkWXkNXRoW5UCn1vc",
-                  "1n0h2VdG3gjAtfANTH_1opJNzNxKdkDPP"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/19BgFTsUctOaKg-hGAPc9pO7hYoxE5Pma"
+        "year": "2026",
+        "date": "2026/09/13",
+        "title": "八唐縱走",
+        "desc": "",
+        "photos": [
+          "16TA0YI_EDegZ9vJYnuJkOiJfWWiNy1CG",
+          "1kMeEfx2noAuULByAkWXkNXRoW5UCn1vc",
+          "1n0h2VdG3gjAtfANTH_1opJNzNxKdkDPP"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/19BgFTsUctOaKg-hGAPc9pO7hYoxE5Pma"
       },
       {
-            "year": "2026",
-            "date": "2026/11/22",
-            "title": "高島東魯",
-            "desc": "",
-            "photos": [
-                  "1jvs2r84XMPAyC7cEusON8rZjl6gsWQ_T",
-                  "1oYn03RDIv5TEQN3p2S69LBDFk-AfzOyG",
-                  "1hhJI1ugh4dADRaUFR0EVSrxRlJLJsGp-"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1Rqvk1s90tNs2BQGDuFH1zlqtZE5WNSmv"
+        "year": "2026",
+        "date": "2026/11/22",
+        "title": "高島東魯",
+        "desc": "",
+        "photos": [
+          "1jvs2r84XMPAyC7cEusON8rZjl6gsWQ_T",
+          "1oYn03RDIv5TEQN3p2S69LBDFk-AfzOyG",
+          "1hhJI1ugh4dADRaUFR0EVSrxRlJLJsGp-"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1Rqvk1s90tNs2BQGDuFH1zlqtZE5WNSmv"
       },
       {
-            "year": "2026",
-            "date": "2026/11/29",
-            "title": "波津加",
-            "desc": "",
-            "photos": [
-                  "1PRwGLcVGWguCY6iym8sYJ2j7KW8g1Ljm",
-                  "12CUZWw3UgeblUGzrSOPuiATyx6Ur_sKx",
-                  "1Png2XgybIKWs9-D468JOqgjiMwNpZy7J"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1KLp-Ee3NTNnYlycJGEnoF06RxxpQbwSO"
+        "year": "2026",
+        "date": "2026/11/29",
+        "title": "波津加",
+        "desc": "",
+        "photos": [
+          "1PRwGLcVGWguCY6iym8sYJ2j7KW8g1Ljm",
+          "12CUZWw3UgeblUGzrSOPuiATyx6Ur_sKx",
+          "1Png2XgybIKWs9-D468JOqgjiMwNpZy7J"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1KLp-Ee3NTNnYlycJGEnoF06RxxpQbwSO"
       },
       {
-            "year": "2026",
-            "date": "2026/12/06",
-            "title": "雙流三花",
-            "desc": "",
-            "photos": [
-                  "1bkPqKXhZtcyTaCnPIscXD9m8xssOob6w",
-                  "1EuOOIlRFFpEBnHgUAMz3pxbAvRUf_QFd",
-                  "1UguqiGWric1CiLjuCd_kVDxoXOzWwdeQ"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1fsgy4btUBcEGcGCTDaZu-L5wqmsIR6ul"
+        "year": "2026",
+        "date": "2026/12/06",
+        "title": "雙流三花",
+        "desc": "",
+        "photos": [
+          "1bkPqKXhZtcyTaCnPIscXD9m8xssOob6w",
+          "1EuOOIlRFFpEBnHgUAMz3pxbAvRUf_QFd",
+          "1UguqiGWric1CiLjuCd_kVDxoXOzWwdeQ"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1fsgy4btUBcEGcGCTDaZu-L5wqmsIR6ul"
       },
       {
-            "year": "2026",
-            "date": "2026/12/13",
-            "title": "笠頂山",
-            "desc": "",
-            "photos": [
-                  "1BiGW9JSWirkJqDj4cb0q9lOb-bw8UomQ",
-                  "1y-UB6dwbyos4SfxN4Hl92oDMflzly22C",
-                  "1OwHBeAI8Q8TqL9E86hpEGaE8w3CVKcWV"
-            ],
-            "albumUrl": "https://drive.google.com/drive/folders/1XG5OpHHjtlYv9J9aLhu4NucJC3-hcmvC"
+        "year": "2026",
+        "date": "2026/12/13",
+        "title": "笠頂山",
+        "desc": "",
+        "photos": [
+          "1BiGW9JSWirkJqDj4cb0q9lOb-bw8UomQ",
+          "1y-UB6dwbyos4SfxN4Hl92oDMflzly22C",
+          "1OwHBeAI8Q8TqL9E86hpEGaE8w3CVKcWV"
+        ],
+        "albumUrl": "https://drive.google.com/drive/folders/1XG5OpHHjtlYv9J9aLhu4NucJC3-hcmvC"
       }
-];
+    ];
 
     const DEFAULT_SAFETY = [
       {
@@ -1155,6 +1160,9 @@
     let titleClickCount = 0;
     let titleClickTimer = null;
     let adminCodeVerified = "";
+    let currentAdminLabel = "";
+    let isSuperAdmin = false;
+    let revealedCodeRows = {};
 
     function extractDriveIdOrUrl(input) {
       const s = String(input || "").trim();
@@ -1342,10 +1350,9 @@
       renderReviews();
     }
 
-        function formatReviewDate(val) {
+    function formatReviewDate(val) {
       const s = String(val || "").trim();
       if (!s) return "";
-      // Already clean format like 2026/01/04 or 2026-01-04
       if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) return s.replace(/-/g, "/");
       const d = new Date(s);
       if (!isNaN(d.getTime())) {
@@ -1357,7 +1364,7 @@
       return s;
     }
 
-function renderReviews() {
+    function renderReviews() {
       const box = document.getElementById("reviewsContainer");
       const list = activeYear === "ALL"
         ? state.reviews
@@ -1418,7 +1425,7 @@ function renderReviews() {
       }).join("");
     }
 
-    /* 後台認證（比照 2027年 5–8月行程心動票選與許願池，無隱藏保護限制） */
+    /* 後台認證 */
     document.getElementById("mainTitle").addEventListener("click", () => {
       if (document.body.classList.contains("admin-mode")) return;
       titleClickCount++;
@@ -1457,12 +1464,19 @@ function renderReviews() {
         }
         adminCodeVerified = code;
         const matched = (result.codes || []).find(c => c.active && c.code === code);
+        currentAdminLabel = result.currentUser || (matched ? matched.label : "");
+        isSuperAdmin = (typeof result.isSuperAdmin === "boolean")
+          ? result.isSuperAdmin
+          : (currentAdminLabel === PORTAL_CONFIG.SUPER_ADMIN_NAME);
+        revealedCodeRows = {};
+
         document.getElementById("adminBannerLabel").textContent =
-          `🛡️ 幹部內容編修模式（${matched ? matched.label : "已驗證"}）`;
+          `🛡️ 幹部內容編修模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
         closeAdminAuthModal();
         document.body.classList.add("admin-mode");
         syncAdminForms();
         renderAdminLists();
+        renderAdminCodes();
         showToast("✅ 已解鎖首頁編修後台");
       } catch (err) {
         showToast("⚠️ 驗證連線失敗，請稍後再試");
@@ -1473,6 +1487,9 @@ function renderReviews() {
     }
     function exitAdminMode() {
       adminCodeVerified = "";
+      currentAdminLabel = "";
+      isSuperAdmin = false;
+      revealedCodeRows = {};
       document.body.classList.remove("admin-mode");
       showToast("已退出編修後台");
     }
@@ -1493,34 +1510,68 @@ function renderReviews() {
           box.innerHTML = `<div style="font-size:13px;color:var(--danger);">讀取失敗：${escapeHTML(result.error || "")}</div>`;
           return;
         }
+        if (result.currentUser) currentAdminLabel = result.currentUser;
+        if (typeof result.isSuperAdmin === "boolean") isSuperAdmin = result.isSuperAdmin;
+        else isSuperAdmin = (currentAdminLabel === PORTAL_CONFIG.SUPER_ADMIN_NAME);
+
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
+        if (!isSuperAdmin && currentAdminLabel) {
+          adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
+        }
         renderAdminCodes();
       } catch (err) {
         box.innerHTML = `<div style="font-size:13px;color:var(--danger);">連線失敗，請稍後再試</div>`;
       }
     }
 
+    function toggleRevealCode(rowIndex) {
+      revealedCodeRows[rowIndex] = !revealedCodeRows[rowIndex];
+      renderAdminCodes();
+    }
+
     function renderAdminCodes() {
       const box = document.getElementById("adminCodesList");
+      const addForm = document.getElementById("adminAddCodeForm");
+      const refreshOnly = document.getElementById("adminCodesRefreshOnly");
+      if (addForm) addForm.style.display = isSuperAdmin ? "block" : "none";
+      if (refreshOnly) refreshOnly.style.display = isSuperAdmin ? "none" : "block";
+
       if (!box) return;
       if (adminCodesList.length === 0) {
         box.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">目前尚無驗證碼資料</div>`;
         return;
       }
-      box.innerHTML = adminCodesList.map(c => `
-        <div class="admin-item-row" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
-          <div>
-            <strong>${escapeHTML(c.label)}</strong>
-            <span style="margin-left:6px;font-size:12px;font-weight:800;color:${c.active ? 'var(--primary-mid)' : 'var(--danger)'};">${c.active ? '啟用中' : '已停用'}</span>
-            <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">驗證碼：<code>${escapeHTML(c.code)}</code></div>
+
+      box.innerHTML = adminCodesList.map(c => {
+        const isRevealed = !!revealedCodeRows[c.rowIndex];
+        const maskedText = "•".repeat(Math.max(6, String(c.code || "").length));
+        const displayCode = (isSuperAdmin || isRevealed) ? escapeHTML(c.code) : maskedText;
+
+        const eyeBtn = !isSuperAdmin
+          ? `<button class="btn btn-outline btn-sm" onclick="toggleRevealCode(${c.rowIndex})">${isRevealed ? '🙈 隱藏' : '👁️ 顯示'}</button>`
+          : "";
+        const superBtns = isSuperAdmin
+          ? `<button class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
+             <button class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>`
+          : "";
+
+        return `
+          <div class="admin-item-row" style="border-left:4px solid ${c.active ? 'var(--primary)' : '#94A3B8'};">
+            <div>
+              <strong>${escapeHTML(c.label)}</strong>
+              <span style="margin-left:6px;font-size:12px;font-weight:800;color:${c.active ? 'var(--primary-mid)' : 'var(--danger)'};">${c.active ? '啟用中' : '已停用'}</span>
+              <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">
+                驗證碼：<code>${displayCode}</code>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${eyeBtn}
+              <button class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>
+              ${superBtns}
+            </div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>
-            <button class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function addAdminCode() {
@@ -1600,7 +1651,7 @@ function renderReviews() {
       }
     }
 
-    /* 後台編修操作（本機即時更新＋同步 Google 試算表） */
+    /* 後台編修操作 */
     function syncAdminForms() {
       document.getElementById("aboutP1").value = state.about.p1 || "";
       document.getElementById("aboutP2").value = state.about.p2 || "";
