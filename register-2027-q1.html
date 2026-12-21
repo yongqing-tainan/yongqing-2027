@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer">
   <title>台南市永青山岳協會｜116年1-4月行程報名與狀態看板</title>
   <style>
     :root {
@@ -1619,7 +1620,7 @@
 
             <div class="guide-bar">
               <span>🧭 嚮導：<strong>${escapeHTML(trip.guideName)}</strong></span>
-              <a class="phone-pill" href="tel:${trip.guidePhone.replace(/-/g, "")}">📞 ${escapeHTML(trip.guidePhone)}</a>
+              <a class="phone-pill" href="tel:${escapeHTML(String(trip.guidePhone || '').replace(/[^0-9+]/g, ''))}">📞 ${escapeHTML(trip.guidePhone)}</a>
             </div>
 
             <div class="toc-btn-row member-only">
@@ -1758,7 +1759,7 @@
             <div class="info-td">
               ${escapeHTML(trip.guideName)}
               <div style="margin-top:4px;">
-                <a class="phone-pill" href="tel:${trip.guidePhone.replace(/-/g, "")}">📞 ${escapeHTML(trip.guidePhone)}</a>
+                <a class="phone-pill" href="tel:${escapeHTML(String(trip.guidePhone || '').replace(/[^0-9+]/g, ''))}">📞 ${escapeHTML(trip.guidePhone)}</a>
               </div>
             </div>
           </div>
@@ -2013,8 +2014,9 @@
 
         const lineItemsHtml = chosenTrips.map(t => {
           const isWait = getEffectiveStatusKey(t) === "waitlist";
-          const lineBtn = t.lineGroupUrl
-            ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(t.lineGroupUrl)}">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
+          const safeLineUrl = sanitizeHttpUrl(t.lineGroupUrl);
+          const lineBtn = safeLineUrl
+            ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(safeLineUrl)}" target="_blank" rel="noopener noreferrer">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
             : `<div style="margin-top:6px;font-size:13px;color:var(--text-sub);">📌 該行程 LINE 臨時小群連結尚未開放，建群後將於大群通知。</div>`;
           return `
             <div class="line-group-item">
@@ -2404,6 +2406,14 @@
       el.style.display = "block";
       clearTimeout(el._timer);
       el._timer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    
+    function sanitizeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
     }
 
     function escapeHTML(str) {
