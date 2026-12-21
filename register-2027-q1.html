@@ -614,6 +614,45 @@
       display: none; max-width: 90%; text-align: center;
     }
 
+
+    .my-status-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .my-st-ok { background: #E8F5E9; color: #166534; border: 1px solid #86EFAC; }
+    .my-st-wait { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .my-st-cancel { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+
+
+    .toc-card.already-enrolled {
+      opacity: 0.62;
+      background: #F3F5F4;
+      border-color: #CBD5CF;
+    }
+    .my-st-locked {
+      background: #E2E8F0;
+      color: #334155;
+      border: 1px solid #94A3B8;
+    }
+
+    .my-check-bar {
+      background: #F4FAF7;
+      border: 1.5px solid #B7CCC1;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .my-check-bar strong { color: var(--primary); }
+
     footer {
       text-align: center;
       font-size: 13px;
@@ -646,6 +685,7 @@
       </p>
       <div class="receipt-card" id="receiptDetailBox"></div>
       <div style="display:grid;gap:10px;">
+        <a class="btn btn-primary" href="https://yongqing-tainan.github.io/yongqing-2027/registration-history.html">🔍 查看我的報名紀錄</a>
         <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回入口網站</a>
         <button class="btn btn-outline" style="width:100%;" onclick="returnToEditForm()">
           ✏️ 若需加報其他行程或修改資料，點此返回
@@ -710,6 +750,14 @@
             <input type="text" id="searchInput" placeholder="搜尋山名、嚮導或月份（如：郡大山）" oninput="renderTocList()" />
           </div>
         </section>
+
+        <div class="my-check-bar member-only" id="myStatusBar">
+          <div id="myStatusBarText">💡 輸入姓名與手機／Email，可即時核對您已報名的行程（防重複報名）。</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkMyHistoryStatus(false)">🔍 核對我已報名的行程</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearMyStatus" style="display:none;" onclick="clearMyHistoryStatus()">清除</button>
+          </div>
+        </div>
 
         <div id="tocListContainer"></div>
       </div>
@@ -1251,6 +1299,8 @@
     let adminCodesList = [];
     let isSubmitting = false;
     let isReceiptShowing = false;
+    let myTripStatusMap = {}; // { R01: { status: '正取登記'|'候補登記'|'已取消', hasCanceledHistory: bool, registerTime: '' } }
+    let myStatusCheckedName = "";
 
     function isTripFullToWaitlist(trip) {
       const max = Number(trip.maxSeats) || 0;
@@ -1287,6 +1337,9 @@
       updateSelectedCounter();
       setupFooterScrollObserver();
       syncRemoteStatus();
+      if (document.getElementById("regName").value.trim() && (document.getElementById("regPhone").value.trim() || document.getElementById("regEmail").value.trim())) {
+        checkMyHistoryStatus(true);
+      }
     });
 
     function syncRemoteStatus() {
@@ -1415,7 +1468,7 @@
 
     function goToL2Profile() {
       saveSelectedTrips();
-      window.open(CONFIG.L2_1_PROFILE_URL, "_blank", "noopener");
+      window.location.href = CONFIG.L2_1_PROFILE_URL;
       showToast("↗ 已開啟【山友基本資料新增與維護】，填寫完成後請回來點「✅ 已填過」送出！");
     }
 
@@ -1480,20 +1533,33 @@
       container.innerHTML = filtered.map(trip => {
         const stKey = getEffectiveStatusKey(trip);
         const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
-        const isClosed = st.lockSelect;
+        const myRec = myTripStatusMap[trip.id];
+        const isAlreadyEnrolled = !!(myRec && !myRec.status.includes("取消"));
+        const isClosed = st.lockSelect || isAlreadyEnrolled;
         const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
         let regBtnText = "🤍 勾選報名";
-        if (isClosed) regBtnText = getClosedBtnText(stKey);
+        if (isAlreadyEnrolled) regBtnText = myRec.status.includes("候補") ? "🔒 您已候補（不可重報）" : "🔒 您已報名（不可重報）";
+        else if (st.lockSelect) regBtnText = getClosedBtnText(stKey);
         else if (stKey === "waitlist") regBtnText = isSelected ? "🟡 已選候補" : "🟡 登記候補";
         else if (isSelected) regBtnText = "✅ 已選報名";
 
         const quotaBadge = trip.maxSeats > 0
           ? `<span class="quota-chip">👥 正取 ${Number(trip.maxSeats)} 人</span>`
           : "";
+        let myBadge = "";
+        if (myRec) {
+          if (myRec.status.includes("取消")) {
+            myBadge = `<span class="my-status-badge my-st-cancel">↩️ 曾取消・可重報</span>`;
+          } else if (myRec.status.includes("候補")) {
+            myBadge = `<span class="my-status-badge my-st-locked">🔒 您已候補</span>`;
+          } else {
+            myBadge = `<span class="my-status-badge my-st-locked">🔒 您已報名</span>`;
+          }
+        }
 
         return `
-          <article class="toc-card ${isSelected ? "selected-trip" : ""} ${isClosed ? "closed-trip" : ""}">
+          <article class="toc-card ${isSelected ? "selected-trip" : ""} ${st.lockSelect ? "closed-trip" : ""} ${isAlreadyEnrolled ? "already-enrolled" : ""}">
             <div class="toc-top-bar">
               <span class="date-pill-dark">${trip.dateFull}</span>
               <span class="trip-code-tag">${trip.id}</span>
@@ -1503,6 +1569,7 @@
               <h2 class="toc-title">${trip.title}</h2>
               <span class="cat-tag-subtle">${trip.tagLabel}</span>
               ${quotaBadge}
+              ${myBadge}
             </div>
             <p class="toc-tagline">${escapeHTML(trip.tagline)}</p>
 
@@ -1589,14 +1656,17 @@
       const trip = TRIPS_DATA[currentDetailIndex];
       const stKey = getEffectiveStatusKey(trip);
       const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
-      const isClosed = st.lockSelect;
+      const myRec = myTripStatusMap[trip.id];
+      const isAlreadyEnrolled = !!(myRec && !myRec.status.includes("取消"));
+      const isClosed = st.lockSelect || isAlreadyEnrolled;
       const isSelected = !isClosed && selectedTripIds.includes(trip.id);
 
       document.getElementById("prevTripBtn").disabled = currentDetailIndex === 0;
       document.getElementById("nextTripBtn").disabled = currentDetailIndex === TRIPS_DATA.length - 1;
 
       let regBtnText = "🤍 點此勾選報名此行程";
-      if (isClosed) regBtnText = st.label;
+      if (isAlreadyEnrolled) regBtnText = myRec.status.includes("候補") ? "🔒 您已候補（無法重複報名）" : "🔒 您已報名（無法重複報名）";
+      else if (st.lockSelect) regBtnText = st.label;
       else if (stKey === "waitlist") regBtnText = isSelected ? "🟡 已勾選候補（點擊取消）" : "🟡 正取已滿・登記候補";
       else if (isSelected) regBtnText = "✅ 已加入報名清單（點擊取消）";
 
@@ -1695,12 +1765,21 @@
 
     function toggleSelectTrip(tripId) {
       const trip = TRIPS_DATA.find(t => t.id === tripId);
-      if (!trip || STATUS_MAP[getEffectiveStatusKey(trip)]?.lockSelect) return;
+      const myRecCheck = myTripStatusMap[tripId];
+      if (!trip || STATUS_MAP[getEffectiveStatusKey(trip)]?.lockSelect || (myRecCheck && !myRecCheck.status.includes("取消"))) {
+        if (myRecCheck && !myRecCheck.status.includes("取消")) showToast("🔒 您已報名或候補此行程，無法重複勾選！");
+        return;
+      }
       const idx = selectedTripIds.indexOf(tripId);
       if (idx > -1) {
         selectedTripIds.splice(idx, 1);
         showToast(`已從報名清單移除「${trip.title}」`);
       } else {
+        const myRec = myTripStatusMap[tripId];
+        if (myRec && !myRec.status.includes("取消")) {
+          const ok = confirm(`⚠️ 系統顯示「${myStatusCheckedName}」已登記過【${trip.title}】（${myRec.status}）。\n\n確定還要再次勾選報名嗎？（若為幫親友代報請按「確定」）`);
+          if (!ok) return;
+        }
         selectedTripIds.push(tripId);
         const effKey = getEffectiveStatusKey(trip);
         showToast(effKey === "waitlist"
@@ -1711,6 +1790,106 @@
       updateSelectedCounter();
       if (document.getElementById("detailView").style.display === "block") renderDetailPage();
       else renderTocList();
+    }
+
+
+    function extractTripKeyFromRecord(r) {
+      const m = (String(r.tripDate || "") + " " + String(r.tripTitle || "")).match(/\b(R\d+)\b/i);
+      return m ? m[1].toUpperCase() : "";
+    }
+
+    function buildMyTripStatusMap(records) {
+      const grouped = {};
+      (records || []).forEach((r, idx) => {
+        const key = extractTripKeyFromRecord(r);
+        if (!key) return;
+        if (!grouped[key]) grouped[key] = [];
+        const tsReg = new Date(String(r.registerTime || "").replace(/-/g, "/")).getTime() || 0;
+        const tsCan = r.cancelTime ? (new Date(String(r.cancelTime).replace(/-/g, "/")).getTime() || 0) : 0;
+        grouped[key].push({
+          status: String(r.status || "已報名"),
+          registerTime: r.registerTime || "",
+          cancelTime: r.cancelTime || "",
+          ts: Math.max(tsReg, tsCan),
+          seq: idx
+        });
+      });
+
+      const map = {};
+      Object.keys(grouped).forEach(k => {
+        const arr = grouped[k].sort((a, b) => (a.ts - b.ts) || (a.seq - b.seq));
+        const latest = arr[arr.length - 1];
+        const hasCanceled = arr.some(e => e.status.includes("取消") || !!e.cancelTime);
+        map[k] = {
+          status: latest.status,
+          hasCanceledHistory: hasCanceled,
+          registerTime: latest.registerTime
+        };
+      });
+      return map;
+    }
+
+    async function checkMyHistoryStatus(silent) {
+      const nameEl = document.getElementById("regName");
+      const phoneEl = document.getElementById("regPhone");
+      const emailEl = document.getElementById("regEmail");
+      let name = (nameEl && nameEl.value.trim()) || "";
+      let contact = (phoneEl && phoneEl.value.trim()) || (emailEl && emailEl.value.trim()) || "";
+
+      if (!name || !contact) {
+        if (silent) return;
+        const inputName = prompt("請輸入報名時的【姓名】：", name);
+        if (!inputName || !inputName.trim()) return;
+        const inputContact = prompt("請輸入報名時的【行動電話 或 Email】：", contact);
+        if (!inputContact || !inputContact.trim()) return;
+        name = inputName.trim();
+        contact = inputContact.trim();
+      }
+
+      const barText = document.getElementById("myStatusBarText");
+      if (barText && !silent) barText.textContent = "⏳ 正在核對您的既有報名狀態...";
+
+      try {
+        const res = await fetch(CONFIG.STATUS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "queryHistory", name, contact })
+        });
+        const result = await res.json();
+        if (!result.ok) {
+          myTripStatusMap = {};
+          myStatusCheckedName = "";
+          if (barText) barText.textContent = "ℹ️ 查無既有報名紀錄，您可以直接勾選報名。";
+          document.getElementById("btnClearMyStatus").style.display = "none";
+          renderTocList();
+          return;
+        }
+        myTripStatusMap = buildMyTripStatusMap(result.records || []);
+        myStatusCheckedName = result.name || name;
+        selectedTripIds = selectedTripIds.filter(id => {
+          const rec = myTripStatusMap[id];
+          return !(rec && !rec.status.includes("取消"));
+        });
+        saveSelectedTrips();
+        updateSelectedCounter();
+        const activeCount = Object.values(myTripStatusMap).filter(v => !v.status.includes("取消")).length;
+        if (barText) barText.innerHTML = `✅ 已核對 <strong>${escapeHTML(myStatusCheckedName)}</strong>：目前有 <strong>${activeCount}</strong> 趟有效報名（已標示於各卡片）。`;
+        document.getElementById("btnClearMyStatus").style.display = "inline-flex";
+        renderTocList();
+        if (document.getElementById("detailView").style.display === "block") renderDetailPage();
+        if (!silent) showToast(`✅ 已核對完成，共 ${activeCount} 趟有效報名`);
+      } catch (e) {
+        if (barText && !silent) barText.textContent = "⚠️ 無法連線核對紀錄，請稍後再試。";
+      }
+    }
+
+    function clearMyHistoryStatus() {
+      myTripStatusMap = {};
+      myStatusCheckedName = "";
+      document.getElementById("myStatusBarText").textContent = "💡 輸入姓名與手機／Email，可即時核對您已報名的行程（防重複報名）。";
+      document.getElementById("btnClearMyStatus").style.display = "none";
+      renderTocList();
+      if (document.getElementById("detailView").style.display === "block") renderDetailPage();
     }
 
     function updateSelectedCounter() {
@@ -1782,7 +1961,7 @@
         const lineItemsHtml = chosenTrips.map(t => {
           const isWait = getEffectiveStatusKey(t) === "waitlist";
           const lineBtn = t.lineGroupUrl
-            ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(t.lineGroupUrl)}" target="_blank" rel="noopener">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
+            ? `<a class="btn btn-line btn-sm" style="width:100%;margin-top:8px;" href="${escapeHTML(t.lineGroupUrl)}">💬 點此加入【${escapeHTML(t.title)}】LINE 臨時小群</a>`
             : `<div style="margin-top:6px;font-size:13px;color:var(--text-sub);">📌 該行程 LINE 臨時小群連結尚未開放，建群後將於大群通知。</div>`;
           return `
             <div class="line-group-item">
