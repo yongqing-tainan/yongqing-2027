@@ -1,0 +1,642 @@
+const REWARDS_API_URL = "https://script.google.com/macros/s/AKfycbzWSl9huABTDV3vk7dZxNdmqYBdo18E64OwAnQn07xB2TKdZdw4NutkFQMIvDcSHeB-/exec";
+const AUTH_API_URL = "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec";
+
+let titleClickCount = 0;
+let titleClickTimer = null;
+let adminCodeVerified = "";
+let adminLeaderboardCache = [];
+let editingRowIndex = null;
+let bulkParsedRecords = [];
+const expandedKeys = new Set();
+
+function closeAdminModal() {
+  document.getElementById("adminModal").style.display = "none";
+}
+
+async function queryMemberRewards() {
+  const name = document.getElementById("qName").value.trim();
+  const year = document.getElementById("qYear").value;
+
+  if (!name) {
+    showToast("⚠️ 請先輸入山友大名！");
+    document.getElementById("qName").focus();
+    return;
+  }
+
+  const btn = document.getElementById("queryBtn");
+  const container = document.getElementById("resultContainer");
+  btn.disabled = true;
+  btn.textContent = "⏳ 查詢中...";
+
+  try {
+    const res = await fetch(REWARDS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "queryMember", name: name, year: year })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      container.innerHTML = "";
+      showToast("❌ " + (result.error || "查無資料"));
+      return;
+    }
+
+    const list = result.results || [];
+    const hasDup = list.length > 1;
+    const yearLabel = result.year === "ALL" ? "全部年度" : `${result.year} 年`;
+
+    let html = "";
+    if (hasDup) {
+      html += `<div class="dup-notice">ℹ️ 系統查到 ${list.length} 位同名山友，已於名字後方括弧註記手機後 4 碼供辨識。</div>`;
+    }
+
+    html += list.map(person => {
+      const r = person.reward;
+      const displayName = (hasDup || person.phoneLast4)
+        ? `${escapeHTML(person.name)}${person.phoneLast4 ? `（${escapeHTML(person.phoneLast4)}）` : (hasDup ? "（未註記後4碼）" : "")}`
+        : escapeHTML(person.name);
+      const pct = Math.min(100, Math.round((person.totalCount / 30) * 100));
+      const nextText = r.nextTarget
+        ? `距離 ${r.nextTarget} 次還差 ${r.diff} 次`
+        : `🎉 已達最高獎勵級距！`;
+
+      const recordsHtml = person.records.map(rec => `
+        <div class="record-item">
+          <div>
+            <div class="record-trip">${escapeHTML(rec.tripName)}</div>
+            <div class="record-date">${escapeHTML(rec.date)}${rec.note ? " ｜ " + escapeHTML(rec.note) : ""}</div>
+          </div>
+          <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
+        </div>
+      `).join("");
+
+      return `
+        <section class="surface-card">
+          <h2 class="section-title">📊 ${displayName}｜${yearLabel}</h2>
+          <div class="summary-grid">
+            <div class="stat-card">
+              <div class="stat-label">累計次數</div>
+              <div class="stat-value">${person.totalCount} 次</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">目前達標獎金</div>
+              <div class="stat-value accent">$${r.amount.toLocaleString()}</div>
+            </div>
+          </div>
+          <div style="margin:12px 0 16px;">
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--primary);">
+              <span>目前狀態：${escapeHTML(r.tier)}</span>
+              <span>${nextText}</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+          <h3 style="margin:14px 0 8px;font-size:16px;color:var(--primary);">📝 行程明細</h3>
+          ${recordsHtml}
+        </section>
+      `;
+    }).join("");
+
+    container.innerHTML = html;
+    container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (err) {
+    showToast("⚠️ 連線失敗，請確認 API 網址是否已設定並正確部署");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔍 立即查詢";
+  }
+}
+
+async function confirmAdminCode() {
+  const code = document.getElementById("adminCodeInput").value.trim();
+  if (!code) {
+    showToast("⚠️ 請輸入幹部驗證碼！");
+    return;
+  }
+  const btn = document.getElementById("adminVerifyBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ 驗證中...";
+
+  try {
+    // 四段式驗證：幹部當下輸入 → HTTPS POST 傳碼 → GAS 查表比對 → 回傳權限結果
+    const authRes = await fetch(AUTH_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "adminListCodes", adminCode: code })
+    });
+    const authResult = await authRes.json();
+    if (!authResult.ok) {
+      showToast("❌ " + (authResult.error || "幹部驗證碼錯誤或已停用"));
+      return;
+    }
+
+    adminCodeVerified = code;
+    closeAdminModal();
+    document.getElementById("queryScreen").style.display = "none";
+    document.getElementById("resultContainer").innerHTML = "";
+    document.getElementById("adminScreen").style.display = "block";
+    document.getElementById("lbSearch").value = "";
+    resetBulkImportUI();
+    await loadAdminLeaderboard();
+    showToast("✅ 驗證通過，已解鎖幹部後台");
+  } catch (err) {
+    showToast("⚠️ 驗證連線失敗，請確認後端已部署");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "驗證解鎖";
+  }
+}
+
+function exitAdminMode() {
+  adminCodeVerified = "";
+  adminLeaderboardCache = [];
+  cancelEditRecord();
+  resetBulkImportUI();
+  document.getElementById("adminScreen").style.display = "none";
+  document.getElementById("queryScreen").style.display = "block";
+}
+
+function resetBulkImportUI() {
+  bulkParsedRecords = [];
+  document.getElementById("bulkFileInput").value = "";
+  document.getElementById("bulkPasteArea").value = "";
+  document.getElementById("bulkPreviewSummary").style.display = "none";
+  document.getElementById("bulkPreviewTableWrap").style.display = "none";
+  document.getElementById("bulkImportBtn").disabled = true;
+}
+
+function csvCell(val) {
+  const s = String(val || "").replace(/"/g, '""');
+  return `"${s}"`;
+}
+
+function downloadBulkTemplateCSV() {
+  const headers = ["姓名", "手機後4碼", "行程日期", "行程名稱", "行程類型", "備註"];
+  const sample = ["王大明", "5678", "2026-03-14", "北大武山", "多日", "嚮導"];
+  const lines = [headers.map(csvCell).join(","), sample.map(csvCell).join(",")];
+  const bom = "\uFEFF";
+  const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "永青_爬山次數大量匯入範本.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("📄 已下載大量匯入範本 CSV！");
+}
+
+function handleBulkFileUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById("bulkPasteArea").value = String(e.target.result || "");
+    parseBulkRecordsPreview();
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+function splitDelimitedLine(line, delimiter) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function parseBulkRecordsPreview() {
+  const raw = document.getElementById("bulkPasteArea").value.replace(/^\uFEFF/, "").trim();
+  if (!raw) {
+    showToast("⚠️ 請先選擇 CSV 檔案或貼上資料！");
+    return;
+  }
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const delimiter = lines[0].includes("\t") ? "\t" : ",";
+  const firstCols = splitDelimitedLine(lines[0], delimiter);
+  const isHeader = firstCols.some(c => c.includes("姓名") || c.includes("行程名稱"));
+  const dataLines = isHeader ? lines.slice(1) : lines;
+
+  const defaultDate = document.getElementById("adDate").value || new Date().toISOString().slice(0, 10);
+  bulkParsedRecords = [];
+  let validCount = 0;
+  let invalidCount = 0;
+
+  dataLines.forEach(line => {
+    const cols = splitDelimitedLine(line, delimiter);
+    const name = String(cols[0] || "").trim();
+    const phoneLast4 = String(cols[1] || "").replace(/\D/g, "").slice(-4);
+    const rawDate = String(cols[2] || "").trim().replace(/\//g, "-");
+    const tripDate = /^\d{4}-\d{1,2}-\d{1,2}$/.test(rawDate) ? rawDate : defaultDate;
+    const tripName = String(cols[3] || "").trim();
+    const rawType = String(cols[4] || "單日").trim();
+    const tripType = rawType.includes("多") || rawType === "2" ? "多日" : "單日";
+    const note = String(cols[5] || "").trim();
+
+    const isValid = Boolean(name && tripName);
+    if (isValid) validCount++;
+    else invalidCount++;
+
+    bulkParsedRecords.push({
+      name, phoneLast4, tripDate, tripName, tripType, note,
+      points: tripType === "多日" ? 2 : 1,
+      isValid
+    });
+  });
+
+  const summaryEl = document.getElementById("bulkPreviewSummary");
+  const wrapEl = document.getElementById("bulkPreviewTableWrap");
+  summaryEl.style.display = "block";
+  summaryEl.textContent = `共解析 ${bulkParsedRecords.length} 筆｜可匯入 ${validCount} 筆｜缺漏欄位 ${invalidCount} 筆`;
+
+  const headers = ["狀態", "姓名", "後4碼", "日期", "行程名稱", "類型", "備註"];
+  const thead = `<tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
+  const tbody = bulkParsedRecords.map(r => `
+    <tr>
+      <td><span class="pts-badge ${r.isValid ? (r.points >= 2 ? "pts-2" : "pts-1") : "pts-err"}">${r.isValid ? `+${r.points} 次` : "缺姓名/行程"}</span></td>
+      <td><strong>${escapeHTML(r.name)}</strong></td>
+      <td>${escapeHTML(r.phoneLast4)}</td>
+      <td>${escapeHTML(r.tripDate)}</td>
+      <td>${escapeHTML(r.tripName)}</td>
+      <td>${escapeHTML(r.tripType)}</td>
+      <td>${escapeHTML(r.note)}</td>
+    </tr>
+  `).join("");
+
+  wrapEl.innerHTML = `<table class="preview-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+  wrapEl.style.display = "block";
+  document.getElementById("bulkImportBtn").disabled = validCount === 0;
+  showToast(`已解析 ${bulkParsedRecords.length} 筆紀錄，請確認預覽！`);
+}
+
+function sanitizeCsvFormulaCell(val) {
+  const s = String(val || "").trim();
+  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+}
+
+async function confirmBulkRecordsImport() {
+  const validRecords = bulkParsedRecords
+    .filter(r => r.isValid)
+    .map(({ isValid, points, ...rest }) => ({
+      ...rest,
+      name: sanitizeCsvFormulaCell(rest.name),
+      tripName: sanitizeCsvFormulaCell(rest.tripName),
+      note: sanitizeCsvFormulaCell(rest.note)
+    }));
+
+  if (!validRecords.length) {
+    showToast("⚠️ 沒有可匯入的有效紀錄！");
+    return;
+  }
+
+  const btn = document.getElementById("bulkImportBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ 匯入中...";
+
+  try {
+    const res = await fetch(REWARDS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "adminBulkImportRecords",
+        adminCode: adminCodeVerified,
+        records: validRecords
+      })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      showToast("❌ " + (result.error || "大量匯入失敗"));
+      btn.disabled = false;
+      btn.textContent = "🚀 確認大量匯入";
+      return;
+    }
+    showToast(`✅ 已成功匯入 ${result.imported || validRecords.length} 筆登山紀錄！`);
+    resetBulkImportUI();
+    await loadAdminLeaderboard();
+  } catch (err) {
+    showToast("⚠️ 連線失敗，請確認 GAS 後端已部署 adminBulkImportRecords");
+    btn.disabled = false;
+    btn.textContent = "🚀 確認大量匯入";
+  }
+}
+
+function startEditRecord(rowIndex) {
+  let targetRec = null;
+  let targetPerson = null;
+  for (const person of adminLeaderboardCache) {
+    const found = (person.records || []).find(r => Number(r.rowIndex) === Number(rowIndex));
+    if (found) {
+      targetRec = found;
+      targetPerson = person;
+      break;
+    }
+  }
+  if (!targetRec || !targetPerson) {
+    showToast("⚠️ 找不到該筆紀錄");
+    return;
+  }
+
+  editingRowIndex = Number(rowIndex);
+  document.getElementById("adName").value = targetPerson.name || "";
+  document.getElementById("adLast4").value = targetPerson.phoneLast4 || "";
+  document.getElementById("adDate").value = targetRec.date || "";
+  document.getElementById("adType").value = targetRec.type === "多日" ? "多日" : "單日";
+  document.getElementById("adTrip").value = targetRec.tripName || "";
+  document.getElementById("adNote").value = targetRec.note || "";
+
+  document.getElementById("adFormTitle").textContent = "✏️ 修改登山紀錄";
+  document.getElementById("editingText").textContent = `正在修改：${targetPerson.name} - ${targetRec.tripName}`;
+  document.getElementById("editingBanner").style.display = "flex";
+  document.getElementById("adSubmitBtn").textContent = "💾 儲存修改";
+  document.getElementById("adSubmitBtn").className = "btn btn-accent";
+  document.getElementById("adminScreen").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function cancelEditRecord() {
+  editingRowIndex = null;
+  document.getElementById("adName").value = "";
+  document.getElementById("adLast4").value = "";
+  document.getElementById("adTrip").value = "";
+  document.getElementById("adNote").value = "";
+  document.getElementById("adType").value = "單日";
+  document.getElementById("adDate").value = new Date().toISOString().slice(0, 10);
+
+  document.getElementById("adFormTitle").textContent = "➕ 新增一筆登山紀錄";
+  document.getElementById("editingBanner").style.display = "none";
+  document.getElementById("adSubmitBtn").textContent = "💾 寫入登山紀錄";
+  document.getElementById("adSubmitBtn").className = "btn btn-primary";
+}
+
+async function adminSaveRecord() {
+  const name = document.getElementById("adName").value.trim();
+  const phoneLast4 = document.getElementById("adLast4").value.replace(/\D/g, "").slice(-4);
+  const tripDate = document.getElementById("adDate").value.trim();
+  const tripName = document.getElementById("adTrip").value.trim();
+  const tripType = document.getElementById("adType").value;
+  const note = document.getElementById("adNote").value.trim();
+
+  if (!name || !tripName) {
+    showToast("⚠️ 請填寫山友大名與行程名稱！");
+    return;
+  }
+  if (phoneLast4 && phoneLast4.length !== 4) {
+    showToast("⚠️ 手機後 4 碼若要填寫，請輸入完整 4 碼（或直接留白）！");
+    return;
+  }
+
+  const isEdit = editingRowIndex !== null;
+  const btn = document.getElementById("adSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = isEdit ? "⏳ 儲存修改中..." : "⏳ 寫入中...";
+
+  try {
+    const res = await fetch(REWARDS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: isEdit ? "adminUpdateRecord" : "adminAddRecord",
+        rowIndex: editingRowIndex,
+        adminCode: adminCodeVerified,
+        name: name,
+        phoneLast4: phoneLast4,
+        tripDate: tripDate,
+        tripName: tripName,
+        tripType: tripType,
+        note: note
+      })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      showToast("❌ " + (result.error || "操作失敗"));
+      return;
+    }
+    showToast(isEdit ? "✅ 修改已儲存！" : `✅ 已成功新增（+${result.points} 次）`);
+    cancelEditRecord();
+    await loadAdminLeaderboard();
+  } catch (err) {
+    showToast("⚠️ 連線失敗，請稍後再試");
+  } finally {
+    btn.disabled = false;
+    if (editingRowIndex === null) {
+      btn.textContent = "💾 寫入登山紀錄";
+    }
+  }
+}
+
+async function adminDeleteRecord(rowIndex, labelText) {
+  if (!confirm(`確定要刪除「${labelText}」這筆紀錄嗎？\n刪除後將直接從試算表移除。`)) return;
+
+  try {
+    const res = await fetch(REWARDS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "adminDeleteRecord",
+        adminCode: adminCodeVerified,
+        rowIndex: Number(rowIndex)
+      })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      showToast("❌ " + (result.error || "刪除失敗"));
+      return;
+    }
+    if (editingRowIndex === Number(rowIndex)) cancelEditRecord();
+    showToast("🗑️ 已刪除該筆紀錄");
+    await loadAdminLeaderboard();
+  } catch (err) {
+    showToast("⚠️ 連線失敗，請稍後再試");
+  }
+}
+
+async function loadAdminLeaderboard() {
+  const box = document.getElementById("lbContainer");
+  box.textContent = "載入中...";
+  try {
+    const res = await fetch(REWARDS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "adminLeaderboard",
+        adminCode: adminCodeVerified,
+        year: document.getElementById("lbYear").value
+      })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      box.textContent = "無法載入：" + (result.error || "");
+      return;
+    }
+    adminLeaderboardCache = result.leaderboard || [];
+    renderLeaderboard();
+  } catch (err) {
+    box.textContent = "連線失敗";
+  }
+}
+
+function toggleLbDetails(key) {
+  if (expandedKeys.has(key)) expandedKeys.delete(key);
+  else expandedKeys.add(key);
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const box = document.getElementById("lbContainer");
+  const q = (document.getElementById("lbSearch").value || "").trim().toUpperCase();
+  const filtered = adminLeaderboardCache.filter(item => {
+    if (!q) return true;
+    return String(item.name || "").toUpperCase().includes(q) ||
+           String(item.phoneLast4 || "").includes(q);
+  });
+
+  if (!filtered.length) {
+    box.innerHTML = `<div style="text-align:center;padding:12px;">查無符合條件的紀錄</div>`;
+    return;
+  }
+
+  box.innerHTML = filtered.map((item, idx) => {
+    const key = `${item.name}__${item.phoneLast4}`;
+    const isOpen = expandedKeys.has(key);
+    const nameLabel = item.phoneLast4
+      ? `${escapeHTML(item.name)}（${escapeHTML(item.phoneLast4)}）`
+      : escapeHTML(item.name);
+
+    const recordsHtml = (item.records || []).map(rec => {
+      const safeRowIdx = Number(rec.rowIndex) || 0;
+      const delLabel = `${item.name || ""} - ${rec.tripName || ""}`;
+      return `
+      <div class="record-item" style="margin-bottom:6px;padding:10px;">
+        <div>
+          <div class="record-trip" style="font-size:14.5px;">${escapeHTML(rec.tripName)}</div>
+          <div class="record-date">${escapeHTML(rec.date)}${rec.note ? " ｜ " + escapeHTML(rec.note) : ""}</div>
+        </div>
+        <div class="admin-rec-actions">
+          <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
+          <button type="button" class="btn btn-outline btn-xs" data-lb-action="edit" data-row="${safeRowIdx}">✏️ 修改</button>
+          <button type="button" class="btn btn-danger btn-xs" data-lb-action="delete" data-row="${safeRowIdx}" data-label="${escapeHTML(delLabel)}">🗑️</button>
+        </div>
+      </div>
+    `;
+    }).join("");
+
+    return `
+      <div class="lb-card">
+        <div class="lb-header" data-lb-toggle="${escapeHTML(key)}">
+          <div>
+            <strong>#${idx + 1} ${nameLabel}</strong>
+            <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟) ${isOpen ? "▲" : "▼"}</span>
+          </div>
+          <div>
+            <strong style="color:var(--primary);">${item.totalCount} 次</strong> ｜
+            <strong style="color:var(--accent);">$${item.reward.amount.toLocaleString()}</strong>
+          </div>
+        </div>
+        <div class="lb-details ${isOpen ? "open" : ""}">
+          ${recordsHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => { el.style.display = "none"; }, 3000);
+}
+
+function sanitizeHttpUrl(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) return s;
+  return "";
+}
+
+function escapeHTML(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const adDate = document.getElementById("adDate");
+  if (adDate) adDate.value = new Date().toISOString().slice(0, 10);
+
+  const mainTitle = document.getElementById("mainTitle");
+  if (mainTitle) {
+    mainTitle.addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1800);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        document.getElementById("adminCodeInput").value = "";
+        document.getElementById("adminModal").style.display = "flex";
+        setTimeout(() => document.getElementById("adminCodeInput").focus(), 100);
+      }
+    });
+  }
+
+  document.getElementById("qName")?.addEventListener("keydown", e => {
+    if (e.key === "Enter") queryMemberRewards();
+  });
+  document.getElementById("queryBtn")?.addEventListener("click", queryMemberRewards);
+  document.getElementById("cancelEditBtn")?.addEventListener("click", cancelEditRecord);
+  document.getElementById("adLast4")?.addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  });
+  document.getElementById("adSubmitBtn")?.addEventListener("click", adminSaveRecord);
+  document.getElementById("downloadTemplateBtn")?.addEventListener("click", downloadBulkTemplateCSV);
+  document.getElementById("bulkFileInput")?.addEventListener("change", handleBulkFileUpload);
+  document.getElementById("parseBulkBtn")?.addEventListener("click", parseBulkRecordsPreview);
+  document.getElementById("bulkImportBtn")?.addEventListener("click", confirmBulkRecordsImport);
+  document.getElementById("lbYear")?.addEventListener("change", loadAdminLeaderboard);
+  document.getElementById("lbSearch")?.addEventListener("input", renderLeaderboard);
+  document.getElementById("exitAdminBtn")?.addEventListener("click", exitAdminMode);
+  document.getElementById("adminCodeInput")?.addEventListener("keydown", e => {
+    if (e.key === "Enter") confirmAdminCode();
+  });
+  document.getElementById("closeAdminModalBtn")?.addEventListener("click", closeAdminModal);
+  document.getElementById("adminVerifyBtn")?.addEventListener("click", confirmAdminCode);
+
+  document.getElementById("lbContainer")?.addEventListener("click", e => {
+    const actionBtn = e.target.closest("[data-lb-action]");
+    if (actionBtn) {
+      e.stopPropagation();
+      const act = actionBtn.getAttribute("data-lb-action");
+      const row = Number(actionBtn.getAttribute("data-row")) || 0;
+      if (act === "edit") {
+        startEditRecord(row);
+      } else if (act === "delete") {
+        adminDeleteRecord(row, actionBtn.getAttribute("data-label") || "");
+      }
+      return;
+    }
+
+    const header = e.target.closest("[data-lb-toggle]");
+    if (header) {
+      toggleLbDetails(header.getAttribute("data-lb-toggle"));
+    }
+  });
+});
