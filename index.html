@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com https://drive.google.com https://drive.usercontent.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-ancestors 'none'; base-uri 'self';" />
   <title>台南市永青山岳協會｜官方數位入口網站</title>
   <style>
     :root {
@@ -575,7 +576,6 @@
 
   <div class="container">
 
-    <!-- 頂部手冊風格標頭卡（連點主標題 5 下解鎖幹部編修模式） -->
     <header class="surface-card org-hero-card">
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
@@ -709,7 +709,7 @@
           <div class="form-grid cols-2">
             <div>
               <label for="newCodeLabel">幹部姓名／名稱 *</label>
-              <input type="text" id="newCodeLabel" placeholder="例：莊志乾" />
+              <input type="text" id="newCodeLabel" placeholder="例：王小明" />
             </div>
             <div>
               <label for="newCodeValue">驗證碼 *</label>
@@ -865,7 +865,6 @@
       AUTH_SHEET_NAME: "AdminCodes",
       PROFILE_API_URL: "https://script.google.com/macros/s/AKfycbw48lerqd_KIff52z4mbXtFAdkDm4b-lzfUXzZAk4W52q_hMiiM5N2YFncO0p4sXi6cIg/exec",
       HISTORY_API_URL: "https://script.google.com/macros/s/AKfycbxeGo_fErJw2tzomSrliyrsax2Obm1KaWzNSnIk-KSTPROEGM7A-rqhBT7fGvX1nrM7/exec",
-      SUPER_ADMIN_NAME: "莊志乾",
       DRIVE_FOLDER_URL: "https://drive.google.com/drive/folders/1Wh_qrnSEKhgsVSMR85DiQGE5PRBuoYmV",
       STORAGE_KEY: "yq_portal_home_v3"
     };
@@ -1386,8 +1385,8 @@
       if (!years.includes(activeYear)) activeYear = "ALL";
       const box = document.getElementById("yearTabs");
       box.innerHTML = years.map(y => `
-        <button class="year-tab ${y === activeYear ? "active" : ""}" onclick="setYear('${y}')">
-          ${y === "ALL" ? "全部年份" : y + " 年"}
+        <button class="year-tab ${y === activeYear ? "active" : ""}" onclick="setYear(${jsStrAttr(y)})">
+          ${y === "ALL" ? "全部年份" : escapeHTML(y) + " 年"}
         </button>
       `).join("");
     }
@@ -1431,15 +1430,16 @@
               const cands = buildImageCandidates(raw);
               const firstUrl = cands[0] || "";
               return `
-              <div class="thumb-box" onclick="openLightbox('${escapeHTML(firstUrl)}', '${escapeHTML(r.title)}（照片 ${i + 1}）')">
+              <div class="thumb-box" onclick="openLightbox(${jsStrAttr(firstUrl)}, ${jsStrAttr((r.title || "") + "（照片 " + (i + 1) + "）")})">
                 <img src="${escapeHTML(firstUrl)}" data-raw="${escapeHTML(raw)}" data-fb-idx="0" alt="${escapeHTML(r.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleReviewImgError(this)" />
               </div>
             `;
             }).join("")}
           </div>
         ` : "";
-        const albumHtml = r.albumUrl
-          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(r.albumUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端相簿 →</a></div>`
+        const safeAlbumUrl = sanitizeHttpUrl(r.albumUrl);
+        const albumHtml = safeAlbumUrl
+          ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(safeAlbumUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端相簿 →</a></div>`
           : "";
         return `
           <div class="review-card">
@@ -1463,11 +1463,11 @@
         return;
       }
       box.innerHTML = list.map(s => {
-        const url = lineSafeImageUrl(s.fileId);
-        const clickAttr = url ? `onclick="openLightbox('${escapeHTML(url)}', '${escapeHTML(s.title)}')"` : "";
+        const safeUrl = sanitizeHttpUrl(lineSafeImageUrl(s.fileId));
+        const clickAttr = safeUrl ? `onclick="openLightbox(${jsStrAttr(safeUrl)}, ${jsStrAttr(s.title)})"` : "";
         return `
           <div class="safety-card" ${clickAttr}>
-            ${url ? `<div class="safety-thumb"><img src="${escapeHTML(url)}" alt="${escapeHTML(s.title)}" loading="lazy" /></div>` : ""}
+            ${safeUrl ? `<div class="safety-thumb"><img src="${escapeHTML(safeUrl)}" alt="${escapeHTML(s.title)}" loading="lazy" /></div>` : ""}
             <div class="safety-body">
               ${s.title ? `<div class="safety-title">${escapeHTML(s.title)}</div>` : ""}
               ${s.desc ? `<p class="safety-desc">${escapeHTML(s.desc)}</p>` : ""}
@@ -1517,9 +1517,7 @@
         adminCodeVerified = code;
         const matched = (result.codes || []).find(c => c.active && c.code === code);
         currentAdminLabel = result.currentUser || (matched ? matched.label : "");
-        isSuperAdmin = (typeof result.isSuperAdmin === "boolean")
-          ? result.isSuperAdmin
-          : (currentAdminLabel === PORTAL_CONFIG.SUPER_ADMIN_NAME);
+        isSuperAdmin = result.isSuperAdmin === true;
         revealedCodeRows = {};
 
         document.getElementById("adminBannerLabel").textContent =
@@ -1564,7 +1562,6 @@
         }
         if (result.currentUser) currentAdminLabel = result.currentUser;
         if (typeof result.isSuperAdmin === "boolean") isSuperAdmin = result.isSuperAdmin;
-        else isSuperAdmin = (currentAdminLabel === PORTAL_CONFIG.SUPER_ADMIN_NAME);
 
         adminCodesList = Array.isArray(result.codes) ? result.codes : [];
         if (!isSuperAdmin && currentAdminLabel) {
@@ -1593,16 +1590,17 @@
       }
 
       box.innerHTML = adminCodesList.map(c => {
-        const isRevealed = !!revealedCodeRows[c.rowIndex];
+        const safeRowIdx = Number(c.rowIndex) || 0;
+        const isRevealed = !!revealedCodeRows[safeRowIdx];
         const maskedText = "•".repeat(Math.max(6, String(c.code || "").length));
         const displayCode = (isSuperAdmin || isRevealed) ? escapeHTML(c.code) : maskedText;
 
         const eyeBtn = !isSuperAdmin
-          ? `<button class="btn btn-outline btn-sm" onclick="toggleRevealCode(${c.rowIndex})">${isRevealed ? '🙈 隱藏' : '👁️ 顯示'}</button>`
+          ? `<button class="btn btn-outline btn-sm" onclick="toggleRevealCode(${safeRowIdx})">${isRevealed ? '🙈 隱藏' : '👁️ 顯示'}</button>`
           : "";
         const superBtns = isSuperAdmin
-          ? `<button class="btn btn-outline btn-sm" onclick="toggleAdminCode(${c.rowIndex}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
-             <button class="btn btn-danger btn-sm" onclick="deleteAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">🗑️</button>`
+          ? `<button class="btn btn-outline btn-sm" onclick="toggleAdminCode(${safeRowIdx}, ${!c.active})">${c.active ? '⏸ 停用' : '▶ 啟用'}</button>
+             <button class="btn btn-danger btn-sm" onclick="deleteAdminCode(${safeRowIdx}, ${jsStrAttr(c.label)})">🗑️</button>`
           : "";
 
         return `
@@ -1616,7 +1614,7 @@
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${eyeBtn}
-              <button class="btn btn-outline btn-sm" onclick="editAdminCode(${c.rowIndex}, '${escapeHTML(c.label)}')">✏️ 修改</button>
+              <button class="btn btn-outline btn-sm" onclick="editAdminCode(${safeRowIdx}, ${jsStrAttr(c.label)})">✏️ 修改</button>
               ${superBtns}
             </div>
           </div>
@@ -1934,6 +1932,10 @@
       if (!s) return "";
       if (/^https?:\/\//i.test(s)) return s;
       return "";
+    }
+
+    function jsStrAttr(str) {
+      return escapeHTML(JSON.stringify(String(str || "")));
     }
 
     function escapeHTML(str) {
