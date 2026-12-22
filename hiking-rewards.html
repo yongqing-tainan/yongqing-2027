@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://yongqing-tainan.github.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://yongqing-tainan.github.io; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; frame-ancestors 'none'; base-uri 'self';">
   <title>台南市永青山岳協會｜爬山次數與獎勵查詢</title>
   <style>
     :root {
@@ -434,7 +434,7 @@
     <!-- 查詢結果容器 -->
     <div id="resultContainer"></div>
 
-    <!-- 幹部後台（連點主標題 5 下經後端驗證碼 API 解鎖） -->
+    <!-- 幹部管理後台 -->
     <section class="surface-card" id="adminScreen" style="display:none;">
       <div class="mode-bar">
         <span>🛠️ 幹部後台：登錄、查詢、修改與大量匯入</span>
@@ -545,7 +545,6 @@
   <script>
     const REWARDS_API_URL = "https://script.google.com/macros/s/AKfycbzWSl9huABTDV3vk7dZxNdmqYBdo18E64OwAnQn07xB2TKdZdw4NutkFQMIvDcSHeB-/exec";
     const AUTH_API_URL = "https://script.google.com/macros/s/AKfycbwr-91obEP4nGYaxQNJdv0M0mixZwmtN8Whwv8ybeBkyoHLoVmY1SnDwL5QI9-8Ruvm4g/exec";
-    const SUPER_ADMIN_NAME = "莊志乾";
 
     let titleClickCount = 0;
     let titleClickTimer = null;
@@ -848,10 +847,20 @@
       showToast(`已解析 ${bulkParsedRecords.length} 筆紀錄，請確認預覽！`);
     }
 
+    function sanitizeCsvFormulaCell(val) {
+      const s = String(val || "").trim();
+      return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    }
+
     async function confirmBulkRecordsImport() {
       const validRecords = bulkParsedRecords
         .filter(r => r.isValid)
-        .map(({ isValid, points, ...rest }) => rest);
+        .map(({ isValid, points, ...rest }) => ({
+          ...rest,
+          name: sanitizeCsvFormulaCell(rest.name),
+          tripName: sanitizeCsvFormulaCell(rest.tripName),
+          note: sanitizeCsvFormulaCell(rest.note)
+        }));
 
       if (!validRecords.length) {
         showToast("⚠️ 沒有可匯入的有效紀錄！");
@@ -1070,7 +1079,10 @@
           ? `${escapeHTML(item.name)}（${escapeHTML(item.phoneLast4)}）`
           : escapeHTML(item.name);
 
-        const recordsHtml = (item.records || []).map(rec => `
+        const recordsHtml = (item.records || []).map(rec => {
+          const safeRowIdx = Number(rec.rowIndex) || 0;
+          const delLabel = `${item.name || ""} - ${rec.tripName || ""}`;
+          return `
           <div class="record-item" style="margin-bottom:6px;padding:10px;">
             <div>
               <div class="record-trip" style="font-size:14.5px;">${escapeHTML(rec.tripName)}</div>
@@ -1078,15 +1090,16 @@
             </div>
             <div class="admin-rec-actions">
               <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
-              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); startEditRecord(${rec.rowIndex});">✏️ 修改</button>
-              <button type="button" class="btn btn-danger btn-xs" onclick="event.stopPropagation(); adminDeleteRecord(${rec.rowIndex}, '${escapeHTML(item.name + " - " + rec.tripName)}');">🗑️</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="event.stopPropagation(); startEditRecord(${safeRowIdx});">✏️ 修改</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="event.stopPropagation(); adminDeleteRecord(${safeRowIdx}, ${jsStrAttr(delLabel)});">🗑️</button>
             </div>
           </div>
-        `).join("");
+        `;
+        }).join("");
 
         return `
           <div class="lb-card">
-            <div class="lb-header" onclick="toggleLbDetails('${escapeHTML(key)}')">
+            <div class="lb-header" onclick="toggleLbDetails(${jsStrAttr(key)})">
               <div>
                 <strong>#${idx + 1} ${nameLabel}</strong>
                 <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟) ${isOpen ? "▲" : "▼"}</span>
@@ -1112,12 +1125,15 @@
       el._timer = setTimeout(() => { el.style.display = "none"; }, 3000);
     }
 
-    
     function sanitizeHttpUrl(url) {
       const s = String(url || "").trim();
       if (!s) return "";
       if (/^https?:\/\//i.test(s)) return s;
       return "";
+    }
+
+    function jsStrAttr(str) {
+      return escapeHTML(JSON.stringify(String(str || "")));
     }
 
     function escapeHTML(str) {
