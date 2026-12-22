@@ -723,7 +723,6 @@
         </div>
         <div id="adminCodesList" style="margin-top:12px;"></div>
       </div>
-      </div>
     </section>
 
     <!-- 獨立分頁導覽列 -->
@@ -1231,7 +1230,31 @@
         const res = await fetch(PORTAL_CONFIG.NEWS_API_URL + "?t=" + Date.now(), { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
-          if (data.about && (data.about.p1 || data.about.p2)) state.about = data.about;
+          if (data.about) {
+            let p1Val = String(data.about.p1 || "").trim();
+            let p2Val = String(data.about.p2 || "").trim();
+            let cloudStats = Array.isArray(data.about.stats)
+              ? data.about.stats.filter(s => s && (s.num || s.label))
+              : [];
+            // 防呆：若試算表 A1/A2 曾誤貼整段 JSON 字串，自動還原純文字
+            if (p1Val.startsWith("{")) {
+              try {
+                const parsedP1 = JSON.parse(p1Val);
+                if (parsedP1.p1) p1Val = String(parsedP1.p1).trim();
+                if (!p2Val && parsedP1.p2) p2Val = String(parsedP1.p2).trim();
+                if (!cloudStats.length && Array.isArray(parsedP1.stats)) {
+                  cloudStats = parsedP1.stats.filter(s => s && (s.num || s.label));
+                }
+              } catch (e) {}
+            }
+            if (p1Val || p2Val || cloudStats.length) {
+              state.about = {
+                p1: p1Val || state.about.p1,
+                p2: p2Val || state.about.p2,
+                stats: cloudStats.length ? cloudStats : state.about.stats
+              };
+            }
+          }
           if (Array.isArray(data.news) && data.news.length) state.news = data.news;
           if (Array.isArray(data.reviews) && data.reviews.length) state.reviews = data.reviews;
           if (Array.isArray(data.safety) && data.safety.length) state.safety = data.safety;
@@ -1680,9 +1703,10 @@
 
     /* 後台編修操作 */
     function syncAdminForms() {
-      document.getElementById("aboutP1").value = state.about.p1 || "";
-      document.getElementById("aboutP2").value = state.about.p2 || "";
-      const st = state.about.stats || [];
+      const a = state.about || DEFAULT_ABOUT;
+      document.getElementById("aboutP1").value = a.p1 || "";
+      document.getElementById("aboutP2").value = a.p2 || "";
+      const st = (Array.isArray(a.stats) && a.stats.length) ? a.stats : DEFAULT_ABOUT.stats;
       document.getElementById("stat1Num").value = st[0]?.num || "";
       document.getElementById("stat1Label").value = st[0]?.label || "";
       document.getElementById("stat2Num").value = st[1]?.num || "";
@@ -1692,18 +1716,22 @@
     }
 
     async function saveAboutData() {
+      const stats = [
+        { num: document.getElementById("stat1Num").value.trim(), label: document.getElementById("stat1Label").value.trim() },
+        { num: document.getElementById("stat2Num").value.trim(), label: document.getElementById("stat2Label").value.trim() },
+        { num: document.getElementById("stat3Num").value.trim(), label: document.getElementById("stat3Label").value.trim() }
+      ];
       state.about = {
         p1: document.getElementById("aboutP1").value.trim(),
         p2: document.getElementById("aboutP2").value.trim(),
-        stats: [
-          { num: document.getElementById("stat1Num").value.trim(), label: document.getElementById("stat1Label").value.trim() },
-          { num: document.getElementById("stat2Num").value.trim(), label: document.getElementById("stat2Label").value.trim() },
-          { num: document.getElementById("stat3Num").value.trim(), label: document.getElementById("stat3Label").value.trim() }
-        ]
+        stats: stats
       };
       savePortalStateLocal();
       renderAbout();
-      await pushSectionToCloud("about", state.about);
+      const ok = await pushSectionToCloud("about", state.about);
+      if (ok) {
+        syncAdminForms();
+      }
     }
 
     async function saveReviewItem() {
