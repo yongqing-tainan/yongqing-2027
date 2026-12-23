@@ -131,13 +131,22 @@
       cursor: pointer; white-space: nowrap;
     }
 
-    .filter-card { padding: 16px; }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filter-card { padding: 10px 12px; margin-bottom: 12px; }
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 560px) {
+      .filter-pills { grid-template-columns: repeat(4, 1fr); }
+    }
     .pill-btn {
       border: 1px solid var(--border-light); background: #FFFFFF;
-      color: var(--text-muted); font-size: 0.84rem; font-weight: 600;
-      padding: 7px 14px; border-radius: var(--radius-pill);
+      color: var(--text-muted); font-size: clamp(0.74rem, 3.1vw, 0.8rem); font-weight: 700;
+      padding: 6px 6px; border-radius: var(--radius-pill);
       cursor: pointer; transition: all 0.18s ease;
+      white-space: nowrap; text-align: center;
     }
     .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
     .pill-btn.active {
@@ -147,16 +156,16 @@
 
     .search-box { position: relative; width: 100%; }
     .search-input {
-      width: 100%; padding: 11px 16px 11px 38px;
+      width: 100%; padding: 8px 14px 8px 34px;
       border: 1px solid var(--border-light); border-radius: var(--radius-pill);
-      background: var(--bg-subtle); font-size: 0.92rem;
+      background: var(--bg-subtle); font-size: 0.84rem;
       color: var(--text-main); outline: none;
     }
     .search-input:focus { background: #FFFFFF; border-color: var(--primary); }
     .search-icon {
-      position: absolute; left: 14px; top: 50%;
+      position: absolute; left: 12px; top: 50%;
       transform: translateY(-50%); color: var(--text-muted);
-      font-size: 0.95rem; pointer-events: none;
+      font-size: 0.86rem; pointer-events: none;
     }
 
     .trip-list { display: flex; flex-direction: column; gap: 12px; }
@@ -509,6 +518,22 @@
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
     }
+
+    .gallery-expand-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 6px 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .gallery-expand-hint:hover {
+      background: #D8E6DF;
+    }
+
     .detail-view .gallery-item img {
       max-height: 280px;
       object-fit: cover;
