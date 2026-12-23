@@ -297,7 +297,10 @@ function renderAdminList() {
         <div class="admin-meta">身分證：${escapeHTML(maskedId)} ｜ 電話：${escapeHTML(p.phone || "無")}</div>
         <div class="admin-actions-row">
           <div class="pill-group">${buttonsHtml}</div>
-          <button type="button" class="btn btn-outline btn-sm" data-edit-id="${safeId}">✏️ 編輯完整資料</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-edit-id="${safeId}">✏️ 編輯完整資料</button>
+            <button type="button" class="btn btn-danger btn-sm" data-delete-id="${safeId}" data-delete-name="${escapeHTML(p.name || p.idNo)}">🗑️ 刪除</button>
+          </div>
         </div>
       </div>
     `;
@@ -314,7 +317,7 @@ function openAllMembersTable() {
     const thead = `<tr>${IMPORT_HEADERS.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
     const tbody = list.map(p => {
       const st = p.memberStatus === "會員" ? "會員" : "非會員";
-      return `<tr><td><strong>${escapeHTML(p.name || "")}</strong></td><td>${escapeHTML(p.idNo || "")}</td><td>${escapeHTML(p.birth || "")}</td><td>${escapeHTML(p.phone || "")}</td><td class="wrap-cell">${escapeHTML(p.address || "")}</td><td>${escapeHTML(p.emergencyName || "")}</td><td>${escapeHTML(p.emergencyPhone || "")}</td><td>${escapeHTML(p.email || "")}</td><td class="wrap-cell">${escapeHTML(p.pickup || "")}</td><td>${escapeHTML(p.diet || "葷")}</td><td class="wrap-cell">${escapeHTML(p.other || "")}</td><td><span class="member-badge ${getMemberBadgeClass(st)}">${escapeHTML(st)}</span></td></tr>`;
+      return `<tr><td><strong>${escapeHTML(p.name || "")}</strong></td><td>${escapeHTML(p.idNo || "")}</td><td>${escapeHTML(formatBirthDisplay(p.birth))}</td><td>${escapeHTML(p.phone || "")}</td><td class="wrap-cell">${escapeHTML(p.address || "")}</td><td>${escapeHTML(p.emergencyName || "")}</td><td>${escapeHTML(p.emergencyPhone || "")}</td><td>${escapeHTML(p.email || "")}</td><td class="wrap-cell">${escapeHTML(p.pickup || "")}</td><td>${escapeHTML(normalizeDiet(p.diet))}</td><td class="wrap-cell">${escapeHTML(p.other || "")}</td><td><span class="member-badge ${getMemberBadgeClass(st)}">${escapeHTML(st)}</span></td></tr>`;
     }).join("");
     wrap.innerHTML = `<table class="data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
   }
@@ -336,9 +339,9 @@ function downloadProfilesCSV(list, label) {
   list.forEach(p => {
     const st = p.memberStatus === "會員" ? "會員" : "非會員";
     lines.push([
-      p.name || "", p.idNo || "", p.birth || "", p.phone || "", p.address || "",
+      p.name || "", p.idNo || "", formatBirthDisplay(p.birth), p.phone || "", p.address || "",
       p.emergencyName || "", p.emergencyPhone || "", p.email || "", p.pickup || "",
-      p.diet || "葷", p.other || "", st
+      normalizeDiet(p.diet), p.other || "", st
     ].map(csvCell).join(","));
   });
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
@@ -420,7 +423,7 @@ function parseBulkInputAndPreview() {
     const emergencyPhone = String(cols[6] || "").trim();
     const email = String(cols[7] || "").trim();
     const pickup = String(cols[8] || "").trim();
-    const diet = String(cols[9] || "葷").trim() || "葷";
+    const diet = normalizeDiet(cols[9]);
     const other = String(cols[10] || "").trim();
     const memberStatus = String(cols[11] || "").trim() === "會員" ? "會員" : "非會員";
     let checkTag = "ok", checkMsg = "可新增";
@@ -434,7 +437,7 @@ function parseBulkInputAndPreview() {
   const dupMode = document.getElementById("bulkDupMode").value;
   document.getElementById("bulkPreviewSummary").textContent = `共解析 ${bulkParsedRows.length} 筆｜格式正確 ${validCount} 筆（含重複 ${dupCount} 筆，將「${dupMode === "overwrite" ? "覆蓋更新" : "略過"}」）｜格式有誤 ${invalidCount} 筆`;
   const thead = `<tr>${["檢查結果", ...IMPORT_HEADERS].map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
-  const tbody = bulkParsedRows.map(r => `<tr><td><span class="member-badge ${r.checkTag === "ok" ? "badge-member" : (r.checkTag === "dup" ? "badge-warn" : "badge-err")}">${escapeHTML(r.checkMsg)}</span></td><td><strong>${escapeHTML(r.name)}</strong></td><td>${escapeHTML(r.idNo)}</td><td>${escapeHTML(r.birth)}</td><td>${escapeHTML(r.phone)}</td><td class="wrap-cell">${escapeHTML(r.address)}</td><td>${escapeHTML(r.emergencyName)}</td><td>${escapeHTML(r.emergencyPhone)}</td><td>${escapeHTML(r.email)}</td><td class="wrap-cell">${escapeHTML(r.pickup)}</td><td>${escapeHTML(r.diet)}</td><td class="wrap-cell">${escapeHTML(r.other)}</td><td>${escapeHTML(r.memberStatus)}</td></tr>`).join("");
+  const tbody = bulkParsedRows.map(r => `<tr><td><span class="member-badge ${r.checkTag === "ok" ? "badge-member" : (r.checkTag === "dup" ? "badge-warn" : "badge-err")}">${escapeHTML(r.checkMsg)}</span></td><td><strong>${escapeHTML(r.name)}</strong></td><td>${escapeHTML(r.idNo)}</td><td>${escapeHTML(formatBirthDisplay(r.birth))}</td><td>${escapeHTML(r.phone)}</td><td class="wrap-cell">${escapeHTML(r.address)}</td><td>${escapeHTML(r.emergencyName)}</td><td>${escapeHTML(r.emergencyPhone)}</td><td>${escapeHTML(r.email)}</td><td class="wrap-cell">${escapeHTML(r.pickup)}</td><td>${escapeHTML(r.diet)}</td><td class="wrap-cell">${escapeHTML(r.other)}</td><td>${escapeHTML(r.memberStatus)}</td></tr>`).join("");
   document.getElementById("bulkPreviewTableWrap").innerHTML = `<table class="data-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
   document.getElementById("bulkPreviewSection").style.display = "block";
 }
@@ -490,14 +493,14 @@ function openAdminEditProfile(idNo) {
   document.getElementById("mName").value = target.name || "";
   document.getElementById("mIdNo").value = target.idNo || "";
   document.getElementById("mIdNo").readOnly = true;
-  document.getElementById("mBirth").value = target.birth || "";
+  document.getElementById("mBirth").value = toDateInputValue(target.birth);
   document.getElementById("mAddress").value = target.address || "";
   document.getElementById("mPhone").value = target.phone || "";
   document.getElementById("mEmergencyName").value = target.emergencyName || "";
   document.getElementById("mEmergencyPhone").value = target.emergencyPhone || "";
   document.getElementById("mEmail").value = target.email || "";
   document.getElementById("mPickup").value = target.pickup || "";
-  document.getElementById("mDiet").value = target.diet || "葷";
+  document.getElementById("mDiet").value = normalizeDiet(target.diet);
   document.getElementById("mOther").value = target.other || "";
   document.getElementById("memberReadonlyWrap").style.display = "none";
   document.getElementById("memberAdminSelectWrap").style.display = "block";
@@ -510,6 +513,41 @@ function openAdminEditProfile(idNo) {
   document.getElementById("formModeLabel").textContent = `🛠️ 幹部編輯：${target.name || target.idNo}`;
   document.getElementById("submitBtn").textContent = "💾 儲存幹部修改並返回列表";
   showOnly("formWorkspace");
+}
+
+
+async function deleteMemberProfileByAdmin(idNo, name, btnEl) {
+  if (!adminCodeVerified) { showToast("⚠️ 驗證已逾時，請重新解鎖"); return; }
+  const label = name ? `${name}（${idNo.slice(0, 3)}****${idNo.slice(-3)}）` : idNo;
+  if (!confirm(`確定要刪除「${label}」的基本資料嗎？`)) return;
+  if (!confirm(`⚠️ 再次確認：刪除後「${label}」的資料將無法復原，確定要永久刪除嗎？`)) return;
+
+  const card = btnEl.closest(".admin-member-card");
+  const btns = card ? card.querySelectorAll("button") : [];
+  btns.forEach(b => b.disabled = true);
+  try {
+    const res = await fetch(PROFILE_CONFIG.PROFILE_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "adminDeleteProfile",
+        adminCode: adminCodeVerified,
+        idNo: idNo
+      })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      showToast("❌ " + (result.error || "刪除失敗（請確認 GAS 後端已支援 adminDeleteProfile）"));
+      return;
+    }
+    adminProfilesCache = adminProfilesCache.filter(item => item.idNo !== idNo);
+    renderAdminList();
+    showToast(`🗑️ 已刪除「${name || idNo}」的資料`);
+  } catch (err) {
+    showToast("⚠️ 連線失敗，請稍後再試");
+  } finally {
+    btns.forEach(b => b.disabled = false);
+  }
 }
 
 async function updateMemberStatusByAdmin(idNo, newStatus, btnEl) {
@@ -578,7 +616,7 @@ function resetFormFields() {
   ["mName","mIdNo","mBirth","mAddress","mPhone","mEmergencyName","mEmergencyPhone","mEmail","mPickup","mOther"].forEach(id => {
     document.getElementById(id).value = "";
   });
-  document.getElementById("mDiet").value = "葷";
+  document.getElementById("mDiet").value = "葷食";
   document.getElementById("privacyAgree").checked = false;
   updateReadonlyMemberBadge("非會員");
 }
@@ -598,6 +636,37 @@ function openLoginScreen() {
   document.getElementById("loginPwd").type = "password";
   document.getElementById("togglePwdBtn").textContent = "👁 顯示";
   showOnly("loginScreen");
+}
+
+
+function formatBirthDisplay(val) {
+  const s = String(val || "").trim();
+  if (!s) return "";
+  if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(s)) {
+    const parts = s.split(/[\/\-]/);
+    return `${parts[0]}/${String(parts[1]).padStart(2, "0")}/${String(parts[2]).padStart(2, "0")}`;
+  }
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}/${m}/${day}`;
+  }
+  return s;
+}
+
+function toDateInputValue(val) {
+  const formatted = formatBirthDisplay(val);
+  if (/^\d{4}\/\d{2}\/\d{2}$/.test(formatted)) {
+    return formatted.replace(/\//g, "-");
+  }
+  return "";
+}
+
+function normalizeDiet(val) {
+  const s = String(val || "").trim();
+  return s.includes("素") ? "素食" : "葷食";
 }
 
 function isValidTaiwanID(id) {
@@ -623,14 +692,14 @@ async function verifyAndLoadProfile() {
     document.getElementById("mName").value = d.name || "";
     document.getElementById("mIdNo").value = d.idNo || idNo;
     document.getElementById("mIdNo").readOnly = true;
-    document.getElementById("mBirth").value = d.birth || "";
+    document.getElementById("mBirth").value = toDateInputValue(d.birth);
     document.getElementById("mAddress").value = d.address || "";
     document.getElementById("mPhone").value = d.phone || "";
     document.getElementById("mEmergencyName").value = d.emergencyName || "";
     document.getElementById("mEmergencyPhone").value = d.emergencyPhone || "";
     document.getElementById("mEmail").value = d.email || "";
     document.getElementById("mPickup").value = d.pickup || "";
-    document.getElementById("mDiet").value = d.diet || "葷";
+    document.getElementById("mDiet").value = normalizeDiet(d.diet);
     document.getElementById("mOther").value = d.other || "";
     document.getElementById("privacyAgree").checked = false;
     updateReadonlyMemberBadge(d.memberStatus === "會員" ? "會員" : "非會員");
@@ -654,7 +723,7 @@ async function submitMemberProfile() {
     password: currentMode === "update" ? verifiedPassword : "",
     name: document.getElementById("mName").value.trim(),
     idNo: document.getElementById("mIdNo").value.trim().toUpperCase(),
-    birth: document.getElementById("mBirth").value.trim(),
+    birth: formatBirthDisplay(document.getElementById("mBirth").value),
     address: document.getElementById("mAddress").value.trim(),
     phone: document.getElementById("mPhone").value.trim(),
     emergencyName: document.getElementById("mEmergencyName").value.trim(),
@@ -752,6 +821,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const editBtn = e.target.closest("[data-edit-id]");
     if (editBtn) {
       openAdminEditProfile(editBtn.getAttribute("data-edit-id"));
+      return;
+    }
+
+    const delProfileBtn = e.target.closest("[data-delete-id]");
+    if (delProfileBtn) {
+      deleteMemberProfileByAdmin(
+        delProfileBtn.getAttribute("data-delete-id"),
+        delProfileBtn.getAttribute("data-delete-name") || "",
+        delProfileBtn
+      );
       return;
     }
 

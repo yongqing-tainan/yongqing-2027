@@ -172,7 +172,7 @@
     }
     .pwd-toggle-btn:hover { background: var(--primary-soft); }
 
-    input[type="text"], input[type="tel"], input[type="email"], input[type="password"], select, textarea {
+    input[type="text"], input[type="tel"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -348,6 +348,7 @@
     .btn-primary { background: var(--primary); color: #FFFFFF; }
     .btn-accent { background: var(--accent); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid #C6D4CC; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
     .btn-sm { min-height: 36px; padding: 5px 12px; font-size: 13.5px; }
 
     .btn-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
@@ -420,7 +421,7 @@
         </button>
       </div>
       <div style="margin-top:16px;text-align:center;">
-        <a class="btn btn-outline btn-sm" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+        <a class="btn btn-outline btn-sm" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回首頁</a>
       </div>
     </section>
 
@@ -459,7 +460,7 @@
       </p>
       <div class="receipt-card" id="receiptDetailBox"></div>
       <div style="display:grid;gap:10px;">
-        <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回入口網站</a>
+        <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回首頁</a>
         <a class="btn btn-primary" href="https://yongqing-tainan.github.io/yongqing-2027/register-2027-q1.html">🏔️ 前往行程報名系統</a>
         <button type="button" class="btn btn-outline" data-action="back-entry">✏️ 繼續新增／維護其他資料</button>
       </div>
@@ -485,8 +486,8 @@
           </div>
           <div>
             <label for="mBirth">3. 出生年月日<span class="req">*</span></label>
-            <input type="text" id="mBirth" placeholder="例：1980/01/01" />
-            <span class="hint">西元格式：YYYY/MM/DD（供投保使用）</span>
+            <input type="date" id="mBirth" />
+            <span class="hint">請點選日曆選擇西元出生年月日（供投保使用）</span>
           </div>
           <div>
             <label for="mPhone">5. 電話（手機）<span class="req">*</span></label>
@@ -536,10 +537,8 @@
           <div class="form-span-2">
             <label for="mDiet">10. 葷素食習慣<span class="req">*</span></label>
             <select id="mDiet">
-              <option value="葷">葷食</option>
-              <option value="全素">全素</option>
-              <option value="蛋奶素">蛋奶素</option>
-              <option value="鍋邊素">鍋邊素</option>
+              <option value="葷食">葷食</option>
+              <option value="素食">素食</option>
             </select>
           </div>
           <div class="form-span-2">
