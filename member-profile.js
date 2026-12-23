@@ -673,6 +673,17 @@ function isValidTaiwanID(id) {
   return /^[A-Z][1289]\d{8}$/.test(id) || /^[A-Z][A-D]\d{8}$/.test(id);
 }
 
+function isValidPhone(raw) {
+  const digits = String(raw || "").replace(/[\s\-()]/g, "");
+  if (!digits || !/^\d+$/.test(digits)) return false;
+  // 09 開頭一律視為行動電話，必須剛好 10 碼
+  if (digits.startsWith("09")) {
+    return /^09\d{8}$/.test(digits);
+  }
+  // 其他則視為台灣市話（區碼 02~08，總長 9~10 碼）
+  return /^0[2-8]\d{7,8}$/.test(digits);
+}
+
 async function verifyAndLoadProfile() {
   const idNo = document.getElementById("loginIdNo").value.trim().toUpperCase();
   const pwd = document.getElementById("loginPwd").value.trim().toUpperCase();
@@ -739,6 +750,8 @@ async function submitMemberProfile() {
   }
   if (!isValidTaiwanID(data.idNo)) { showToast("⚠️ 身分證／居留證號碼格式不正確！"); return; }
   if (!/^\d{4}[\/-]\d{1,2}[\/-]\d{1,2}$/.test(data.birth)) { showToast("⚠️ 出生年月日請使用 YYYY/MM/DD 格式！"); return; }
+  if (!isValidPhone(data.phone)) { showToast("⚠️ 電話（手機）格式不正確！請輸入 09 開頭手機（10碼）或市話（含區碼 9–10 碼）"); return; }
+  if (!isValidPhone(data.emergencyPhone)) { showToast("⚠️ 緊急聯絡人電話格式不正確！請輸入手機（10碼）或市話（含區碼 9–10 碼）"); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { showToast("⚠️ 電子信箱 Email 格式有誤！"); return; }
   if (!isAdminEdit && !document.getElementById("privacyAgree").checked) { showToast("⚠️ 請勾選同意個人資料使用說明！"); return; }
 
