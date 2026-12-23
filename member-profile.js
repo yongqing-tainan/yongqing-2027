@@ -676,12 +676,20 @@ function isValidTaiwanID(id) {
 function isValidPhone(raw) {
   const digits = String(raw || "").replace(/[\s\-()]/g, "");
   if (!digits || !/^\d+$/.test(digits)) return false;
-  // 09 開頭一律視為行動電話，必須剛好 10 碼
+
+  // 1. 行動電話：09 開頭，必須剛好 10 碼
   if (digits.startsWith("09")) {
     return /^09\d{8}$/.test(digits);
   }
-  // 其他則視為台灣市話（區碼 02~08，總長 9~10 碼）
-  return /^0[2-8]\d{7,8}$/.test(digits);
+
+  // 2. 市話 10 碼區碼：02（台北/新北/基隆）、04（台中/彰化，部分 9 碼）
+  if (/^02\d{8}$/.test(digits)) return true;
+  if (/^04\d{7,8}$/.test(digits)) return true;
+
+  // 3. 市話 9 碼（含 03, 05, 06, 07, 08 等；不含 04 已處理）
+  if (/^0[35678]\d{7}$/.test(digits)) return true;
+
+  return false;
 }
 
 async function verifyAndLoadProfile() {
