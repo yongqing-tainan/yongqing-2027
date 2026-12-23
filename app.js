@@ -374,9 +374,18 @@ async function syncPortalFromCloud(silent) {
       if (data.about) {
         let p1Val = String(data.about.p1 || "").trim();
         let p2Val = String(data.about.p2 || "").trim();
-        let cloudStats = Array.isArray(data.about.stats)
-          ? data.about.stats.filter(s => s && (s.num || s.label))
-          : [];
+        let cloudStats = [];
+        const rawStats = data.about.stats || data.about.stats_json;
+        if (Array.isArray(rawStats)) {
+          cloudStats = rawStats.filter(s => s && (s.num || s.label));
+        } else if (typeof rawStats === "string" && rawStats.trim().startsWith("[")) {
+          try {
+            const parsedStats = JSON.parse(rawStats);
+            if (Array.isArray(parsedStats)) {
+              cloudStats = parsedStats.filter(s => s && (s.num || s.label));
+            }
+          } catch (e) {}
+        }
         if (p1Val.startsWith("{")) {
           try {
             const parsedP1 = JSON.parse(p1Val);
