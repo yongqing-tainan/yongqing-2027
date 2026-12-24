@@ -17,7 +17,11 @@ const DEFAULT_ABOUT = {
     { num: "1999年", label: "創會成立" },
     { num: "在地社團", label: "團隊互助" },
     { num: "200萬", label: "意外/高山險" }
-  ]
+  ],
+  mediaTitle: "",
+  mediaDesc: "",
+  photos: [],
+  videos: []
 };
 
 const DEFAULT_NEWS = [
@@ -26,21 +30,34 @@ const DEFAULT_NEWS = [
     tag: "報名開放",
     tagClass: "",
     title: "116年1–4月行程全面開放線上報名",
-    desc: "共 15 場精選活動（含郡大山、北大武山、能高安東軍、武陵四秀等），歡迎前往「報名與狀態看板」查看最新席次。"
+    desc: "共 15 場精選活動（含郡大山、北大武山、能高安東軍、武陵四秀等），歡迎前往「報名與狀態看板」查看最新席次。",
+    mediaTitle: "",
+    mediaDesc: "",
+    photos: [],
+    videos: [],
+    files: []
   },
   {
     date: "2026/12/15",
     tag: "系統上線",
     tagClass: "green",
     title: "山友基本資料新增與維護系統正式啟用",
-    desc: "首次參加或聯絡資訊有異動之山友，請先完成獨立建檔，未來報名即可一鍵簡填送出。"
+    desc: "首次參加或聯絡資訊有異動之山友，請先完成獨立建檔，未來報名即可一鍵簡填送出。",
+    mediaTitle: "",
+    mediaDesc: "",
+    photos: [],
+    videos: [],
+    files: []
   },
   {
     date: "2026/12/12",
     tag: "會務公告",
     tagClass: "green",
     title: "2027年5–8月夏季行程票選與許願池開放中",
-    desc: "每人限投 6 票＋最多 2 項許願，歡迎大家踴躍參與規劃下一季路線。"
+    desc: "每人限投 6 票＋最多 2 項許願，歡迎大家踴躍參與規劃下一季路線。",
+    photos: [],
+    videos: [],
+    files: []
   }
 ];
 
@@ -305,6 +322,42 @@ let isSuperAdmin = false;
 let revealedCodeRows = {};
 let adminCodesList = [];
 
+function parseLinesList(val) {
+  if (Array.isArray(val)) return val.map(x => String(x || "").trim()).filter(Boolean);
+  const s = String(val || "").trim();
+  if (!s) return [];
+  try {
+    const parsed = JSON.parse(s);
+    if (Array.isArray(parsed)) return parsed.map(x => String(x || "").trim()).filter(Boolean);
+  } catch (e) {}
+  return s.split(/\r?\n|,/).map(x => x.trim()).filter(Boolean);
+}
+
+function parseFilesList(val) {
+  if (Array.isArray(val)) {
+    return val.map(f => {
+      if (typeof f === "string") {
+        const parts = f.split("|");
+        return { name: String(parts[0] || "檔名").trim(), url: String(parts[1] || parts[0] || "").trim() };
+      }
+      return { name: String((f && f.name) || "檔名").trim(), url: String((f && f.url) || "").trim() };
+    }).filter(f => f.url);
+  }
+  const s = String(val || "").trim();
+  if (!s) return [];
+  try {
+    const parsed = JSON.parse(s);
+    if (Array.isArray(parsed)) return parseFilesList(parsed);
+  } catch (e) {}
+  return s.split(/\r?\n/).map(line => {
+    const t = line.trim();
+    if (!t) return null;
+    const parts = t.split("|");
+    if (parts.length >= 2) return { name: parts[0].trim() || "檔名", url: parts.slice(1).join("|").trim() };
+    return { name: "檔名", url: t };
+  }).filter(Boolean);
+}
+
 function extractDriveIdOrUrl(input) {
   const s = String(input || "").trim();
   if (!s) return "";
@@ -331,6 +384,112 @@ function lineSafeImageUrl(input) {
   return cands.length ? cands[0] : "";
 }
 
+/* 媒體渲染：照片＋影片依數量 1滿版/2對半分/3三分對齊；檔案獨立卡片列不拉扯海報 */
+function detectFileBadge_(name, url) {
+  const s = (String(name || "") + " " + String(url || "")).toLowerCase();
+  if (s.includes(".pdf") || s.includes("pdf")) return { text: "PDF", cls: "" };
+  if (s.includes(".doc") || s.includes("document")) return { text: "DOC", cls: "doc" };
+  if (s.includes(".xls") || s.includes("spreadsheet")) return { text: "XLS", cls: "xls" };
+  return { text: "PDF", cls: "" };
+}
+
+function buildFileDownloadUrl_(url) {
+  const safeUrl = sanitizeHttpUrl(url);
+  if (!safeUrl) return "";
+  const m = safeUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (m && safeUrl.includes("drive.google.com")) {
+    return `https://drive.google.com/uc?export=download&id=${m[1]}`;
+  }
+  return safeUrl;
+}
+
+function renderMediaCardsHtml(item, titlePrefix) {
+  const visualCards = [];
+  const mediaTitle = String((item && (item.mediaTitle || item.media_title)) || "").trim();
+  const mediaDesc = String((item && (item.mediaDesc || item.media_desc)) || "").trim();
+  const photos = (item && item.photos ? item.photos : []).map(p => String(p || "").trim()).filter(Boolean);
+  const videos = (item && item.videos ? item.videos : []).map(v => String(v || "").trim()).filter(Boolean);
+  const files = parseFilesList(item && item.files);
+
+  photos.forEach((raw, i) => {
+    const cands = buildImageCandidates(raw);
+    const firstUrl = cands[0] || "";
+    if (!firstUrl) return;
+    const caption = `${titlePrefix || ""}${photos.length > 1 ? "（照片 " + (i + 1) + "）" : ""}`;
+    visualCards.push(`
+      <div class="media-only-thumb" data-lightbox-url="${escapeHTML(firstUrl)}" data-lightbox-caption="${escapeHTML(caption)}" title="點擊放大檢視">
+        <img src="${escapeHTML(firstUrl)}" data-raw="${escapeHTML(raw)}" data-fb-idx="0" data-review-img="1" alt="${escapeHTML(caption)}" loading="lazy" referrerpolicy="no-referrer" />
+      </div>
+    `);
+  });
+
+  videos.forEach((raw) => {
+    const ytMatch = raw.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{6,})/);
+    if (ytMatch) {
+      const vid = ytMatch[1];
+      const watchUrl = `https://www.youtube.com/watch?v=${vid}`;
+      const thumbUrl = `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`;
+      visualCards.push(`
+        <a class="media-only-thumb video-thumb" href="${escapeHTML(watchUrl)}" target="_blank" rel="noopener noreferrer" title="前往 YouTube 觀看">
+          <img src="${escapeHTML(thumbUrl)}" alt="YouTube 影片預覽" loading="lazy" />
+          <span class="media-play-badge">▶</span>
+        </a>
+      `);
+      return;
+    }
+
+    const driveId = extractDriveIdOrUrl(raw);
+    const isDrive = /\/d\/([a-zA-Z0-9_-]+)/.test(raw) || (!/^https?:\/\//i.test(raw) && !!driveId);
+    const openUrl = isDrive
+      ? `https://drive.google.com/file/d/${driveId || raw}/view`
+      : sanitizeHttpUrl(raw);
+    if (!openUrl) return;
+    visualCards.push(`
+      <a class="media-only-thumb video-thumb" href="${escapeHTML(openUrl)}" target="_blank" rel="noopener noreferrer" title="觀看影片">
+        <span class="media-play-badge">▶</span>
+      </a>
+    `);
+  });
+
+  const fileCards = files.map(f => {
+    const previewUrl = sanitizeHttpUrl(f.url);
+    if (!previewUrl) return "";
+    const label = String(f.name || "").trim() || "檔名";
+    const badge = detectFileBadge_(label, previewUrl);
+    return `
+      <a class="media-file-card" href="${escapeHTML(previewUrl)}" target="_blank" rel="noopener noreferrer">
+        <div class="media-file-preview">
+          <span class="media-file-badge ${escapeHTML(badge.cls)}">${escapeHTML(badge.text)}</span>
+          <div class="media-file-icon-box" aria-hidden="true">
+            <div class="icon-line"></div>
+            <div class="icon-img">🏔️</div>
+            <div class="icon-bars"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="media-file-body">
+          <div class="media-file-name">${escapeHTML(label)}</div>
+          <div class="media-file-type">${escapeHTML(badge.text)}</div>
+        </div>
+      </a>
+    `;
+  }).filter(Boolean);
+
+  if (!visualCards.length && !fileCards.length && !mediaTitle && !mediaDesc) return "";
+
+  const headerHtml = (mediaTitle || mediaDesc) ? `
+    <div style="margin-bottom:8px;">
+      ${mediaTitle ? `<div style="font-size:14.5px;font-weight:900;color:var(--primary);">${escapeHTML(mediaTitle)}</div>` : ""}
+      ${mediaDesc ? `<div style="font-size:13px;color:var(--text-sub);margin-top:2px;white-space:pre-line;">${escapeHTML(mediaDesc)}</div>` : ""}
+    </div>
+  ` : "";
+
+  const countClass = visualCards.length === 1 ? "count-1" : (visualCards.length === 2 ? "count-2" : "count-3");
+  const visualHtml = visualCards.length ? `<div class="media-thumb-grid ${countClass}">${visualCards.join("")}</div>` : "";
+  const filesHtml = fileCards.length ? `<div class="media-files-list">${fileCards.join("")}</div>` : "";
+
+  return `<div style="margin-top:10px;">${headerHtml}${visualHtml}${filesHtml}</div>`;
+}
+
 function handleReviewImgError(imgEl) {
   const raw = imgEl.getAttribute("data-raw") || "";
   const cands = buildImageCandidates(raw);
@@ -340,7 +499,7 @@ function handleReviewImgError(imgEl) {
     imgEl.src = cands[idx];
     return;
   }
-  const box = imgEl.closest(".thumb-box");
+  const box = imgEl.closest(".thumb-box, .media-item-thumb, .media-only-thumb");
   if (box) {
     box.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--text-sub);padding:6px;text-align:center;">照片暫無法載入</div>`;
   }
@@ -351,8 +510,23 @@ function loadPortalState() {
     const raw = localStorage.getItem(PORTAL_CONFIG.STORAGE_KEY);
     if (!raw) return;
     const parsed = JSON.parse(raw);
-    if (parsed.about) state.about = parsed.about;
-    if (Array.isArray(parsed.news)) state.news = parsed.news;
+    if (parsed.about) {
+      state.about = {
+        ...DEFAULT_ABOUT,
+        ...parsed.about,
+        stats: Array.isArray(parsed.about.stats) ? parsed.about.stats : DEFAULT_ABOUT.stats,
+        photos: parseLinesList(parsed.about.photos),
+        videos: parseLinesList(parsed.about.videos)
+      };
+    }
+    if (Array.isArray(parsed.news)) {
+      state.news = parsed.news.map(n => ({
+        ...n,
+        photos: parseLinesList(n.photos),
+        videos: parseLinesList(n.videos),
+        files: parseFilesList(n.files)
+      }));
+    }
     if (Array.isArray(parsed.reviews)) state.reviews = parsed.reviews;
     if (Array.isArray(parsed.safety)) state.safety = parsed.safety;
   } catch (e) {}
@@ -381,30 +555,42 @@ async function syncPortalFromCloud(silent) {
         } else if (typeof rawStats === "string" && rawStats.trim().startsWith("[")) {
           try {
             const parsedStats = JSON.parse(rawStats);
-            if (Array.isArray(parsedStats)) {
-              cloudStats = parsedStats.filter(s => s && (s.num || s.label));
-            }
+            if (Array.isArray(parsedStats)) cloudStats = parsedStats.filter(s => s && (s.num || s.label));
           } catch (e) {}
         }
+        let cloudPhotos = parseLinesList(data.about.photos !== undefined ? data.about.photos : data.about.photos_json);
+        let cloudVideos = parseLinesList(data.about.videos !== undefined ? data.about.videos : data.about.videos_json);
+
         if (p1Val.startsWith("{")) {
           try {
             const parsedP1 = JSON.parse(p1Val);
             if (parsedP1.p1) p1Val = String(parsedP1.p1).trim();
             if (!p2Val && parsedP1.p2) p2Val = String(parsedP1.p2).trim();
-            if (!cloudStats.length && Array.isArray(parsedP1.stats)) {
-              cloudStats = parsedP1.stats.filter(s => s && (s.num || s.label));
-            }
+            if (!cloudStats.length && Array.isArray(parsedP1.stats)) cloudStats = parsedP1.stats.filter(s => s && (s.num || s.label));
+            if (!cloudPhotos.length && parsedP1.photos) cloudPhotos = parseLinesList(parsedP1.photos);
+            if (!cloudVideos.length && parsedP1.videos) cloudVideos = parseLinesList(parsedP1.videos);
           } catch (e) {}
         }
-        if (p1Val || p2Val || cloudStats.length) {
-          state.about = {
-            p1: p1Val || state.about.p1,
-            p2: p2Val || state.about.p2,
-            stats: cloudStats.length ? cloudStats : state.about.stats
-          };
-        }
+        state.about = {
+          p1: p1Val || state.about.p1,
+          p2: p2Val || state.about.p2,
+          mediaTitle: String(data.about.mediaTitle || data.about.media_title || "").trim(),
+          mediaDesc: String(data.about.mediaDesc || data.about.media_desc || "").trim(),
+          stats: cloudStats.length ? cloudStats : state.about.stats,
+          photos: cloudPhotos,
+          videos: cloudVideos
+        };
       }
-      if (Array.isArray(data.news) && data.news.length) state.news = data.news;
+      if (Array.isArray(data.news) && data.news.length) {
+        state.news = data.news.map(n => ({
+          ...n,
+          mediaTitle: String(n.mediaTitle || n.media_title || "").trim(),
+          mediaDesc: String(n.mediaDesc || n.media_desc || "").trim(),
+          photos: parseLinesList(n.photos !== undefined ? n.photos : n.photos_json),
+          videos: parseLinesList(n.videos !== undefined ? n.videos : n.videos_json),
+          files: parseFilesList(n.files !== undefined ? n.files : n.files_json)
+        }));
+      }
       if (Array.isArray(data.reviews) && data.reviews.length) state.reviews = data.reviews;
       if (Array.isArray(data.safety) && data.safety.length) state.safety = data.safety;
       savePortalStateLocal();
@@ -449,7 +635,8 @@ async function pushSectionToCloud(section, payload) {
 function switchTab(tabId, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  const targetBtn = btn || document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if (targetBtn) targetBtn.classList.add("active");
   const target = document.getElementById("tab-" + tabId);
   if (target) target.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -481,11 +668,31 @@ function renderAll() {
   renderAdminLists();
 }
 
+function renderThumbsHtml(rawPhotos, titlePrefix) {
+  const list = (rawPhotos || []).map(p => String(p || "").trim()).filter(Boolean);
+  if (!list.length) return "";
+  return `
+    <div class="thumb-grid" style="margin-top:10px;">
+      ${list.map((raw, i) => {
+        const cands = buildImageCandidates(raw);
+        const firstUrl = cands[0] || "";
+        const caption = `${titlePrefix || ""}（照片 ${i + 1}）`;
+        return `
+          <div class="thumb-box" data-lightbox-url="${escapeHTML(firstUrl)}" data-lightbox-caption="${escapeHTML(caption)}">
+            <img src="${escapeHTML(firstUrl)}" data-raw="${escapeHTML(raw)}" data-fb-idx="0" data-review-img="1" alt="${escapeHTML(caption)}" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
 function renderAbout() {
   const box = document.getElementById("aboutContainer");
   const a = state.about || DEFAULT_ABOUT;
   const p1 = a.p1 ? `<p class="intro-text">${escapeHTML(a.p1)}</p>` : "";
   const p2 = a.p2 ? `<p class="intro-text" style="margin-bottom:0;">${escapeHTML(a.p2)}</p>` : "";
+  const mediaHtml = renderMediaCardsHtml(a, "協會介紹");
   const stats = (a.stats || []).filter(s => s.num || s.label);
   const statHtml = stats.length ? `
     <div class="stat-strip">
@@ -497,7 +704,10 @@ function renderAbout() {
       `).join("")}
     </div>
   ` : "";
-  box.innerHTML = (p1 + p2 + statHtml) || `<div style="color:var(--text-sub);">尚無介紹內容。</div>`;
+  box.innerHTML = (p1 + p2 + mediaHtml + statHtml) || `<div style="color:var(--text-sub);">尚無介紹內容。</div>`;
+  box.querySelectorAll('img[data-review-img="1"]').forEach(img => {
+    img.addEventListener("error", () => handleReviewImgError(img));
+  });
 }
 
 function renderNews() {
@@ -515,8 +725,12 @@ function renderNews() {
       </div>
       ${n.title ? `<div class="news-title">${escapeHTML(n.title)}</div>` : ""}
       ${n.desc ? `<div class="news-desc">${escapeHTML(n.desc)}</div>` : ""}
+      ${renderMediaCardsHtml(n, n.title || "公告")}
     </div>
   `).join("");
+  box.querySelectorAll('img[data-review-img="1"]').forEach(img => {
+    img.addEventListener("error", () => handleReviewImgError(img));
+  });
 }
 
 function renderYearTabs() {
@@ -566,21 +780,7 @@ function renderReviews() {
   }
 
   box.innerHTML = list.map(r => {
-    const rawPhotos = (r.photos || []).map(p => String(p || "").trim()).filter(Boolean);
-    const thumbsHtml = rawPhotos.length ? `
-      <div class="thumb-grid">
-        ${rawPhotos.map((raw, i) => {
-          const cands = buildImageCandidates(raw);
-          const firstUrl = cands[0] || "";
-          const caption = `${r.title || ""}（照片 ${i + 1}）`;
-          return `
-          <div class="thumb-box" data-lightbox-url="${escapeHTML(firstUrl)}" data-lightbox-caption="${escapeHTML(caption)}">
-            <img src="${escapeHTML(firstUrl)}" data-raw="${escapeHTML(raw)}" data-fb-idx="0" data-review-img="1" alt="${escapeHTML(r.title)}" loading="lazy" referrerpolicy="no-referrer" />
-          </div>
-        `;
-        }).join("")}
-      </div>
-    ` : "";
+    const thumbsHtml = renderThumbsHtml(r.photos, r.title || "");
     const safeAlbumUrl = sanitizeHttpUrl(r.albumUrl);
     const albumHtml = safeAlbumUrl
       ? `<div style="margin-top:8px;text-align:right;"><a href="${escapeHTML(safeAlbumUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;">📂 開啟雲端相簿 →</a></div>`
@@ -843,6 +1043,10 @@ function syncAdminForms() {
   const a = state.about || DEFAULT_ABOUT;
   document.getElementById("aboutP1").value = a.p1 || "";
   document.getElementById("aboutP2").value = a.p2 || "";
+  document.getElementById("aboutMediaTitle").value = a.mediaTitle || a.media_title || "";
+  document.getElementById("aboutMediaDesc").value = a.mediaDesc || a.media_desc || "";
+  document.getElementById("aboutPhotos").value = (a.photos || []).join("\n");
+  document.getElementById("aboutVideos").value = (a.videos || []).join("\n");
   const st = (Array.isArray(a.stats) && a.stats.length) ? a.stats : DEFAULT_ABOUT.stats;
   document.getElementById("stat1Num").value = st[0]?.num || "";
   document.getElementById("stat1Label").value = st[0]?.label || "";
@@ -858,10 +1062,16 @@ async function saveAboutData() {
     { num: document.getElementById("stat2Num").value.trim(), label: document.getElementById("stat2Label").value.trim() },
     { num: document.getElementById("stat3Num").value.trim(), label: document.getElementById("stat3Label").value.trim() }
   ];
+  const photos = parseLinesList(document.getElementById("aboutPhotos").value);
+  const videos = parseLinesList(document.getElementById("aboutVideos").value);
   state.about = {
     p1: document.getElementById("aboutP1").value.trim(),
     p2: document.getElementById("aboutP2").value.trim(),
-    stats: stats
+    mediaTitle: document.getElementById("aboutMediaTitle").value.trim(),
+    mediaDesc: document.getElementById("aboutMediaDesc").value.trim(),
+    photos,
+    videos,
+    stats
   };
   savePortalStateLocal();
   renderAbout();
@@ -935,7 +1145,12 @@ async function saveNewsItem() {
     tag: document.getElementById("newsTagText").value.trim(),
     tagClass: document.getElementById("newsTagStyle").value,
     title,
-    desc: document.getElementById("newsDesc").value.trim()
+    desc: document.getElementById("newsDesc").value.trim(),
+    mediaTitle: document.getElementById("newsMediaTitle").value.trim(),
+    mediaDesc: document.getElementById("newsMediaDesc").value.trim(),
+    photos: parseLinesList(document.getElementById("newsPhotos").value),
+    videos: parseLinesList(document.getElementById("newsVideos").value),
+    files: parseFilesList(document.getElementById("newsFiles").value)
   };
   if (editingNewsIdx >= 0) state.news[editingNewsIdx] = item;
   else state.news.unshift(item);
@@ -955,12 +1170,18 @@ function editNewsItem(idx) {
   document.getElementById("newsTagStyle").value = n.tagClass || "";
   document.getElementById("newsTitle").value = n.title || "";
   document.getElementById("newsDesc").value = n.desc || "";
+  document.getElementById("newsMediaTitle").value = n.mediaTitle || n.media_title || "";
+  document.getElementById("newsMediaDesc").value = n.mediaDesc || n.media_desc || "";
+  document.getElementById("newsPhotos").value = (n.photos || []).join("\n");
+  document.getElementById("newsVideos").value = (n.videos || []).join("\n");
+  document.getElementById("newsFiles").value = (n.files || []).map(f => `${f.name || "檔名"}|${f.url || ""}`).join("\n");
   jumpToAdmin("news");
 }
 
 async function deleteNewsItem(idx) {
   if (!confirm("確定刪除此筆公告？")) return;
   state.news.splice(idx, 1);
+  if (editingNewsIdx === idx) resetNewsForm();
   savePortalStateLocal();
   renderNews();
   renderAdminLists();
@@ -970,7 +1191,7 @@ async function deleteNewsItem(idx) {
 function resetNewsForm() {
   editingNewsIdx = -1;
   document.getElementById("newsFormTitle").textContent = "📢 新增／修改公告";
-  ["newsDate", "newsTagText", "newsTitle", "newsDesc"].forEach(id => {
+  ["newsDate", "newsTagText", "newsTitle", "newsDesc", "newsMediaTitle", "newsMediaDesc", "newsPhotos", "newsVideos", "newsFiles"].forEach(id => {
     document.getElementById(id).value = "";
   });
 }
@@ -1005,6 +1226,7 @@ function editSafetyItem(idx) {
 async function deleteSafetyItem(idx) {
   if (!confirm("確定刪除此張安全宣導圖卡？")) return;
   state.safety.splice(idx, 1);
+  if (editingSafetyIdx === idx) resetSafetyForm();
   savePortalStateLocal();
   renderSafety();
   renderAdminLists();
@@ -1032,7 +1254,7 @@ function renderAdminLists() {
 
   document.getElementById("adminNewsList").innerHTML = state.news.map((n, i) => `
     <div class="admin-item-row">
-      <div><strong>${escapeHTML(n.title)}</strong> <span style="font-size:12.5px;color:var(--text-sub);">(${escapeHTML(formatReviewDate(n.date))})</span></div>
+      <div><strong>${escapeHTML(n.title)}</strong> <span style="font-size:12.5px;color:var(--text-sub);">(${escapeHTML(formatReviewDate(n.date))}・${(n.photos || []).length}圖/${(n.videos || []).length}影/${(n.files || []).length}檔)</span></div>
       <div style="display:flex;gap:6px;">
         <button type="button" class="btn btn-outline btn-sm" data-list-action="edit-news" data-idx="${i}">✏️</button>
         <button type="button" class="btn btn-danger btn-sm" data-list-action="delete-news" data-idx="${i}">🗑️</button>
@@ -1093,6 +1315,12 @@ function escapeHTML(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      switchTab(btn.getAttribute("data-tab"), btn);
+    });
+  });
+
   loadPortalState();
   renderAll();
   syncAdminForms();
@@ -1132,12 +1360,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("click", e => {
-    const tabBtn = e.target.closest(".tab-btn[data-tab]");
-    if (tabBtn) {
-      switchTab(tabBtn.getAttribute("data-tab"), tabBtn);
-      return;
-    }
-
     const adminSubBtn = e.target.closest(".admin-subtab[data-admin-subtab]");
     if (adminSubBtn) {
       switchAdminSubtab(adminSubBtn.getAttribute("data-admin-subtab"), adminSubBtn);

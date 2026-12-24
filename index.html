@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com https://drive.google.com https://drive.usercontent.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-ancestors 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com https://drive.google.com https://drive.usercontent.google.com https://i.ytimg.com; media-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com https://drive.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-ancestors 'none'; base-uri 'self';" />
   <title>台南市永青山岳協會｜官方數位入口網站</title>
   <style>
     :root {
@@ -113,6 +113,8 @@
       gap: 5px;
     }
     .tab-btn {
+      min-width: 0;
+      overflow: hidden;
       min-height: 54px;
       padding: 6px 2px;
       border-radius: 12px;
@@ -172,7 +174,6 @@
       flex-wrap: wrap;
     }
 
-    /* 後台編修面板 */
     .admin-only { display: none; }
     body.admin-mode .admin-only { display: inline-flex; }
     .admin-banner {
@@ -288,7 +289,6 @@
       flex-wrap: wrap;
     }
 
-    /* 數位服務快捷入口 */
     .portal-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -327,13 +327,12 @@
     .portal-btn-desc { font-size: 13.5px; color: var(--text-sub); line-height: 1.45; }
     .portal-btn-go { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--accent); }
 
-    /* 基本介紹 */
     .intro-text { margin: 0 0 12px 0; font-size: 15.5px; color: var(--text-main); white-space: pre-line; }
     .stat-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .stat-box {
       background: var(--primary-soft);
@@ -344,20 +343,22 @@
     .stat-num { font-size: clamp(14.5px, 4.2vw, 17px); font-weight: 900; color: var(--primary); white-space: nowrap; }
     .stat-label { font-size: clamp(11px, 3vw, 12.5px); color: var(--primary-mid); font-weight: 700; white-space: nowrap; }
 
-    /* 即時活動與訊息公告 */
+    /* 即時活動與訊息公告：比照安全宣導圖卡清晰卡片風格 */
     .news-item {
       padding: 12px 14px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       background: var(--bg-subtle);
+      border: 1.5px solid #D1DDD6;
       border-left: 4px solid var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .news-item:last-child { margin-bottom: 0; }
     .news-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       font-size: 13px;
       color: var(--text-sub);
       font-weight: 700;
@@ -371,10 +372,196 @@
       font-weight: 800;
     }
     .news-tag.green { background: var(--primary-soft); color: var(--primary-mid); }
-    .news-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
-    .news-desc { font-size: 14px; color: var(--text-sub); margin-top: 3px; white-space: pre-line; }
+    .news-title { font-size: 15.5px; font-weight: 900; color: var(--primary); margin-bottom: 3px; }
+    .news-desc { font-size: 13.5px; color: var(--text-sub); margin-top: 2px; line-height: 1.5; white-space: pre-line; }
 
-    /* 活動回顧 */
+    /* 媒體呈現規則：照片／影片依原生比例貼合對齊（1個滿版、2個對半分、3個以上三分）；檔案卡片獨立結構 */
+    .media-thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      align-items: start;
+    }
+    .media-thumb-grid.count-1 {
+      grid-template-columns: 1fr;
+    }
+    .media-thumb-grid.count-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .media-thumb-grid.count-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .media-only-thumb {
+      position: relative;
+      display: block;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F4F7F5;
+      border: 1px solid #D1DDD6;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .media-only-thumb:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-mid);
+    }
+    .media-only-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .media-thumb-grid.count-2 .media-only-thumb img,
+    .media-thumb-grid.count-3 .media-only-thumb img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .media-thumb-grid.count-2 .media-only-thumb.video-thumb img,
+    .media-thumb-grid.count-3 .media-only-thumb.video-thumb img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .media-thumb-grid.count-1 .media-only-thumb img {
+      max-height: 540px;
+      object-fit: contain;
+    }
+    .media-only-thumb.video-thumb {
+      background: #0F172A;
+    }
+    .media-only-thumb.video-thumb img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .media-thumb-grid.count-1 .media-only-thumb.video-thumb img {
+      aspect-ratio: auto;
+      max-height: 460px;
+      object-fit: contain;
+    }
+    .media-play-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(229, 57, 53, 0.92);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    /* 檔案預覽卡片（縮小為約紅框半寬比例，移除底部按鈕列，整張卡片可點擊開啟） */
+    .media-files-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      align-items: stretch;
+    }
+    .media-file-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8E4;
+      box-shadow: 0 2px 8px rgba(20, 54, 42, 0.05);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .media-file-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-mid);
+    }
+    .media-file-preview {
+      position: relative;
+      background: #FCEFEF;
+      padding: 26px 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-file-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: #E53935;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      line-height: 1.3;
+    }
+    .media-file-badge.doc { background: #2563EB; }
+    .media-file-badge.xls { background: #16A34A; }
+    .media-file-badge.file { background: #475569; }
+    .media-file-icon-box {
+      width: 50px;
+      height: 60px;
+      background: #FFFFFF;
+      border-radius: 7px;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      padding: 7px 6px;
+      gap: 4px;
+    }
+    .media-file-icon-box .icon-line {
+      height: 4px;
+      border-radius: 3px;
+      background: #F4A3A3;
+      width: 70%;
+    }
+    .media-file-icon-box .icon-img {
+      flex: 1;
+      border-radius: 4px;
+      background: #E6EDF2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #94A3B8;
+    }
+    .media-file-icon-box .icon-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .media-file-icon-box .icon-bars span {
+      height: 7px;
+      border-radius: 2px;
+      background: #E2E8F0;
+    }
+    .media-file-body {
+      padding: 8px 10px 10px;
+      flex: 1;
+    }
+    .media-file-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      margin-bottom: 2px;
+    }
+    .media-file-type {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
     .year-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -446,7 +633,6 @@
     }
     .thumb-box:hover img { transform: scale(1.05); }
 
-    /* 登山活動安全宣導 */
     .safety-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -484,7 +670,6 @@
     .safety-title { font-size: 15px; font-weight: 900; color: var(--primary); margin-bottom: 3px; }
     .safety-desc { font-size: 13px; color: var(--text-sub); margin: 0; line-height: 1.45; white-space: pre-line; }
 
-    /* 放大檢視燈箱 */
     .lightbox {
       display: none;
       position: fixed;
@@ -526,7 +711,6 @@
       cursor: pointer;
     }
 
-    /* 幹部驗證碼 Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -583,20 +767,16 @@
       <div class="hero-subtitle">官方數位服務入口網站</div>
     </header>
 
-    <!-- 幹部模式頂部橫幅 -->
     <div class="admin-banner" id="adminBanner">
       <div class="admin-banner-inner">
         <span id="adminBannerLabel">🛡️ 幹部內容編修模式（已驗證解鎖）</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm btn-outline" data-action="jump-codes">🔑 幹部驗證碼管理</button>
-          <button type="button" class="btn btn-sm btn-outline" data-action="sync-cloud">🔄 同步雲端</button>
-          <button type="button" class="btn btn-sm btn-outline" data-action="export-json">📋 匯出 JSON</button>
           <button type="button" class="btn btn-sm btn-outline" data-action="exit-admin">退出後台</button>
         </div>
       </div>
     </div>
 
-    <!-- 幹部編修工作台 -->
     <section class="admin-panel" id="adminPanel">
       <div class="admin-subtabs" id="adminSubtabs">
         <button type="button" class="admin-subtab active" data-admin-subtab="about">🏛️ 介紹</button>
@@ -605,7 +785,6 @@
         <button type="button" class="admin-subtab" data-admin-subtab="safety">🛡️ 安全</button>
       </div>
 
-      <!-- 編修：行程回顧 -->
       <div id="adminSub-reviews" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);" id="reviewFormTitle">➕ 新增／修改行程回顧</h3>
         <div class="form-grid cols-2">
@@ -641,7 +820,6 @@
         <div id="adminReviewsList" style="margin-top:12px;"></div>
       </div>
 
-      <!-- 編修：介紹 -->
       <div id="adminSub-about">
         <h3 style="margin:0 0 10px;color:var(--primary);">🏛️ 編修協會介紹</h3>
         <div class="form-grid">
@@ -654,7 +832,27 @@
             <textarea id="aboutP2"></textarea>
           </div>
         </div>
-        <div class="form-grid cols-2" style="margin-top:8px;">
+
+                <div class="form-grid cols-2" style="margin-top:10px;">
+          <div>
+            <label for="aboutMediaTitle">🖼️ 介紹媒體抬頭（選填，留白不顯示）</label>
+            <input type="text" id="aboutMediaTitle" placeholder="例：山林影像與會務紀錄" />
+          </div>
+          <div>
+            <label for="aboutMediaDesc">📝 介紹媒體文字說明區（選填，留白不顯示）</label>
+            <input type="text" id="aboutMediaDesc" placeholder="例：點擊下方卡片放大照片或觀看影片" />
+          </div>
+          <div class="form-span-2">
+            <label for="aboutPhotos">🖼️ 協會介紹照片（每行一筆 Google Drive 圖片 ID 或網址）</label>
+            <textarea id="aboutPhotos" placeholder="每行貼上一筆 Drive 圖片 ID 或 https://..."></textarea>
+          </div>
+          <div class="form-span-2">
+            <label for="aboutVideos">🎬 協會介紹影片（每行一筆 YouTube / Drive 分享連結或 mp4 網址）</label>
+            <textarea id="aboutVideos" placeholder="https://youtu.be/... 或 https://drive.google.com/file/d/.../view"></textarea>
+          </div>
+        </div>
+
+        <div class="form-grid cols-2" style="margin-top:10px;">
           <div><label for="stat1Num">數據 1 數值</label><input type="text" id="stat1Num" /></div>
           <div><label for="stat1Label">數據 1 標題</label><input type="text" id="stat1Label" /></div>
           <div><label for="stat2Num">數據 2 數值</label><input type="text" id="stat2Num" /></div>
@@ -665,7 +863,6 @@
         <button type="button" class="btn btn-primary btn-sm" style="margin-top:10px;" data-action="save-about">💾 儲存並寫入雲端試算表</button>
       </div>
 
-      <!-- 編修：公告 -->
       <div id="adminSub-news" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);" id="newsFormTitle">📢 新增／修改公告</h3>
         <div class="form-grid cols-2">
@@ -679,7 +876,27 @@
           </div>
           <div class="form-span-2"><label for="newsTagText">標籤文字</label><input type="text" id="newsTagText" placeholder="報名開放" /></div>
           <div class="form-span-2"><label for="newsTitle">公告抬頭 *</label><input type="text" id="newsTitle" /></div>
-          <div class="form-span-2"><label for="newsDesc">公告說明</label><textarea id="newsDesc"></textarea></div>
+                    <div class="form-span-2"><label for="newsDesc">公告說明</label><textarea id="newsDesc"></textarea></div>
+          <div>
+            <label for="newsMediaTitle">🖼️ 公告媒體抬頭（選填，留白不顯示）</label>
+            <input type="text" id="newsMediaTitle" placeholder="例：行前宣導與附件" />
+          </div>
+          <div>
+            <label for="newsMediaDesc">📝 公告媒體文字說明區（選填，留白不顯示）</label>
+            <input type="text" id="newsMediaDesc" placeholder="例：請點擊查看圖卡、影片或下載檔案" />
+          </div>
+          <div class="form-span-2">
+            <label for="newsPhotos">🖼️ 公告照片（每行一筆 Drive ID 或網址）</label>
+            <textarea id="newsPhotos" placeholder="每行貼上一筆圖片 ID 或網址"></textarea>
+          </div>
+          <div class="form-span-2">
+            <label for="newsVideos">🎬 公告影片（每行一筆 YouTube / Drive / mp4 連結）</label>
+            <textarea id="newsVideos" placeholder="https://youtu.be/... 或影片網址"></textarea>
+          </div>
+          <div class="form-span-2">
+            <label for="newsFiles">📎 公告檔案（每行一筆，格式：檔名|網址，例：116年簡章|https://...）</label>
+            <textarea id="newsFiles" placeholder="簡章 PDF|https://drive.google.com/..."></textarea>
+          </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;">
           <button type="button" class="btn btn-accent btn-sm" data-action="save-news">💾 儲存並寫入雲端試算表</button>
@@ -688,7 +905,6 @@
         <div id="adminNewsList" style="margin-top:12px;"></div>
       </div>
 
-      <!-- 編修：安全 -->
       <div id="adminSub-safety" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);" id="safetyFormTitle">🛡️ 新增／修改安全宣導圖卡</h3>
         <div class="form-grid cols-2">
@@ -703,7 +919,6 @@
         <div id="adminSafetyList" style="margin-top:12px;"></div>
       </div>
 
-      <!-- 編修：幹部驗證碼管理 -->
       <div id="adminSub-codes" style="display:none;">
         <h3 style="margin:0 0 10px;color:var(--primary);">🔑 幹部驗證碼管理</h3>
         <div id="adminAddCodeForm">
@@ -726,7 +941,6 @@
       </div>
     </section>
 
-    <!-- 獨立分頁導覽列 -->
     <div class="tab-bar-wrap">
       <nav class="tab-bar" role="tablist" aria-label="入口網站分頁">
         <button type="button" class="tab-btn active" data-tab="services">
@@ -747,7 +961,6 @@
       </nav>
     </div>
 
-    <!-- 分頁 1：核心數位服務入口 -->
     <section class="surface-card tab-panel active" id="tab-services">
       <h2 class="section-title">🚀 數位服務快速入口</h2>
       <div class="portal-grid">
@@ -801,26 +1014,22 @@
       </div>
     </section>
 
-    <!-- 分頁 2：基本介紹 -->
     <section class="surface-card tab-panel" id="tab-about">
       <h2 class="section-title">🏛️ 協會基本介紹</h2>
       <div id="aboutContainer"></div>
     </section>
 
-    <!-- 分頁 3：即時活動與訊息公告 -->
     <section class="surface-card tab-panel" id="tab-news">
       <h2 class="section-title">📢 即時活動與訊息公告</h2>
       <div id="newsContainer"></div>
     </section>
 
-    <!-- 分頁 4：活動回顧 -->
     <section class="surface-card tab-panel" id="tab-reviews">
       <h2 class="section-title">📸 活動回顧（歷年精選）</h2>
       <div class="year-tabs" id="yearTabs"></div>
       <div id="reviewsContainer"></div>
     </section>
 
-    <!-- 分頁 5：登山活動安全宣導 -->
     <section class="surface-card tab-panel" id="tab-safety">
       <h2 class="section-title">🛡️ 登山活動安全宣導</h2>
       <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-sub);">
@@ -835,7 +1044,6 @@
     </footer>
   </div>
 
-  <!-- 幹部驗證碼登入 Modal -->
   <div class="modal-overlay" id="adminAuthModal">
     <div class="modal-box">
       <h3 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:var(--primary);">🔒 幹部身分驗證</h3>
@@ -848,7 +1056,6 @@
     </div>
   </div>
 
-  <!-- 圖片放大燈箱 -->
   <div class="lightbox" id="lightbox">
     <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="關閉">✕</button>
     <img id="lightboxImg" src="" alt="" />
