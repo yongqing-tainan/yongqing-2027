@@ -503,8 +503,27 @@
           </div>
           <div class="form-span-2">
             <label for="mPickup">9. 慣用搭車地點<span class="req">*</span></label>
-            <input type="text" id="mPickup" placeholder="例：永康交流道 7-11／台南公園／仁德交流道" />
-            <span class="hint">可填寫平時最常上車的地點，日後報名若需臨時更換再於備註欄註明即可</span>
+            <select id="mPickup">
+              <option value="">請選擇慣用搭車地點</option>
+              <option value="仁德區公所">仁德區公所</option>
+              <option value="永大路麥當勞">永大路麥當勞</option>
+              <option value="龍埔街口">龍埔街口</option>
+              <option value="永康交流道7-11">永康交流道7-11</option>
+              <option value="麻豆交流道">麻豆交流道</option>
+              <option value="安定交流道">安定交流道</option>
+              <option value="新營麥當勞">新營麥當勞</option>
+              <option value="秋月火雞肉飯">秋月火雞肉飯</option>
+              <option value="路竹交流道">路竹交流道</option>
+              <option value="岡山統聯">岡山統聯</option>
+              <option value="楠梓少年法庭">楠梓少年法庭</option>
+              <option value="中正體育場">中正體育場</option>
+              <option value="南州7-11壽元門市">南州7-11壽元門市</option>
+              <option value="其他">其他（請於下方自行填寫）</option>
+            </select>
+            <div id="mPickupOtherWrap" style="display:none; margin-top:8px;">
+              <input type="text" id="mPickupOther" placeholder="請輸入其他慣用搭車地點" />
+            </div>
+            <span class="hint">日後報名若需臨時更換上車點，再於報名備註欄註明即可</span>
           </div>
           <div class="form-span-2" id="memberReadonlyWrap">
             <label>12. 會員身分（唯讀，由協會審核維護）</label>

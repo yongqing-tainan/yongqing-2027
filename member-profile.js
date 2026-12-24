@@ -10,6 +10,59 @@ const IMPORT_HEADERS = [
   "緊急聯絡人", "緊急聯絡人電話", "Email", "慣用搭車地點", "葷素食", "其他備註", "會員身分"
 ];
 
+
+const PICKUP_OPTIONS = [
+  "仁德區公所",
+  "永大路麥當勞",
+  "龍埔街口",
+  "永康交流道7-11",
+  "麻豆交流道",
+  "安定交流道",
+  "新營麥當勞",
+  "秋月火雞肉飯",
+  "路竹交流道",
+  "岡山統聯",
+  "楠梓少年法庭",
+  "中正體育場",
+  "南州7-11壽元門市"
+];
+
+function togglePickupOtherUI() {
+  const sel = document.getElementById("mPickup");
+  const wrap = document.getElementById("mPickupOtherWrap");
+  if (!sel || !wrap) return;
+  wrap.style.display = sel.value === "其他" ? "block" : "none";
+}
+
+function setPickupFieldValue(val) {
+  const v = String(val || "").trim();
+  const sel = document.getElementById("mPickup");
+  const other = document.getElementById("mPickupOther");
+  if (!sel || !other) return;
+
+  if (!v) {
+    sel.value = "";
+    other.value = "";
+  } else if (PICKUP_OPTIONS.includes(v)) {
+    sel.value = v;
+    other.value = "";
+  } else {
+    sel.value = "其他";
+    other.value = v;
+  }
+  togglePickupOtherUI();
+}
+
+function getPickupFieldValue() {
+  const sel = document.getElementById("mPickup");
+  const other = document.getElementById("mPickupOther");
+  if (!sel) return "";
+  if (sel.value === "其他") {
+    return other ? other.value.trim() : "";
+  }
+  return sel.value.trim();
+}
+
 let currentMode = "create";
 let currentMemberStatus = "非會員";
 let verifiedPassword = "";
@@ -499,7 +552,7 @@ function openAdminEditProfile(idNo) {
   document.getElementById("mEmergencyName").value = target.emergencyName || "";
   document.getElementById("mEmergencyPhone").value = target.emergencyPhone || "";
   document.getElementById("mEmail").value = target.email || "";
-  document.getElementById("mPickup").value = target.pickup || "";
+  setPickupFieldValue(target.pickup || "");
   document.getElementById("mDiet").value = normalizeDiet(target.diet);
   document.getElementById("mOther").value = target.other || "";
   document.getElementById("memberReadonlyWrap").style.display = "none";
@@ -613,9 +666,10 @@ function restoreMemberFormUI() {
 }
 
 function resetFormFields() {
-  ["mName","mIdNo","mBirth","mAddress","mPhone","mEmergencyName","mEmergencyPhone","mEmail","mPickup","mOther"].forEach(id => {
+  ["mName","mIdNo","mBirth","mAddress","mPhone","mEmergencyName","mEmergencyPhone","mEmail","mOther"].forEach(id => {
     document.getElementById(id).value = "";
   });
+  setPickupFieldValue("");
   document.getElementById("mDiet").value = "葷食";
   document.getElementById("privacyAgree").checked = false;
   updateReadonlyMemberBadge("非會員");
@@ -717,7 +771,7 @@ async function verifyAndLoadProfile() {
     document.getElementById("mEmergencyName").value = d.emergencyName || "";
     document.getElementById("mEmergencyPhone").value = d.emergencyPhone || "";
     document.getElementById("mEmail").value = d.email || "";
-    document.getElementById("mPickup").value = d.pickup || "";
+    setPickupFieldValue(d.pickup || "");
     document.getElementById("mDiet").value = normalizeDiet(d.diet);
     document.getElementById("mOther").value = d.other || "";
     document.getElementById("privacyAgree").checked = false;
@@ -748,11 +802,16 @@ async function submitMemberProfile() {
     emergencyName: document.getElementById("mEmergencyName").value.trim(),
     emergencyPhone: document.getElementById("mEmergencyPhone").value.trim(),
     email: document.getElementById("mEmail").value.trim(),
-    pickup: document.getElementById("mPickup").value.trim(),
+    pickup: getPickupFieldValue(),
     diet: document.getElementById("mDiet").value,
     other: document.getElementById("mOther").value.trim(),
     memberStatus: isAdminEdit ? document.getElementById("mMemberStatusAdmin").value : currentMemberStatus
   };
+  if (document.getElementById("mPickup").value === "其他" && !data.pickup) {
+    showToast("⚠️ 選擇「其他」時，請填寫慣用搭車地點！");
+    document.getElementById("mPickupOther")?.focus();
+    return;
+  }
   if (!data.name || !data.idNo || !data.birth || !data.address || !data.phone || !data.emergencyName || !data.emergencyPhone || !data.email || !data.pickup) {
     showToast("⚠️ 請完整填寫所有標註 * 的必填欄位！"); return;
   }
@@ -823,6 +882,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("adminSearch")?.addEventListener("input", renderAdminList);
   document.getElementById("adminFilterStatus")?.addEventListener("change", renderAdminList);
+  document.getElementById("mPickup")?.addEventListener("change", () => {
+    togglePickupOtherUI();
+    if (document.getElementById("mPickup").value === "其他") {
+      document.getElementById("mPickupOther")?.focus();
+    }
+  });
   document.getElementById("bulkFileInput")?.addEventListener("change", handleBulkFileUpload);
   document.getElementById("adminCodeInput")?.addEventListener("keydown", e => {
     if (e.key === "Enter") confirmAdminCode();
