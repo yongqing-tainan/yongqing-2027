@@ -342,14 +342,15 @@ async function loadAdminProfiles() {
     const rawList = Array.isArray(result.profiles) ? result.profiles : (Array.isArray(result.rows) ? result.rows : []);
     if (result.ok && rawList.length > 0) {
       adminProfiles = rawList.map(normalizeProfileRow_).filter(Boolean);
-      hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆）`;
+      if (hint) hint.textContent = `✅ 已同步山友基本資料庫（共 ${adminProfiles.length} 筆）`;
+      populateDraftProfileSelect_("");
     } else {
       adminProfiles = [];
-      hint.textContent = `⚠️ 無法讀取山友基本資料庫（${result.error || "回傳空資料"}）`;
+      if (hint) hint.textContent = `⚠️ 無法讀取山友基本資料庫（${result.error || "回傳空資料"}）`;
     }
   } catch (e) {
     adminProfiles = [];
-    hint.textContent = "⚠️ 山友基本資料庫連線異常";
+    if (hint) hint.textContent = "⚠️ 山友基本資料庫連線異常";
   }
 }
 
@@ -523,17 +524,22 @@ function renderCancelList() {
     const isWait = !canceled && isWaitlistStatus(it.status);
     const safeRow = Number(it.rowIndex) || 0;
     const safeItem = Number(it.itemIndex) || 0;
+    const borderColor = canceled ? "var(--danger)" : (isWait ? "var(--accent)" : "var(--primary)");
+    const badgeClass = canceled ? "status-cancel" : (isWait ? "status-wait" : "status-ok");
     return `
-      <div class="admin-card" style="border-left:4px solid ${canceled ? "var(--danger)" : (isWait ? "var(--accent)" : "var(--primary)")};">
-        <div class="admin-card-head">
-          <strong>${escapeHTML(it.name)}（${escapeHTML(it.phone)}）</strong>
-          <span class="status-badge ${canceled ? "status-cancel" : (isWait ? "status-wait" : "status-ok")}">${escapeHTML(it.status)}</span>
+      <div class="cancel-card" style="border-left-color:${borderColor};">
+        <div class="cancel-card-top">
+          <div class="cancel-person-meta">
+            <span>${escapeHTML(it.name)}</span>
+            <span class="cancel-phone">(${escapeHTML(it.phone)})</span>
+          </div>
+          <span class="status-badge ${badgeClass}">${escapeHTML(it.status)}</span>
         </div>
-        <div style="font-size:14.5px;font-weight:800;color:var(--primary);">${escapeHTML(it.tripTitle)}</div>
+        <div class="cancel-trip-title">${escapeHTML(it.tripTitle)}</div>
         ${!canceled ? `
-          <div class="admin-card-actions">
-            ${isWait ? `<button type="button" class="btn btn-primary btn-sm" data-cancel-action="promote" data-row="${safeRow}" data-item="${safeItem}">⬆ 升為正取並寄 Email 通知</button>` : ""}
-            <button type="button" class="btn btn-danger btn-sm" data-cancel-action="open" data-row="${safeRow}" data-item="${safeItem}">✖ 登記山友取消此行程</button>
+          <div class="cancel-card-footer">
+            ${isWait ? `<button type="button" class="btn btn-primary btn-sm" data-cancel-action="promote" data-row="${safeRow}" data-item="${safeItem}">⬆ 升為正取並寄通知</button>` : ""}
+            <button type="button" class="btn btn-danger btn-sm" data-cancel-action="open" data-row="${safeRow}" data-item="${safeItem}">✖ 登記取消</button>
           </div>` : ""}
       </div>
     `;
@@ -611,6 +617,238 @@ async function confirmTripCancel() {
   }
 }
 
+
+let draftOverrides = { removedKeys: new Set(), addedItems: [], editedMap: {} };
+let draftScopeKey = "";
+
+function ensureDraftScope_() {
+  const tripVal = document.getElementById("exportTripSelect")?.value || "ALL";
+  const scope = document.getElementById("exportIncludeCanceled")?.value || "ACTIVE";
+  const key = tripVal + "|" + scope;
+  if (key !== draftScopeKey) {
+    draftScopeKey = key;
+    draftOverrides = { removedKeys: new Set(), addedItems: [], editedMap: {} };
+  }
+  return key;
+}
+
+function populateDraftProfileSelect_(query) {
+  const sel = document.getElementById("draftProfileSelect");
+  const dl = document.getElementById("draftProfileDatalist");
+  const hint = document.getElementById("draftProfileCountHint");
+  if (!sel) return;
+
+  const q = String(query || document.getElementById("draftProfileSearch")?.value || "").trim().toLowerCase();
+  const matched = [];
+  adminProfiles.forEach((p, idx) => {
+    if (!p || !p.name) return;
+    const phone = String(p.phone || "");
+    const label = `${p.name}（${phone || "無電話"}）`;
+    if (!q || p.name.toLowerCase().includes(q) || phone.includes(q) || label.toLowerCase().includes(q)) {
+      matched.push({ idx, p, label });
+    }
+  });
+
+  if (dl) {
+    dl.innerHTML = matched.slice(0, 80).map(m => `<option value="${escapeHTML(m.label)}"></option>`).join("");
+  }
+
+  const maxSelect = 300;
+  const opts = [`<option value="">${matched.length ? "請選擇已建檔山友" : "查無符合山友"}</option>`];
+  matched.slice(0, maxSelect).forEach(m => {
+    opts.push(`<option value="${m.idx}">${escapeHTML(m.label)}</option>`);
+  });
+  sel.innerHTML = opts.join("");
+  if (matched.length === 1 && sel.value === "") sel.value = String(matched[0].idx);
+
+  if (hint) {
+    if (!adminProfiles.length) {
+      hint.textContent = "尚未載入山友基本資料（請先驗證幹部後台或按重整）";
+    } else if (matched.length > maxSelect) {
+      hint.textContent = `已同步 ${adminProfiles.length} 筆｜符合 ${matched.length} 筆（下拉顯示前 ${maxSelect} 筆，請輸入關鍵字精準搜尋）`;
+    } else {
+      hint.textContent = `已同步 ${adminProfiles.length} 筆｜符合 ${matched.length} 筆`;
+    }
+  }
+}
+
+function toggleDraftPanel() {
+  const panel = document.getElementById("draftOverridePanel");
+  if (!panel) return;
+  const open = panel.style.display === "none";
+  panel.style.display = open ? "block" : "none";
+  if (open) populateDraftProfileSelect_();
+}
+
+function resetDraftOverrides() {
+  draftOverrides = { removedKeys: new Set(), addedItems: [], editedMap: {} };
+  renderExportReport();
+  showToast("↺ 已還原為原始報名底帳");
+}
+
+function getDraftItemKey_(item, idx) {
+  return item._draftKey || (item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email) + "|" + idx);
+}
+
+function withUnregisteredNote_(note, isManual) {
+  const clean = String(note || "").replace(/【未建檔補登】/g, "").trim();
+  if (!isManual) return clean;
+  return clean ? `【未建檔補登】${clean}` : "【未建檔補登】";
+}
+
+function addDraftFromProfile() {
+  ensureDraftScope_();
+  const sel = document.getElementById("draftProfileSelect");
+  const searchVal = String(document.getElementById("draftProfileSearch")?.value || "").trim();
+  let idx = sel && sel.value !== "" ? Number(sel.value) : -1;
+  if ((!Number.isInteger(idx) || !adminProfiles[idx]) && searchVal) {
+    const foundIdx = adminProfiles.findIndex(p => {
+      if (!p || !p.name) return false;
+      const lbl = `${p.name}（${p.phone || "無電話"}）`;
+      return lbl === searchVal || p.name === searchVal;
+    });
+    if (foundIdx !== -1) idx = foundIdx;
+  }
+  if (!Number.isInteger(idx) || idx < 0 || !adminProfiles[idx]) {
+    showToast("⚠️ 請先搜尋或選擇一位已建檔山友");
+    return;
+  }
+  const p = adminProfiles[idx];
+  const tripVal = document.getElementById("exportTripSelect")?.value || "ALL";
+  const tripLabel = document.getElementById("exportTripSelect")?.selectedOptions?.[0]?.textContent || "全部行程";
+  const item = {
+    _draftKey: "draft-p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+    _isDraftAdded: true,
+    _isManualUnregistered: false,
+    rowIndex: 0,
+    itemIndex: 0,
+    registerTime: "",
+    cancelTime: "",
+    name: p.name || "",
+    phone: p.phone || "",
+    email: p.email || "",
+    regNote: "【臨時加入】",
+    profileNote: p.other || "",
+    tripsRaw: "",
+    tripKey: tripVal,
+    tripTitle: tripLabel,
+    status: "正取登記",
+    hasProfile: true,
+    idNo: p.idNo || "",
+    birth: p.birth || "",
+    address: p.address || "",
+    emergencyName: p.emergencyName || "",
+    emergencyPhone: p.emergencyPhone || "",
+    pickup: p.pickup || "",
+    diet: p.diet || "",
+    memberStatus: p.memberStatus || "會員"
+  };
+  draftOverrides.addedItems.push(item);
+  renderExportReport();
+  showToast(`➕ 已加入「${item.name}」至本次匯出清單`);
+}
+
+function addDraftManual() {
+  ensureDraftScope_();
+  const name = document.getElementById("draftName")?.value.trim() || "";
+  const phone = document.getElementById("draftPhone")?.value.trim() || "";
+  if (!name || !phone) {
+    showToast("⚠️ 手填未建檔資料需填寫姓名與電話");
+    return;
+  }
+  const tripVal = document.getElementById("exportTripSelect")?.value || "ALL";
+  const tripLabel = document.getElementById("exportTripSelect")?.selectedOptions?.[0]?.textContent || "全部行程";
+  const noteRaw = document.getElementById("draftNote")?.value.trim() || "";
+  const item = {
+    _draftKey: "draft-m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+    _isDraftAdded: true,
+    _isManualUnregistered: true,
+    rowIndex: 0,
+    itemIndex: 0,
+    registerTime: "",
+    cancelTime: "",
+    name,
+    phone,
+    email: document.getElementById("draftEmail")?.value.trim() || "",
+    regNote: withUnregisteredNote_(noteRaw, true),
+    profileNote: "",
+    tripsRaw: "",
+    tripKey: tripVal,
+    tripTitle: tripLabel,
+    status: "正取登記",
+    hasProfile: false,
+    idNo: document.getElementById("draftIdNo")?.value.trim() || "",
+    birth: document.getElementById("draftBirth")?.value.trim() || "",
+    address: document.getElementById("draftAddress")?.value.trim() || "",
+    emergencyName: document.getElementById("draftEmergencyName")?.value.trim() || "",
+    emergencyPhone: document.getElementById("draftEmergencyPhone")?.value.trim() || "",
+    pickup: document.getElementById("draftPickup")?.value.trim() || "",
+    diet: document.getElementById("draftDiet")?.value || "葷食",
+    memberStatus: document.getElementById("draftMemberStatus")?.value || "未建檔"
+  };
+  draftOverrides.addedItems.push(item);
+  ["draftName", "draftPhone", "draftIdNo", "draftBirth", "draftEmail", "draftAddress", "draftEmergencyName", "draftEmergencyPhone", "draftPickup", "draftNote"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  renderExportReport();
+  showToast(`➕ 已加入未建檔補登「${name}」`);
+}
+
+function removeDraftItem(key) {
+  draftOverrides.removedKeys.add(key);
+  draftOverrides.addedItems = draftOverrides.addedItems.filter(it => it._draftKey !== key);
+  renderExportReport();
+  showToast("已從本次匯出清單剔除");
+}
+
+let activeDraftEditKey = "";
+let lastExportItemsCache = [];
+
+function openDraftEditModal(key) {
+  const item = lastExportItemsCache.find(it => it._draftKey === key);
+  if (!item) { showToast("⚠️ 找不到該筆名單資料"); return; }
+  activeDraftEditKey = key;
+  document.getElementById("deName").value = item.name || "";
+  document.getElementById("dePhone").value = item.phone || "";
+  document.getElementById("deIdNo").value = item.idNo || "";
+  document.getElementById("deBirth").value = item.birth || "";
+  document.getElementById("deEmergencyName").value = item.emergencyName || "";
+  document.getElementById("deEmergencyPhone").value = item.emergencyPhone || "";
+  document.getElementById("dePickup").value = item.pickup || "";
+  document.getElementById("deDiet").value = item.diet === "素食" ? "素食" : "葷食";
+  document.getElementById("deMemberStatus").value = ["會員", "非會員", "未建檔"].includes(item.memberStatus) ? item.memberStatus : "非會員";
+  document.getElementById("deNote").value = String(item.regNote || "").replace(/【未建檔補登】/g, "").trim();
+  document.getElementById("draftEditModal").style.display = "flex";
+}
+
+function closeDraftEditModal() {
+  document.getElementById("draftEditModal").style.display = "none";
+  activeDraftEditKey = "";
+}
+
+function saveDraftEditModal() {
+  if (!activeDraftEditKey) return;
+  const item = lastExportItemsCache.find(it => it._draftKey === activeDraftEditKey);
+  const isManual = !!(item && item._isManualUnregistered);
+  const rawNote = document.getElementById("deNote").value.trim();
+  draftOverrides.editedMap[activeDraftEditKey] = {
+    name: document.getElementById("deName").value.trim(),
+    phone: document.getElementById("dePhone").value.trim(),
+    idNo: document.getElementById("deIdNo").value.trim(),
+    birth: document.getElementById("deBirth").value.trim(),
+    emergencyName: document.getElementById("deEmergencyName").value.trim(),
+    emergencyPhone: document.getElementById("deEmergencyPhone").value.trim(),
+    pickup: document.getElementById("dePickup").value.trim(),
+    diet: document.getElementById("deDiet").value,
+    memberStatus: document.getElementById("deMemberStatus").value,
+    note: withUnregisteredNote_(rawNote, isManual)
+  };
+  closeDraftEditModal();
+  renderExportReport();
+  showToast("✅ 已套用修改至本次匯出");
+}
+
 const REPORT_DEFS = {
   insurance: { title: "山友保險清冊", headers: ["行程", "姓名", "身分證字號", "出生年月日", "電話", "緊急聯絡人", "緊急聯絡電話", "會員身分", "狀態"], mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔", r.memberStatus, r.status] },
   park: { title: "山友入園申請資料", headers: ["行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "Email", "緊急聯絡人", "緊急聯絡電話"], mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.email, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"] },
@@ -618,7 +856,12 @@ const REPORT_DEFS = {
   pickup: { title: "山友搭車地點", headers: ["行程", "姓名", "電話", "慣用搭車地點", "報名備註"], mapRow: r => [r.tripTitle, r.name, r.phone, r.pickup || "未建檔", r.regNote] },
   contact: { title: "山友名字及電話", headers: ["行程", "姓名", "電話", "Email", "會員身分", "狀態"], mapRow: r => [r.tripTitle, r.name, r.phone, r.email, r.memberStatus, r.status] },
   diet: { title: "山友葷素食", headers: ["行程", "姓名", "葷素食", "電話", "報名備註"], mapRow: r => [r.tripTitle, r.name, r.diet || "未建檔", r.phone, r.regNote] },
-  note: { title: "山友註記事項", headers: ["行程", "姓名", "電話", "報名備註", "個資其他備註", "取消紀錄"], mapRow: r => [r.tripTitle, r.name, r.phone, r.regNote, r.profileNote, r.cancelTime] }
+  note: { title: "山友註記事項", headers: ["行程", "姓名", "電話", "報名備註", "個資其他備註", "取消紀錄"], mapRow: r => [r.tripTitle, r.name, r.phone, r.regNote, r.profileNote, r.cancelTime] },
+  full: {
+    title: "行程山友完整資料",
+    headers: ["行程", "姓名", "身分證字號", "出生年月日", "電話", "Email", "通訊地址", "緊急聯絡人", "緊急聯絡電話", "搭車地點", "葷素食", "會員身分", "狀態", "備註"],
+    mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.email, r.address || "未建檔", r.emergencyName || "未建檔", r.emergencyPhone || "未建檔", r.pickup || "未建檔", r.diet || "未建檔", r.memberStatus, r.status, r.regNote]
+  }
 };
 
 function selectReportType(type, btn) {
@@ -629,21 +872,58 @@ function selectReportType(type, btn) {
 }
 
 function getFilteredExportItems() {
+  ensureDraftScope_();
   const tripVal = document.getElementById("exportTripSelect").value;
   const scope = document.getElementById("exportIncludeCanceled").value;
-  return adminMergedItems.filter(it =>
-    (tripVal === "ALL" || it.tripKey === tripVal) &&
-    (scope === "ALL" || (scope === "ACTIVE" ? !isCanceledStatus(it.status) : (!isCanceledStatus(it.status) && !isWaitlistStatus(it.status))))
-  );
+  const base = adminMergedItems
+    .filter(it =>
+      (tripVal === "ALL" || it.tripKey === tripVal) &&
+      (scope === "ALL" || (scope === "ACTIVE" ? !isCanceledStatus(it.status) : (!isCanceledStatus(it.status) && !isWaitlistStatus(it.status))))
+    )
+    .map((it, idx) => {
+      const k = getDraftItemKey_(it, idx);
+      if (draftOverrides.removedKeys.has(k)) return null;
+      const ed = draftOverrides.editedMap[k];
+      return Object.assign({}, it, ed || {}, { _draftKey: k });
+    })
+    .filter(Boolean);
+
+  const extra = draftOverrides.addedItems
+    .filter(it => !draftOverrides.removedKeys.has(it._draftKey))
+    .map(it => {
+      const ed = draftOverrides.editedMap[it._draftKey];
+      return Object.assign({}, it, ed || {}, { regNote: withUnregisteredNote_((ed && ed.note !== undefined) ? ed.note : it.regNote, !!it._isManualUnregistered) });
+    });
+
+  return base.concat(extra);
 }
 
 function renderExportReport() {
   const def = REPORT_DEFS[activeReportType];
   const items = getFilteredExportItems();
+  lastExportItemsCache = items;
   const wrap = document.getElementById("exportTableWrap");
-  document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料（已去重）`;
+  const draftCount = draftOverrides.addedItems.length + draftOverrides.removedKeys.size + Object.keys(draftOverrides.editedMap).length;
+  document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料（含未建檔補登計數${draftCount ? "・已微調 " + draftCount + " 項" : ""}）`;
+  const colClassFor_ = (h, i) => {
+    if (i === 0 || String(h).includes("行程")) return "trip-col";
+    if (String(h).includes("姓名")) return "name-col";
+    if (String(h).includes("地址")) return "addr-col";
+    return "";
+  };
+  const headersHtml = def.headers.map((h, i) => `<th class="${colClassFor_(h, i)}">${escapeHTML(h)}</th>`).join("") + "<th>微調</th>";
+  const rowsHtml = items.map(r => {
+    const k = r._draftKey || "";
+    const cells = def.mapRow(r).map((v, i) => {
+      const h = def.headers[i] || "";
+      const cls = colClassFor_(h, i);
+      const badge = (String(h).includes("姓名") && r._isManualUnregistered) ? '<span class="draft-tag">未建檔補登</span>' : "";
+      return `<td class="${cls}">${escapeHTML(v || "")}${badge}</td>`;
+    }).join("");
+    return `<tr>${cells}<td class="draft-actions-cell"><button type="button" class="btn btn-outline btn-sm" data-draft-edit="${escapeHTML(k)}">修改</button><button type="button" class="btn btn-danger btn-sm" data-draft-remove="${escapeHTML(k)}">剔除</button></td></tr>`;
+  }).join("");
   wrap.innerHTML = items.length
-    ? `<table class="export-table"><thead><tr>${def.headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${items.map(r => `<tr>${def.mapRow(r).map(v => `<td>${escapeHTML(v || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    ? `<table class="export-table"><thead><tr>${headersHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`
     : `<div class="empty-box" style="border:none;">目前篩選條件下無資料。</div>`;
 }
 
@@ -822,6 +1102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("adminSearch")?.addEventListener("input", renderAdminRecords);
+  document.getElementById("draftProfileSearch")?.addEventListener("input", e => populateDraftProfileSelect_(e.target.value));
   document.getElementById("cancelSearch")?.addEventListener("input", renderCancelList);
   document.getElementById("exportTripSelect")?.addEventListener("change", renderExportReport);
   document.getElementById("exportIncludeCanceled")?.addEventListener("change", renderExportReport);
@@ -881,6 +1162,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const draftEditBtn = e.target.closest("[data-draft-edit]");
+    if (draftEditBtn) { openDraftEditModal(draftEditBtn.getAttribute("data-draft-edit")); return; }
+    const draftRemBtn = e.target.closest("[data-draft-remove]");
+    if (draftRemBtn) { removeDraftItem(draftRemBtn.getAttribute("data-draft-remove")); return; }
+
     const actionBtn = e.target.closest("[data-action]");
     if (actionBtn) {
       switch (actionBtn.getAttribute("data-action")) {
@@ -889,7 +1175,12 @@ document.addEventListener("DOMContentLoaded", () => {
         case "new-record": openRecordModal(-1); break;
         case "refresh-admin": refreshAdminData(); break;
         case "export-csv": downloadCurrentReportCSV(); break;
-        case "copy-report": copyCurrentReportText(); break;
+        case "toggle-draft-panel": toggleDraftPanel(); break;
+        case "reset-draft": resetDraftOverrides(); break;
+        case "add-draft-profile": addDraftFromProfile(); break;
+        case "add-draft-manual": addDraftManual(); break;
+        case "close-draft-edit": closeDraftEditModal(); break;
+        case "save-draft-edit": saveDraftEditModal(); break;
         case "add-code": addAdminCode(); break;
         case "load-codes": loadAdminCodes(); break;
         case "exit-admin": exitAdminMode(); break;

@@ -229,16 +229,75 @@
     .admin-card { background: var(--bg-subtle); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px; }
     .admin-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .admin-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .cancel-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E3EAE5;
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(45, 90, 67, 0.05);
+    }
+    .cancel-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cancel-person-meta {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+    .cancel-phone {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .cancel-trip-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.45;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .cancel-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #E5EAE6;
+    }
+    .cancel-card-footer .btn-sm {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
 
-    .table-wrap { overflow-x: auto; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: #FFFFFF; }
-    table.export-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: #FFFFFF; }
+    table.export-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 780px; }
     table.export-table th { background: var(--primary-soft); color: var(--primary); font-weight: 800; text-align: left; padding: 9px 10px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
-    table.export-table td { padding: 8px 10px; border-bottom: 1px solid #EDF2EE; vertical-align: top; color: var(--text-main); }
+    table.export-table td { padding: 9px 10px; border-bottom: 1px solid #EDF2EE; vertical-align: middle; color: var(--text-main); white-space: nowrap; }
+    table.export-table td.trip-col, table.export-table th.trip-col { min-width: 220px; white-space: nowrap; }
+    table.export-table td.name-col, table.export-table th.name-col { min-width: 120px; white-space: nowrap; }
+    table.export-table td.addr-col, table.export-table th.addr-col { min-width: 240px; white-space: nowrap; }
+    .draft-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--accent-soft); color: var(--accent); margin-left: 5px; white-space: nowrap; }
+    .draft-actions-cell { white-space: nowrap; display: flex; gap: 6px; align-items: center; }
     table.export-table tr:last-child td { border-bottom: none; }
 
-    .report-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
-    .report-pill { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #CBD5CF; background: #FFFFFF; color: var(--text-main); font-size: 13.5px; font-weight: 700; cursor: pointer; }
-    .report-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .report-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 14px; }
+    .report-pill { min-height: 36px; padding: 6px 13px; border-radius: 999px; border: 1.5px solid #D3DDD7; background: #FFFFFF; color: var(--text-main); font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .report-pill:hover { border-color: var(--primary-mid); background: var(--primary-soft); }
+    .report-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: 0 2px 8px rgba(200, 109, 31, 0.22); }
+    .export-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .export-action-row .btn-span-2 { grid-column: span 2; }
+    #draftOverridePanel { background: #FAFBF9 !important; border: 1.5px solid #DCE5DF !important; border-radius: 14px !important; padding: 14px !important; }
+    .draft-section-title { font-size: 14.5px; font-weight: 900; color: var(--primary); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed #DCE5DF; }
+    .draft-subcard { background: #FFFFFF; border: 1px solid #E4ECE7; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
 
     .bottom-logout-wrap { margin-top: 20px; padding-top: 14px; border-top: 1.5px dashed var(--border); }
 
@@ -264,7 +323,7 @@
     <section class="surface-card" id="loginScreen">
       <div class="mode-bar">
         <span>🔐 快速身分驗證</span>
-        <a class="btn btn-outline btn-sm" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+        <a class="btn btn-outline btn-sm" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回首頁</a>
       </div>
       <p style="margin:0 0 14px 0;font-size:14.5px;color:var(--text-sub);">
         請輸入您報名時填寫的 <strong>姓名</strong>，並搭配 <strong>行動電話 或 Email</strong> 任一項即可查詢紀錄。
@@ -317,7 +376,7 @@
 
       <div style="display:grid;gap:10px;margin-top:18px;">
         <a class="btn btn-accent" href="https://yongqing-tainan.github.io/yongqing-2027/register-2027-q1.html">🏔️ 前往報名與狀態看板</a>
-        <a class="btn btn-outline" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回入口網站</a>
+        <a class="btn btn-outline" href="https://yongqing-tainan.github.io/yongqing-2027/">🏠 返回首頁</a>
         <button type="button" class="btn btn-outline" data-action="logout">← 登出返回</button>
       </div>
     </section>
@@ -372,22 +431,60 @@
           </div>
         </div>
 
-        <div class="hint" id="profileMergeHint" style="margin-bottom:6px;">正在檢查基本資料庫連線狀態...</div>
 
-        <label style="margin-top:8px;">選擇要查詢／匯出的清冊類別：</label>
+        <label style="margin-top:8px;">點選要查詢／匯出的清冊類別：</label>
         <div class="report-pills" id="reportPills">
-          <button type="button" class="report-pill active" data-rep="insurance">a. 保險清冊</button>
-          <button type="button" class="report-pill" data-rep="park">b. 入園申請</button>
-          <button type="button" class="report-pill" data-rep="mountain">c. 入山申請</button>
-          <button type="button" class="report-pill" data-rep="pickup">d. 搭車地點</button>
-          <button type="button" class="report-pill" data-rep="contact">e. 名字及電話</button>
-          <button type="button" class="report-pill" data-rep="diet">f. 葷素食</button>
-          <button type="button" class="report-pill" data-rep="note">g. 註記事項</button>
+          <button type="button" class="report-pill active" data-rep="insurance">保險清冊</button>
+          <button type="button" class="report-pill" data-rep="park">入園申請</button>
+          <button type="button" class="report-pill" data-rep="mountain">入山申請</button>
+          <button type="button" class="report-pill" data-rep="pickup">搭車地點</button>
+          <button type="button" class="report-pill" data-rep="contact">名字及電話</button>
+          <button type="button" class="report-pill" data-rep="diet">葷素食</button>
+          <button type="button" class="report-pill" data-rep="note">註記事項</button>
+          <button type="button" class="report-pill" data-rep="full">行程完整資料</button>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <button type="button" class="btn btn-accent btn-sm" data-action="export-csv">📥 匯出 CSV（Excel 可開）</button>
-          <button type="button" class="btn btn-primary btn-sm" data-action="copy-report">📋 複製純文字（貼 LINE）</button>
+        <div class="export-action-row">
+          <button type="button" class="btn btn-accent btn-sm btn-span-2" data-action="export-csv">📥 匯出 CSV（Excel 可開）</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="toggle-draft-panel">✏️ 匯出前微調名單</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="reset-draft">↺ 還原底帳</button>
+        </div>
+
+        <div id="draftOverridePanel" style="display:block;background:#FFFDF8;border:1.5px solid #E5D5B5;border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div class="draft-section-title">雙軌臨時加入（僅影響本次匯出，不修改正式底帳）</div>
+          <div class="draft-subcard">
+          <div class="form-grid">
+            <div>
+              <label for="draftProfileSearch">軌道 A：搜尋並挑選已建檔山友</label>
+              <input type="text" id="draftProfileSearch" list="draftProfileDatalist" placeholder="輸入姓名或電話後4碼篩選..." autocomplete="off" />
+              <datalist id="draftProfileDatalist"></datalist>
+              <select id="draftProfileSelect" style="margin-top:6px;"><option value="">或直接從下拉選單挑（載入後顯示）</option></select>
+              <span class="hint" id="draftProfileCountHint">尚未載入山友名單（請先驗證幹部後台或按重整）</span>
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%;" data-action="add-draft-profile">➕ 加入選定山友</button>
+            </div>
+          </div>
+          </div>
+          <div class="draft-subcard">
+          <div class="form-grid">
+            <div><label for="draftName">軌道 B：手填姓名 *</label><input type="text" id="draftName" placeholder="例：陳小華" /></div>
+            <div><label for="draftPhone">行動電話 *</label><input type="tel" id="draftPhone" placeholder="例：0912345678" /></div>
+            <div><label for="draftIdNo">身分證字號（保險／入園／入山）</label><input type="text" id="draftIdNo" placeholder="選填" /></div>
+            <div><label for="draftBirth">出生年月日（保險／入園／入山）</label><input type="text" id="draftBirth" placeholder="YYYY/MM/DD" /></div>
+            <div><label for="draftEmail">Email</label><input type="email" id="draftEmail" placeholder="選填" /></div>
+            <div><label for="draftMemberStatus">會員身分</label><select id="draftMemberStatus"><option value="未建檔">未建檔</option><option value="非會員">非會員</option><option value="會員">會員</option></select></div>
+            <div class="form-span-2"><label for="draftAddress">通訊地址（入園／入山）</label><input type="text" id="draftAddress" placeholder="選填" /></div>
+            <div><label for="draftEmergencyName">緊急聯絡人（保險／入園／入山）</label><input type="text" id="draftEmergencyName" placeholder="選填" /></div>
+            <div><label for="draftEmergencyPhone">緊急聯絡電話</label><input type="tel" id="draftEmergencyPhone" placeholder="選填" /></div>
+            <div><label for="draftPickup">搭車地點</label><input type="text" id="draftPickup" placeholder="選填" /></div>
+            <div><label for="draftDiet">葷素食</label><select id="draftDiet"><option value="葷食">葷食</option><option value="素食">素食</option></select></div>
+            <div class="form-span-2"><label for="draftNote">備註</label><input type="text" id="draftNote" placeholder="選填，匯出時會自動加上【未建檔補登】" /></div>
+          </div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-action="add-draft-manual">➕ 加入未建檔補登列</button>
+          </div>
+          </div>
         </div>
 
         <div class="hint" id="exportCountHint" style="margin-bottom:8px;"></div>
@@ -465,6 +562,29 @@
       <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-outline btn-sm" data-action="close-cancel-modal">返回</button>
         <button type="button" class="btn btn-danger btn-sm" id="confirmCancelBtn" data-action="confirm-cancel">確認登記取消</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="draftEditModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 12px 0;font-size:18.5px;font-weight:900;color:var(--primary);">✏️ 修改匯出名單山友資料</h3>
+      <div class="form-grid">
+        <div><label for="deName">姓名</label><input type="text" id="deName" /></div>
+        <div><label for="dePhone">電話</label><input type="tel" id="dePhone" /></div>
+        <div><label for="deIdNo">身分證字號</label><input type="text" id="deIdNo" /></div>
+        <div><label for="deBirth">出生年月日</label><input type="text" id="deBirth" /></div>
+        <div><label for="deEmergencyName">緊急聯絡人</label><input type="text" id="deEmergencyName" /></div>
+        <div><label for="deEmergencyPhone">緊急聯絡電話</label><input type="tel" id="deEmergencyPhone" /></div>
+        <div><label for="dePickup">搭車地點</label><input type="text" id="dePickup" /></div>
+        <div><label for="deDiet">葷素食</label><select id="deDiet"><option value="葷食">葷食</option><option value="素食">素食</option></select></div>
+        <div class="form-span-2"><label for="deMemberStatus">會員身分</label><select id="deMemberStatus"><option value="會員">會員</option><option value="非會員">非會員</option><option value="未建檔">未建檔</option></select></div>
+        <div class="form-span-2"><label for="deNote">備註</label><textarea id="deNote"></textarea></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:16px;">
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-draft-edit">取消</button>
+        <button type="button" class="btn btn-accent btn-sm" data-action="save-draft-edit">💾 套用至本次匯出</button>
       </div>
     </div>
   </div>
