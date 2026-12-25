@@ -247,6 +247,18 @@
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
+    .record-trip-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .record-trip-inline-date {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .record-trip { font-weight: 800; color: var(--primary); font-size: 15.5px; }
     .record-date { font-size: 13px; color: var(--text-sub); }
     .pts-badge {
@@ -275,8 +287,29 @@
       align-items: center;
       padding: 12px 12px;
       cursor: pointer;
-      gap: 8px;
+      gap: 10px;
       background: var(--bg-subtle);
+    }
+    .lb-header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .lb-header-caret {
+      font-size: 13px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+    .lb-header-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 15px;
     }
     .lb-header:hover { background: var(--primary-soft); }
     .lb-details {

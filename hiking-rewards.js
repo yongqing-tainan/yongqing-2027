@@ -632,8 +632,11 @@ function renderLeaderboard() {
       return `
       <div class="record-item" style="margin-bottom:6px;padding:10px;">
         <div>
-          <div class="record-trip" style="font-size:14.5px;">${escapeHTML(rec.tripName)}</div>
-          <div class="record-date">${escapeHTML(rec.date)}${rec.note ? " ｜ " + escapeHTML(rec.note) : ""}</div>
+          <div class="record-trip-row">
+            <span class="record-trip" style="font-size:14.5px;">${escapeHTML(rec.tripName)}</span>
+            ${rec.date ? `<span class="record-trip-inline-date">${escapeHTML(rec.date)}</span>` : ""}
+          </div>
+          ${rec.note ? `<div class="record-date">${escapeHTML(rec.note)}</div>` : ""}
         </div>
         <div class="admin-rec-actions">
           <span class="pts-badge ${rec.points >= 2 ? "pts-2" : "pts-1"}">${escapeHTML(rec.type)} +${rec.points}</span>
@@ -647,12 +650,13 @@ function renderLeaderboard() {
     return `
       <div class="lb-card">
         <div class="lb-header" data-lb-toggle="${escapeHTML(key)}">
-          <div>
+          <div class="lb-header-left">
             <strong>#${idx + 1} ${nameLabel}</strong> ${getMemberBadgeHtml_(item.memberStatus)}
-            <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟) ${isOpen ? "▲" : "▼"}</span>
+            <span class="lb-header-caret">${isOpen ? "▲" : "▼"}</span>
           </div>
-          <div>
-            <strong style="color:var(--primary);">${item.totalCount} 次</strong> ｜
+          <div class="lb-header-stats">
+            <strong style="color:var(--primary);">${item.totalCount} 次</strong>
+            <span style="color:var(--text-sub);">｜</span>
             <strong style="color:var(--accent);">$${item.reward.amount.toLocaleString()}</strong>
           </div>
         </div>
