@@ -675,9 +675,9 @@ function populateDraftProfileSelect_(query) {
 function toggleDraftPanel() {
   const panel = document.getElementById("draftOverridePanel");
   if (!panel) return;
-  const open = panel.style.display === "none";
-  panel.style.display = open ? "block" : "none";
-  if (open) populateDraftProfileSelect_();
+  const isHidden = window.getComputedStyle(panel).display === "none";
+  panel.style.display = isHidden ? "block" : "none";
+  if (isHidden) populateDraftProfileSelect_();
 }
 
 function resetDraftOverrides() {

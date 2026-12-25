@@ -295,6 +295,7 @@
     .report-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; box-shadow: 0 2px 8px rgba(200, 109, 31, 0.22); }
     .export-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .export-action-row .btn-span-2 { grid-column: span 2; }
+    .draft-toggle-btn { white-space: nowrap; font-size: 14px; padding: 8px 10px; }
     #draftOverridePanel { background: #FAFBF9 !important; border: 1.5px solid #DCE5DF !important; border-radius: 14px !important; padding: 14px !important; }
     .draft-section-title { font-size: 14.5px; font-weight: 900; color: var(--primary); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed #DCE5DF; }
     .draft-subcard { background: #FFFFFF; border: 1px solid #E4ECE7; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
@@ -446,11 +447,11 @@
 
         <div class="export-action-row">
           <button type="button" class="btn btn-accent btn-sm btn-span-2" data-action="export-csv">📥 匯出 CSV（Excel 可開）</button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="toggle-draft-panel">✏️ 匯出前微調名單</button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="reset-draft">↺ 還原底帳</button>
+          <button type="button" class="btn btn-outline btn-sm draft-toggle-btn" data-action="toggle-draft-panel">✏️ 匯出前微調</button>
+          <button type="button" class="btn btn-outline btn-sm draft-toggle-btn" data-action="reset-draft">↺ 還原底帳</button>
         </div>
 
-        <div id="draftOverridePanel" style="display:block;background:#FFFDF8;border:1.5px solid #E5D5B5;border-radius:12px;padding:12px;margin-bottom:12px;">
+        <div id="draftOverridePanel" style="display:none;background:#FFFDF8;border:1.5px solid #E5D5B5;border-radius:12px;padding:12px;margin-bottom:12px;">
           <div class="draft-section-title">雙軌臨時加入（僅影響本次匯出，不修改正式底帳）</div>
           <div class="draft-subcard">
           <div class="form-grid">
