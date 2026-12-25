@@ -363,6 +363,28 @@
       border-radius: var(--radius-xl);
       padding: 22px 18px;
     }
+    .badge-member { background: #DCFCE7; color: #166534; }
+    .badge-non { background: #E5E7EB; color: #4B5563; }
+    .badge-pending { background: #FEF3C7; color: #92400E; }
+    .promo-box {
+      background: #FDF3E7;
+      border: 1.5px solid rgba(200, 109, 31, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      font-size: 14.5px;
+      color: #7C2D12;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .member-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .toast {
       position: fixed;
       top: 20px; left: 50%; transform: translateX(-50%);
@@ -477,6 +499,16 @@
           <label for="adNote">備註（選填）</label>
           <input type="text" id="adNote" placeholder="例：嚮導／領隊" />
         </div>
+        <div class="form-span-2">
+          <label for="adMemberStatus">會員身分（自動比對或手動指定）</label>
+          <select id="adMemberStatus">
+            <option value="AUTO">自動比對山友基本資料表（查無則待確認）</option>
+            <option value="會員">會員</option>
+            <option value="非會員">非會員</option>
+            <option value="待確認">待確認</option>
+          </select>
+          <span class="hint">新增／大量匯入時會依姓名（同名加手機後 4 碼）自動查山友基本資料表；也可手動指定</span>
+        </div>
       </div>
       <button type="button" class="btn btn-primary" id="adSubmitBtn" style="width:100%;margin-top:12px;">
         💾 寫入登山紀錄
@@ -515,6 +547,12 @@
               <option value="2027">2027 年</option>
               <option value="2026" selected>2026 年</option>
               <option value="ALL">全部年度</option>
+            </select>
+            <select id="lbMemberFilter" style="width:auto;min-height:38px;padding:4px 10px;font-size:14px;">
+              <option value="ALL">全部身分</option>
+              <option value="會員">會員</option>
+              <option value="非會員">非會員</option>
+              <option value="待確認">待確認</option>
             </select>
             <button type="button" class="btn btn-outline btn-sm" id="exportLbCsvBtn">📥 匯出排行榜 CSV</button>
             <button type="button" class="btn btn-outline btn-sm" id="exportDetailsCsvBtn">📄 匯出明細 CSV</button>

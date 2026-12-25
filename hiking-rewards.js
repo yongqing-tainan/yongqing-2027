@@ -9,6 +9,47 @@ let editingRowIndex = null;
 let bulkParsedRecords = [];
 const expandedKeys = new Set();
 
+
+function normalizeMemberStatus_(val) {
+  const s = String(val || "").trim();
+  if (s === "會員") return "會員";
+  if (s === "非會員") return "非會員";
+  return "待確認";
+}
+
+function getMemberBadgeHtml_(status) {
+  const st = normalizeMemberStatus_(status);
+  const cls = st === "會員" ? "badge-member" : (st === "非會員" ? "badge-non" : "badge-pending");
+  return `<span class="member-badge ${cls}">${escapeHTML(st)}</span>`;
+}
+
+function buildEncouragementHtml_(person) {
+  const st = normalizeMemberStatus_(person.memberStatus);
+  const total = Number(person.totalCount) || 0;
+  if (st === "會員") {
+    const r = person.reward || {};
+    const nextText = r.nextTarget
+      ? `距離 ${r.nextTarget} 次還差 ${r.diff} 次`
+      : "🎉 已達最高獎勵級距！";
+    return `
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--primary);">
+        <span>目前狀態：${escapeHTML(r.tier || "累積中")}</span>
+        <span>${nextText}</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${Math.min(100, Math.round((total / 30) * 100))}%;"></div>
+      </div>
+    `;
+  }
+  if (st === "非會員") {
+    const msg = total >= 10
+      ? `您目前已累計 ${total} 次（非會員不列入鼓勵金發放），歡迎加入永青會員，未來年度即可參與獎勵計算（依當年辦法為準）。`
+      : `爬山累計次數快 10 次了（目前 ${total} 次）！快加入永青會員拿鼓勵金，非會員可查詢明細但無獎勵。`;
+    return `<div class="promo-box">💡 ${escapeHTML(msg)}</div>`;
+  }
+  return `<div class="promo-box">⏳ 會員身分「待確認」：目前先顯示爬山明細與次數，鼓勵金資格將於幹部核對山友基本資料後認定。</div>`;
+}
+
 function closeAdminModal() {
   document.getElementById("adminModal").style.display = "none";
 }
@@ -55,10 +96,9 @@ async function queryMemberRewards() {
       const displayName = (hasDup || person.phoneLast4)
         ? `${escapeHTML(person.name)}${person.phoneLast4 ? `（${escapeHTML(person.phoneLast4)}）` : (hasDup ? "（未註記後4碼）" : "")}`
         : escapeHTML(person.name);
-      const pct = Math.min(100, Math.round((person.totalCount / 30) * 100));
-      const nextText = r.nextTarget
-        ? `距離 ${r.nextTarget} 次還差 ${r.diff} 次`
-        : `🎉 已達最高獎勵級距！`;
+      const st = normalizeMemberStatus_(person.memberStatus);
+      const rewardAmount = st === "會員" ? (Number(r.amount) || 0) : 0;
+      const rewardLabel = st === "會員" ? `$${rewardAmount.toLocaleString()}` : "無鼓勵金";
 
       const recordsHtml = person.records.map(rec => `
         <div class="record-item">
@@ -72,7 +112,7 @@ async function queryMemberRewards() {
 
       return `
         <section class="surface-card">
-          <h2 class="section-title">📊 ${displayName}｜${yearLabel}</h2>
+          <h2 class="section-title">📊 ${displayName}｜${yearLabel} ${getMemberBadgeHtml_(st)}</h2>
           <div class="summary-grid">
             <div class="stat-card">
               <div class="stat-label">累計次數</div>
@@ -80,18 +120,11 @@ async function queryMemberRewards() {
             </div>
             <div class="stat-card">
               <div class="stat-label">目前達標獎金</div>
-              <div class="stat-value accent">$${r.amount.toLocaleString()}</div>
+              <div class="stat-value accent">${rewardLabel}</div>
             </div>
           </div>
           <div style="margin:12px 0 16px;">
-            <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--primary);">
-              <span>目前狀態：${escapeHTML(r.tier)}</span>
-              <span>${nextText}</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar-fill" style="width:${pct}%;"></div>
-            </div>
-          </div>
+            ${buildEncouragementHtml_(person)}
           <h3 style="margin:14px 0 8px;font-size:16px;color:var(--primary);">📝 行程明細</h3>
           ${recordsHtml}
         </section>
@@ -362,6 +395,7 @@ function startEditRecord(rowIndex) {
   document.getElementById("adType").value = targetRec.type === "多日" ? "多日" : "單日";
   document.getElementById("adTrip").value = targetRec.tripName || "";
   document.getElementById("adNote").value = targetRec.note || "";
+  document.getElementById("adMemberStatus").value = normalizeMemberStatus_(targetPerson.memberStatus);
 
   document.getElementById("adFormTitle").textContent = "✏️ 修改登山紀錄";
   document.getElementById("editingText").textContent = `正在修改：${targetPerson.name} - ${targetRec.tripName}`;
@@ -378,6 +412,7 @@ function cancelEditRecord() {
   document.getElementById("adTrip").value = "";
   document.getElementById("adNote").value = "";
   document.getElementById("adType").value = "單日";
+  if (document.getElementById("adMemberStatus")) document.getElementById("adMemberStatus").value = "AUTO";
   document.getElementById("adDate").value = new Date().toISOString().slice(0, 10);
 
   document.getElementById("adFormTitle").textContent = "➕ 新增一筆登山紀錄";
@@ -421,7 +456,8 @@ async function adminSaveRecord() {
         tripDate: tripDate,
         tripName: tripName,
         tripType: tripType,
-        note: note
+        note: note,
+        memberStatus: document.getElementById("adMemberStatus")?.value || "AUTO"
       })
     });
     const result = await res.json();
@@ -502,7 +538,10 @@ function toggleLbDetails(key) {
 
 function getFilteredLeaderboard_() {
   const q = (document.getElementById("lbSearch")?.value || "").trim().toUpperCase();
+  const mFilter = document.getElementById("lbMemberFilter")?.value || "ALL";
   return adminLeaderboardCache.filter(item => {
+    const st = normalizeMemberStatus_(item.memberStatus);
+    if (mFilter !== "ALL" && st !== mFilter) return false;
     if (!q) return true;
     return String(item.name || "").toUpperCase().includes(q) ||
            String(item.phoneLast4 || "").includes(q);
@@ -609,7 +648,7 @@ function renderLeaderboard() {
       <div class="lb-card">
         <div class="lb-header" data-lb-toggle="${escapeHTML(key)}">
           <div>
-            <strong>#${idx + 1} ${nameLabel}</strong>
+            <strong>#${idx + 1} ${nameLabel}</strong> ${getMemberBadgeHtml_(item.memberStatus)}
             <span style="font-size:13px;color:var(--text-sub);">(${item.trips} 趟) ${isOpen ? "▲" : "▼"}</span>
           </div>
           <div>
