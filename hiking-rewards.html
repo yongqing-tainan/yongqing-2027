@@ -510,11 +510,15 @@
       <div style="margin-top:24px;padding-top:16px;border-top:1.5px dashed var(--border);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
           <h3 style="margin:0;font-size:16.5px;color:var(--primary);">🏅 全會年度排行榜（點選展開修改）</h3>
-          <select id="lbYear" style="width:auto;min-height:38px;padding:4px 10px;font-size:14px;">
-            <option value="2027">2027 年</option>
-            <option value="2026" selected>2026 年</option>
-            <option value="ALL">全部年度</option>
-          </select>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="lbYear" style="width:auto;min-height:38px;padding:4px 10px;font-size:14px;">
+              <option value="2027">2027 年</option>
+              <option value="2026" selected>2026 年</option>
+              <option value="ALL">全部年度</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="exportLbCsvBtn">📥 匯出排行榜 CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportDetailsCsvBtn">📄 匯出明細 CSV</button>
+          </div>
         </div>
         <input type="text" id="lbSearch" placeholder="🔍 搜尋山友姓名快速篩選..." style="margin-bottom:10px;min-height:42px;font-size:15px;" />
         <div id="lbContainer" style="font-size:14.5px;color:var(--text-sub);">載入中...</div>

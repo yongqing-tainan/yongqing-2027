@@ -499,14 +499,81 @@ function toggleLbDetails(key) {
   renderLeaderboard();
 }
 
-function renderLeaderboard() {
-  const box = document.getElementById("lbContainer");
-  const q = (document.getElementById("lbSearch").value || "").trim().toUpperCase();
-  const filtered = adminLeaderboardCache.filter(item => {
+
+function getFilteredLeaderboard_() {
+  const q = (document.getElementById("lbSearch")?.value || "").trim().toUpperCase();
+  return adminLeaderboardCache.filter(item => {
     if (!q) return true;
     return String(item.name || "").toUpperCase().includes(q) ||
            String(item.phoneLast4 || "").includes(q);
   });
+}
+
+function downloadCsvFile_(filename, headers, rows) {
+  const lines = [headers.map(csvCell).join(",")];
+  rows.forEach(r => lines.push(r.map(csvCell).join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportLeaderboardCSV() {
+  const list = getFilteredLeaderboard_();
+  if (!list.length) { showToast("⚠️ 目前沒有可匯出的排行榜資料"); return; }
+  const year = document.getElementById("lbYear")?.value || "ALL";
+  const rows = list.map((item, idx) => [
+    idx + 1,
+    item.name || "",
+    item.phoneLast4 || "",
+    item.trips || 0,
+    item.totalCount || 0,
+    item.reward?.tier || "",
+    item.reward?.amount || 0
+  ]);
+  downloadCsvFile_(
+    `永青_爬山次數排行榜_${year}_${new Date().toISOString().slice(0, 10)}.csv`,
+    ["名次", "山友大名", "手機後4碼", "趟數", "累計次數", "獎勵級距", "達標獎金"],
+    rows
+  );
+  showToast(`📥 已匯出 ${rows.length} 筆排行榜 CSV`);
+}
+
+function exportDetailsCSV() {
+  const list = getFilteredLeaderboard_();
+  if (!list.length) { showToast("⚠️ 目前沒有可匯出的明細資料"); return; }
+  const year = document.getElementById("lbYear")?.value || "ALL";
+  const rows = [];
+  list.forEach(item => {
+    (item.records || []).forEach(rec => {
+      rows.push([
+        item.name || "",
+        item.phoneLast4 || "",
+        rec.date || "",
+        rec.tripName || "",
+        rec.type || "",
+        rec.points || 0,
+        rec.note || ""
+      ]);
+    });
+  });
+  if (!rows.length) { showToast("⚠️ 目前沒有可匯出的明細資料"); return; }
+  downloadCsvFile_(
+    `永青_爬山次數明細_${year}_${new Date().toISOString().slice(0, 10)}.csv`,
+    ["山友大名", "手機後4碼", "行程日期", "行程名稱", "行程類型", "計算次數", "備註"],
+    rows
+  );
+  showToast(`📄 已匯出 ${rows.length} 筆行程明細 CSV`);
+}
+
+function renderLeaderboard() {
+  const box = document.getElementById("lbContainer");
+  const filtered = getFilteredLeaderboard_();
 
   if (!filtered.length) {
     box.innerHTML = `<div style="text-align:center;padding:12px;">查無符合條件的紀錄</div>`;
@@ -613,6 +680,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("bulkImportBtn")?.addEventListener("click", confirmBulkRecordsImport);
   document.getElementById("lbYear")?.addEventListener("change", loadAdminLeaderboard);
   document.getElementById("lbSearch")?.addEventListener("input", renderLeaderboard);
+  document.getElementById("exportLbCsvBtn")?.addEventListener("click", exportLeaderboardCSV);
+  document.getElementById("exportDetailsCsvBtn")?.addEventListener("click", exportDetailsCSV);
   document.getElementById("exitAdminBtn")?.addEventListener("click", exitAdminMode);
   document.getElementById("adminCodeInput")?.addEventListener("keydown", e => {
     if (e.key === "Enter") confirmAdminCode();
