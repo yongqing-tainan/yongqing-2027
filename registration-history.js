@@ -404,14 +404,19 @@ function rebuildMergedItems() {
   sortedRows.forEach(row => {
     const items = String(row.tripsSummary || "").split(/[;；]+/).map(s => s.trim()).filter(Boolean);
     const prof = findProfile(row.name, row.phone, row.email);
+    const cancelStr = String(row.cancelTime || "").trim();
     items.forEach((rawItem, idx) => {
       const parsed = parseTripLabel(rawItem);
       tripSet.set(parsed.tripKey, parsed.tripTitle);
+      const rowHasCancelForTrip = cancelStr !== "" && (items.length === 1 || cancelStr.toUpperCase().includes(parsed.tripKey.toUpperCase()));
+      const effectiveStatus = (rowHasCancelForTrip && !rawItem.includes("再報") && !rawItem.includes("重新報名"))
+        ? "已取消"
+        : parsed.status;
       rawExpanded.push({
         rowIndex: Number(row.rowIndex) || 0, itemIndex: idx, registerTime: row.registerTime || "", cancelTime: row.cancelTime || "",
         name: row.name || "", phone: row.phone || (prof ? prof.phone : ""), email: row.email || (prof ? prof.email : ""),
         regNote: row.note || "", profileNote: prof ? (prof.other || "") : "", tripsRaw: row.tripsSummary || "",
-        tripKey: parsed.tripKey, tripTitle: parsed.tripTitle, status: parsed.status, hasProfile: !!prof,
+        tripKey: parsed.tripKey, tripTitle: parsed.tripTitle, status: effectiveStatus, hasProfile: !!prof,
         idNo: prof ? (prof.idNo || "") : "", birth: prof ? (prof.birth || "") : "", address: prof ? (prof.address || "") : "",
         emergencyName: prof ? (prof.emergencyName || "") : "", emergencyPhone: prof ? (prof.emergencyPhone || "") : "",
         pickup: prof ? (prof.pickup || "") : "", diet: prof ? (prof.diet || "") : "", memberStatus: prof ? (prof.memberStatus || "非會員") : "未建檔"
@@ -419,7 +424,21 @@ function rebuildMergedItems() {
     });
   });
   const dedupMap = new Map();
-  rawExpanded.forEach(item => dedupMap.set(item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email), item));
+  rawExpanded.forEach(item => {
+    const key = item.tripKey + "|" + getPersonKey(item.name, item.phone, item.email);
+    const prev = dedupMap.get(key);
+    if (!prev) {
+      dedupMap.set(key, item);
+      return;
+    }
+    const prevTs = parseRecordTimestamp(prev.cancelTime) || parseRecordTimestamp(prev.registerTime);
+    const curTs = parseRecordTimestamp(item.cancelTime) || parseRecordTimestamp(item.registerTime);
+    if (curTs >= prevTs) {
+      dedupMap.set(key, item);
+    } else if (isCanceledStatus(item.status) && !isCanceledStatus(prev.status) && !String(prev.status || "").includes("再報")) {
+      dedupMap.set(key, item);
+    }
+  });
   adminMergedItems = Array.from(dedupMap.values());
   const sel = document.getElementById("exportTripSelect");
   const prevVal = sel.value;
