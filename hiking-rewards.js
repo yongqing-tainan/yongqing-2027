@@ -722,6 +722,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("exportLbCsvBtn")?.addEventListener("click", exportLeaderboardCSV);
   document.getElementById("exportDetailsCsvBtn")?.addEventListener("click", exportDetailsCSV);
   document.getElementById("exitAdminBtn")?.addEventListener("click", exitAdminMode);
+  document.getElementById("exitAdminTopBtn")?.addEventListener("click", exitAdminMode);
   document.getElementById("adminCodeInput")?.addEventListener("keydown", e => {
     if (e.key === "Enter") confirmAdminCode();
   });
