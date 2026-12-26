@@ -59,7 +59,8 @@ function syncFromCloud(silent) {
     .then(res => res.json())
     .then(data => {
       if (data && data.ok) {
-        cadreState.voterRecords = data.voterRecords || {};
+        const incomingVoters = data.voterRecords || data.voters || {};
+        cadreState.voterRecords = incomingVoters;
         if (data.claims && typeof data.claims === "object") {
           Object.keys(data.claims).forEach(tid => {
             const remoteC = data.claims[tid];
@@ -187,9 +188,47 @@ function setCatFilter(cat, btn) {
 function getVoteCounts() {
   const counts = {};
   TRIPS_DATA.forEach(t => counts[t.id] = 0);
+  const norm = (s) => String(s || "").replace(/\s+/g, "").trim();
+
   Object.values(cadreState.voterRecords || {}).forEach(rec => {
-    (rec.votes || []).forEach(id => {
-      if (counts[id] !== undefined) counts[id]++;
+    const rawList = Array.isArray(rec?.votes)
+      ? rec.votes
+      : String(rec?.votes || "").split(/[、,，;；\r\n]+/);
+
+    const tokens = [];
+    rawList.forEach(item => {
+      String(item || "")
+        .split(/[、,，;；\r\n]+/)
+        .forEach(part => {
+          const p = part.trim();
+          if (p) tokens.push(p);
+        });
+    });
+
+    const seenInRecord = new Set();
+    tokens.forEach(val => {
+      if (counts[val] !== undefined) {
+        if (!seenInRecord.has(val)) {
+          counts[val]++;
+          seenInRecord.add(val);
+        }
+        return;
+      }
+      const codeMatch = val.match(/\b(T\d{1,2})\b/i) || val.match(/(T\d{1,2})/i);
+      if (codeMatch) {
+        const code = codeMatch[1].toUpperCase();
+        if (counts[code] !== undefined && !seenInRecord.has(code)) {
+          counts[code]++;
+          seenInRecord.add(code);
+        }
+        return;
+      }
+      const nVal = norm(val);
+      const byTitle = TRIPS_DATA.find(t => norm(t.title) === nVal || nVal.includes(norm(t.title)));
+      if (byTitle && !seenInRecord.has(byTitle.id)) {
+        counts[byTitle.id]++;
+        seenInRecord.add(byTitle.id);
+      }
     });
   });
   return counts;
@@ -243,7 +282,7 @@ function renderTrips() {
           <span class="badge badge-diff">${escapeHTML(trip.difficulty)}</span>
           <span class="badge badge-bus">${escapeHTML(trip.bus)}</span>
         </div>
-        <h3 class="trip-title">${escapeHTML(trip.title)}</h3>
+        <h3 class="trip-title">${escapeHTML(trip.id)} ${escapeHTML(trip.title)}</h3>
         <p class="trip-desc">${escapeHTML(trip.desc)}</p>
 
         <div class="member-only">
@@ -320,7 +359,7 @@ function submitToGoogleSheet() {
   const voteStr = sortedVotes.length > 0
     ? sortedVotes.map(id => {
         const found = TRIPS_DATA.find(t => t.id === id);
-        return found ? found.title : id;
+        return found ? `${found.id} ${found.title}` : id;
       }).join("、")
     : "無";
   const formatWish = (w) => (!w || !w.name) ? "無" : `${w.name}(${w.days}${w.note ? "/" + w.note : ""})`;
@@ -339,12 +378,12 @@ function submitToGoogleSheet() {
 
     const tripTitles = sortedVotes.map(id => {
       const found = TRIPS_DATA.find(t => t.id === id);
-      return found ? `• ${found.title}` : `• ${id}`;
+      return found ? `• ${found.id} ${found.title}` : `• ${id}`;
     });
 
     document.getElementById("receiptTitleText").textContent = "投票已成功送出！";
     document.getElementById("receiptSubtitleText").innerHTML = synced
-      ? `您的資料已送出寫入協會 Google 試算表。`
+      ? ``
       : `目前尚未綁定 VOTE_API_URL，資料已暫存於本機瀏覽器。`;
     document.getElementById("receiptDetailBox").innerHTML = `
       <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">送出時間：${getNowTimeStr()}</div>
@@ -679,7 +718,7 @@ function saveReroute(tripId) {
   saveCadreStorage();
   renderTrips();
   const tripObj = TRIPS_DATA.find(t => t.id === tripId);
-  showToast(`📌 已暫存「${tripObj ? tripObj.title : tripId}」改帶提案`);
+  showToast(`📌 已暫存「${tripObj ? `${tripObj.id} ${tripObj.title}` : tripId}」改帶提案`);
 }
 
 function clearReroute(tripId) {
@@ -770,11 +809,12 @@ function submitAllCadreClaims() {
     const parts = [];
     if (c.guide) parts.push(`嚮導:${c.guide}`);
     if (c.month) parts.push(`排入${c.month}`);
+    const tripLabel = `${t.id} ${t.title}`;
     if (c.reroute && c.reroute.active) {
-      rows.push({ type: "建議改帶", target: t.title, detail: `${c.reroute.route}(${c.reroute.days})｜改帶理由：${c.reroute.reason}`, note: "" });
+      rows.push({ type: "建議改帶", target: tripLabel, detail: `${c.reroute.route}(${c.reroute.days})｜改帶理由：${c.reroute.reason}`, note: "" });
     }
     if (parts.length > 0) {
-      rows.push({ type: "帶隊認領", target: t.title, detail: parts.join("｜"), note: "" });
+      rows.push({ type: "帶隊認領", target: tripLabel, detail: parts.join("｜"), note: "" });
     }
   });
   Object.values(cadreState.wishClaims || {}).forEach(wc => {
