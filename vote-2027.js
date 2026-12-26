@@ -47,7 +47,8 @@ let cadreState = {
   cadreName: "",
   voterRecords: {},
   claims: {},
-  wishClaims: {}
+  wishClaims: {},
+  remoteWishClaims: {}
 };
 
 function syncFromCloud(silent) {
@@ -82,6 +83,9 @@ function syncFromCloud(silent) {
               };
             }
           });
+        }
+        if (data.wishClaims && typeof data.wishClaims === "object") {
+          cadreState.remoteWishClaims = data.wishClaims;
         }
         saveCadreStorage();
         renderTrips();
@@ -743,7 +747,11 @@ function renderAggregatedWishes() {
     return;
   }
   container.innerHTML = allWishes.map((item, idx) => {
-    const wClaim = cadreState.wishClaims[idx] || { leader: "", guide: "", month: "", dirty: false };
+    const localWc = cadreState.wishClaims[idx];
+    const remoteWc = (cadreState.remoteWishClaims && cadreState.remoteWishClaims[item.detail]) || {};
+    const wClaim = (localWc && (localWc.guide || localWc.month || localWc.dirty))
+      ? localWc
+      : { leader: "", guide: remoteWc.guide || "", month: remoteWc.month || "", dirty: false };
     const guideTxt = wClaim.guide || "待認領";
     const hasAny = !!(wClaim.guide || wClaim.month);
     return `
@@ -979,9 +987,10 @@ function getClaimRowsForExport_() {
   let wishIdx = 0;
   Object.values(cadreState.voterRecords || {}).forEach(rec => {
     (rec.wishes || []).forEach(w => {
-      const wc = (cadreState.wishClaims && cadreState.wishClaims[wishIdx]) || {};
-      const wGuide = wc.guide || "待認領";
-      const wMonth = wc.month || "未填";
+      const localWc = (cadreState.wishClaims && cadreState.wishClaims[wishIdx]) || {};
+      const remoteWc = (cadreState.remoteWishClaims && cadreState.remoteWishClaims[w]) || {};
+      const wGuide = localWc.guide || remoteWc.guide || "待認領";
+      const wMonth = localWc.month || remoteWc.month || "未填";
       wishRows.push({
         category: "山友許願",
         title: `${w}（${rec.name || ""}）`,
