@@ -65,12 +65,19 @@ function syncFromCloud(silent) {
             const remoteC = data.claims[tid];
             const localC = cadreState.claims[tid];
             if (!localC || !localC.dirty) {
+              const keepGuide = (remoteC.guide || "").trim() || (localC && localC.guide ? localC.guide : "");
+              const keepMonth = (remoteC.month || "").trim() || (localC && localC.month ? localC.month : "");
+              const keepLeader = (remoteC.leader || "").trim() || (localC && localC.leader ? localC.leader : "");
+              const keepReroute = (remoteC.reroute && remoteC.reroute.active)
+                ? remoteC.reroute
+                : ((localC && localC.reroute && localC.reroute.active) ? localC.reroute : { active: false });
               cadreState.claims[tid] = {
-                leader: remoteC.leader || "",
-                guide: remoteC.guide || "",
-                reroute: remoteC.reroute || { active: false },
+                leader: keepLeader,
+                guide: keepGuide,
+                month: keepMonth,
+                reroute: keepReroute,
                 dirty: false,
-                lastSync: ""
+                lastSync: (localC && localC.lastSync) ? localC.lastSync : ""
               };
             }
           });
@@ -213,18 +220,17 @@ function renderTrips() {
     if (votes >= CONFIG.HOT_THRESHOLD) heatBadge = `<span class="badge heat-hot">🔥 熱門爆團 (${votes} 票)</span>`;
     else if (votes >= CONFIG.OK_THRESHOLD) heatBadge = `<span class="badge heat-ok">✨ 穩定成團 (${votes} 票)</span>`;
 
-    const claim = cadreState.claims[trip.id] || { leader: "", guide: "", reroute: { active: false }, dirty: false, lastSync: "" };
+    const claim = cadreState.claims[trip.id] || { leader: "", guide: "", month: "", reroute: { active: false }, dirty: false, lastSync: "" };
     let statusHtml = "";
-    if (claim.leader || claim.guide) {
-      statusHtml += `<div>✅ <strong>帶隊配置</strong>：領隊「${escapeHTML(claim.leader || "待補")}」｜嚮導「${escapeHTML(claim.guide || "待補")}」</div>`;
+    if (claim.guide) {
+      statusHtml += `<div>✅ <strong>認領狀態</strong>：嚮導「${escapeHTML(claim.guide)}」${claim.month ? `｜預計排入：${escapeHTML(claim.month)}` : ""}</div>`;
     } else {
-      statusHtml += `<div style="color:var(--text-sub);">⏳ 尚無人認領領隊</div>`;
+      statusHtml += `<div style="color:var(--text-sub);">⏳ 尚無人認領嚮導</div>`;
     }
     if (claim.reroute && claim.reroute.active) {
       statusHtml += `<div style="color:#B45309;margin-top:4px;">🔄 <strong>建議改帶</strong>（${escapeHTML(claim.reroute.proposer)}）：改帶「<strong>${escapeHTML(claim.reroute.route)}</strong>」（${escapeHTML(claim.reroute.days)}）— ${escapeHTML(claim.reroute.reason)}</div>`;
     }
     if (claim.dirty) statusHtml += `<div><span class="pending-tag">⏳ 待送出異動</span></div>`;
-    
 
     return `
       <article class="trip-card ${isSelected ? "selected" : ""} ${isLocked ? "locked" : ""}">
@@ -249,7 +255,6 @@ function renderTrips() {
         <div class="cadre-panel cadre-only">
           <div class="claim-status-box">${statusHtml}</div>
           <div class="cadre-actions">
-            <button type="button" class="btn btn-sm btn-primary" data-claim-trip="${escapeHTML(trip.id)}" data-claim-role="leader">🙋‍♂️ 認領領隊</button>
             <button type="button" class="btn btn-sm btn-accent" data-claim-trip="${escapeHTML(trip.id)}" data-claim-role="guide">🧭 認領嚮導</button>
             <button type="button" class="btn btn-sm btn-outline" data-reroute-toggle="${escapeHTML(trip.id)}">🔄 建議改帶</button>
           </div>
@@ -626,11 +631,27 @@ function ensureCadreName() {
 function claimRole(tripId, role) {
   const cadreName = ensureCadreName();
   if (!cadreName) return;
-  if (!cadreState.claims[tripId]) cadreState.claims[tripId] = { leader: "", guide: "", reroute: { active: false }, dirty: false, lastSync: "" };
-  cadreState.claims[tripId][role] = (cadreState.claims[tripId][role] === cadreName) ? "" : cadreName;
-  cadreState.claims[tripId].dirty = true;
+  if (!cadreState.claims[tripId]) {
+    cadreState.claims[tripId] = { leader: "", guide: "", month: "", reroute: { active: false }, dirty: false, lastSync: "" };
+  }
+  const cur = cadreState.claims[tripId];
+  const nextVal = (cur[role] === cadreName) ? "" : cadreName;
+  let targetMonth = cur.month || "";
+
+  if (role === "guide" && nextVal) {
+    const m = prompt("行程預計排何時?", targetMonth || "");
+    if (m === null) return;
+    targetMonth = m.trim();
+  } else if (role === "guide" && !nextVal) {
+    targetMonth = "";
+  }
+
+  cur[role] = nextVal;
+  cur.month = targetMonth;
+  cur.dirty = true;
   saveCadreStorage();
   renderTrips();
+  if (activeInspectorMode === "claims") renderCadreInspector_();
 }
 
 function toggleRerouteForm(tripId) {
@@ -647,7 +668,7 @@ function saveReroute(tripId) {
     showToast("⚠️ 請完整填寫改帶路線、天數與理由！");
     return;
   }
-  if (!cadreState.claims[tripId]) cadreState.claims[tripId] = { leader: "", guide: "", reroute: {}, dirty: false, lastSync: "" };
+  if (!cadreState.claims[tripId]) cadreState.claims[tripId] = { leader: "", guide: "", month: "", reroute: {}, dirty: false, lastSync: "" };
   cadreState.claims[tripId].reroute = { active: true, route, days, reason, proposer: cadreName };
   cadreState.claims[tripId].dirty = true;
   saveCadreStorage();
@@ -678,20 +699,18 @@ function renderAggregatedWishes() {
   }
   container.innerHTML = allWishes.map((item, idx) => {
     const wClaim = cadreState.wishClaims[idx] || { leader: "", guide: "", month: "", dirty: false };
-    const leaderTxt = wClaim.leader || "待認領";
     const guideTxt = wClaim.guide || "待認領";
-    const hasAny = !!(wClaim.leader || wClaim.guide || wClaim.month);
+    const hasAny = !!(wClaim.guide || wClaim.month);
     return `
       <div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--bg-subtle);">
         <div style="margin-bottom:6px;">
           <strong>#${idx + 1} ${escapeHTML(item.detail)}</strong>
           <span style="font-size:13.5px;color:var(--text-sub);">（${escapeHTML(item.voter)}）</span>
           <div style="color:var(--primary);font-weight:700;font-size:13.5px;margin-top:2px;">
-            ${hasAny ? "✅" : "⏳"} 領隊「${escapeHTML(leaderTxt)}」｜嚮導「${escapeHTML(guideTxt)}」${wClaim.month ? `｜${escapeHTML(wClaim.month)}` : ""}
+            ${hasAny ? "✅" : "⏳"} 嚮導「${escapeHTML(guideTxt)}」${wClaim.month ? `｜預計排入：${escapeHTML(wClaim.month)}` : ""}
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" class="btn btn-sm btn-primary" data-wish-claim-idx="${idx}" data-wish-role="leader" data-wish-detail="${escapeHTML(item.detail)}">🙋‍♂️ 認領領隊</button>
           <button type="button" class="btn btn-sm btn-accent" data-wish-claim-idx="${idx}" data-wish-role="guide" data-wish-detail="${escapeHTML(item.detail)}">🧭 認領嚮導</button>
           ${hasAny ? `<button type="button" class="btn btn-sm btn-outline" data-wish-clear-idx="${idx}">清除</button>` : ""}
         </div>
@@ -706,12 +725,15 @@ function claimWishRole(idx, role, wishDetail) {
   const cur = cadreState.wishClaims[idx] || { leader: "", guide: "", month: "", detail: wishDetail, dirty: false };
   const nextVal = (cur[role] === cadreName) ? "" : cadreName;
   let targetMonth = cur.month || "";
-  if (nextVal && !targetMonth) {
-    const m = prompt("請輸入預計排入哪個月份（例：2027年9月）：", "2027年9月");
-    if (m !== null) targetMonth = m.trim();
+  if (nextVal) {
+    const m = prompt("行程預計排何時?", targetMonth || "");
+    if (m === null) return;
+    targetMonth = m.trim();
+  } else {
+    targetMonth = "";
   }
   cadreState.wishClaims[idx] = {
-    leader: role === "leader" ? nextVal : (cur.leader || ""),
+    leader: "",
     guide: role === "guide" ? nextVal : (cur.guide || ""),
     month: targetMonth,
     detail: wishDetail || cur.detail || "",
@@ -739,20 +761,19 @@ function submitAllCadreClaims() {
   TRIPS_DATA.forEach(t => {
     const c = cadreState.claims[t.id];
     if (!c || !c.dirty) return;
-    const roles = [];
-    if (c.leader) roles.push(`領隊:${c.leader}`);
-    if (c.guide) roles.push(`嚮導:${c.guide}`);
+    const parts = [];
+    if (c.guide) parts.push(`嚮導:${c.guide}`);
+    if (c.month) parts.push(`排入${c.month}`);
     if (c.reroute && c.reroute.active) {
       rows.push({ type: "建議改帶", target: t.id, detail: `${c.reroute.route}(${c.reroute.days})`, note: c.reroute.reason });
     }
-    if (roles.length > 0) {
-      rows.push({ type: "帶隊認領", target: t.id, detail: roles.join("、"), note: t.title });
+    if (parts.length > 0) {
+      rows.push({ type: "帶隊認領", target: t.id, detail: parts.join("｜"), note: t.title });
     }
   });
   Object.values(cadreState.wishClaims || {}).forEach(wc => {
     if (!wc || !wc.dirty) return;
     const wRoles = [];
-    if (wc.leader) wRoles.push(`領隊:${wc.leader}`);
     if (wc.guide) wRoles.push(`嚮導:${wc.guide}`);
     const detailTxt = [wRoles.join("、"), wc.month ? `排入${wc.month}` : ""].filter(Boolean).join("｜");
     rows.push({ type: "許願認領", target: wc.detail, detail: detailTxt || "已認領", note: "" });
@@ -860,7 +881,7 @@ function copyLineConfirmList() {
   TRIPS_DATA.forEach(t => {
     const c = cadreState.claims[t.id] || {};
     lines.push(`${t.title}（${counts[t.id] || 0}票）`);
-    lines.push(`   └ 領隊：${c.leader || "待認領"}｜嚮導：${c.guide || "待認領"}`);
+    lines.push(`   └ 嚮導：${c.guide || "待認領"}${c.month ? `（預計排入：${c.month}）` : ""}`);
   });
   copyToClipboard(lines.join("\n"), "📋 已複製 LINE 確認清單！");
 }
@@ -902,8 +923,8 @@ function getClaimRowsForExport_() {
       category: "行程票選",
       title: t.title,
       votes: counts[t.id] || 0,
-      leader: c.leader || "待認領",
       guide: c.guide || "待認領",
+      month: c.month || "未填",
       reroute: rr
     };
   });
@@ -913,16 +934,15 @@ function getClaimRowsForExport_() {
   Object.values(cadreState.voterRecords || {}).forEach(rec => {
     (rec.wishes || []).forEach(w => {
       const wc = (cadreState.wishClaims && cadreState.wishClaims[wishIdx]) || {};
-      const wLeader = wc.leader || "待認領";
       const wGuide = wc.guide || "待認領";
-      const wNote = wc.month ? `排入${wc.month}` : "無";
+      const wMonth = wc.month || "未填";
       wishRows.push({
         category: "山友許願",
         title: `${w}（${rec.name || ""}）`,
         votes: "-",
-        leader: wLeader,
         guide: wGuide,
-        reroute: wNote
+        month: wMonth,
+        reroute: "無"
       });
       wishIdx++;
     });
@@ -986,8 +1006,8 @@ function renderCadreInspector_() {
           <th>類別</th>
           <th>路線／許願</th>
           <th>票數</th>
-          <th>領隊</th>
           <th>嚮導</th>
+          <th>預計排入</th>
           <th>建議改帶</th>
         </tr>
       </thead>
@@ -997,8 +1017,8 @@ function renderCadreInspector_() {
             <td>${escapeHTML(r.category)}</td>
             <td><strong>${escapeHTML(r.title)}</strong></td>
             <td>${escapeHTML(String(r.votes))}</td>
-            <td>${escapeHTML(r.leader)}</td>
             <td>${escapeHTML(r.guide)}</td>
+            <td>${escapeHTML(r.month)}</td>
             <td>${escapeHTML(r.reroute)}</td>
           </tr>
         `).join("")}
@@ -1031,8 +1051,8 @@ function exportInspectorCSV() {
   }
 
   const rows = getClaimRowsForExport_();
-  const headers = ["類別", "路線或許願", "票數", "領隊", "嚮導", "建議改帶"];
-  const csvLines = rows.map(r => [r.category, r.title, r.votes, r.leader, r.guide, r.reroute]
+  const headers = ["類別", "路線或許願", "票數", "嚮導", "預計排入", "建議改帶"];
+  const csvLines = rows.map(r => [r.category, r.title, r.votes, r.guide, r.month, r.reroute]
     .map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(","));
   downloadFile("\uFEFF" + [headers.join(","), ...csvLines].join("\n"), `永青_2027夏季幹部認領狀態總表_${stamp}.csv`, "text/csv;charset=utf-8;");
   showToast("📥 已匯出幹部認領狀態 CSV");
@@ -1040,12 +1060,12 @@ function exportInspectorCSV() {
 
 function exportCSV() {
   const counts = getVoteCounts();
-  const headers = ["月份", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "嚮導"];
+  const headers = ["月份", "路線名稱", "天數", "分類", "預估難度", "票數", "嚮導", "預計排入"];
   const rows = TRIPS_DATA.map(t => {
     const c = cadreState.claims[t.id] || {};
     return [
       t.month, t.title, t.days, t.category, t.difficulty,
-      counts[t.id] || 0, c.leader || "", c.guide || ""
+      counts[t.id] || 0, c.guide || "", c.month || ""
     ].map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(",");
   });
   downloadFile("\uFEFF" + [headers.join(","), ...rows].join("\n"), "永青山岳協會_2027夏季票選與認領總表.csv", "text/csv;charset=utf-8;");
@@ -1171,7 +1191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (wishClaimBtn) {
       claimWishRole(
         Number(wishClaimBtn.getAttribute("data-wish-claim-idx")),
-        wishClaimBtn.getAttribute("data-wish-role") || "leader",
+        wishClaimBtn.getAttribute("data-wish-role") || "guide",
         wishClaimBtn.getAttribute("data-wish-detail") || ""
       );
       return;
