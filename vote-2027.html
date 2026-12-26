@@ -542,6 +542,59 @@
     .btn { min-height: 40px; padding: 8px 12px; font-size: 14.5px; }
     .cadre-banner-inner { max-width: 680px; }
     .sticky-inner { max-width: 680px; }
+  
+    .cadre-inspector-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .cadre-inspector-panel.open { display: block; }
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .inspector-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0;
+    }
+    .inspector-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.inspector-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 560px;
+    }
+    table.inspector-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.inspector-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #EEF2EF;
+      vertical-align: top;
+      color: var(--text-main);
+    }
+    table.inspector-table tr:last-child td { border-bottom: none; }
   </style>
   <script src="vote-2027.js" defer></script>
 </head>
@@ -600,9 +653,21 @@
       <div id="parseSummary" style="margin-top:12px;font-weight:700;font-size:14.5px;color:var(--primary);"></div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border);">
-        <button type="button" class="btn btn-outline btn-sm" data-action="export-csv">📑 匯出 CSV 總表</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-voter-inspector">👥 投票與許願明細／匯出</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-claim-inspector">🧭 幹部認領狀態／匯出</button>
         <button type="button" class="btn btn-outline btn-sm" data-action="toggle-codes">🔑 幹部驗證碼管理</button>
         <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto;" data-action="reset-cadre">清空認領暫存</button>
+      </div>
+
+      <div class="cadre-inspector-panel" id="cadreInspectorPanel">
+        <div class="inspector-head">
+          <h3 class="inspector-title" id="cadreInspectorTitle">明細總覽</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" id="cadreInspectorExportBtn" data-action="export-inspector-csv">📥 匯出此表 CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="close-inspector">收合</button>
+          </div>
+        </div>
+        <div class="inspector-wrap" id="cadreInspectorBody"></div>
       </div>
 
       <!-- 多組幹部驗證碼管理區 -->

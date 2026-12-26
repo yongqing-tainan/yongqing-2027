@@ -78,6 +78,7 @@ function syncFromCloud(silent) {
         saveCadreStorage();
         renderTrips();
         renderAggregatedWishes();
+        if (activeInspectorMode) renderCadreInspector_();
         const count = Object.keys(cadreState.voterRecords).length;
         const summary = document.getElementById("parseSummary");
         if (summary) summary.textContent = "";
@@ -842,6 +843,177 @@ function sanitizeCsvFormulaCell(val) {
   return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
 }
 
+
+let activeInspectorMode = "";
+
+function getVoterRowsForExport_() {
+  const titleMap = {};
+  TRIPS_DATA.forEach(t => { titleMap[t.id] = t.title; });
+  const entries = Object.values(cadreState.voterRecords || {});
+  return entries.map(rec => {
+    const votes = Array.isArray(rec.votes) ? rec.votes : [];
+    const voteNames = votes.map(id => titleMap[id] || id);
+    const wishes = Array.isArray(rec.wishes) ? rec.wishes : [];
+    return {
+      name: rec.name || "",
+      voteCount: votes.length,
+      voteTitles: voteNames.join("；"),
+      wish1: wishes[0] || "無",
+      wish2: wishes[1] || "無"
+    };
+  });
+}
+
+function getClaimRowsForExport_() {
+  const counts = getVoteCounts();
+  const tripRows = TRIPS_DATA.map(t => {
+    const c = cadreState.claims[t.id] || {};
+    const rr = c.reroute && c.reroute.active
+      ? `${c.reroute.route || ""}（${c.reroute.days || ""}）— ${c.reroute.reason || ""}`
+      : "無";
+    const status = (c.leader && c.guide) ? "已齊備" : ((c.leader || c.guide) ? "部分認領" : "待認領");
+    return {
+      category: "行程票選",
+      month: t.month,
+      title: t.title,
+      votes: counts[t.id] || 0,
+      leader: c.leader || "待認領",
+      guide: c.guide || "待認領",
+      reroute: rr,
+      status
+    };
+  });
+
+  const wishRows = [];
+  Object.values(cadreState.voterRecords || {}).forEach(rec => {
+    (rec.wishes || []).forEach(w => {
+      wishRows.push({
+        category: "山友許願",
+        month: "-",
+        title: `${w}（${rec.name || ""}）`,
+        votes: "-",
+        leader: "依許願池認領",
+        guide: "-",
+        reroute: "無",
+        status: "待評估"
+      });
+    });
+  });
+
+  return tripRows.concat(wishRows);
+}
+
+function renderCadreInspector_() {
+  const panel = document.getElementById("cadreInspectorPanel");
+  const titleEl = document.getElementById("cadreInspectorTitle");
+  const bodyEl = document.getElementById("cadreInspectorBody");
+  if (!panel || !titleEl || !bodyEl) return;
+
+  if (!activeInspectorMode) {
+    panel.classList.remove("open");
+    return;
+  }
+  panel.classList.add("open");
+
+  if (activeInspectorMode === "voters") {
+    const rows = getVoterRowsForExport_();
+    titleEl.textContent = `👥 山友行程投票與許願情況（共 ${rows.length} 人）`;
+    if (!rows.length) {
+      bodyEl.innerHTML = `<div style="padding:14px;color:var(--text-sub);font-size:13.5px;">尚無山友投票與許願紀錄。</div>`;
+      return;
+    }
+    bodyEl.innerHTML = `
+      <table class="inspector-table">
+        <thead>
+          <tr>
+            <th>姓名／暱稱</th>
+            <th>票數</th>
+            <th>勾選行程</th>
+            <th>許願 1</th>
+            <th>許願 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td><strong>${escapeHTML(r.name)}</strong></td>
+              <td>${r.voteCount}</td>
+              <td>${escapeHTML(r.voteTitles || "無")}</td>
+              <td>${escapeHTML(r.wish1)}</td>
+              <td>${escapeHTML(r.wish2)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+    return;
+  }
+
+  const rows = getClaimRowsForExport_();
+  titleEl.textContent = `🧭 行程投票及許願之幹部認領狀態（共 ${rows.length} 項）`;
+  bodyEl.innerHTML = `
+    <table class="inspector-table">
+      <thead>
+        <tr>
+          <th>類別</th>
+          <th>月份</th>
+          <th>路線／許願</th>
+          <th>票數</th>
+          <th>領隊</th>
+          <th>主嚮導</th>
+          <th>建議改帶</th>
+          <th>狀態</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr>
+            <td>${escapeHTML(r.category)}</td>
+            <td>${escapeHTML(r.month)}</td>
+            <td><strong>${escapeHTML(r.title)}</strong></td>
+            <td>${escapeHTML(String(r.votes))}</td>
+            <td>${escapeHTML(r.leader)}</td>
+            <td>${escapeHTML(r.guide)}</td>
+            <td>${escapeHTML(r.reroute)}</td>
+            <td>${escapeHTML(r.status)}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function toggleCadreInspector(mode) {
+  activeInspectorMode = (activeInspectorMode === mode) ? "" : mode;
+  renderCadreInspector_();
+}
+
+function closeCadreInspector() {
+  activeInspectorMode = "";
+  renderCadreInspector_();
+}
+
+function exportInspectorCSV() {
+  const stamp = getNowTimeStr().slice(0, 10).replace(/\//g, "-");
+  if (activeInspectorMode === "voters") {
+    const rows = getVoterRowsForExport_();
+    if (!rows.length) { showToast("⚠️ 目前沒有山友投票與許願資料可匯出"); return; }
+    const headers = ["姓名或暱稱", "票數", "勾選行程", "許願1", "許願2"];
+    const csvLines = rows.map(r => [r.name, r.voteCount, r.voteTitles, r.wish1, r.wish2]
+      .map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(","));
+    downloadFile("\uFEFF" + [headers.join(","), ...csvLines].join("\n"), `永青_2027夏季山友投票與許願明細_${stamp}.csv`, "text/csv;charset=utf-8;");
+    showToast("📥 已匯出山友投票與許願 CSV");
+    return;
+  }
+
+  const rows = getClaimRowsForExport_();
+  const headers = ["類別", "月份", "路線或許願", "票數", "領隊", "主嚮導", "建議改帶", "狀態"];
+  const csvLines = rows.map(r => [r.category, r.month, r.title, r.votes, r.leader, r.guide, r.reroute, r.status]
+    .map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(","));
+  downloadFile("\uFEFF" + [headers.join(","), ...csvLines].join("\n"), `永青_2027夏季幹部認領狀態總表_${stamp}.csv`, "text/csv;charset=utf-8;");
+  showToast("📥 已匯出幹部認領狀態 CSV");
+}
+
 function exportCSV() {
   const counts = getVoteCounts();
   const headers = ["月份", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "主嚮導"];
@@ -1008,6 +1180,10 @@ document.addEventListener("DOMContentLoaded", () => {
         case "submit-cadre": submitAllCadreClaims(); break;
         case "sync-cloud": syncFromCloud(); break;
         case "copy-line": copyLineConfirmList(); break;
+        case "toggle-voter-inspector": toggleCadreInspector("voters"); break;
+        case "toggle-claim-inspector": toggleCadreInspector("claims"); break;
+        case "export-inspector-csv": exportInspectorCSV(); break;
+        case "close-inspector": closeCadreInspector(); break;
         case "export-csv": exportCSV(); break;
         case "export-json": exportJSONForHandbook(); break;
         case "toggle-codes": toggleCadreCodesPanel(); break;
