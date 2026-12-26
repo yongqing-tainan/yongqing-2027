@@ -871,16 +871,13 @@ function getClaimRowsForExport_() {
     const rr = c.reroute && c.reroute.active
       ? `${c.reroute.route || ""}（${c.reroute.days || ""}）— ${c.reroute.reason || ""}`
       : "無";
-    const status = (c.leader && c.guide) ? "已齊備" : ((c.leader || c.guide) ? "部分認領" : "待認領");
     return {
       category: "行程票選",
-      month: t.month,
       title: t.title,
       votes: counts[t.id] || 0,
       leader: c.leader || "待認領",
       guide: c.guide || "待認領",
-      reroute: rr,
-      status
+      reroute: rr
     };
   });
 
@@ -889,13 +886,11 @@ function getClaimRowsForExport_() {
     (rec.wishes || []).forEach(w => {
       wishRows.push({
         category: "山友許願",
-        month: "-",
         title: `${w}（${rec.name || ""}）`,
         votes: "-",
         leader: "依許願池認領",
         guide: "-",
-        reroute: "無",
-        status: "待評估"
+        reroute: "無"
       });
     });
   });
@@ -956,26 +951,22 @@ function renderCadreInspector_() {
       <thead>
         <tr>
           <th>類別</th>
-          <th>月份</th>
           <th>路線／許願</th>
           <th>票數</th>
           <th>領隊</th>
           <th>主嚮導</th>
           <th>建議改帶</th>
-          <th>狀態</th>
         </tr>
       </thead>
       <tbody>
         ${rows.map(r => `
           <tr>
             <td>${escapeHTML(r.category)}</td>
-            <td>${escapeHTML(r.month)}</td>
             <td><strong>${escapeHTML(r.title)}</strong></td>
             <td>${escapeHTML(String(r.votes))}</td>
             <td>${escapeHTML(r.leader)}</td>
             <td>${escapeHTML(r.guide)}</td>
             <td>${escapeHTML(r.reroute)}</td>
-            <td>${escapeHTML(r.status)}</td>
           </tr>
         `).join("")}
       </tbody>
@@ -1007,8 +998,8 @@ function exportInspectorCSV() {
   }
 
   const rows = getClaimRowsForExport_();
-  const headers = ["類別", "月份", "路線或許願", "票數", "領隊", "主嚮導", "建議改帶", "狀態"];
-  const csvLines = rows.map(r => [r.category, r.month, r.title, r.votes, r.leader, r.guide, r.reroute, r.status]
+  const headers = ["類別", "路線或許願", "票數", "領隊", "主嚮導", "建議改帶"];
+  const csvLines = rows.map(r => [r.category, r.title, r.votes, r.leader, r.guide, r.reroute]
     .map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(","));
   downloadFile("\uFEFF" + [headers.join(","), ...csvLines].join("\n"), `永青_2027夏季幹部認領狀態總表_${stamp}.csv`, "text/csv;charset=utf-8;");
   showToast("📥 已匯出幹部認領狀態 CSV");
