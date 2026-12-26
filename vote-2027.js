@@ -317,7 +317,12 @@ function submitToGoogleSheet() {
   }
 
   const sortedVotes = [...memberState.selectedIds].sort();
-  const voteStr = sortedVotes.length > 0 ? sortedVotes.join(",") : "無";
+  const voteStr = sortedVotes.length > 0
+    ? sortedVotes.map(id => {
+        const found = TRIPS_DATA.find(t => t.id === id);
+        return found ? found.title : id;
+      }).join("、")
+    : "無";
   const formatWish = (w) => (!w || !w.name) ? "無" : `${w.name}(${w.days}${w.note ? "/" + w.note : ""})`;
   const w1Str = formatWish(memberState.wish1);
   const w2Str = formatWish(memberState.wish2);
@@ -673,7 +678,8 @@ function saveReroute(tripId) {
   cadreState.claims[tripId].dirty = true;
   saveCadreStorage();
   renderTrips();
-  showToast(`📌 已暫存 [${tripId}] 改帶提案`);
+  const tripObj = TRIPS_DATA.find(t => t.id === tripId);
+  showToast(`📌 已暫存「${tripObj ? tripObj.title : tripId}」改帶提案`);
 }
 
 function clearReroute(tripId) {
@@ -765,10 +771,10 @@ function submitAllCadreClaims() {
     if (c.guide) parts.push(`嚮導:${c.guide}`);
     if (c.month) parts.push(`排入${c.month}`);
     if (c.reroute && c.reroute.active) {
-      rows.push({ type: "建議改帶", target: t.id, detail: `${c.reroute.route}(${c.reroute.days})`, note: c.reroute.reason });
+      rows.push({ type: "建議改帶", target: t.title, detail: `${c.reroute.route}(${c.reroute.days})｜改帶理由：${c.reroute.reason}`, note: "" });
     }
     if (parts.length > 0) {
-      rows.push({ type: "帶隊認領", target: t.id, detail: parts.join("｜"), note: t.title });
+      rows.push({ type: "帶隊認領", target: t.title, detail: parts.join("｜"), note: "" });
     }
   });
   Object.values(cadreState.wishClaims || {}).forEach(wc => {
