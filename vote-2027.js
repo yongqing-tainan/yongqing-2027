@@ -216,9 +216,9 @@ function renderTrips() {
     const claim = cadreState.claims[trip.id] || { leader: "", guide: "", reroute: { active: false }, dirty: false, lastSync: "" };
     let statusHtml = "";
     if (claim.leader || claim.guide) {
-      statusHtml += `<div>✅ <strong>帶隊配置</strong>：領隊「${escapeHTML(claim.leader || "待補")}」｜主嚮導「${escapeHTML(claim.guide || "待補")}」</div>`;
+      statusHtml += `<div>✅ <strong>帶隊配置</strong>：領隊「${escapeHTML(claim.leader || "待補")}」｜嚮導「${escapeHTML(claim.guide || "待補")}」</div>`;
     } else {
-      statusHtml += `<div style="color:var(--text-sub);">⏳ 尚無人認領領隊／主嚮導</div>`;
+      statusHtml += `<div style="color:var(--text-sub);">⏳ 尚無人認領領隊</div>`;
     }
     if (claim.reroute && claim.reroute.active) {
       statusHtml += `<div style="color:#B45309;margin-top:4px;">🔄 <strong>建議改帶</strong>（${escapeHTML(claim.reroute.proposer)}）：改帶「<strong>${escapeHTML(claim.reroute.route)}</strong>」（${escapeHTML(claim.reroute.days)}）— ${escapeHTML(claim.reroute.reason)}</div>`;
@@ -250,7 +250,7 @@ function renderTrips() {
           <div class="claim-status-box">${statusHtml}</div>
           <div class="cadre-actions">
             <button type="button" class="btn btn-sm btn-primary" data-claim-trip="${escapeHTML(trip.id)}" data-claim-role="leader">🙋‍♂️ 認領領隊</button>
-            <button type="button" class="btn btn-sm btn-accent" data-claim-trip="${escapeHTML(trip.id)}" data-claim-role="guide">🧭 認領主嚮導</button>
+            <button type="button" class="btn btn-sm btn-accent" data-claim-trip="${escapeHTML(trip.id)}" data-claim-role="guide">🧭 認領嚮導</button>
             <button type="button" class="btn btn-sm btn-outline" data-reroute-toggle="${escapeHTML(trip.id)}">🔄 建議改帶</button>
           </div>
           <div class="reroute-form" id="reroute-form-${escapeHTML(trip.id)}">
@@ -422,7 +422,7 @@ async function confirmAdminAuth() {
     }
 
     document.getElementById("cadreBannerLabel").textContent =
-      `🛡️ 幹部／嚮導認領模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
+      `🛡️ 幹部認領模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
     
     closeAdminAuthModal();
     enterCadreMode();
@@ -718,7 +718,7 @@ function submitAllCadreClaims() {
     if (!c || !c.dirty) return;
     const roles = [];
     if (c.leader) roles.push(`領隊:${c.leader}`);
-    if (c.guide) roles.push(`主嚮導:${c.guide}`);
+    if (c.guide) roles.push(`嚮導:${c.guide}`);
     if (c.reroute && c.reroute.active) {
       rows.push({ type: "建議改帶", target: t.id, detail: `${c.reroute.route}(${c.reroute.days})`, note: c.reroute.reason });
     }
@@ -833,7 +833,7 @@ function copyLineConfirmList() {
   TRIPS_DATA.forEach(t => {
     const c = cadreState.claims[t.id] || {};
     lines.push(`${t.title}（${counts[t.id] || 0}票）`);
-    lines.push(`   └ 領隊：${c.leader || "待認領"}｜主嚮導：${c.guide || "待認領"}`);
+    lines.push(`   └ 領隊：${c.leader || "待認領"}｜嚮導：${c.guide || "待認領"}`);
   });
   copyToClipboard(lines.join("\n"), "📋 已複製 LINE 確認清單！");
 }
@@ -954,7 +954,7 @@ function renderCadreInspector_() {
           <th>路線／許願</th>
           <th>票數</th>
           <th>領隊</th>
-          <th>主嚮導</th>
+          <th>嚮導</th>
           <th>建議改帶</th>
         </tr>
       </thead>
@@ -998,7 +998,7 @@ function exportInspectorCSV() {
   }
 
   const rows = getClaimRowsForExport_();
-  const headers = ["類別", "路線或許願", "票數", "領隊", "主嚮導", "建議改帶"];
+  const headers = ["類別", "路線或許願", "票數", "領隊", "嚮導", "建議改帶"];
   const csvLines = rows.map(r => [r.category, r.title, r.votes, r.leader, r.guide, r.reroute]
     .map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(","));
   downloadFile("\uFEFF" + [headers.join(","), ...csvLines].join("\n"), `永青_2027夏季幹部認領狀態總表_${stamp}.csv`, "text/csv;charset=utf-8;");
@@ -1007,7 +1007,7 @@ function exportInspectorCSV() {
 
 function exportCSV() {
   const counts = getVoteCounts();
-  const headers = ["月份", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "主嚮導"];
+  const headers = ["月份", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "嚮導"];
   const rows = TRIPS_DATA.map(t => {
     const c = cadreState.claims[t.id] || {};
     return [

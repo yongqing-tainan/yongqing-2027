@@ -595,6 +595,22 @@
       color: var(--text-main);
     }
     table.inspector-table tr:last-child td { border-bottom: none; }
+  
+    .cadre-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .cadre-toolbar .btn-sm {
+      min-height: 36px;
+      padding: 5px 8px;
+      font-size: 13px;
+      white-space: nowrap;
+      width: 100%;
+    }
   </style>
   <script src="vote-2027.js" defer></script>
 </head>
@@ -603,7 +619,7 @@
   <!-- 幹部模式頂部橫幅 -->
   <div class="cadre-banner" id="cadreBanner">
     <div class="cadre-banner-inner">
-      <span id="cadreBannerLabel">🛡️ 幹部／嚮導認領模式（已驗證解鎖）</span>
+      <span id="cadreBannerLabel">🛡️ 幹部認領模式（已驗證解鎖）</span>
       <button type="button" class="btn btn-sm btn-outline" data-action="exit-cadre">返回山友票選模式</button>
     </div>
   </div>
@@ -638,21 +654,21 @@
     <section class="surface-card cadre-only" id="cadreConsole">
       <h2 class="section-title">📊 幹部認領與排程總控制台</h2>
       <div style="background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14.5px;">
-        💡 <strong>操作流程</strong>：輸入幹部姓名後，在下方各行程點選「認領領隊 / 主嚮導」或填寫「建議改帶」，最後按下<strong>「✅ 一次全部確認送出」</strong>即可完成登記。
+        💡 <strong>操作流程</strong>：輸入幹部姓名後，在下方各行程點選「認領領隊 / 嚮導」或填寫「建議改帶」，最後按下<strong>「✅ 一次全部確認送出」</strong>即可完成登記。
       </div>
 
-      <label for="cadreNameInput">🧑‍✈️ 幹部／嚮導姓名（必填）</label>
-      <input type="text" id="cadreNameInput" placeholder="請輸入您的幹部／嚮導姓名" style="margin-bottom:12px;" />
+      <label for="cadreNameInput">🧑‍✈️ 幹部姓名（必填）</label>
+      <input type="text" id="cadreNameInput" placeholder="請輸入您的幹部姓名" style="margin-bottom:12px;" />
 
 
 
       <div id="parseSummary" style="margin-top:12px;font-weight:700;font-size:14.5px;color:var(--primary);"></div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border);">
-        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-voter-inspector">👥 投票與許願明細／匯出</button>
-        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-claim-inspector">🧭 幹部認領狀態／匯出</button>
-        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-codes">🔑 幹部驗證碼管理</button>
-        <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto;" data-action="reset-cadre">清空認領暫存</button>
+      <div class="cadre-toolbar">
+        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-voter-inspector">👥 投票明細／匯出</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-claim-inspector">🧭 認領狀態／匯出</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="toggle-codes">🔑 驗證碼管理</button>
+        <button type="button" class="btn btn-danger btn-sm" data-action="reset-cadre">🧹 清空認領暫存</button>
       </div>
 
       <div class="cadre-inspector-panel" id="cadreInspectorPanel">
