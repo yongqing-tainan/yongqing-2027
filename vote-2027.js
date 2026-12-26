@@ -228,7 +228,6 @@ function renderTrips() {
     return `
       <article class="trip-card ${isSelected ? "selected" : ""} ${isLocked ? "locked" : ""}">
         <div class="trip-top-bar">
-          <span class="date-pill-dark">[${escapeHTML(trip.id)}] ${escapeHTML(trip.date)}</span>
           <div class="cadre-only">${heatBadge}</div>
         </div>
         <div class="badge-row">
@@ -329,7 +328,7 @@ function submitToGoogleSheet() {
 
     const tripTitles = sortedVotes.map(id => {
       const found = TRIPS_DATA.find(t => t.id === id);
-      return found ? `• [${id}] ${found.title}` : `• ${id}`;
+      return found ? `• ${found.title}` : `• ${id}`;
     });
 
     document.getElementById("receiptTitleText").textContent = "投票已成功送出！";
@@ -832,7 +831,7 @@ function copyLineConfirmList() {
   const lines = ["【台南市永青山岳協會｜2027年5-8月票選與幹部認領定案表】", ""];
   TRIPS_DATA.forEach(t => {
     const c = cadreState.claims[t.id] || {};
-    lines.push(`${t.id} ${t.date} ${t.title}（${counts[t.id] || 0}票）`);
+    lines.push(`${t.title}（${counts[t.id] || 0}票）`);
     lines.push(`   └ 領隊：${c.leader || "待認領"}｜主嚮導：${c.guide || "待認領"}`);
   });
   copyToClipboard(lines.join("\n"), "📋 已複製 LINE 確認清單！");
@@ -845,11 +844,11 @@ function sanitizeCsvFormulaCell(val) {
 
 function exportCSV() {
   const counts = getVoteCounts();
-  const headers = ["編號", "月份", "日期", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "主嚮導"];
+  const headers = ["月份", "路線名稱", "天數", "分類", "預估難度", "票數", "領隊", "主嚮導"];
   const rows = TRIPS_DATA.map(t => {
     const c = cadreState.claims[t.id] || {};
     return [
-      t.id, t.month, t.date, t.title, t.days, t.category, t.difficulty,
+      t.month, t.title, t.days, t.category, t.difficulty,
       counts[t.id] || 0, c.leader || "", c.guide || ""
     ].map(v => `"${sanitizeCsvFormulaCell(v).replace(/"/g, '""')}"`).join(",");
   });
@@ -858,7 +857,7 @@ function exportCSV() {
 
 function exportJSONForHandbook() {
   const counts = getVoteCounts();
-  const data = TRIPS_DATA.map(t => ({ 編號: t.id, 日期: t.date, 路線: t.title, 票選熱度: counts[t.id] || 0 }));
+  const data = TRIPS_DATA.map(t => ({ 路線: t.title, 票選熱度: counts[t.id] || 0 }));
   downloadFile(JSON.stringify(data, null, 2), "yongqing_2027_q2_handbook.json", "application/json");
 }
 
