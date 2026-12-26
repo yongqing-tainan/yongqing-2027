@@ -677,34 +677,57 @@ function renderAggregatedWishes() {
     return;
   }
   container.innerHTML = allWishes.map((item, idx) => {
-    const wClaim = cadreState.wishClaims[idx];
+    const wClaim = cadreState.wishClaims[idx] || { leader: "", guide: "", month: "", dirty: false };
+    const leaderTxt = wClaim.leader || "待認領";
+    const guideTxt = wClaim.guide || "待認領";
+    const hasAny = !!(wClaim.leader || wClaim.guide || wClaim.month);
     return `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--bg-subtle);">
-        <div>
+      <div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--bg-subtle);">
+        <div style="margin-bottom:6px;">
           <strong>#${idx + 1} ${escapeHTML(item.detail)}</strong>
           <span style="font-size:13.5px;color:var(--text-sub);">（${escapeHTML(item.voter)}）</span>
-          ${wClaim ? `<div style="color:var(--primary);font-weight:700;font-size:13.5px;">✅ ${escapeHTML(wClaim.leader)} 認領納入 ${escapeHTML(wClaim.month)}</div>` : ""}
+          <div style="color:var(--primary);font-weight:700;font-size:13.5px;margin-top:2px;">
+            ${hasAny ? "✅" : "⏳"} 領隊「${escapeHTML(leaderTxt)}」｜嚮導「${escapeHTML(guideTxt)}」${wClaim.month ? `｜${escapeHTML(wClaim.month)}` : ""}
+          </div>
         </div>
-        <button type="button" class="btn btn-sm ${wClaim ? "btn-outline" : "btn-accent"}" data-wish-idx="${idx}" data-wish-detail="${escapeHTML(item.detail)}">
-          ${wClaim ? "取消認領" : "🙋‍♂️ 我來認領"}
-        </button>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn btn-sm btn-primary" data-wish-claim-idx="${idx}" data-wish-role="leader" data-wish-detail="${escapeHTML(item.detail)}">🙋‍♂️ 認領領隊</button>
+          <button type="button" class="btn btn-sm btn-accent" data-wish-claim-idx="${idx}" data-wish-role="guide" data-wish-detail="${escapeHTML(item.detail)}">🧭 認領嚮導</button>
+          ${hasAny ? `<button type="button" class="btn btn-sm btn-outline" data-wish-clear-idx="${idx}">清除</button>` : ""}
+        </div>
       </div>
     `;
   }).join("");
 }
 
-function claimWish(idx, wishDetail) {
+function claimWishRole(idx, role, wishDetail) {
   const cadreName = ensureCadreName();
   if (!cadreName) return;
-  if (cadreState.wishClaims[idx]) {
-    delete cadreState.wishClaims[idx];
-  } else {
-    const targetMonth = prompt("請輸入預計排入哪個月份（例：2027年9月）：", "2027年9月");
-    if (!targetMonth) return;
-    cadreState.wishClaims[idx] = { leader: cadreName, month: targetMonth.trim(), detail: wishDetail, dirty: true };
+  const cur = cadreState.wishClaims[idx] || { leader: "", guide: "", month: "", detail: wishDetail, dirty: false };
+  const nextVal = (cur[role] === cadreName) ? "" : cadreName;
+  let targetMonth = cur.month || "";
+  if (nextVal && !targetMonth) {
+    const m = prompt("請輸入預計排入哪個月份（例：2027年9月）：", "2027年9月");
+    if (m !== null) targetMonth = m.trim();
   }
+  cadreState.wishClaims[idx] = {
+    leader: role === "leader" ? nextVal : (cur.leader || ""),
+    guide: role === "guide" ? nextVal : (cur.guide || ""),
+    month: targetMonth,
+    detail: wishDetail || cur.detail || "",
+    dirty: true
+  };
   saveCadreStorage();
   renderAggregatedWishes();
+  if (activeInspectorMode === "claims") renderCadreInspector_();
+}
+
+function clearWishClaim(idx) {
+  if (!confirm("確定清除此許願的認領紀錄嗎？")) return;
+  delete cadreState.wishClaims[idx];
+  saveCadreStorage();
+  renderAggregatedWishes();
+  if (activeInspectorMode === "claims") renderCadreInspector_();
 }
 
 function submitAllCadreClaims() {
@@ -728,7 +751,11 @@ function submitAllCadreClaims() {
   });
   Object.values(cadreState.wishClaims || {}).forEach(wc => {
     if (!wc || !wc.dirty) return;
-    rows.push({ type: "許願認領", target: wc.detail, detail: `排入${wc.month}`, note: "" });
+    const wRoles = [];
+    if (wc.leader) wRoles.push(`領隊:${wc.leader}`);
+    if (wc.guide) wRoles.push(`嚮導:${wc.guide}`);
+    const detailTxt = [wRoles.join("、"), wc.month ? `排入${wc.month}` : ""].filter(Boolean).join("｜");
+    rows.push({ type: "許願認領", target: wc.detail, detail: detailTxt || "已認領", note: "" });
   });
 
   if (rows.length === 0) {
@@ -882,16 +909,22 @@ function getClaimRowsForExport_() {
   });
 
   const wishRows = [];
+  let wishIdx = 0;
   Object.values(cadreState.voterRecords || {}).forEach(rec => {
     (rec.wishes || []).forEach(w => {
+      const wc = (cadreState.wishClaims && cadreState.wishClaims[wishIdx]) || {};
+      const wLeader = wc.leader || "待認領";
+      const wGuide = wc.guide || "待認領";
+      const wNote = wc.month ? `排入${wc.month}` : "無";
       wishRows.push({
         category: "山友許願",
         title: `${w}（${rec.name || ""}）`,
         votes: "-",
-        leader: "依許願池認領",
-        guide: "-",
-        reroute: "無"
+        leader: wLeader,
+        guide: wGuide,
+        reroute: wNote
       });
+      wishIdx++;
     });
   });
 
@@ -1134,9 +1167,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const wishBtn = e.target.closest("[data-wish-idx]");
-    if (wishBtn) {
-      claimWish(Number(wishBtn.getAttribute("data-wish-idx")), wishBtn.getAttribute("data-wish-detail") || "");
+    const wishClaimBtn = e.target.closest("[data-wish-claim-idx]");
+    if (wishClaimBtn) {
+      claimWishRole(
+        Number(wishClaimBtn.getAttribute("data-wish-claim-idx")),
+        wishClaimBtn.getAttribute("data-wish-role") || "leader",
+        wishClaimBtn.getAttribute("data-wish-detail") || ""
+      );
+      return;
+    }
+    const wishClearBtn = e.target.closest("[data-wish-clear-idx]");
+    if (wishClearBtn) {
+      clearWishClaim(Number(wishClearBtn.getAttribute("data-wish-clear-idx")));
       return;
     }
 
