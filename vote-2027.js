@@ -942,7 +942,7 @@ let activeInspectorMode = "";
 
 function getVoterRowsForExport_() {
   const titleMap = {};
-  TRIPS_DATA.forEach(t => { titleMap[t.id] = t.title; });
+  TRIPS_DATA.forEach(t => { titleMap[t.id] = `${t.id} ${t.title}`; });
   const entries = Object.values(cadreState.voterRecords || {});
   return entries.map(rec => {
     const votes = Array.isArray(rec.votes) ? rec.votes : [];
@@ -967,7 +967,7 @@ function getClaimRowsForExport_() {
       : "無";
     return {
       category: "行程票選",
-      title: t.title,
+      title: `${t.id} ${t.title}`,
       votes: counts[t.id] || 0,
       guide: c.guide || "待認領",
       month: c.month || "未填",
