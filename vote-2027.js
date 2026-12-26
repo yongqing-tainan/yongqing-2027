@@ -19,7 +19,7 @@ const TRIPS_DATA = [
   { id: "T07", month: "7月", date: "2027/07/04 (日)", title: "【嘉義/雲林】阿豐縱走（阿里山接豐山秘境）", days: "1日", category: "中級山單日", difficulty: "中階健腳", bus: "9人座小巴×2", desc: "從阿里山一路縱走下切豐山，沿途盡覽原始溪谷、巨木與飛瀑，專為熱愛探秘的健腳打造。" },
   { id: "T08", month: "8月", date: "2027/08/01 (日)", title: "【雲林古坑】草嶺竹林秘境O型：嘉南雲峰＋石壁山(#055)＋好望角", days: "1日", category: "小百岳集章", difficulty: "初階休閒（A/B雙線）", bus: "9人座小巴×2", desc: "穿梭翠綠如海的孟宗竹林與峽谷奇景，A 線挑戰竹海O型、B 線悠遊木馬古道與萬年峽谷。" },
   { id: "T09", month: "8月", date: "2027/08/07 (六)–08/08 (日)", title: "【宜蘭大同】松蘿湖（十七歲少女之湖）免背公糧帳篷秘境團", days: "2日", category: "中級山縱走", difficulty: "中階健腳", bus: "9人座小巴×2（玉蘭茶園進出）", desc: "一睹薄霧輕籠的高山湖泊倒影！免背公糧帳篷輕鬆住湖畔，下山還能順泡礁溪溫泉。" },
-  { id: "T10", month: "8月", date: "2027/08/15 (日)", title: "【苗栗南庄】加哈縱走：加里山(#034小百岳之王)＋哈堪尼山O型", days: "1日", category: "中級山單日", difficulty: "中階健腳（A/B雙線）", bus: "9人座小巴×2（台南05:00發車）", desc: "在台版富士山巨木森林中穿梭攀爬！A 線完走加哈 O 型大滿足，B 線經典單攻小百岳之王。" },
+  { id: "T10", month: "8月", date: "2027/08/15 (日)", title: "【苗栗南庄】加哈縱走：加里山(#034小百岳之王)＋哈堪尼山O型", days: "1日", category: "中級山單日", difficulty: "中階健腳（A/B雙線）", bus: "9人座小巴×2", desc: "在台版富士山巨木森林中穿梭攀爬！A 線完走加哈 O 型大滿足，B 線經典單攻小百岳之王。" },
   { id: "T11", month: "8月", date: "2027/08/21 (六)–08/22 (日)", title: "【台東/花蓮】花東雙金針花海（太麻里山#097＋六十石山）＆萬人山(#095)＋瓦拉米吊橋", days: "2日", category: "綜合主題", difficulty: "初階休閒", bus: "9人座小巴×2（宿池上或富里）", desc: "季節限定金黃色花毯！一次走遍兩大金針花海、兩座小百岳與壯觀的瓦拉米山風吊橋。" },
   { id: "T12", month: "8月", date: "2027/08/29 (日)", title: "【台中和平】大雪山・鳶嘴稍來山縱走", days: "1日", category: "中級山縱走", difficulty: "中階健腳（岩稜攀爬）", bus: "9人座小巴×2（27K進、35K出）", desc: "心跳加速的鳶嘴尖聳岩稜攀爬，接續稍來山雲端紅檜步道，風景與刺激感滿點的經典名稜！" }
 ];
@@ -70,7 +70,7 @@ function syncFromCloud(silent) {
                 guide: remoteC.guide || "",
                 reroute: remoteC.reroute || { active: false },
                 dirty: false,
-                lastSync: remoteC.lastSync || "已同步試算表"
+                lastSync: ""
               };
             }
           });
@@ -80,7 +80,7 @@ function syncFromCloud(silent) {
         renderAggregatedWishes();
         const count = Object.keys(cadreState.voterRecords).length;
         const summary = document.getElementById("parseSummary");
-        if (summary) summary.textContent = `☁️ 已從試算表同步：目前共 ${count} 位山友完成票選（已去重）。`;
+        if (summary) summary.textContent = "";
         if (!silent) showToast(`☁️ 同步成功！共 ${count} 位山友紀錄`);
       }
     })
@@ -223,7 +223,7 @@ function renderTrips() {
       statusHtml += `<div style="color:#B45309;margin-top:4px;">🔄 <strong>建議改帶</strong>（${escapeHTML(claim.reroute.proposer)}）：改帶「<strong>${escapeHTML(claim.reroute.route)}</strong>」（${escapeHTML(claim.reroute.days)}）— ${escapeHTML(claim.reroute.reason)}</div>`;
     }
     if (claim.dirty) statusHtml += `<div><span class="pending-tag">⏳ 待送出異動</span></div>`;
-    else if (claim.lastSync) statusHtml += `<div><span class="sync-tag">☁️ ${escapeHTML(claim.lastSync)}</span></div>`;
+    
 
     return `
       <article class="trip-card ${isSelected ? "selected" : ""} ${isLocked ? "locked" : ""}">
@@ -325,7 +325,7 @@ function submitToGoogleSheet() {
   const finish = (synced) => {
     isSubmitting = false;
     mainBtn.disabled = false;
-    mainBtn.textContent = "✅ 確認送出投票（直接存入協會統計表）";
+    mainBtn.textContent = "✅ 確認送出投票";
 
     const tripTitles = sortedVotes.map(id => {
       const found = TRIPS_DATA.find(t => t.id === id);
@@ -423,11 +423,7 @@ async function confirmAdminAuth() {
 
     document.getElementById("cadreBannerLabel").textContent =
       `🛡️ 幹部／嚮導認領模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
-    if (currentAdminLabel && !cadreState.cadreName) {
-      cadreState.cadreName = currentAdminLabel;
-      document.getElementById("cadreNameInput").value = currentAdminLabel;
-      saveCadreStorage();
-    }
+    
     closeAdminAuthModal();
     enterCadreMode();
   } catch (err) {
@@ -801,13 +797,29 @@ function submitAllCadreClaims() {
   });
 }
 
+function clearMemberDraft() {
+  if (!confirm("確定清空目前已勾選的票數與許願暫存嗎？")) return;
+  memberState = {
+    name: memberState.name || "",
+    selectedIds: [],
+    wish1: { name: "", days: "2日", note: "" },
+    wish2: { name: "", days: "1日", note: "" }
+  };
+  localStorage.setItem(CONFIG.STORAGE_MEMBER_KEY, JSON.stringify(memberState));
+  syncMemberFormUI();
+  renderTrips();
+  updateVoteCounterUI();
+  showToast("🧹 已清空投票暫存");
+}
+
 function resetAllCadreData() {
-  if (!confirm("確定清空本機暫存資料嗎？")) return;
+  if (!confirm("確定清空本機認領暫存資料嗎？")) return;
   cadreState.claims = {};
   cadreState.wishClaims = {};
   saveCadreStorage();
   renderTrips();
   renderAggregatedWishes();
+  showToast("🧹 已清空認領暫存");
 }
 
 function copyLineConfirmList() {
@@ -995,6 +1007,7 @@ document.addEventListener("DOMContentLoaded", () => {
         case "export-csv": exportCSV(); break;
         case "export-json": exportJSONForHandbook(); break;
         case "toggle-codes": toggleCadreCodesPanel(); break;
+        case "clear-member-draft": clearMemberDraft(); break;
         case "reset-cadre": resetAllCadreData(); break;
         case "add-code": addAdminCode(); break;
         case "submit-vote": submitToGoogleSheet(); break;

@@ -526,6 +526,22 @@
       max-width: 90%;
       text-align: center;
     }
+  
+    /* 精簡精緻版覆蓋 */
+    body { font-size: 15px; padding-bottom: 88px; }
+    .container { max-width: 680px; padding: 10px 12px 20px; }
+    .surface-card { border-radius: 16px; padding: 14px 14px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(20, 54, 42, 0.05); }
+    .org-hero-card { padding: 16px 12px 14px; }
+    .hero-note { font-size: 12.5px; }
+    .section-title { font-size: 16.5px; margin-bottom: 8px; }
+    input[type="text"], input[type="password"], select, textarea { min-height: 40px; padding: 8px 10px; font-size: 15px; }
+    .trip-card { border-radius: 16px; padding: 14px 14px; margin-bottom: 10px; }
+    .trip-title { font-size: 17px; }
+    .trip-desc { font-size: 13.5px; margin-bottom: 10px; }
+    .vote-btn { min-height: 40px; font-size: 14.5px; }
+    .btn { min-height: 40px; padding: 8px 12px; font-size: 14.5px; }
+    .cadre-banner-inner { max-width: 680px; }
+    .sticky-inner { max-width: 680px; }
   </style>
   <script src="vote-2027.js" defer></script>
 </head>
@@ -546,7 +562,7 @@
       <div class="cert-pill">中華民國88年1月3日成立｜南市府社字第558號立案證書</div>
       <h1 id="mainTitle">台南市永青山岳協會</h1>
       <div class="hero-subtitle">2027年 5–8月行程心動票選與許願池</div>
-      <p class="hero-note">全台均衡錯峰版｜每人限投 6 票＋最多 2 個許願・按送出即完成登記</p>
+      <p class="hero-note">每人限投 6 票＋最多 2 個許願・按送出即完成登記</p>
     </section>
 
     <!-- 完成感謝收據畫面 -->
@@ -562,7 +578,7 @@
         <button type="button" class="btn btn-outline" style="width:100%;" data-action="return-edit">
           ✏️ 若需修改或重送，點此返回畫面
         </button>
-        <a class="btn btn-primary" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+        <a class="btn btn-primary" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回首頁</a>
       </div>
     </section>
 
@@ -578,21 +594,16 @@
 
       <div style="display:grid;grid-template-columns:1fr;gap:10px;">
         <button type="button" class="btn btn-accent" id="cadreBatchSubmitTopBtn" data-action="submit-cadre">
-          ✅ 一次全部確認送出（寫入協會 Google 試算表）
-        </button>
-        <button type="button" class="btn btn-outline btn-sm" data-action="sync-cloud">
-          🔄 重新從 Google 試算表同步最新票數與許願
+          ✅ 一次全部確認送出
         </button>
       </div>
 
       <div id="parseSummary" style="margin-top:12px;font-weight:700;font-size:14.5px;color:var(--primary);"></div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border);">
-        <button type="button" class="btn btn-outline btn-sm" data-action="copy-line">📋 複製 LINE 確認清單</button>
         <button type="button" class="btn btn-outline btn-sm" data-action="export-csv">📑 匯出 CSV 總表</button>
-        <button type="button" class="btn btn-outline btn-sm" data-action="export-json">📘 匯出數位手冊 JSON</button>
         <button type="button" class="btn btn-outline btn-sm" data-action="toggle-codes">🔑 幹部驗證碼管理</button>
-        <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto;" data-action="reset-cadre">重置本機暫存</button>
+        <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto;" data-action="reset-cadre">清空認領暫存</button>
       </div>
 
       <!-- 多組幹部驗證碼管理區 -->
@@ -629,10 +640,15 @@
         <p style="margin:8px 0 0 0;font-size:14px;color:var(--text-sub);">
           💡 每人最多可勾選 <strong>6 趟</strong>最想參加的行程；全部選好後滑至最下方按「確認送出投票」即可。
         </p>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" data-action="clear-member-draft">
+            🧹 清空投票暫存
+          </button>
+        </div>
       </section>
 
-      <!-- 篩選列 -->
-      <section class="surface-card">
+      <!-- 篩選列（依標記預設隱藏） -->
+      <section class="surface-card" id="filterSectionCard" style="display:none;">
         <h2 class="section-title">🧭 第二步：瀏覽與篩選 2027 夏季草案（共 12 場）</h2>
         <div class="filter-label">依月份篩選：</div>
         <div class="chip-row" id="monthFilters">
@@ -695,14 +711,14 @@
 
         <div style="margin-top:18px;" id="finalSubmitWrapper">
           <button type="button" class="btn btn-accent" id="mainSubmitBtn" style="width:100%;font-size:17.5px;min-height:54px;" data-action="submit-vote">
-            ✅ 確認送出投票（直接存入協會統計表）
+            ✅ 確認送出投票
           </button>
         </div>
       </section>
 
-      <!-- 最下方返回入口網站按鍵 -->
+      <!-- 最下方返回首頁按鍵 -->
       <div style="margin-top:8px;margin-bottom:16px;text-align:center;">
-        <a class="btn btn-outline" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回入口網站</a>
+        <a class="btn btn-outline" style="width:100%;" href="https://yongqing-tainan.github.io/yongqing-2027/">← 返回首頁</a>
       </div>
 
     </div>
