@@ -334,7 +334,7 @@ function submitToGoogleSheet() {
 
     document.getElementById("receiptTitleText").textContent = "投票已成功送出！";
     document.getElementById("receiptSubtitleText").innerHTML = synced
-      ? `您的資料已送出寫入協會 Google 試算表，<br><strong>無需回 LINE 群組貼文</strong>，現在即可關閉此網頁。`
+      ? `您的資料已送出寫入協會 Google 試算表。`
       : `目前尚未綁定 VOTE_API_URL，資料已暫存於本機瀏覽器。`;
     document.getElementById("receiptDetailBox").innerHTML = `
       <div style="font-size:13px;color:var(--text-sub);border-bottom:1px dashed var(--border);padding-bottom:6px;margin-bottom:8px;">送出時間：${getNowTimeStr()}</div>
@@ -798,14 +798,19 @@ function submitAllCadreClaims() {
 }
 
 function clearMemberDraft() {
-  if (!confirm("確定清空目前已勾選的票數與許願暫存嗎？")) return;
+  if (!confirm("確定清空姓名、已勾選的票數與許願暫存嗎？")) return;
   memberState = {
-    name: memberState.name || "",
+    name: "",
     selectedIds: [],
     wish1: { name: "", days: "2日", note: "" },
     wish2: { name: "", days: "1日", note: "" }
   };
-  localStorage.setItem(CONFIG.STORAGE_MEMBER_KEY, JSON.stringify(memberState));
+  try {
+    localStorage.removeItem(CONFIG.STORAGE_MEMBER_KEY);
+    localStorage.setItem(CONFIG.STORAGE_MEMBER_KEY, JSON.stringify(memberState));
+  } catch (e) {}
+  const nameEl = document.getElementById("memberName");
+  if (nameEl) nameEl.value = "";
   syncMemberFormUI();
   renderTrips();
   updateVoteCounterUI();
