@@ -278,13 +278,17 @@ async function confirmAdminAuth() {
     adminCodesList = Array.isArray(authResult.codes) ? authResult.codes : [];
     if (!isSuperAdmin && currentAdminLabel) adminCodesList = adminCodesList.filter(c => c.label === currentAdminLabel);
     document.getElementById("adminHeaderTitle").textContent = `🛠️ 幹部後台（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
-    adminRawRows = await fetchAdminRegistrations_();
+    adminRawRows = [];
+    adminProfiles = [];
+    adminMergedItems = [];
     closeAdminAuthModal();
-    await loadAdminProfiles();
-    rebuildMergedItems();
-    renderAdminRecords(); renderCancelList(); renderExportReport(); renderAdminCodes();
+    document.getElementById("adminRecordCount").textContent = "尚未載入報名紀錄；請按「載入報名紀錄」或切換分頁載入。";
+    document.getElementById("adminRecordsList").innerHTML = "";
+    document.getElementById("cancelRecordsList").innerHTML = `<div class="empty-box">尚未載入名單，請按上方「載入報名紀錄」載入。</div>`;
+    document.getElementById("exportTableWrap").innerHTML = `<div class="empty-box" style="border:none;">尚未載入清冊，請按上方「載入報名紀錄」載入。</div>`;
+    renderAdminCodes();
     showOnly("adminScreen");
-    showToast("✅ 已進入幹部後台！");
+    showToast("✅ 已進入幹部後台（延後載入模式）");
   } catch (err) {
     showToast("⚠️ 驗證連線失敗，請稍後再試");
   } finally {
@@ -367,6 +371,9 @@ function switchAdminTab(tabName, btn) {
     document.getElementById("adminTab-" + t).style.display = (t === tabName) ? "block" : "none";
   });
   if (tabName === "codes") loadAdminCodes();
+  else if ((tabName === "cancel" || tabName === "export") && adminRawRows.length === 0 && adminCodeVerified) {
+    refreshAdminData();
+  }
 }
 
 function getPersonKey(name, phone, email) {
