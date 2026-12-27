@@ -862,7 +862,15 @@ function submitRegistration() {
   const chosenTrips = TRIPS_DATA.filter(t => selectedTripIds.includes(t.id));
   fetch(CONFIG.STATUS_API_URL, {
     method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "register", name, phone, email, note: document.getElementById("regNote").value.trim(), tripsSummary: chosenTrips.map(t => `${t.id} ${t.title}`).join("；") })
+    body: JSON.stringify({
+      action: "register",
+      name,
+      phone,
+      email,
+      profileConfirmed: Boolean(document.getElementById("profileConfirmedCheck")?.checked),
+      note: document.getElementById("regNote").value.trim(),
+      tripsSummary: chosenTrips.map(t => `${t.id} ${t.title}`).join("；")
+    })
   }).finally(() => {
     isSubmitting = false;
     document.getElementById("receiptDetailBox").innerHTML = `<div><strong>姓名：</strong>${escapeHTML(name)}</div><div><strong>行程：</strong>${escapeHTML(chosenTrips.map(t => t.title).join("、"))}</div>`;
