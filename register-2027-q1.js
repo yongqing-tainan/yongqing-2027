@@ -1213,6 +1213,21 @@ function normalizeImportedTrips(rawTrips) {
   return normalized.join("；");
 }
 
+
+function normalizePhoneLeadingZero(phone) {
+  let p = String(phone || "").replace(/^'/, "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+  if (!p) return "";
+  const digits = p.replace(/\D/g, "");
+  if (!digits) return p;
+  if (digits.startsWith("9") && digits.length === 9) {
+    return "0" + digits;
+  }
+  if (/^[2-8]/.test(digits) && (digits.length === 8 || digits.length === 9) && !p.startsWith("0")) {
+    return "0" + digits;
+  }
+  return p;
+}
+
 function handleBulkImportFileChange(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -1228,7 +1243,7 @@ function handleBulkImportFileChange(event) {
     for (let i = 1; i < matrix.length; i++) {
       const cols = matrix[i];
       const name = String(cols[0] || "").trim();
-      const phone = String(cols[1] || "").replace(/^'/, "").trim();
+      const phone = normalizePhoneLeadingZero(cols[1]);
       const email = String(cols[2] || "").trim();
       const profileDone = String(cols[3] || "").trim() || "是（已確認）";
       const note = String(cols[4] || "").trim() || "無";
