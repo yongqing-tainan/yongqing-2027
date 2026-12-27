@@ -458,6 +458,7 @@ let isSubmitting = false;
 let isReceiptShowing = false;
 let myTripStatusMap = {};
 let myStatusCheckedName = "";
+let bulkImportRows = [];
 
 function loadSavedTrips() {
   try {
@@ -936,6 +937,8 @@ function exitCadreMode() {
   isSuperAdmin = false;
   revealedCodeRows = {};
   document.getElementById("cadreCodesPanel").style.display = "none";
+  const bulkPanel = document.getElementById("cadreBulkImportPanel");
+  if (bulkPanel) bulkPanel.style.display = "none";
   renderTocList();
 }
 
@@ -1125,6 +1128,237 @@ function escapeHTML(str) {
   return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
 
+function toggleBulkImportPanel() {
+  const p = document.getElementById("cadreBulkImportPanel");
+  if (!p) return;
+  const open = p.style.display === "none";
+  p.style.display = open ? "block" : "none";
+}
+
+function downloadImportTemplate() {
+  const header = ["姓名", "行動電話", "Email", "已確認L2-1建檔", "備註", "報名行程代碼或名稱"];
+  const sample1 = ["王小明", "0912345678", "example1@gmail.com", "是（已確認）", "永康上車；素食", "R01"];
+  const sample2 = ["陳小華", "0923456789", "example2@gmail.com", "是（已確認）", "歸仁上車", "R02；R06"];
+  const csvRows = [header, sample1, sample2].map(row =>
+    row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")
+  );
+  const csvContent = "\uFEFF" + csvRows.join("\r\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "永青116年1-4月_報名批次匯入範本.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("📄 已下載 CSV 匯入範本檔");
+}
+
+function parseCsvText(text) {
+  const clean = String(text || "").replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    const next = clean[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        field += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field.trim());
+        field = "";
+      } else if (ch === "\r" || ch === "\n") {
+        if (ch === "\r" && next === "\n") i++;
+        row.push(field.trim());
+        if (row.some(v => v !== "")) rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += ch;
+      }
+    }
+  }
+  row.push(field.trim());
+  if (row.some(v => v !== "")) rows.push(row);
+  return rows;
+}
+
+function normalizeImportedTrips(rawTrips) {
+  const parts = String(rawTrips || "").split(/[;；]+/).map(s => s.trim()).filter(Boolean);
+  const normalized = [];
+  parts.forEach(p => {
+    const m = p.match(/\b(R\d+)\b/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const found = TRIPS_DATA.find(t => t.id === id);
+      normalized.push(found ? `${found.id} ${found.title}` : p);
+    } else {
+      const foundByTitle = TRIPS_DATA.find(t => p.includes(t.title) || t.title.includes(p));
+      normalized.push(foundByTitle ? `${foundByTitle.id} ${foundByTitle.title}` : p);
+    }
+  });
+  return normalized.join("；");
+}
+
+function handleBulkImportFileChange(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const matrix = parseCsvText(reader.result);
+    if (matrix.length < 2) {
+      showToast("⚠️ CSV 檔案沒有資料列（至少需含標題列與一筆資料）");
+      return;
+    }
+
+    bulkImportRows = [];
+    for (let i = 1; i < matrix.length; i++) {
+      const cols = matrix[i];
+      const name = String(cols[0] || "").trim();
+      const phone = String(cols[1] || "").replace(/^'/, "").trim();
+      const email = String(cols[2] || "").trim();
+      const profileDone = String(cols[3] || "").trim() || "是（已確認）";
+      const note = String(cols[4] || "").trim() || "無";
+      const tripsRaw = String(cols[5] || "").trim();
+      const tripsSummary = normalizeImportedTrips(tripsRaw);
+      const valid = Boolean(name && tripsSummary);
+      bulkImportRows.push({ rowNo: i + 1, name, phone, email, profileDone, note, tripsSummary, valid });
+    }
+
+    renderBulkImportPreview();
+    event.target.value = "";
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function renderBulkImportPreview() {
+  const wrap = document.getElementById("bulkImportPreview");
+  const summaryEl = document.getElementById("bulkImportSummary");
+  const tableWrap = document.getElementById("bulkImportTableWrap");
+  const btn = document.getElementById("btnConfirmBulkImport");
+  const resBox = document.getElementById("bulkImportResult");
+  if (resBox) resBox.style.display = "none";
+
+  const validRows = bulkImportRows.filter(r => r.valid);
+  const invalidRows = bulkImportRows.filter(r => !r.valid);
+
+  if (summaryEl) {
+    summaryEl.textContent = `共解析 ${bulkImportRows.length} 筆（可匯入 ${validRows.length} 筆${invalidRows.length ? `，缺漏略過 ${invalidRows.length} 筆` : ""}）`;
+  }
+  if (tableWrap) {
+    tableWrap.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="border-bottom:1.5px solid var(--border);background:var(--bg-subtle);">
+            <th style="padding:4px 6px;">列</th>
+            <th style="padding:4px 6px;">姓名</th>
+            <th style="padding:4px 6px;">電話</th>
+            <th style="padding:4px 6px;">Email</th>
+            <th style="padding:4px 6px;">報名行程</th>
+            <th style="padding:4px 6px;">狀態</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bulkImportRows.map(r => `
+            <tr style="border-bottom:1px dashed var(--border);${r.valid ? "" : "background:#FEF2F2;color:#991B1B;"}">
+              <td style="padding:4px 6px;">${r.rowNo}</td>
+              <td style="padding:4px 6px;">${escapeHTML(r.name || "—")}</td>
+              <td style="padding:4px 6px;">${escapeHTML(r.phone || "—")}</td>
+              <td style="padding:4px 6px;">${escapeHTML(r.email || "—")}</td>
+              <td style="padding:4px 6px;">${escapeHTML(r.tripsSummary || "—")}</td>
+              <td style="padding:4px 6px;">${r.valid ? "✅ 可匯入" : "⚠️ 缺姓名/行程"}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
+  }
+  if (btn) {
+    btn.disabled = validRows.length === 0;
+    btn.textContent = `✅ 確認執行批次匯入（${validRows.length} 筆）`;
+  }
+  if (wrap) wrap.style.display = "block";
+}
+
+function clearBulkImportPreview() {
+  bulkImportRows = [];
+  const wrap = document.getElementById("bulkImportPreview");
+  const resBox = document.getElementById("bulkImportResult");
+  if (wrap) wrap.style.display = "none";
+  if (resBox) resBox.style.display = "none";
+}
+
+async function confirmBulkImport() {
+  const validRows = bulkImportRows.filter(r => r.valid);
+  if (!validRows.length) return showToast("⚠️ 沒有可匯入的資料");
+  if (!adminCodeVerified) return showToast("⚠️ 請先驗證幹部身分");
+
+  const sendEmail = Boolean(document.getElementById("bulkSendEmailCheck")?.checked);
+  const confirmMsg = `確定要批次匯入 ${validRows.length} 筆報名資料嗎？\n\n` +
+    (sendEmail ? "📧 匯入後【將會】寄送報名確認信給有填寫 Email 的山友。" : "🔕 匯入後【不會】寄送 Email 通知山友。");
+  if (!confirm(confirmMsg)) return;
+
+  const btn = document.getElementById("btnConfirmBulkImport");
+  const resBox = document.getElementById("bulkImportResult");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ 正在匯入試算表...";
+  }
+
+  try {
+    const res = await fetch(CONFIG.STATUS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "adminBulkImportRegistrations",
+        adminCode: adminCodeVerified,
+        sendEmail,
+        rows: validRows
+      })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      showToast("❌ 匯入失敗：" + (result.error || "未知錯誤"));
+      return;
+    }
+
+    let msg = `✅ 成功匯入 <strong>${result.importedCount}</strong> 筆報名資料`;
+    if (result.skippedCount) msg += `（略過 ${result.skippedCount} 筆）`;
+    if (sendEmail) {
+      msg += `<br>📧 已寄出確認信：<strong>${result.emailSentCount}</strong> 封`;
+      if (result.emailFailCount > 0) {
+        msg += `<br>⚠️ 寄信失敗／無 Email（${result.emailFailCount} 筆）：${escapeHTML((result.emailFailList || []).join("、"))}`;
+      }
+    } else {
+      msg += `<br>🔕 已依設定略過 Email 通知。`;
+    }
+    if (resBox) {
+      resBox.innerHTML = msg;
+      resBox.style.display = "block";
+    }
+    showToast(`✅ 批次匯入完成（${result.importedCount} 筆）`);
+    syncRemoteStatus();
+  } catch (e) {
+    showToast("⚠️ 匯入連線失敗，請稍後再試");
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = `✅ 確認執行批次匯入（${validRows.length} 筆）`;
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   loadCadreStatusOverrides();
   loadProfileDraft();
@@ -1149,6 +1383,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("searchInput")?.addEventListener("input", renderTocList);
+  document.getElementById("bulkImportFile")?.addEventListener("change", handleBulkImportFileChange);
   ["quickCheckName", "quickCheckContact"].forEach(id => {
     document.getElementById(id)?.addEventListener("keydown", e => {
       if (e.key === "Enter") checkMyHistoryStatus(false);
@@ -1220,6 +1455,10 @@ document.addEventListener("DOMContentLoaded", () => {
         case "exit-cadre": exitCadreMode(); break;
         case "return-edit": returnToEditForm(); break;
         case "copy-promo": copyLinePromoText(); break;
+        case "toggle-bulk-import": toggleBulkImportPanel(); break;
+        case "download-import-template": downloadImportTemplate(); break;
+        case "confirm-bulk-import": confirmBulkImport(); break;
+        case "clear-bulk-import": clearBulkImportPreview(); break;
         case "toggle-codes": toggleCadreCodesPanel(); break;
         case "reset-cadre-draft": resetCadreStatusDraft(); break;
         case "add-code": addAdminCode(); break;

@@ -346,8 +346,38 @@
       <section class="surface-card cadre-only" id="cadreConsole">
         <h2 style="margin:0 0 10px 0;font-size:18px;color:#92400E;">🎛️ 幹部行程狀態與正取人數控制台</h2>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="toggle-bulk-import">📥 批次匯入報名</button>
           <button type="button" class="btn btn-outline btn-sm" data-action="toggle-codes">🔑 幹部驗證碼管理</button>
           <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" data-action="reset-cadre-draft">重置本機修改</button>
+        </div>
+
+        <div id="cadreBulkImportPanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
+          <h3 style="margin:0 0 8px 0;font-size:16px;color:var(--primary);">📥 報名資料大量匯入（CSV）</h3>
+          <p style="margin:0 0 10px 0;font-size:13.5px;color:var(--text-sub);line-height:1.5;">
+            請先下載範本檔填入資料（<strong>報名行程</strong>支援填寫代碼如 <code>R01</code>，多趟請用全形或半形分號隔開如 <code>R01；R02</code>），匯入時系統將自動比對行程名稱並判定正取／候補。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="download-import-template">📄 下載匯入範本 (CSV)</button>
+            <label for="bulkImportFile" class="btn btn-primary btn-sm" style="margin:0;cursor:pointer;">📂 選擇 CSV 檔案</label>
+            <input type="file" id="bulkImportFile" accept=".csv,text/csv" style="display:none;" />
+          </div>
+
+          <div class="quick-check-box" style="margin-bottom:10px;background:#FFFBEB;border-color:#F59E0B;">
+            <label class="check-label" for="bulkSendEmailCheck" style="font-weight:700;color:#92400E;">
+              <input type="checkbox" id="bulkSendEmailCheck" />
+              <span>匯入後自動寄送 <strong>Email 報名確認信</strong> 通知山友已報名</span>
+            </label>
+          </div>
+
+          <div id="bulkImportPreview" style="display:none;margin-top:10px;">
+            <div id="bulkImportSummary" style="font-size:13.5px;font-weight:700;margin-bottom:8px;color:var(--primary);"></div>
+            <div id="bulkImportTableWrap" style="max-height:240px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:#FFFFFF;padding:8px;font-size:13px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-accent btn-sm" id="btnConfirmBulkImport" data-action="confirm-bulk-import">✅ 確認執行批次匯入</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="clear-bulk-import">清除預覽</button>
+            </div>
+          </div>
+          <div id="bulkImportResult" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;background:var(--primary-soft);border:1px solid #B7CCC1;"></div>
         </div>
 
         <div id="cadreCodesPanel" style="display:none;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
