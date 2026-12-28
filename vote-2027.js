@@ -746,30 +746,53 @@ function renderAggregatedWishes() {
     container.innerHTML = `<div style="color:var(--text-sub);font-size:14.5px;">尚無許願資料。</div>`;
     return;
   }
-  container.innerHTML = allWishes.map((item, idx) => {
+  const rowsHtml = allWishes.map((item, idx) => {
     const localWc = cadreState.wishClaims[idx];
     const remoteWc = (cadreState.remoteWishClaims && cadreState.remoteWishClaims[item.detail]) || {};
     const wClaim = (localWc && (localWc.guide || localWc.month || localWc.dirty))
       ? localWc
       : { leader: "", guide: remoteWc.guide || "", month: remoteWc.month || "", dirty: false };
     const guideTxt = wClaim.guide || "待認領";
+    const monthTxt = wClaim.month || "未填";
     const hasAny = !!(wClaim.guide || wClaim.month);
+    const statusBadge = hasAny
+      ? `<span class="status-badge status-ok">${wClaim.dirty ? "待送出" : "已認領"}</span>`
+      : `<span class="status-badge" style="background:#F3F4F6;color:#4B5563;">待認領</span>`;
     return `
-      <div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--bg-subtle);">
-        <div style="margin-bottom:6px;">
-          <strong>#${idx + 1} ${escapeHTML(item.detail)}</strong>
-          <span style="font-size:13.5px;color:var(--text-sub);">（${escapeHTML(item.voter)}）</span>
-          <div style="color:var(--primary);font-weight:700;font-size:13.5px;margin-top:2px;">
-            ${hasAny ? "✅" : "⏳"} 嚮導「${escapeHTML(guideTxt)}」${wClaim.month ? `｜預計排入：${escapeHTML(wClaim.month)}` : ""}
-          </div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" class="btn btn-sm btn-accent" data-wish-claim-idx="${idx}" data-wish-role="guide" data-wish-detail="${escapeHTML(item.detail)}">🧭 認領嚮導</button>
+      <tr>
+        <td>#${idx + 1}</td>
+        <td><strong>${escapeHTML(item.detail)}</strong></td>
+        <td>${escapeHTML(item.voter)}</td>
+        <td>${escapeHTML(guideTxt)}</td>
+        <td>${escapeHTML(monthTxt)}</td>
+        <td>${statusBadge}</td>
+        <td class="wish-actions-cell">
+          <button type="button" class="btn btn-sm btn-accent" data-wish-claim-idx="${idx}" data-wish-role="guide" data-wish-detail="${escapeHTML(item.detail)}">認領嚮導</button>
           ${hasAny ? `<button type="button" class="btn btn-sm btn-outline" data-wish-clear-idx="${idx}">清除</button>` : ""}
-        </div>
-      </div>
+        </td>
+      </tr>
     `;
   }).join("");
+
+  container.innerHTML = `
+    <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:8px;">共 ${allWishes.length} 筆許願（表格可左右滑動檢視完整欄位）</div>
+    <div class="wish-table-wrap">
+      <table class="wish-export-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>許願路線／內容</th>
+            <th>許願山友</th>
+            <th>嚮導</th>
+            <th>預計排入</th>
+            <th>狀態</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
 }
 
 function claimWishRole(idx, role, wishDetail) {
