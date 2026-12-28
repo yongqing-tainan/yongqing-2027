@@ -7,6 +7,7 @@ let adminCodeVerified = "";
 let adminLeaderboardCache = [];
 let editingRowIndex = null;
 let bulkParsedRecords = [];
+let memberDirectoryCache = [];
 const expandedKeys = new Set();
 
 
@@ -196,6 +197,8 @@ function resetBulkImportUI() {
   document.getElementById("bulkPasteArea").value = "";
   document.getElementById("bulkPreviewSummary").style.display = "none";
   document.getElementById("bulkPreviewTableWrap").style.display = "none";
+  const matchBtn = document.getElementById("matchMemberBulkBtn");
+  if (matchBtn) matchBtn.disabled = true;
   document.getElementById("bulkImportBtn").disabled = true;
 }
 
@@ -292,33 +295,178 @@ function parseBulkRecordsPreview() {
     bulkParsedRecords.push({
       name, phoneLast4, tripDate, tripName, tripType, note,
       points: tripType === "多日" ? 2 : 1,
-      isValid
+      isValid,
+      matchedStatus: "未比對",
+      matchedNote: ""
     });
   });
+
+  applyMemberMatchToBulkRecords_(false);
+  renderBulkPreviewTable_();
+  showToast(`已解析 ${bulkParsedRecords.length} 筆紀錄，請確認會員比對結果！`);
+}
+
+function extractMemberDirectoryFromLeaderboard_(list) {
+  const map = new Map();
+  (list || []).forEach(person => {
+    const name = String(person.name || "").trim();
+    if (!name) return;
+    const last4 = String(person.phoneLast4 || "").replace(/\D/g, "").slice(-4);
+    const st = normalizeMemberStatus_(person.memberStatus);
+    const key = `${name}__${last4}`;
+    if (!map.has(key)) {
+      map.set(key, { name, phoneLast4: last4, memberStatus: st });
+    }
+  });
+  return Array.from(map.values());
+}
+
+function applyMemberMatchToBulkRecords_(showFeedback) {
+  const manualMode = document.getElementById("adMemberStatus")?.value || "AUTO";
+  const dir = memberDirectoryCache.length ? memberDirectoryCache : extractMemberDirectoryFromLeaderboard_(adminLeaderboardCache);
+
+  let okCount = 0;
+  let dupCount = 0;
+  let missCount = 0;
+
+  bulkParsedRecords.forEach(rec => {
+    if (!rec.isValid) {
+      rec.matchedStatus = "缺欄位";
+      rec.matchedNote = "需補姓名或行程";
+      return;
+    }
+
+    if (manualMode !== "AUTO") {
+      rec.matchedStatus = manualMode;
+      rec.matchedNote = "手動指定";
+      okCount++;
+      return;
+    }
+
+    const byName = dir.filter(d => d.name === rec.name);
+    if (!byName.length) {
+      rec.matchedStatus = "待確認";
+      rec.matchedNote = "查無建檔";
+      missCount++;
+      return;
+    }
+
+    if (rec.phoneLast4) {
+      const exact = byName.filter(d => d.phoneLast4 === rec.phoneLast4);
+      if (exact.length === 1) {
+        rec.matchedStatus = exact[0].memberStatus;
+        rec.matchedNote = "姓名＋後4碼命中";
+        okCount++;
+        return;
+      }
+      if (exact.length > 1) {
+        rec.matchedStatus = exact[0].memberStatus;
+        rec.matchedNote = `多筆同名(${exact.length})`;
+        dupCount++;
+        return;
+      }
+      rec.matchedStatus = "待確認";
+      rec.matchedNote = "後4碼不符";
+      missCount++;
+      return;
+    }
+
+    if (byName.length === 1) {
+      rec.matchedStatus = byName[0].memberStatus;
+      rec.matchedNote = "姓名命中";
+      okCount++;
+    } else {
+      rec.matchedStatus = "待確認";
+      rec.matchedNote = `同名${byName.length}筆需後4碼`;
+      dupCount++;
+    }
+  });
+
+  if (showFeedback) {
+    showToast(`🪪 比對完成：命中 ${okCount} 筆｜同名/待核 ${dupCount} 筆｜查無 ${missCount} 筆`);
+  }
+}
+
+function renderBulkPreviewTable_() {
+  const validCount = bulkParsedRecords.filter(r => r.isValid).length;
+  const invalidCount = bulkParsedRecords.length - validCount;
+  const okCount = bulkParsedRecords.filter(r => r.isValid && (r.matchedStatus === "會員" || r.matchedStatus === "非會員")).length;
+  const pendingCount = bulkParsedRecords.filter(r => r.isValid && r.matchedStatus === "待確認").length;
 
   const summaryEl = document.getElementById("bulkPreviewSummary");
   const wrapEl = document.getElementById("bulkPreviewTableWrap");
   summaryEl.style.display = "block";
-  summaryEl.textContent = `共解析 ${bulkParsedRecords.length} 筆｜可匯入 ${validCount} 筆｜缺漏欄位 ${invalidCount} 筆`;
+  summaryEl.textContent = `共 ${bulkParsedRecords.length} 筆｜可匯入 ${validCount} 筆（缺漏 ${invalidCount}）｜已比對身分 ${okCount} 筆｜待確認 ${pendingCount} 筆`;
 
-  const headers = ["狀態", "姓名", "後4碼", "日期", "行程名稱", "類型", "備註"];
+  const headers = ["次數", "會員比對", "姓名", "後4碼", "日期", "行程名稱", "類型", "備註"];
   const thead = `<tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr>`;
-  const tbody = bulkParsedRecords.map(r => `
-    <tr>
-      <td><span class="pts-badge ${r.isValid ? (r.points >= 2 ? "pts-2" : "pts-1") : "pts-err"}">${r.isValid ? `+${r.points} 次` : "缺姓名/行程"}</span></td>
-      <td><strong>${escapeHTML(r.name)}</strong></td>
-      <td>${escapeHTML(r.phoneLast4)}</td>
-      <td>${escapeHTML(r.tripDate)}</td>
-      <td>${escapeHTML(r.tripName)}</td>
-      <td>${escapeHTML(r.tripType)}</td>
-      <td>${escapeHTML(r.note)}</td>
-    </tr>
-  `).join("");
+  const tbody = bulkParsedRecords.map(r => {
+    let badgeCls = "match-miss";
+    if (r.matchedStatus === "會員") badgeCls = "match-ok";
+    else if (r.matchedStatus === "非會員") badgeCls = "match-manual";
+    else if (r.matchedNote.includes("同名")) badgeCls = "match-dup";
+    const matchLabel = r.matchedNote ? `${r.matchedStatus}（${r.matchedNote}）` : r.matchedStatus;
+    return `
+      <tr>
+        <td><span class="pts-badge ${r.isValid ? (r.points >= 2 ? "pts-2" : "pts-1") : "pts-err"}">${r.isValid ? `+${r.points} 次` : "缺欄位"}</span></td>
+        <td><span class="match-badge ${badgeCls}">${escapeHTML(matchLabel)}</span></td>
+        <td><strong>${escapeHTML(r.name)}</strong></td>
+        <td>${escapeHTML(r.phoneLast4)}</td>
+        <td>${escapeHTML(r.tripDate)}</td>
+        <td>${escapeHTML(r.tripName)}</td>
+        <td>${escapeHTML(r.tripType)}</td>
+        <td>${escapeHTML(r.note)}</td>
+      </tr>
+    `;
+  }).join("");
 
   wrapEl.innerHTML = `<table class="preview-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
   wrapEl.style.display = "block";
+
+  const matchBtn = document.getElementById("matchMemberBulkBtn");
+  if (matchBtn) matchBtn.disabled = validCount === 0;
   document.getElementById("bulkImportBtn").disabled = validCount === 0;
-  showToast(`已解析 ${bulkParsedRecords.length} 筆紀錄，請確認預覽！`);
+}
+
+async function matchBulkRecordsWithMembers() {
+  if (!bulkParsedRecords.length) {
+    showToast("⚠️ 請先解析並預覽匯入資料！");
+    return;
+  }
+  const btn = document.getElementById("matchMemberBulkBtn");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ 比對中...";
+  }
+  try {
+    const names = Array.from(new Set(bulkParsedRecords.filter(r => r.isValid).map(r => r.name)));
+    const res = await fetch(REWARDS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "adminMatchMembers",
+        adminCode: adminCodeVerified,
+        names
+      })
+    });
+    const result = await res.json();
+    if (result && result.ok && Array.isArray(result.members)) {
+      memberDirectoryCache = result.members.map(m => ({
+        name: String(m.name || "").trim(),
+        phoneLast4: String(m.phoneLast4 || "").replace(/\D/g, "").slice(-4),
+        memberStatus: normalizeMemberStatus_(m.memberStatus)
+      }));
+    }
+  } catch (e) {
+    // Fallback to leaderboard cache when backend action is not deployed yet
+  } finally {
+    applyMemberMatchToBulkRecords_(true);
+    renderBulkPreviewTable_();
+    if (btn) {
+      btn.disabled = bulkParsedRecords.filter(r => r.isValid).length === 0;
+      btn.textContent = "🪪 比對會員身分";
+    }
+  }
 }
 
 function sanitizeCsvFormulaCell(val) {
@@ -352,7 +500,11 @@ async function confirmBulkRecordsImport() {
       body: JSON.stringify({
         action: "adminBulkImportRecords",
         adminCode: adminCodeVerified,
-        records: validRecords
+        memberStatusMode: document.getElementById("adMemberStatus")?.value || "AUTO",
+        records: validRecords.map((r, idx) => ({
+          ...r,
+          memberStatus: bulkParsedRecords.filter(x => x.isValid)[idx]?.matchedStatus || "AUTO"
+        }))
       })
     });
     const result = await res.json();
@@ -720,6 +872,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("downloadTemplateBtn")?.addEventListener("click", downloadBulkTemplateCSV);
   document.getElementById("bulkFileInput")?.addEventListener("change", handleBulkFileUpload);
   document.getElementById("parseBulkBtn")?.addEventListener("click", parseBulkRecordsPreview);
+  document.getElementById("matchMemberBulkBtn")?.addEventListener("click", matchBulkRecordsWithMembers);
+  document.getElementById("adMemberStatus")?.addEventListener("change", () => {
+    if (bulkParsedRecords.length) {
+      applyMemberMatchToBulkRecords_(false);
+      renderBulkPreviewTable_();
+    }
+  });
   document.getElementById("bulkImportBtn")?.addEventListener("click", confirmBulkRecordsImport);
   document.getElementById("lbYear")?.addEventListener("change", loadAdminLeaderboard);
   document.getElementById("lbSearch")?.addEventListener("input", renderLeaderboard);

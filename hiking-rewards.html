@@ -372,6 +372,18 @@
       border-bottom: 1px solid #EDF2EE;
       white-space: nowrap;
     }
+    .match-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .match-ok { background: #DCFCE7; color: #166534; }
+    .match-dup { background: #FEF3C7; color: #92400E; }
+    .match-miss { background: #F1F5F9; color: #475569; }
+    .match-manual { background: #E0E7FF; color: #3730A3; }
 
     .bottom-logout-wrap {
       margin-top: 22px;
@@ -564,8 +576,9 @@
         <label for="bulkPasteArea" style="margin-top:10px;">或直接貼上多列資料</label>
         <textarea id="bulkPasteArea" placeholder="例：&#10;王大明,5678,2026-03-14,北大武山,多日,嚮導&#10;林小美,,2026-02-14,烏山大縱走,單日,"></textarea>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;">
           <button type="button" class="btn btn-outline btn-sm" id="parseBulkBtn">🔍 解析並預覽</button>
+          <button type="button" class="btn btn-outline btn-sm" id="matchMemberBulkBtn" disabled>🪪 比對會員身分</button>
           <button type="button" class="btn btn-accent btn-sm" id="bulkImportBtn" disabled>🚀 確認大量匯入</button>
         </div>
 
