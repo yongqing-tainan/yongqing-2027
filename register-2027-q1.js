@@ -527,21 +527,29 @@ function syncRemoteStatus() {
   fetch(CONFIG.STATUS_API_URL + "?t=" + Date.now(), { cache: "no-store" })
     .then(res => res.json())
     .then(remoteMap => {
-      // 1. 以 id 去重合併遠端 ExtraTrips（_extraTrips）
+      // 1. 以 id 去重合併遠端 ExtraTrips（_extraTrips），避免與 DEFAULT_TRIPS_DATA 或舊快取重複
       const extraTrips = Array.isArray(remoteMap._extraTrips) ? remoteMap._extraTrips : [];
+      const extraIdsMap = (remoteMap._extraIds && typeof remoteMap._extraIds === "object") ? remoteMap._extraIds : {};
       const tripMap = new Map();
+
+      DEFAULT_TRIPS_DATA.forEach(t => {
+        const id = String(t.id || "").trim().toUpperCase();
+        if (id) tripMap.set(id, { ...t, id });
+      });
 
       TRIPS_DATA.forEach(t => {
         const id = String(t.id || "").trim().toUpperCase();
-        if (id) tripMap.set(id, t);
+        if (id && tripMap.has(id)) {
+          tripMap.set(id, { ...tripMap.get(id), ...t, id });
+        }
       });
 
+      const extraIdSet = new Set();
       extraTrips.forEach(ext => {
         const id = String(ext.id || "").trim().toUpperCase();
         if (!id || !ext.title) return;
-        const existing = tripMap.get(id) || {};
+        extraIdSet.add(id);
         tripMap.set(id, {
-          ...existing,
           ...ext,
           id,
           isExtra: true,
@@ -551,15 +559,19 @@ function syncRemoteStatus() {
 
       TRIPS_DATA = Array.from(tripMap.values());
 
-      // 2. 套用 Status 分頁即時狀態與人數
+      // 2. 套用 Status 分頁即時狀態與人數（ExtraTrips 管理的行程以 ExtraTrips 的 status / maxSeats 為準，僅補 currentCount 與 lineGroupUrl）
       TRIPS_DATA.forEach(t => {
-        const r = remoteMap[t.id];
+        const id = String(t.id || "").trim().toUpperCase();
+        const r = remoteMap[id];
         if (!r || Array.isArray(r)) return;
-        const rawSt = String(r.status || "").trim().toLowerCase();
-        if (rawSt && STATUS_MAP[rawSt]) t.status = rawSt;
-        if (r.liveNote !== undefined) t.liveNote = sanitizeRemoteLiveNote(r.liveNote);
-        if (r.lineGroupUrl !== undefined) t.lineGroupUrl = sanitizeRemoteLineUrl(r.lineGroupUrl);
-        if (r.maxSeats !== undefined && r.maxSeats !== "") t.maxSeats = Math.max(1, Number(r.maxSeats) || t.maxSeats || 43);
+        const isExtraManaged = Boolean(t.isExtra || extraIdSet.has(id) || extraIdsMap[id]);
+        if (!isExtraManaged) {
+          const rawSt = String(r.status || "").trim().toLowerCase();
+          if (rawSt && STATUS_MAP[rawSt]) t.status = rawSt;
+          if (r.liveNote !== undefined) t.liveNote = sanitizeRemoteLiveNote(r.liveNote);
+          if (r.maxSeats !== undefined && r.maxSeats !== "") t.maxSeats = Math.max(1, Number(r.maxSeats) || t.maxSeats || 43);
+        }
+        if (r.lineGroupUrl !== undefined) t.lineGroupUrl = sanitizeRemoteLineUrl(r.lineGroupUrl) || t.lineGroupUrl || "";
         if (r.currentCount !== undefined) t.currentCount = Math.max(0, Number(r.currentCount) || 0);
       });
 
@@ -673,7 +685,7 @@ function renderTocList() {
         <div class="toc-top-bar"><span class="date-pill-dark">${escapeHTML(trip.dateFull)}</span><span class="trip-code-tag">${safeId}</span></div>
         <div class="title-row">
           <h2 class="toc-title">${escapeHTML(trip.title)}</h2>
-          ${isExtra ? `<span class="extra-badge">臨時加開</span>` : ""}
+          ${(isExtra && String(trip.tagLabel || "").trim() !== "臨時加開") ? `<span class="extra-badge">臨時加開</span>` : ""}
           <span class="cat-tag-subtle">${escapeHTML(trip.tagLabel)}</span>
           <span class="quota-chip">👥 正取 ${Number(trip.maxSeats) || 43} 人</span>
           ${myRec ? `<span class="my-status-badge ${myRec.status === "已取消" ? "my-st-cancel" : "my-st-locked"}">${myRec.status === "已取消" ? "↩️ 曾取消・可重報" : "🔒 您已報名"}</span>` : ""}
@@ -738,7 +750,7 @@ function renderDetailPage() {
       <div class="toc-top-bar"><span class="date-pill-dark">${escapeHTML(trip.dateFull)}</span><span class="trip-code-tag">${escapeHTML(trip.id)}</span></div>
       <div class="title-row">
         <h2 style="margin:0;font-size:24px;color:var(--primary);">${escapeHTML(trip.title)}</h2>
-        ${isExtra ? `<span class="extra-badge">臨時加開</span>` : ""}
+        ${(isExtra && String(trip.tagLabel || "").trim() !== "臨時加開") ? `<span class="extra-badge">臨時加開</span>` : ""}
       </div>
       <p style="margin:6px 0 12px;color:var(--text-sub);font-size:15px;">${escapeHTML(trip.tagline)}</p>
 
@@ -1164,7 +1176,7 @@ function updateTripField(tripId, field, value) {
       value: String(cleanValue)
     })
   })
-  .then(() => showToast(`☁️ 已送出更新至試算表（${tripId}・${field}）`))
+  .then(() => showToast(`☁️ 已同步更新 Status／ExtraTrips（${tripId}・${field}）`))
   .catch(() => showToast("⚠️ 無法連線至試算表 API"));
 }
 
