@@ -9,6 +9,8 @@ const CONFIG = {
   STORAGE_TRIPS_KEY: "yq_handbook_trips_data_v15"
 };
 
+const TRIP_ID_RE = /\b([RS]\d+)\b/i;
+
 const STATUS_MAP = {
   recruiting: { label: "🟢 招募中・熱烈報名", css: "st-recruiting", lockSelect: false },
   sprint30:   { label: "🔥 已成團！衝刺30人降團費", css: "st-sprint30", lockSelect: false },
@@ -475,11 +477,30 @@ function saveTripsData() {
   localStorage.setItem(CONFIG.STORAGE_TRIPS_KEY, JSON.stringify(TRIPS_DATA));
 }
 
+function isCadreModeActive() {
+  return document.body.classList.contains("cadre-mode");
+}
+
+function getVisibleTrips(list) {
+  return isCadreModeActive() ? list : list.filter(t => getEffectiveStatusKey(t) !== "draft");
+}
+
 function renderCategoryFilters() {
-  const cats = ["ALL", "入門郊山／聯誼", "中級山／健腳縱走", "百岳／高山縱走"];
+  const visible = getVisibleTrips(TRIPS_DATA);
+  const cats = ["ALL", "EXTRA", "入門郊山／聯誼", "中級山／健腳縱走", "百岳／高山縱走"];
   document.getElementById("catFilters").innerHTML = cats.map(c => {
-    const count = c === "ALL" ? TRIPS_DATA.length : TRIPS_DATA.filter(t => t.category === c).length;
-    const label = c === "ALL" ? `全部活動 (${count})` : `${c} (${count})`;
+    let count = 0;
+    let label = "";
+    if (c === "ALL") {
+      count = visible.length;
+      label = `全部活動 (${count})`;
+    } else if (c === "EXTRA") {
+      count = visible.filter(t => Boolean(t.isExtra || String(t.id).startsWith("S"))).length;
+      label = `臨時加開 (${count})`;
+    } else {
+      count = visible.filter(t => t.category === c).length;
+      label = `${c} (${count})`;
+    }
     return `<button type="button" class="filter-pill ${currentCatFilter === c ? "active" : ""}" data-cat="${escapeHTML(c)}">${escapeHTML(label)}</button>`;
   }).join("");
 }
@@ -506,9 +527,34 @@ function syncRemoteStatus() {
   fetch(CONFIG.STATUS_API_URL + "?t=" + Date.now(), { cache: "no-store" })
     .then(res => res.json())
     .then(remoteMap => {
+      // 1. 以 id 去重合併遠端 ExtraTrips（_extraTrips）
+      const extraTrips = Array.isArray(remoteMap._extraTrips) ? remoteMap._extraTrips : [];
+      const tripMap = new Map();
+
+      TRIPS_DATA.forEach(t => {
+        const id = String(t.id || "").trim().toUpperCase();
+        if (id) tripMap.set(id, t);
+      });
+
+      extraTrips.forEach(ext => {
+        const id = String(ext.id || "").trim().toUpperCase();
+        if (!id || !ext.title) return;
+        const existing = tripMap.get(id) || {};
+        tripMap.set(id, {
+          ...existing,
+          ...ext,
+          id,
+          isExtra: true,
+          tagLabel: ext.tagLabel || "臨時加開"
+        });
+      });
+
+      TRIPS_DATA = Array.from(tripMap.values());
+
+      // 2. 套用 Status 分頁即時狀態與人數
       TRIPS_DATA.forEach(t => {
         const r = remoteMap[t.id];
-        if (!r) return;
+        if (!r || Array.isArray(r)) return;
         const rawSt = String(r.status || "").trim().toLowerCase();
         if (rawSt && STATUS_MAP[rawSt]) t.status = rawSt;
         if (r.liveNote !== undefined) t.liveNote = sanitizeRemoteLiveNote(r.liveNote);
@@ -516,6 +562,7 @@ function syncRemoteStatus() {
         if (r.maxSeats !== undefined && r.maxSeats !== "") t.maxSeats = Math.max(1, Number(r.maxSeats) || t.maxSeats || 43);
         if (r.currentCount !== undefined) t.currentCount = Math.max(0, Number(r.currentCount) || 0);
       });
+
       saveTripsData();
       renderCategoryFilters();
       renderTocList();
@@ -603,7 +650,14 @@ function scrollToProfileSection() {
 
 function renderTocList() {
   const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-  const filtered = TRIPS_DATA.filter(t => (currentCatFilter === "ALL" || t.category === currentCatFilter) && (!kw || [t.title, t.guideName, t.dateFull, t.tagline].some(v => String(v || "").toLowerCase().includes(kw))));
+  const visible = getVisibleTrips(TRIPS_DATA);
+  const filtered = visible.filter(t => {
+    const isExtra = Boolean(t.isExtra || String(t.id).startsWith("S"));
+    const matchCat = currentCatFilter === "ALL" || (currentCatFilter === "EXTRA" ? isExtra : t.category === currentCatFilter);
+    const matchKw = !kw || [t.id, t.title, t.guideName, t.dateFull, t.tagline].some(v => String(v || "").toLowerCase().includes(kw));
+    return matchCat && matchKw;
+  });
+
   document.getElementById("tocListContainer").innerHTML = filtered.map(trip => {
     const stKey = getEffectiveStatusKey(trip);
     const st = STATUS_MAP[stKey] || STATUS_MAP.recruiting;
@@ -611,13 +665,15 @@ function renderTocList() {
     const isAlreadyEnrolled = !!(myRec && myRec.status !== "已取消");
     const isClosed = st.lockSelect || isAlreadyEnrolled;
     const isSelected = !isClosed && selectedTripIds.includes(trip.id);
+    const isExtra = Boolean(trip.isExtra || String(trip.id).startsWith("S"));
     const safeId = escapeHTML(trip.id);
 
     return `
-      <article class="toc-card ${isSelected ? "selected-trip" : ""} ${st.lockSelect ? "closed-trip" : ""} ${isAlreadyEnrolled ? "already-enrolled" : ""}">
+      <article class="toc-card ${isExtra ? "extra-trip-card" : ""} ${isSelected ? "selected-trip" : ""} ${st.lockSelect ? "closed-trip" : ""} ${isAlreadyEnrolled ? "already-enrolled" : ""}">
         <div class="toc-top-bar"><span class="date-pill-dark">${escapeHTML(trip.dateFull)}</span><span class="trip-code-tag">${safeId}</span></div>
         <div class="title-row">
           <h2 class="toc-title">${escapeHTML(trip.title)}</h2>
+          ${isExtra ? `<span class="extra-badge">臨時加開</span>` : ""}
           <span class="cat-tag-subtle">${escapeHTML(trip.tagLabel)}</span>
           <span class="quota-chip">👥 正取 ${Number(trip.maxSeats) || 43} 人</span>
           ${myRec ? `<span class="my-status-badge ${myRec.status === "已取消" ? "my-st-cancel" : "my-st-locked"}">${myRec.status === "已取消" ? "↩️ 曾取消・可重報" : "🔒 您已報名"}</span>` : ""}
@@ -674,13 +730,17 @@ function navigateTrip(step) {
 function renderDetailPage() {
   const trip = TRIPS_DATA[currentDetailIndex];
   const st = STATUS_MAP[getEffectiveStatusKey(trip)] || STATUS_MAP.recruiting;
+  const isExtra = Boolean(trip.isExtra || String(trip.id).startsWith("S"));
   document.getElementById("prevTripBtn").disabled = currentDetailIndex === 0;
   document.getElementById("nextTripBtn").disabled = currentDetailIndex === TRIPS_DATA.length - 1;
   document.getElementById("detailContentContainer").innerHTML = `
     <section class="surface-card">
       <div class="toc-top-bar"><span class="date-pill-dark">${escapeHTML(trip.dateFull)}</span><span class="trip-code-tag">${escapeHTML(trip.id)}</span></div>
-      <h2 style="margin:0 0 6px;font-size:24px;color:var(--primary);">${escapeHTML(trip.title)}</h2>
-      <p style="margin:0 0 12px;color:var(--text-sub);font-size:15px;">${escapeHTML(trip.tagline)}</p>
+      <div class="title-row">
+        <h2 style="margin:0;font-size:24px;color:var(--primary);">${escapeHTML(trip.title)}</h2>
+        ${isExtra ? `<span class="extra-badge">臨時加開</span>` : ""}
+      </div>
+      <p style="margin:6px 0 12px;color:var(--text-sub);font-size:15px;">${escapeHTML(trip.tagline)}</p>
 
       <div class="status-strip ${st.css}">
         <div class="status-strip-header"><span class="status-label-text">${st.label}</span><span class="fee-chip">💰 ${escapeHTML(trip.feeShort)}</span></div>
@@ -740,11 +800,11 @@ function updateSelectedCounter() {
 
 function extractTripIdFromRecord(r) {
   if (r && r.tripId) {
-    const mId = String(r.tripId).match(/\b(R\d+)\b/i);
+    const mId = String(r.tripId).match(TRIP_ID_RE);
     if (mId) return mId[1].toUpperCase();
   }
   const combined = [r && r.tripDate, r && r.tripTitle, r && r.tripsSummary].filter(Boolean).join(" ");
-  const m = combined.match(/\b(R\d+)\b/i);
+  const m = combined.match(TRIP_ID_RE);
   if (m) return m[1].toUpperCase();
   const titleText = String((r && r.tripTitle) || "").trim();
   if (titleText) {
@@ -920,6 +980,7 @@ async function confirmAdminAuth() {
     document.getElementById("cadreBannerLabel").textContent = `🛡️ 幹部管理模式（${currentAdminLabel || "已驗證"}${isSuperAdmin ? "・最高管理員" : ""}）`;
     closeAdminAuthModal();
     document.body.classList.add("cadre-mode");
+    renderCategoryFilters();
     showTocView();
     renderAdminCodes();
     showToast("✅ 已原地解鎖幹部管理模式");
@@ -939,6 +1000,7 @@ function exitCadreMode() {
   document.getElementById("cadreCodesPanel").style.display = "none";
   const bulkPanel = document.getElementById("cadreBulkImportPanel");
   if (bulkPanel) bulkPanel.style.display = "none";
+  renderCategoryFilters();
   renderTocList();
 }
 
@@ -1084,7 +1146,10 @@ function updateTripField(tripId, field, value) {
 
   trip[field] = cleanValue;
   saveCadreStatusOverrides();
-  if (field === "status") renderTocList();
+  if (field === "status") {
+    renderCategoryFilters();
+    renderTocList();
+  }
 
   fetch(CONFIG.STATUS_API_URL, {
     method: "POST",
@@ -1104,13 +1169,13 @@ function updateTripField(tripId, field, value) {
 }
 
 function copyLinePromoText() {
-  const text = TRIPS_DATA.map(t => `• ${t.dateFull.split("｜")[0]} ${t.title}（${STATUS_MAP[getEffectiveStatusKey(t)].label}）`).join("\n");
+  const text = getVisibleTrips(TRIPS_DATA).map(t => `• ${t.dateFull.split("｜")[0]} ${t.title}（${STATUS_MAP[getEffectiveStatusKey(t)].label}）`).join("\n");
   navigator.clipboard?.writeText(text);
   showToast("📢 已複製 LINE 招生公告");
 }
 
 function resetCadreStatusDraft() {
-  if (!confirm("確定清除本機修改並還原預設 15 筆行程？")) return;
+  if (!confirm("確定清除本機修改並還原預設 15 筆行程（將重新向試算表同步臨時加開）？")) return;
   localStorage.removeItem(CONFIG.STORAGE_CADRE_STATUS_KEY);
   localStorage.removeItem(CONFIG.STORAGE_TRIPS_KEY);
   location.reload();
@@ -1138,7 +1203,7 @@ function toggleBulkImportPanel() {
 function downloadImportTemplate() {
   const header = ["姓名", "行動電話", "Email", "已確認L2-1建檔", "備註", "報名行程代碼或名稱"];
   const sample1 = ["王小明", "0912345678", "example1@gmail.com", "是（已確認）", "永康上車；素食", "R01"];
-  const sample2 = ["陳小華", "0923456789", "example2@gmail.com", "是（已確認）", "歸仁上車", "R02；R06"];
+  const sample2 = ["陳小華", "0923456789", "example2@gmail.com", "是（已確認）", "歸仁上車", "R02；S01"];
   const csvRows = [header, sample1, sample2].map(row =>
     row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")
   );
@@ -1200,7 +1265,7 @@ function normalizeImportedTrips(rawTrips) {
   const parts = String(rawTrips || "").split(/[;；]+/).map(s => s.trim()).filter(Boolean);
   const normalized = [];
   parts.forEach(p => {
-    const m = p.match(/\b(R\d+)\b/i);
+    const m = p.match(TRIP_ID_RE);
     if (m) {
       const id = m[1].toUpperCase();
       const found = TRIPS_DATA.find(t => t.id === id);
@@ -1212,7 +1277,6 @@ function normalizeImportedTrips(rawTrips) {
   });
   return normalized.join("；");
 }
-
 
 function normalizePhoneLeadingZero(phone) {
   let p = String(phone || "").replace(/^'/, "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
