@@ -461,24 +461,50 @@ function renderAdminRecords() {
   const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
   const box = document.getElementById("adminRecordsList");
   const filtered = adminRawRows.filter(r => !q || [r.name, r.phone, r.email, r.tripsSummary, r.note].some(v => String(v || "").toLowerCase().includes(q)));
-  document.getElementById("adminRecordCount").textContent = `共 ${filtered.length} / ${adminRawRows.length} 筆原始報名紀錄`;
-  box.innerHTML = filtered.length ? filtered.slice().reverse().map(r => {
+  document.getElementById("adminRecordCount").textContent = `共 ${filtered.length} / ${adminRawRows.length} 筆原始報名紀錄（表格可左右滑動檢視完整欄位）`;
+  if (!filtered.length) {
+    box.innerHTML = `<div class="empty-box">查無符合條件的報名紀錄。</div>`;
+    return;
+  }
+  const rowsHtml = filtered.slice().reverse().map((r, idx) => {
     const safeRow = Number(r.rowIndex) || 0;
+    const statusBadge = r.cancelTime
+      ? `<span class="status-badge status-cancel">有取消</span>`
+      : `<span class="status-badge status-ok">正常</span>`;
     return `
-      <div class="admin-card">
-        <div class="admin-card-head">
-          <strong>${escapeHTML(r.name || "")}｜${escapeHTML(r.phone || "")}</strong>
-          ${r.cancelTime ? `<span class="status-badge status-cancel">有取消紀錄</span>` : ""}
-        </div>
-        <div style="font-size:13px;color:var(--text-sub);margin-bottom:6px;">報名時間：${escapeHTML(r.registerTime || "")}</div>
-        <div style="font-size:14px;background:#fff;border:1px dashed #CFDAD3;border-radius:8px;padding:8px 10px;">${escapeHTML(r.tripsSummary || "")}</div>
-        <div class="admin-card-actions">
-          <button type="button" class="btn btn-outline btn-sm" data-rec-action="edit" data-row="${safeRow}">✏️ 修改</button>
-          <button type="button" class="btn btn-danger btn-sm" data-rec-action="delete" data-row="${safeRow}" data-name="${escapeHTML(r.name || "")}">🗑️ 刪除</button>
-        </div>
-      </div>
+      <tr>
+        <td>#${idx + 1}</td>
+        <td><strong>${escapeHTML(r.name || "")}</strong></td>
+        <td>${escapeHTML(r.phone || "")}</td>
+        <td>${escapeHTML(r.registerTime || "")}</td>
+        <td>${escapeHTML(r.tripsSummary || "")}</td>
+        <td>${statusBadge}</td>
+        <td class="admin-actions-cell">
+          <button type="button" class="btn btn-outline btn-sm" data-rec-action="edit" data-row="${safeRow}">修改</button>
+          <button type="button" class="btn btn-danger btn-sm" data-rec-action="delete" data-row="${safeRow}" data-name="${escapeHTML(r.name || "")}">刪除</button>
+        </td>
+      </tr>
     `;
-  }).join("") : `<div class="empty-box">查無符合條件的報名紀錄。</div>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="admin-table-wrap">
+      <table class="admin-compact-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>姓名</th>
+            <th>電話</th>
+            <th>報名時間</th>
+            <th>報名行程明細</th>
+            <th>狀態</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
 }
 
 function openRecordModal(rowIndex) {
