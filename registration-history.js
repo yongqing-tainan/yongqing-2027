@@ -902,17 +902,17 @@ function saveDraftEditModal() {
 }
 
 const REPORT_DEFS = {
-  insurance: { title: "山友保險清冊", headers: ["行程", "姓名", "身分證字號", "出生年月日", "電話", "緊急聯絡人", "緊急聯絡電話", "會員身分", "狀態"], mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔", r.memberStatus, r.status] },
-  park: { title: "山友入園申請資料", headers: ["行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "Email", "緊急聯絡人", "緊急聯絡電話"], mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.email, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"] },
-  mountain: { title: "山友入山申請資料", headers: ["行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "緊急聯絡人", "緊急聯絡電話"], mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"] },
-  pickup: { title: "山友搭車地點", headers: ["行程", "姓名", "電話", "慣用搭車地點", "報名備註"], mapRow: r => [r.tripTitle, r.name, r.phone, r.pickup || "未建檔", r.regNote] },
-  contact: { title: "山友名字及電話", headers: ["行程", "姓名", "電話", "Email", "會員身分", "狀態"], mapRow: r => [r.tripTitle, r.name, r.phone, r.email, r.memberStatus, r.status] },
-  diet: { title: "山友葷素食", headers: ["行程", "姓名", "葷素食", "電話", "報名備註"], mapRow: r => [r.tripTitle, r.name, r.diet || "未建檔", r.phone, r.regNote] },
-  note: { title: "山友註記事項", headers: ["行程", "姓名", "電話", "報名備註", "個資其他備註", "取消紀錄"], mapRow: r => [r.tripTitle, r.name, r.phone, r.regNote, r.profileNote, r.cancelTime] },
+  insurance: { title: "山友保險清冊", headers: ["項次", "行程", "姓名", "身分證字號", "出生年月日", "電話", "緊急聯絡人", "緊急聯絡電話"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"] },
+  park: { title: "山友入園申請資料", headers: ["項次", "行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "Email", "緊急聯絡人", "緊急聯絡電話"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.email, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"] },
+  mountain: { title: "山友入山申請資料", headers: ["項次", "行程", "姓名", "身分證字號", "出生年月日", "通訊地址", "電話", "緊急聯絡人", "緊急聯絡電話"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.address || "未建檔", r.phone, r.emergencyName || "未建檔", r.emergencyPhone || "未建檔"] },
+  pickup: { title: "山友搭車地點", headers: ["項次", "行程", "姓名", "電話", "慣用搭車地點", "報名備註"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.phone, r.pickup || "未建檔", r.regNote] },
+  contact: { title: "山友名字及電話", headers: ["項次", "行程", "姓名", "電話", "Email"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.phone, r.email] },
+  diet: { title: "山友葷素食", headers: ["項次", "行程", "姓名", "葷素食", "電話", "報名備註"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.diet || "未建檔", r.phone, r.regNote] },
+  note: { title: "山友註記事項", headers: ["項次", "行程", "姓名", "電話", "報名備註", "個資其他備註", "取消紀錄"], mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.phone, r.regNote, r.profileNote, r.cancelTime] },
   full: {
     title: "行程山友完整資料",
-    headers: ["行程", "姓名", "身分證字號", "出生年月日", "電話", "Email", "通訊地址", "緊急聯絡人", "緊急聯絡電話", "搭車地點", "葷素食", "會員身分", "狀態", "備註"],
-    mapRow: r => [r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.email, r.address || "未建檔", r.emergencyName || "未建檔", r.emergencyPhone || "未建檔", r.pickup || "未建檔", r.diet || "未建檔", r.memberStatus, r.status, r.regNote]
+    headers: ["項次", "行程", "姓名", "身分證字號", "出生年月日", "電話", "Email", "通訊地址", "緊急聯絡人", "緊急聯絡電話", "搭車地點", "葷素食", "會員身分", "狀態", "備註"],
+    mapRow: (r, idx) => [idx + 1, r.tripTitle, r.name, r.idNo || "未建檔", r.birth || "未建檔", r.phone, r.email, r.address || "未建檔", r.emergencyName || "未建檔", r.emergencyPhone || "未建檔", r.pickup || "未建檔", r.diet || "未建檔", r.memberStatus, r.status, r.regNote]
   }
 };
 
@@ -958,15 +958,16 @@ function renderExportReport() {
   const draftCount = draftOverrides.addedItems.length + draftOverrides.removedKeys.size + Object.keys(draftOverrides.editedMap).length;
   document.getElementById("exportCountHint").textContent = `【${def.title}】共 ${items.length} 筆資料（含未建檔補登計數${draftCount ? "・已微調 " + draftCount + " 項" : ""}）`;
   const colClassFor_ = (h, i) => {
-    if (i === 0 || String(h).includes("行程")) return "trip-col";
+    if (String(h) === "項次") return "idx-col";
+    if (String(h).includes("行程")) return "trip-col";
     if (String(h).includes("姓名")) return "name-col";
     if (String(h).includes("地址")) return "addr-col";
     return "";
   };
   const headersHtml = def.headers.map((h, i) => `<th class="${colClassFor_(h, i)}">${escapeHTML(h)}</th>`).join("") + "<th>微調</th>";
-  const rowsHtml = items.map(r => {
+  const rowsHtml = items.map((r, rowIdx) => {
     const k = r._draftKey || "";
-    const cells = def.mapRow(r).map((v, i) => {
+    const cells = def.mapRow(r, rowIdx).map((v, i) => {
       const h = def.headers[i] || "";
       const cls = colClassFor_(h, i);
       const badge = (String(h).includes("姓名") && r._isManualUnregistered) ? '<span class="draft-tag">未建檔補登</span>' : "";
@@ -992,7 +993,7 @@ function downloadCurrentReportCSV() {
   const def = REPORT_DEFS[activeReportType];
   const items = getFilteredExportItems();
   if (!items.length) { showToast("⚠️ 無資料可匯出"); return; }
-  const blob = new Blob(["\uFEFF" + [def.headers.map(csvCell).join(","), ...items.map(r => def.mapRow(r).map(csvCell).join(","))].join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob(["\uFEFF" + [def.headers.map(csvCell).join(","), ...items.map((r, idx) => def.mapRow(r, idx).map(csvCell).join(","))].join("\r\n")], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1004,7 +1005,7 @@ function copyCurrentReportText() {
   const def = REPORT_DEFS[activeReportType];
   const items = getFilteredExportItems();
   if (!items.length) { showToast("⚠️ 無資料可複製"); return; }
-  navigator.clipboard?.writeText([`【永青｜${def.title}（共 ${items.length} 人）】`, ...items.map((r, i) => `${i + 1}. ${def.mapRow(r).filter(v => v && v !== "無").join(" / ")}`)].join("\n"));
+  navigator.clipboard?.writeText([`【永青｜${def.title}（共 ${items.length} 人）】`, ...items.map((r, i) => `${def.mapRow(r, i).filter(v => v !== "" && v !== "無").join(" / ")}`)].join("\n"));
   showToast("📋 已複製純文字");
 }
 
